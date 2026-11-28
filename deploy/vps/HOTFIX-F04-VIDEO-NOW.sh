@@ -91,22 +91,38 @@ inner = f"""{ms}
 </figure>
 {me}"""
 
-# Préserver le replay coaching F4 (2ᵉ vidéo) si déjà injecté
+# Préserver les replays coaching F4 (1 + suite) si déjà injectés
 cms, cme = "<!-- FORGE_F04_COACHING_START -->", "<!-- FORGE_F04_COACHING_END -->"
+cms2, cme2 = "<!-- FORGE_F04_COACHING2_START -->", "<!-- FORGE_F04_COACHING2_END -->"
 coach_saved = None
+coach2_saved = None
 mcoach = re.search(re.escape(cms) + r".*?" + re.escape(cme), text, flags=re.S)
 if mcoach:
     coach_saved = mcoach.group(0)
     text = text[: mcoach.start()] + text[mcoach.end() :]
 else:
-    mcoach2 = re.search(
+    mcoach_alt = re.search(
         r'<(?:section|div)[^>]*(?:id=["\']f04-coaching["\']|data-video-id=["\']f04-coaching["\'])[^>]*>.*?</(?:section|div)\s*>',
         text,
         flags=re.I | re.S,
     )
-    if mcoach2:
-        coach_saved = mcoach2.group(0)
-        text = text[: mcoach2.start()] + text[mcoach2.end() :]
+    if mcoach_alt:
+        coach_saved = mcoach_alt.group(0)
+        text = text[: mcoach_alt.start()] + text[mcoach_alt.end() :]
+
+mcoach2 = re.search(re.escape(cms2) + r".*?" + re.escape(cme2), text, flags=re.S)
+if mcoach2:
+    coach2_saved = mcoach2.group(0)
+    text = text[: mcoach2.start()] + text[mcoach2.end() :]
+else:
+    mcoach2_alt = re.search(
+        r'<(?:section|div)[^>]*(?:id=["\']f04-coaching-2["\']|data-video-id=["\']f04-coaching-2["\'])[^>]*>.*?</(?:section|div)\s*>',
+        text,
+        flags=re.I | re.S,
+    )
+    if mcoach2_alt:
+        coach2_saved = mcoach2_alt.group(0)
+        text = text[: mcoach2_alt.start()] + text[mcoach2_alt.end() :]
 
 # 1) Purge ancien player F4 principal (pas le coaching)
 text = re.sub(re.escape(ms) + r".*?" + re.escape(me), "", text, flags=re.S)
@@ -241,32 +257,56 @@ else:
                 print(f"  {needle!r}: {needle.lower() in text.lower()}", file=sys.stderr)
             sys.exit(2)
 
-# Remettre le coaching juste sous le slot / la vidéo principale
-if coach_saved and "FORGE_F04_COACHING_START" not in text and 'id="f04-coaching"' not in text:
-    m_end = re.search(r"<!--\s*FORGE_F04_VIDEO_END\s*-->", text, flags=re.I)
+# Remettre coaching 1 (+ suite) juste sous le slot / la vidéo principale
+def _insert_after_main_video(html: str, block: str, label: str) -> str:
+    m_end = re.search(r"<!--\s*FORGE_F04_VIDEO_END\s*-->", html, flags=re.I)
     if m_end:
         after = m_end.end()
+        close = re.match(r"\s*</(?:div|section|aside|figure|article)\s*>", html[after:], flags=re.I)
+        if close:
+            after = after + close.end()
+        print(f"{label} préservé sous FORGE_F04_VIDEO_END")
+        return html[:after] + "\n\n" + block + "\n" + html[after:]
+    mfig = re.search(
+        r'(<figure[^>]*id=["\']f04-video["\'][^>]*>.*?</figure>)',
+        html,
+        flags=re.I | re.S,
+    )
+    if mfig:
+        after = mfig.end()
+        close = re.match(r"\s*</(?:div|section|aside|figure|article)\s*>", html[after:], flags=re.I)
+        if close:
+            after = after + close.end()
+        print(f"{label} préservé sous #f04-video")
+        return html[:after] + "\n\n" + block + "\n" + html[after:]
+    print(f"{label} préservé (append)")
+    return html + "\n" + block + "\n"
+
+if coach_saved and "FORGE_F04_COACHING_START" not in text and 'id="f04-coaching"' not in text:
+    text = _insert_after_main_video(text, coach_saved, "Coaching F4")
+
+if coach2_saved and "FORGE_F04_COACHING2_START" not in text and 'id="f04-coaching-2"' not in text:
+    # Sous le coaching 1 si présent, sinon sous la vidéo principale
+    m1 = re.search(r"<!--\s*FORGE_F04_COACHING_END\s*-->", text, flags=re.I)
+    if m1:
+        after = m1.end()
         close = re.match(r"\s*</(?:div|section|aside|figure|article)\s*>", text[after:], flags=re.I)
         if close:
             after = after + close.end()
-        text = text[:after] + "\n\n" + coach_saved + "\n" + text[after:]
-        print("Coaching F4 préservé sous FORGE_F04_VIDEO_END")
+        text = text[:after] + "\n\n" + coach2_saved + "\n" + text[after:]
+        print("Coaching F4 suite préservée sous FORGE_F04_COACHING_END")
     else:
-        mfig = re.search(
-            r'(<figure[^>]*id=["\']f04-video["\'][^>]*>.*?</figure>)',
+        mcoach = re.search(
+            r'(<(?:section|div)[^>]*(?:id=["\']f04-coaching["\']|data-video-id=["\']f04-coaching["\'])[^>]*>.*?</(?:section|div)\s*>)',
             text,
             flags=re.I | re.S,
         )
-        if mfig:
-            after = mfig.end()
-            close = re.match(r"\s*</(?:div|section|aside|figure|article)\s*>", text[after:], flags=re.I)
-            if close:
-                after = after + close.end()
-            text = text[:after] + "\n\n" + coach_saved + "\n" + text[after:]
-            print("Coaching F4 préservé sous #f04-video")
+        if mcoach:
+            after = mcoach.end()
+            text = text[:after] + "\n\n" + coach2_saved + "\n" + text[after:]
+            print("Coaching F4 suite préservée sous #f04-coaching")
         else:
-            text = text + "\n" + coach_saved + "\n"
-            print("Coaching F4 préservé (append)")
+            text = _insert_after_main_video(text, coach2_saved, "Coaching F4 suite")
 
 # CSS
 if "forge-lesson-video.css" not in text and re.search(r"</head>", text, flags=re.I):
@@ -315,7 +355,7 @@ PRIVATE_HTML="$APP_DIR/private/course/f04-actifs-marches.html"
 
 echo ""
 echo "Vérif :"
-grep -nEi 'f04-actifs-correlations|f04-actifs-marches\.mp4|FORGE_F04|f04-video|Vidéo à venir' "$HTML" | head -40 || true
+grep -nEi 'f04-actifs-correlations|f04-actifs-marches\.mp4|FORGE_F04|f04-video|f04-coaching|Vidéo à venir' "$HTML" | head -40 || true
 ls -lh "$PUBLIC_VID" "$PRIVATE_VID"
 
 if ! grep -q "f04-actifs-marches.mp4\|$VIDEO_NAME" "$HTML"; then
