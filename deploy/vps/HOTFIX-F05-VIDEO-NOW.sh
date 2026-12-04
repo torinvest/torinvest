@@ -344,7 +344,7 @@ PRIVATE_HTML="$APP_DIR/private/course/f05-price-action.html"
 
 echo ""
 echo "Vérif :"
-grep -nEi 'f05-price-action\.mp4|FORGE_F05|f05-video|data-video-id|Vidéo à venir' "$HTML" | head -40 || true
+grep -nEi 'f05-price-action\.mp4|FORGE_F05|f05-video|f05-coaching|data-video-id|Vidéo à venir' "$HTML" | head -40 || true
 ls -lh "$PUBLIC_VID" "$PRIVATE_VID"
 
 if ! grep -q "f05-price-action.mp4\|$VIDEO_NAME" "$HTML"; then
