@@ -98,22 +98,31 @@ inner = f"""{ms}
 </figure>
 {me}"""
 
-# Préserver coaching F5 si déjà injecté
+# Préserver coaching F5 (partie 1 + partie 2) si déjà injectés
+def _extract_block(html, start_m, end_m, fallback_re=None):
+    m = re.search(re.escape(start_m) + r".*?" + re.escape(end_m), html, flags=re.S)
+    if m:
+        return m.group(0), html[: m.start()] + html[m.end() :]
+    if fallback_re:
+        m2 = re.search(fallback_re, html, flags=re.I | re.S)
+        if m2:
+            return m2.group(0), html[: m2.start()] + html[m2.end() :]
+    return None, html
+
 cms, cme = "<!-- FORGE_F05_COACHING_START -->", "<!-- FORGE_F05_COACHING_END -->"
-coach_saved = None
-mcoach = re.search(re.escape(cms) + r".*?" + re.escape(cme), text, flags=re.S)
-if mcoach:
-    coach_saved = mcoach.group(0)
-    text = text[: mcoach.start()] + text[mcoach.end() :]
-else:
-    mcoach2 = re.search(
-        r'<(?:section|div)[^>]*(?:id=["\']f05-coaching["\']|data-video-id=["\']f05-coaching["\'])[^>]*>.*?</(?:section|div)\s*>',
-        text,
-        flags=re.I | re.S,
-    )
-    if mcoach2:
-        coach_saved = mcoach2.group(0)
-        text = text[: mcoach2.start()] + text[mcoach2.end() :]
+c2ms, c2me = "<!-- FORGE_F05_COACHING2_START -->", "<!-- FORGE_F05_COACHING2_END -->"
+coach2_saved, text = _extract_block(
+    text,
+    c2ms,
+    c2me,
+    r'<(?:section|div)[^>]*(?:id=["\']f05-coaching-2["\']|data-video-id=["\']f05-coaching-2["\'])[^>]*>.*?</(?:section|div)\s*>',
+)
+coach_saved, text = _extract_block(
+    text,
+    cms,
+    cme,
+    r'<(?:section|div)[^>]*(?:id=["\']f05-coaching["\']|data-video-id=["\']f05-coaching["\'])[^>]*>.*?</(?:section|div)\s*>',
+)
 
 # Purge ancien player F5 principal
 text = re.sub(re.escape(ms) + r".*?" + re.escape(me), "", text, flags=re.S)
@@ -291,19 +300,25 @@ else:
             text = text[:insert_at] + section + text[insert_at:]
             used_slot = slot_id
 
-# Remettre coaching
+# Remettre coaching 1 puis 2
+coach_blocks = []
 if coach_saved and "FORGE_F05_COACHING_START" not in text and 'id="f05-coaching"' not in text:
+    coach_blocks.append(coach_saved)
+if coach2_saved and "FORGE_F05_COACHING2_START" not in text and 'id="f05-coaching-2"' not in text:
+    coach_blocks.append(coach2_saved)
+if coach_blocks:
+    joined = "\n\n".join(coach_blocks)
     m_end = re.search(r"<!--\s*FORGE_F05_VIDEO_END\s*-->", text, flags=re.I)
     if m_end:
         after = m_end.end()
         close = re.match(r"\s*</(?:div|section|aside|figure|article)\s*>", text[after:], flags=re.I)
         if close:
             after = after + close.end()
-        text = text[:after] + "\n\n" + coach_saved + "\n" + text[after:]
-        print("Coaching F5 préservé sous FORGE_F05_VIDEO_END")
+        text = text[:after] + "\n\n" + joined + "\n" + text[after:]
+        print("Coaching F5 (1/2) préservé sous FORGE_F05_VIDEO_END")
     else:
-        text = text + "\n" + coach_saved + "\n"
-        print("Coaching F5 préservé (append)")
+        text = text + "\n" + joined + "\n"
+        print("Coaching F5 (1/2) préservé (append)")
 
 if "forge-lesson-video.css" not in text and re.search(r"</head>", text, flags=re.I):
     text = re.sub(
