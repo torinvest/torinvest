@@ -1,5 +1,5 @@
 /**
- * TORINVEST Masterclass Macro — hub + viewer (admin / grant only).
+ * TORINVEST Masterclass Macro — hub + viewer (layouts riches, schémas animés).
  */
 (function () {
   "use strict";
@@ -30,9 +30,177 @@
     return data;
   }
 
+  /* ——— Schémas / croquis SVG (animés via CSS .mc-draw) ——— */
+  var SKETCH_META = {
+    supply: { label: "Offre ↔ Demande", caption: "Le prix (rendement) équilibre les deux côtés." },
+    curve: { label: "Courbe des taux", caption: "Maturités courtes → longues : le langage du marché." },
+    flows: { label: "Flux institutionnels", caption: "Qui achète, qui vend, qui contraint le prix." },
+    balance: { label: "Contraintes de bilan", caption: "Capacité d’absorption ≠ appétit affiché." },
+    liquidity: { label: "Liquidité & funding", caption: "Le carburant qui fait tenir (ou casser) le marché." },
+    issuance: { label: "Émissions & absorption", caption: "Plus d’offre n’implique pas toujours des yields plus hauts." },
+    cycle: { label: "Cycle macro", caption: "Croissance, inflation, politique — le décor des prix." },
+    spread: { label: "Spreads & risque", caption: "Le prix du risque se lit dans les écarts." },
+  };
+
+  function sketchSvg(kind) {
+    var k = kind || "supply";
+    if (k === "curve") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<g class="mc-sketch-grid">' +
+        '<path d="M40 20 V150 H290" fill="none"/>' +
+        "</g>" +
+        '<path class="mc-draw mc-draw-main" d="M55 120 C110 118, 150 95, 190 70 S270 35, 285 30" fill="none"/>' +
+        '<path class="mc-draw mc-draw-alt" d="M55 125 C120 122, 165 110, 210 95 S270 80, 285 78" fill="none"/>' +
+        '<text x="48" y="168" class="mc-sketch-label">2Y</text>' +
+        '<text x="150" y="168" class="mc-sketch-label">10Y</text>' +
+        '<text x="255" y="168" class="mc-sketch-label">30Y</text>' +
+        '<text x="8" y="28" class="mc-sketch-label" transform="rotate(-90 8 28)">yield</text>' +
+        "</svg>"
+      );
+    }
+    if (k === "flows") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<rect class="mc-sketch-box" x="20" y="55" width="70" height="55" rx="3"/>' +
+        '<rect class="mc-sketch-box" x="125" y="40" width="70" height="55" rx="3"/>' +
+        '<rect class="mc-sketch-box" x="125" y="105" width="70" height="45" rx="3"/>' +
+        '<rect class="mc-sketch-box" x="230" y="55" width="70" height="55" rx="3"/>' +
+        '<path class="mc-draw mc-draw-main" d="M90 82 H125"/>' +
+        '<path class="mc-draw mc-draw-alt" d="M195 67 H230"/>' +
+        '<path class="mc-draw mc-draw-main" d="M195 127 H245 V110"/>' +
+        '<text x="35" y="87" class="mc-sketch-label">Asset</text>' +
+        '<text x="138" y="72" class="mc-sketch-label">Dealer</text>' +
+        '<text x="140" y="132" class="mc-sketch-label">Bilan</text>' +
+        '<text x="245" y="87" class="mc-sketch-label">Prix</text>' +
+        "</svg>"
+      );
+    }
+    if (k === "balance") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<rect class="mc-sketch-box" x="40" y="30" width="100" height="120" rx="3"/>' +
+        '<rect class="mc-sketch-box" x="180" y="30" width="100" height="120" rx="3"/>' +
+        '<line class="mc-draw mc-draw-main" x1="40" y1="90" x2="140" y2="90"/>' +
+        '<line class="mc-draw mc-draw-alt" x1="180" y1="90" x2="280" y2="90"/>' +
+        '<text x="58" y="60" class="mc-sketch-label">Actifs</text>' +
+        '<text x="52" y="125" class="mc-sketch-label">Réserves</text>' +
+        '<text x="195" y="60" class="mc-sketch-label">Passifs</text>' +
+        '<text x="198" y="125" class="mc-sketch-label">Dépôts</text>' +
+        "</svg>"
+      );
+    }
+    if (k === "liquidity") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<ellipse class="mc-sketch-box" cx="160" cy="95" rx="95" ry="48"/>' +
+        '<path class="mc-draw mc-draw-main" d="M40 95 C70 60, 110 55, 160 95 S250 130, 280 95"/>' +
+        '<circle class="mc-draw-dot" cx="90" cy="78" r="4"/>' +
+        '<circle class="mc-draw-dot" cx="160" cy="95" r="5"/>' +
+        '<circle class="mc-draw-dot" cx="230" cy="110" r="4"/>' +
+        '<text x="118" y="40" class="mc-sketch-label">bassin de liquidité</text>' +
+        "</svg>"
+      );
+    }
+    if (k === "issuance") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<path class="mc-draw mc-draw-alt" d="M50 130 H270" fill="none"/>' +
+        '<rect class="mc-sketch-bar" x="70" y="70" width="28" height="60"/>' +
+        '<rect class="mc-sketch-bar mc-sketch-bar--gold" x="120" y="45" width="28" height="85"/>' +
+        '<rect class="mc-sketch-bar" x="170" y="85" width="28" height="45"/>' +
+        '<rect class="mc-sketch-bar mc-sketch-bar--gold" x="220" y="55" width="28" height="75"/>' +
+        '<path class="mc-draw mc-draw-main" d="M55 110 C100 100, 140 60, 180 75 S250 40, 275 50"/>' +
+        '<text x="68" y="155" class="mc-sketch-label">offre</text>' +
+        '<text x="210" y="155" class="mc-sketch-label">demande</text>' +
+        "</svg>"
+      );
+    }
+    if (k === "cycle") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<circle class="mc-sketch-box" cx="160" cy="90" r="58" fill="none"/>' +
+        '<path class="mc-draw mc-draw-main" d="M160 32 A58 58 0 0 1 218 90" fill="none"/>' +
+        '<path class="mc-draw mc-draw-alt" d="M218 90 A58 58 0 0 1 160 148" fill="none"/>' +
+        '<text x="142" y="28" class="mc-sketch-label">exp.</text>' +
+        '<text x="225" y="95" class="mc-sketch-label">peak</text>' +
+        '<text x="138" y="168" class="mc-sketch-label">contr.</text>' +
+        '<text x="55" y="95" class="mc-sketch-label">trough</text>' +
+        "</svg>"
+      );
+    }
+    if (k === "spread") {
+      return (
+        '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+        '<path class="mc-draw mc-draw-main" d="M40 120 C80 110, 120 100, 160 70 S240 40, 290 35"/>' +
+        '<path class="mc-draw mc-draw-alt" d="M40 140 C90 135, 140 125, 180 105 S250 90, 290 88"/>' +
+        '<path class="mc-sketch-fill" d="M40 120 C80 110, 120 100, 160 70 S240 40, 290 35 L290 88 C250 90, 220 95, 180 105 S90 135, 40 140 Z"/>' +
+        '<text x="200" y="70" class="mc-sketch-label">spread</text>' +
+        "</svg>"
+      );
+    }
+    // supply / demand default
+    return (
+      '<svg class="mc-sketch-svg" viewBox="0 0 320 180" aria-hidden="true">' +
+      '<g class="mc-sketch-grid">' +
+      '<path d="M40 20 V150 H290" fill="none"/>' +
+      "</g>" +
+      '<path class="mc-draw mc-draw-main" d="M55 40 L270 135" fill="none"/>' +
+      '<path class="mc-draw mc-draw-alt" d="M55 135 L270 40" fill="none"/>' +
+      '<circle class="mc-draw-dot" cx="162" cy="88" r="6"/>' +
+      '<text x="230" y="55" class="mc-sketch-label">offre</text>' +
+      '<text x="230" y="145" class="mc-sketch-label">demande</text>' +
+      '<text x="150" y="78" class="mc-sketch-label">P*</text>' +
+      "</svg>"
+    );
+  }
+
+  function renderSketch(kind, opts) {
+    opts = opts || {};
+    var meta = SKETCH_META[kind] || SKETCH_META.supply;
+    return (
+      '<aside class="mc-sketch' +
+      (opts.compact ? " mc-sketch--compact" : "") +
+      '" data-kind="' +
+      esc(kind) +
+      '">' +
+      '<div class="mc-sketch-head"><span class="mc-sketch-tag">Schéma</span><strong>' +
+      esc(meta.label) +
+      "</strong></div>" +
+      sketchSvg(kind) +
+      '<p class="mc-sketch-caption">' +
+      esc(meta.caption) +
+      "</p></aside>"
+    );
+  }
+
+  function pickSketchKind(title, chapterNum, idx) {
+    var t = String(title || "").toLowerCase();
+    if (/courbe|yield curve|maturité|duration|taux/.test(t)) return "curve";
+    if (/offre|demande|équilibre|prix auquel|rendement est le prix/.test(t)) return "supply";
+    if (/flux|institution|acheteur|dealer|allocation/.test(t)) return "flows";
+    if (/bilan|balance|réserve|banque centrale|contrainte/.test(t)) return "balance";
+    if (/liquidit|funding|repo|cash/.test(t)) return "liquidity";
+    if (/émission|treasury|obligation|bond|absor/.test(t)) return "issuance";
+    if (/cycle|macro|inflation|croissance|récession/.test(t)) return "cycle";
+    if (/spread|risque|crédit|prime/.test(t)) return "spread";
+    var pool = ["supply", "curve", "flows", "balance", "liquidity", "issuance", "cycle", "spread"];
+    return pool[(Number(chapterNum) + idx) % pool.length];
+  }
+
+  function isCalloutText(text) {
+    var t = String(text || "").trim();
+    if (!t) return false;
+    if (/^(Règle|À retenir|Important|Note|Attention|Synthèse|En bref|Principe|Conclusion)\b/i.test(t)) {
+      return true;
+    }
+    if (t.length < 200 && /[«"]/.test(t) && /[»"]/.test(t)) return true;
+    return false;
+  }
+
   function renderTable(table) {
     if (!table || !table.headers) return "";
-    let html = '<div class="mc-table-wrap"><table class="mc-table"><thead><tr>';
+    var html = '<div class="mc-table-wrap"><table class="mc-table"><thead><tr>';
     table.headers.forEach(function (h) {
       html += "<th>" + esc(h) + "</th>";
     });
@@ -48,82 +216,225 @@
     return html;
   }
 
-  function isCalloutText(text) {
-    const t = String(text || "").trim();
-    if (!t) return false;
-    if (/^(Règle|À retenir|Important|Note|Attention|Synthèse|En bref|Principe)\b/i.test(t)) {
-      return true;
-    }
-    if (t.length < 180 && /[«"]/.test(t) && /[»"]/.test(t)) return true;
-    return false;
+  function sectionStats(sec) {
+    var paras = [];
+    var tableIds = [];
+    (sec.blocks || []).forEach(function (b) {
+      if (b.type === "table" && b.tableId) tableIds.push(b.tableId);
+      else if (b.type === "p" && b.text) paras.push(b.text);
+    });
+    var textLen = paras.reduce(function (s, t) {
+      return s + t.length;
+    }, 0);
+    var shortParas = paras.filter(function (t) {
+      return t.length < 170;
+    }).length;
+    return {
+      paras: paras,
+      tableIds: tableIds,
+      textLen: textLen,
+      isShort: textLen < 480 && tableIds.length === 0 && paras.length <= 3,
+      tileable: tableIds.length === 0 && paras.length >= 3 && shortParas >= Math.ceil(paras.length * 0.6),
+    };
   }
 
-  function renderParagraph(text) {
-    const cls = isCalloutText(text) ? ' class="mc-callout"' : "";
+  function renderParagraph(text, asTile) {
+    if (asTile) {
+      return '<div class="mc-tile"><p>' + esc(text) + "</p></div>";
+    }
+    var cls = isCalloutText(text) ? ' class="mc-callout"' : "";
     return "<p" + cls + ">" + esc(text) + "</p>";
   }
 
-  function renderChapterBody(chapter) {
-    const tablesById = {};
-    (chapter.tables || []).forEach(function (t) {
-      tablesById[t.id] = t;
-    });
-    let html = "";
-    (chapter.sections || []).forEach(function (sec, idx) {
-      const n = String(idx + 1).padStart(2, "0");
-      html +=
-        '<section class="mc-section" id="' +
-        esc(sec.id) +
-        '" style="transition-delay:' +
-        Math.min(idx * 0.05, 0.35).toFixed(2) +
-        's"><p class="mc-section-index">Bloc ' +
-        n +
-        '</p><h2>' +
-        esc(sec.title) +
-        "</h2>";
+  function renderSectionInner(sec, tablesById, stats) {
+    var html = "";
+    if (stats.tileable) {
+      html += '<div class="mc-tile-grid">';
       (sec.blocks || []).forEach(function (b) {
-        if (b.type === "table" && tablesById[b.tableId]) {
-          html += renderTable(tablesById[b.tableId]);
-        } else if (b.type === "p" && b.text) {
-          html += renderParagraph(b.text);
+        if (b.type === "p" && b.text) {
+          if (isCalloutText(b.text)) {
+            html += "</div>" + renderParagraph(b.text, false) + '<div class="mc-tile-grid">';
+          } else {
+            html += renderParagraph(b.text, true);
+          }
+        } else if (b.type === "table" && tablesById[b.tableId]) {
+          html += "</div>" + renderTable(tablesById[b.tableId]) + '<div class="mc-tile-grid">';
         }
       });
-      html += "</section>";
+      html += "</div>";
+      return html;
+    }
+
+    var leadDone = false;
+    (sec.blocks || []).forEach(function (b) {
+      if (b.type === "table" && tablesById[b.tableId]) {
+        html += renderTable(tablesById[b.tableId]);
+      } else if (b.type === "p" && b.text) {
+        if (!leadDone && b.text.length > 140 && !isCalloutText(b.text)) {
+          html += '<p class="mc-lead">' + esc(b.text) + "</p>";
+          leadDone = true;
+        } else {
+          html += renderParagraph(b.text, false);
+        }
+      }
     });
     return html;
   }
 
+  function renderSectionCard(sec, idx, tablesById, extras) {
+    extras = extras || {};
+    var stats = sectionStats(sec);
+    var n = String(idx + 1).padStart(2, "0");
+    var html =
+      '<section class="mc-section' +
+      (extras.mod ? " " + extras.mod : "") +
+      '" id="' +
+      esc(sec.id) +
+      '"><header class="mc-section-head"><span class="mc-section-index">' +
+      n +
+      '</span><h2>' +
+      esc(sec.title) +
+      "</h2></header>" +
+      renderSectionInner(sec, tablesById, stats);
+    if (extras.sketch) {
+      html += renderSketch(extras.sketch, { compact: true });
+    }
+    html += "</section>";
+    return html;
+  }
+
+  function renderMiniToc(sections) {
+    if (!sections || sections.length < 4) return "";
+    var html = '<nav class="mc-rail" aria-label="Sommaire du chapitre"><p class="mc-rail-title">Dans ce chapitre</p><ol>';
+    sections.forEach(function (sec, i) {
+      if (i > 18) return;
+      html +=
+        '<li><a href="#' +
+        esc(sec.id) +
+        '"><span>' +
+        String(i + 1).padStart(2, "0") +
+        "</span>" +
+        esc(sec.title.length > 48 ? sec.title.slice(0, 46) + "…" : sec.title) +
+        "</a></li>";
+    });
+    if (sections.length > 19) {
+      html += "<li class=\"mc-rail-more\">+" + (sections.length - 19) + " blocs</li>";
+    }
+    html += "</ol></nav>";
+    return html;
+  }
+
+  function renderChapterBody(chapter) {
+    var tablesById = {};
+    (chapter.tables || []).forEach(function (t) {
+      tablesById[t.id] = t;
+    });
+    var sections = chapter.sections || [];
+    var chapterNum = chapter.number || 1;
+    var html = '<div class="mc-layout">' + renderMiniToc(sections) + '<div class="mc-stream">';
+
+    // Bandeau schéma d’ouverture selon le chapitre
+    var opener = pickSketchKind(chapter.title, chapterNum, 0);
+    html +=
+      '<div class="mc-opener">' +
+      renderSketch(opener) +
+      '<div class="mc-opener-copy"><p class="mc-opener-kicker">Lecture visuelle</p><p class="mc-opener-text">Ce chapitre se lit en panneaux : concepts côte à côte, schémas animés, tableaux en relief. Scrolle — les blocs s’allument.</p></div></div>';
+
+    var i = 0;
+    var sketchBudget = 0;
+    while (i < sections.length) {
+      var sec = sections[i];
+      var st = sectionStats(sec);
+      var next = sections[i + 1];
+      var stNext = next ? sectionStats(next) : null;
+
+      // Duo : deux blocs courts côte à côte
+      if (st.isShort && stNext && stNext.isShort) {
+        var kindA = pickSketchKind(sec.title, chapterNum, i);
+        html +=
+          '<div class="mc-row mc-row--duo">' +
+          renderSectionCard(sec, i, tablesById, {}) +
+          renderSectionCard(next, i + 1, tablesById, {}) +
+          "</div>";
+        // bande schéma entre les duos de temps en temps
+        sketchBudget++;
+        if (sketchBudget % 2 === 0) {
+          html +=
+            '<div class="mc-row mc-row--sketchband">' +
+            renderSketch(kindA) +
+            '<div class="mc-sketchband-note"><p class="mc-section-index">Fil conducteur</p><p>' +
+            esc((SKETCH_META[kindA] || SKETCH_META.supply).caption) +
+            "</p></div></div>";
+        }
+        i += 2;
+        continue;
+      }
+
+      // Split : bloc court + schéma à droite
+      if (st.isShort && (!stNext || !stNext.isShort)) {
+        var kind = pickSketchKind(sec.title, chapterNum, i);
+        html +=
+          '<div class="mc-row mc-row--split">' +
+          renderSectionCard(sec, i, tablesById, {}) +
+          renderSketch(kind) +
+          "</div>";
+        i += 1;
+        continue;
+      }
+
+      // Plein largeur (long / table) — parfois mosaïque interne + bandeau
+      var extras = {};
+      if (i % 5 === 2 && !st.tableIds.length) {
+        extras.sketch = pickSketchKind(sec.title, chapterNum, i);
+        extras.mod = "mc-section--with-sketch";
+      }
+      html +=
+        '<div class="mc-row mc-row--full">' +
+        renderSectionCard(sec, i, tablesById, extras) +
+        "</div>";
+      i += 1;
+    }
+
+    html += "</div></div>";
+    return html;
+  }
+
   function observeReveal(root) {
-    if (!root || !window.IntersectionObserver) {
-      (root || document).querySelectorAll(".mc-section").forEach(function (el) {
+    var targets = (root || document).querySelectorAll(
+      ".mc-section, .mc-sketch, .mc-row, .mc-opener, .mc-assess"
+    );
+    if (!window.IntersectionObserver) {
+      targets.forEach(function (el) {
         el.classList.add("is-visible");
       });
       return;
     }
-    const io = new IntersectionObserver(
+    var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          entry.target.querySelectorAll(".mc-section, .mc-sketch").forEach(function (child) {
+            child.classList.add("is-visible");
+          });
+          io.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
     );
-    root.querySelectorAll(".mc-section").forEach(function (el) {
+    targets.forEach(function (el) {
       io.observe(el);
     });
   }
 
   function bindAdmin(catalogAccess) {
-    const panel = document.getElementById("mc-admin-panel");
+    var panel = document.getElementById("mc-admin-panel");
     if (!panel || !catalogAccess || !catalogAccess.isAdmin) return;
     panel.hidden = false;
     api("/api/masterclass/admin/config")
       .then(function (data) {
-        const cfg = data.config || {};
-        const el = document.getElementById("mc-admin-summary");
+        var cfg = data.config || {};
+        var el = document.getElementById("mc-admin-summary");
         if (el) {
           el.innerHTML =
             "<p><strong>Statut</strong> : " +
@@ -138,11 +449,11 @@
             esc(String((data.grants || []).length)) +
             "</p><p class=\"mc-muted\">Prix / paiement : non actifs tant que sales_enabled=false.</p>";
         }
-        const grantForm = document.getElementById("mc-grant-form");
+        var grantForm = document.getElementById("mc-grant-form");
         if (grantForm) {
           grantForm.onsubmit = async function (e) {
             e.preventDefault();
-            const email = String(new FormData(grantForm).get("email") || "").trim();
+            var email = String(new FormData(grantForm).get("email") || "").trim();
             if (!email) return;
             try {
               await api("/api/masterclass/admin/grants", {
@@ -165,12 +476,12 @@
   }
 
   async function initMasterclassHub() {
-    const root = document.getElementById("mc-root");
+    var root = document.getElementById("mc-root");
     if (!root) return;
     root.innerHTML = '<p class="mc-loading">Chargement Masterclass…</p>';
     try {
-      const cat = await api("/api/masterclass/catalog");
-      const access = cat.access || {};
+      var cat = await api("/api/masterclass/catalog");
+      var access = cat.access || {};
       if (!access.canRead) {
         root.innerHTML =
           '<div class="mc-locked"><h2>Accès restreint</h2><p>Cette Masterclass est en préparation (admin uniquement). ' +
@@ -185,20 +496,21 @@
         return;
       }
 
-      const data = await api("/api/masterclass/index");
-      const chapters = (data.index && data.index.chapters) || [];
-      const progress = data.progress || {};
-      let list = '<div class="mc-toc">';
+      var data = await api("/api/masterclass/index");
+      var chapters = (data.index && data.index.chapters) || [];
+      var progress = data.progress || {};
+      var list = '<div class="mc-toc">';
       chapters.forEach(function (ch, i) {
-        const p = progress[String(ch.number)] || {};
-        const badge = p.validated
+        var p = progress[String(ch.number)] || {};
+        var badge = p.validated
           ? '<span class="mc-badge mc-badge-ok">Examen validé</span>'
           : p.quiz && p.quiz.passed
             ? '<span class="mc-badge">Quiz OK</span>'
             : p.completed
               ? '<span class="mc-badge">Lu</span>'
               : "";
-        const delay = Math.min(0.08 + i * 0.04, 0.55).toFixed(2);
+        var delay = Math.min(0.08 + i * 0.035, 0.55).toFixed(2);
+        var thumb = pickSketchKind(ch.title, ch.number, i);
         list +=
           '<a class="mc-toc-item' +
           (p.validated ? " validated" : p.completed ? " done" : "") +
@@ -210,6 +522,8 @@
           esc(String(ch.number).padStart(2, "0")) +
           '</span><span class="title">' +
           esc(ch.title) +
+          '</span><span class="mc-toc-thumb" aria-hidden="true">' +
+          sketchSvg(thumb) +
           '</span><span class="mc-toc-badges">' +
           badge +
           "</span></a>";
@@ -223,9 +537,7 @@
         "</h1>" +
         '<p class="mc-sub">' +
         chapters.length +
-        " chapitres · quiz + examen par chapitre · accès " +
-        esc((data.access && data.access.role) || "autorisé") +
-        "</p>" +
+        " chapitres · panneaux côte à côte · schémas animés · quiz + examen</p>" +
         '<p class="mc-philosophy">« Le fondamental explique pourquoi ; la technique décide quand. »</p></div>' +
         list;
 
@@ -251,8 +563,8 @@
         '</h2><p class="mc-muted">Pas encore configuré pour ce chapitre.</p></section>'
       );
     }
-    const passPct = Math.round((Number(block.passScore) || 0) * 100);
-    let html =
+    var passPct = Math.round((Number(block.passScore) || 0) * 100);
+    var html =
       '<section class="mc-assess mc-assess-' +
       esc(kind) +
       '" id="mc-' +
@@ -283,7 +595,7 @@
         esc(q.prompt) +
         "</legend>";
       (q.choices || []).forEach(function (c, ci) {
-        const id = esc(kind) + "-" + esc(q.id) + "-" + ci;
+        var id = esc(kind) + "-" + esc(q.id) + "-" + ci;
         html +=
           '<label class="mc-choice" for="' +
           id +
@@ -311,21 +623,21 @@
     root.querySelectorAll("form.mc-assess-form").forEach(function (form) {
       form.addEventListener("submit", async function (e) {
         e.preventDefault();
-        const kind = form.getAttribute("data-kind");
-        const chapter = Number(form.getAttribute("data-chapter"));
-        const fd = new FormData(form);
-        const answers = {};
+        var kind = form.getAttribute("data-kind");
+        var chapter = Number(form.getAttribute("data-chapter"));
+        var fd = new FormData(form);
+        var answers = {};
         fd.forEach(function (val, key) {
           answers[key] = Number(val);
         });
-        const submitBtn = form.querySelector(".mc-assess-submit");
-        const resultEl = form.querySelector(".mc-assess-result");
+        var submitBtn = form.querySelector(".mc-assess-submit");
+        var resultEl = form.querySelector(".mc-assess-result");
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.textContent = "Correction…";
         }
         try {
-          const data = await api(
+          var data = await api(
             "/api/masterclass/chapters/" + chapter + "/assessment",
             {
               method: "POST",
@@ -334,11 +646,11 @@
             }
           );
           (data.results || []).forEach(function (r) {
-            const fs = form.querySelector('.mc-q[data-qid="' + r.id + '"]');
+            var fs = form.querySelector('.mc-q[data-qid="' + r.id + '"]');
             if (!fs) return;
             fs.classList.toggle("is-correct", !!r.correct);
             fs.classList.toggle("is-wrong", !r.correct);
-            const fb = fs.querySelector(".mc-q-feedback");
+            var fb = fs.querySelector(".mc-q-feedback");
             if (fb) {
               fb.hidden = false;
               fb.textContent =
@@ -388,21 +700,21 @@
   }
 
   async function initMasterclassChapter() {
-    const root = document.getElementById("mc-chapter-root");
+    var root = document.getElementById("mc-chapter-root");
     if (!root) return;
-    const params = new URLSearchParams(window.location.search);
-    const n = Number(params.get("n") || params.get("chapter") || "0");
+    var params = new URLSearchParams(window.location.search);
+    var n = Number(params.get("n") || params.get("chapter") || "0");
     if (!n) {
       root.innerHTML = '<p class="mc-loading">Numéro de chapitre manquant.</p>';
       return;
     }
     root.innerHTML = '<p class="mc-loading">Chargement chapitre ' + n + "…</p>";
     try {
-      const data = await api("/api/masterclass/chapters/" + n);
-      const ch = data.chapter;
+      var data = await api("/api/masterclass/chapters/" + n);
+      var ch = data.chapter;
       document.title = ch.title + " — Masterclass — La Forge";
-      const prev = n > 1 ? n - 1 : null;
-      const next = n + 1;
+      var prev = n > 1 ? n - 1 : null;
+      var next = n + 1;
       root.innerHTML =
         '<nav class="mc-chapter-nav"><a href="/masterclass.html">← Sommaire</a>' +
         (prev
@@ -430,7 +742,7 @@
       observeReveal(root);
       bindAssessmentForms(root);
 
-      const btn = document.getElementById("mc-mark-done");
+      var btn = document.getElementById("mc-mark-done");
       if (btn) {
         btn.addEventListener("click", async function () {
           try {
