@@ -11,45 +11,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/main.css" />
   <link rel="stylesheet" href="/css/legal.css" />
-  <link rel="stylesheet" href="/css/forge-quant.css?v=1" />
+  <link rel="stylesheet" href="/css/forge-quant.css?v=2" />
 </head>
 <body class="qa-shell">
   <header class="site-header" data-forge-member-header="quant"></header>
 
   <div class="container">
-    <div class="qa-hero">
-      <img src="/img/forge-anvil.png" alt="" width="52" height="52" class="forge-logo-img" />
-      <div>
-        <span class="qa-badge">Quant Academy · La Forge</span>
-        <h1>TORINVEST — Quantitative Finance Academy</h1>
-        <p class="forge-slogan" style="margin:0;color:var(--qa-muted,#8b8c9e)">De la compréhension du marché à sa modélisation mathématique. — La force d'un esprit libre.</p>
+    <section class="qa-hero-plane" aria-label="TORINVEST Quantitative Finance Academy">
+      <svg class="qa-hero-chart" viewBox="0 0 420 180" aria-hidden="true">
+        <defs>
+          <linearGradient id="qaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffb400" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#ffb400" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="qa-area-path" d="M20 140 L70 120 L110 128 L160 90 L210 100 L260 55 L310 70 L360 40 L400 52 L400 160 L20 160 Z" />
+        <path class="qa-line-path" d="M20 140 L70 120 L110 128 L160 90 L210 100 L260 55 L310 70 L360 40 L400 52" />
+        <circle cx="260" cy="55" r="3.5" fill="#ff4b5c" />
+        <circle cx="400" cy="52" r="3" fill="#15d16b" />
+      </svg>
+
+      <div class="qa-hero-brand">
+        <img src="/img/forge-anvil.png" alt="" width="56" height="56" class="forge-logo-img" />
+        <div>
+          <div class="qa-kicker">Quant Academy · La Forge</div>
+          <h1><span class="qa-accent">TORINVEST</span> Quantitative Finance Academy</h1>
+          <p class="qa-hero-sub">De la compréhension du marché à sa modélisation mathématique. La force d’un esprit libre.</p>
+          <ul class="qa-mantra">
+            <li>Observer</li>
+            <li>Mesurer</li>
+            <li>Modéliser</li>
+            <li>Tester</li>
+            <li>Comprendre</li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
 
     <p id="forge-hours" class="qa-lead"></p>
 
-    <div class="qa-tabs">
+    <nav class="qa-tabs" aria-label="Navigation Quant">
       <a class="btn btn-secondary" href="/dashboard.html">Dashboard</a>
       <a class="btn btn-primary" href="/quant-academy/index.html">Parcours</a>
       <a class="btn btn-secondary" href="/quant-academy/lab.html">Quant Lab</a>
       <a class="btn btn-secondary" href="/quant-academy/desk.html">Quant Desk</a>
       <a class="btn btn-secondary" href="/course/index.html">Formation trading</a>
-    </div>
+    </nav>
 
-    <p class="qa-lead">
-      10 blocs · 50 modules · laboratoire interactif · desk pédagogique.
-      Progression par lots de 3. Accès : Premium La Forge <strong>ou</strong> grant Quant Academy.
-      <em>Observer. Mesurer. Modéliser. Tester. Comprendre.</em>
-    </p>
-
-    <div class="overall-progress">
-      <h3>Progression Quant</h3>
+    <div class="qa-progress-panel">
+      <h3>Progression</h3>
       <div class="progress-bar"><div id="overall-bar" style="width:0%"></div></div>
-      <p id="overall-text" style="color:var(--qa-muted);font-size:0.9rem;margin-top:0.5rem">Chargement…</p>
-      <p id="unlock-banner" class="alert" hidden style="margin-top:0.75rem;font-size:0.88rem"></p>
+      <p id="overall-text" style="color:var(--qa-muted);font-size:0.9rem;margin-top:0.55rem">Chargement…</p>
+      <p id="unlock-banner" class="alert" hidden style="margin-top:0.65rem;font-size:0.85rem"></p>
     </div>
 
-    <ul id="module-list" class="module-list" style="margin-top:1.5rem;padding:0;list-style:none"></ul>
+    <ul id="module-list"></ul>
   </div>
 
   <footer data-forge-footer></footer>
@@ -57,7 +73,7 @@
   <script src="/js/auth.js?v=7"></script>
   <script src="/js/forge-gate.js"></script>
   <script src="/js/quant-course-data.js?v=1"></script>
-  <script src="/js/quant-course-index.js?v=1"></script>
+  <script src="/js/quant-course-index.js?v=2"></script>
   <script src="/js/forge-legal.js"></script>
 </body>
 </html>
