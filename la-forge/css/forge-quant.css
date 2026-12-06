@@ -1,0 +1,257 @@
+/* TORINVEST Quantitative Finance Academy */
+:root {
+  --qa-bg: #06060b;
+  --qa-panel: rgba(14, 14, 22, 0.92);
+  --qa-gold: #ffb400;
+  --qa-gold2: #ffd36a;
+  --qa-muted: #8b8c9e;
+  --qa-line: rgba(255, 180, 0, 0.22);
+  --qa-danger: #ff4b5c;
+  --qa-ok: #15d16b;
+}
+
+body.qa-shell,
+body.qa-lesson,
+body.qa-lab,
+body.qa-desk {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 180, 0, 0.08), transparent 45%),
+    radial-gradient(ellipse at 90% 20%, rgba(90, 167, 255, 0.06), transparent 40%),
+    var(--qa-bg);
+  color: #f2f2f6;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.qa-hero {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.25rem 0 1rem;
+}
+.qa-hero h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  margin: 0.15rem 0;
+  letter-spacing: 0.04em;
+}
+.qa-badge {
+  display: inline-block;
+  border: 1px solid var(--qa-line);
+  color: var(--qa-gold2);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.qa-lead {
+  color: var(--qa-muted);
+  max-width: 70ch;
+  line-height: 1.55;
+}
+.qa-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.25rem;
+}
+.qa-part {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: var(--qa-panel);
+}
+.qa-part-title {
+  margin: 0 0 0.35rem;
+  color: var(--qa-gold2);
+  font-size: 1.05rem;
+}
+.qa-part-blurb {
+  color: var(--qa-muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+.qa-module-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.qa-mod a,
+.qa-locked-link {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.15rem 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  color: inherit;
+  background: rgba(0, 0, 0, 0.25);
+}
+.qa-mod a:hover {
+  border-color: var(--qa-line);
+}
+.qa-mod.is-locked .qa-locked-link {
+  opacity: 0.55;
+}
+.qa-mod.is-done a {
+  border-color: rgba(21, 209, 107, 0.35);
+}
+.qa-num {
+  grid-row: span 2;
+  color: var(--qa-gold);
+  font-weight: 700;
+  font-family: Orbitron, sans-serif;
+  font-size: 0.85rem;
+  align-self: center;
+}
+.qa-desc {
+  grid-column: 2;
+  color: var(--qa-muted);
+  font-size: 0.82rem;
+}
+.qa-status {
+  grid-column: 2;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--qa-muted);
+}
+.qa-status[data-status="redige"] {
+  color: var(--qa-ok);
+}
+
+.qa-box {
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  margin: 0.75rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.qa-box--ex {
+  border-color: rgba(90, 167, 255, 0.35);
+}
+.qa-box--err {
+  border-color: rgba(255, 75, 92, 0.4);
+}
+.qa-box--key {
+  border-color: rgba(255, 180, 0, 0.4);
+}
+.qa-box--inst {
+  border-color: rgba(21, 209, 107, 0.3);
+}
+.qa-formula,
+.qa-formula-fallback {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--qa-line);
+  border-radius: 12px;
+  padding: 0.85rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.qa-practice,
+.qa-quiz {
+  margin: 0.65rem 0;
+}
+.qa-quiz label {
+  display: block;
+  margin: 0.25rem 0;
+}
+.qa-practice input {
+  display: block;
+  width: min(100%, 220px);
+  margin-top: 0.35rem;
+  background: #0c0c14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+}
+
+.qa-sim {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  margin: 0 0 1rem;
+  background: var(--qa-panel);
+}
+.qa-sim h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--qa-gold2);
+}
+.qa-sim-formula {
+  color: var(--qa-muted);
+  font-size: 0.85rem;
+}
+.qa-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.35rem 0.65rem 0.35rem 0;
+  font-size: 0.85rem;
+  color: var(--qa-muted);
+}
+.qa-field input {
+  background: #0c0c14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  min-width: 120px;
+}
+.qa-sim-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.qa-sim-out {
+  background: #05050a;
+  border-radius: 10px;
+  padding: 0.75rem;
+  min-height: 2.5rem;
+  white-space: pre-wrap;
+}
+.qa-sim-limit,
+.qa-lab-note,
+.qa-desk-foot {
+  color: var(--qa-muted);
+  font-size: 0.82rem;
+}
+.qa-desk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.qa-desk-table th,
+.qa-desk-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.55rem 0.4rem;
+  text-align: left;
+}
+.qa-desk-table th {
+  color: var(--qa-gold2);
+  font-weight: 600;
+}
+#qa-desk-banner {
+  border: 1px solid rgba(255, 180, 0, 0.35);
+  background: rgba(255, 180, 0, 0.08);
+  color: var(--qa-gold2);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 720px) {
+  .qa-mod a,
+  .qa-locked-link {
+    grid-template-columns: 1fr;
+  }
+  .qa-num {
+    grid-row: auto;
+  }
+}

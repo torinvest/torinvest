@@ -32,6 +32,7 @@
       <a class="dash-tab" data-accent="amber" href="/start.html">Premiers pas</a>
       <a class="dash-tab" data-accent="ember" href="/course/index.html">Formation</a>
       <a class="dash-tab" data-accent="teal" href="/crypto/index.html">Crypto</a>
+      <a class="dash-tab" data-accent="gold" href="/quant-academy/index.html">Quant</a>
       <a class="dash-tab" data-accent="aqua" href="/fondamental.html">Fondamental</a>
       <a class="dash-tab" data-accent="mint" href="/journal.html">Journal</a>
       <a class="dash-tab" data-accent="steel" href="/atlas.html">Atlas</a>
@@ -100,6 +101,18 @@
             Même logique que la Formation trading (lots de 3 + quiz).
           </p>
           <a class="btn btn-primary" href="/crypto/index.html" id="crypto-link">Ouvrir Crypto</a>
+        </div>
+      </div>
+      <div class="card dash-card" id="quant-access">
+        <div class="dash-card-visual dash-card-visual--icon" aria-hidden="true">
+          <img class="dash-visual-icon" src="/img/forge-anvil.png" alt="" width="96" height="96" loading="lazy" />
+        </div>
+        <div class="dash-card-body">
+          <h3>Quantitative Finance Academy</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="quant-dash-meta">
+            50 modules · 10 blocs · Quant Lab &amp; Desk — de l’arithmétique financière au desk quantitatif.
+          </p>
+          <a class="btn btn-primary" href="/quant-academy/index.html" id="quant-link">Ouvrir Quant Academy</a>
         </div>
       </div>
       <div class="card dash-card" id="fondamental-access">
@@ -296,6 +309,7 @@
   <script src="/js/progress.js"></script>
   <script src="/js/course-data.js?v=70"></script>
   <script src="/js/crypto-course-data.js?v=1"></script>
+  <script src="/js/quant-course-data.js?v=1"></script>
   <script src="/js/fondamental-data.js?v=1"></script>
   <script src="/js/forge-unlock.js"></script>
   <script src="/js/forge-onboarding.js?v=3"></script>
@@ -322,6 +336,12 @@
       cryptoMeta.textContent =
         getCryptoStatsLine() +
         " — bases, marchés, DeFi, analyse, macro et process. Même logique que la Formation trading (lots de 3 + quiz).";
+    }
+    const quantMeta = document.getElementById("quant-dash-meta");
+    if (quantMeta && typeof getQuantStatsLine === "function") {
+      quantMeta.textContent =
+        getQuantStatsLine() +
+        " — mathématiques → stats → intermarket → risque → backtest → desk quant. Accès Premium ou grant.";
     }
     const dcl = document.getElementById("dash-course-line");
     if (dcl) dcl.textContent = "Module 0 → " + MODULES.length + " · ICT/SMC · macro · pro avancé · mindset";

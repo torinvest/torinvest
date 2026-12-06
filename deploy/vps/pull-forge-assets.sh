@@ -32,6 +32,13 @@ JS_FILES=(
   crypto-course-index.js
   crypto-schemas.js
   crypto-lesson.js
+  quant-course-data.js
+  quant-lessons-q1.js
+  quant-course-index.js
+  quant-lesson.js
+  quant-math.js
+  quant-lab.js
+  quant-desk.js
   fondamental-data.js
   course-index.js
   forge-annotations.js
@@ -85,6 +92,7 @@ CSS_FILES=(
   forge-macro-edge.css
   forge-masterclass.css
   forge-crypto.css
+  forge-quant.css
   forge-coaching-fiches.css
   forge-module-tabs.css
   forge-lesson-video.css
