@@ -342,6 +342,57 @@ ensureChartExercisesMounted();
 ensureJournalTradesMounted();
 ensureMacroEdgeMounted();
 ensureMasterclassMounted();
+ensureQuantAcademyMounted();
+
+function hasQuantAcademy() {
+  return /createQuantAcademyRouter|routes-quant-academy|requireQuantAcademy|middleware-require-quant/.test(
+    content
+  );
+}
+
+function ensureQuantAcademyMounted() {
+  if (!/createMasterclassRouter|createMacroEdgeRouter|createProgressRouter/.test(content)) {
+    return;
+  }
+  if (hasQuantAcademy()) {
+    console.log("OK — quant-academy déjà monté.");
+    return;
+  }
+  if (!/createQuantAcademyRouter/.test(content)) {
+    content = content.replace(
+      /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
+      '$1\nconst createQuantAcademyRouter = require("./server-patches/routes-quant-academy");\nconst { createRequireQuantAcademy } = require("./server-patches/middleware-require-quant");'
+    );
+  }
+  if (!/createRequireQuantAcademy|requireQuantAcademy/.test(content)) {
+    const courseMw = /app\.use\(\s*requireSubscribedForCourse\s*\);/;
+    if (courseMw.test(content)) {
+      content = content.replace(
+        courseMw,
+        'app.use(requireSubscribedForCourse);\nconst requireQuantAcademy = createRequireQuantAcademy({ dataDir: path.join(__dirname, "data") });\napp.use(requireQuantAcademy);'
+      );
+    }
+  }
+  const mcUseRe = /app\.use\(\s*createMasterclassRouter\(\{[\s\S]*?\}\)\s*\);/m;
+  const anchorMatch = content.match(mcUseRe);
+  if (!anchorMatch) {
+    console.warn("WARN — point d'insertion quant-academy introuvable.");
+    return;
+  }
+  const dataDirExpr =
+    (anchorMatch[0].match(/dataDir:\s*([\s\S]*?),\s*requireAuth/) || [])[1] ||
+    'path.join(__dirname, "data")';
+  const use = [
+    "app.use(",
+    "  createQuantAcademyRouter({",
+    "    dataDir: " + dataDirExpr.trim() + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+  ].join("\n");
+  content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
+  console.log("Quant Academy router + middleware ajoutés.");
+}
 
 function ensureMasterclassMounted() {
   if (

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Module Quant — TORINVEST</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/lesson-pro.css" />
+  <link rel="stylesheet" href="/css/forge-quant.css?v=1" />
+</head>
+<body class="qa-lesson">
+  <header class="site-header" data-forge-member-header="quant"></header>
+
+  <div class="container" id="qa-lesson-root" hidden>
+    <p style="margin:0 0 0.65rem">
+      <a href="/quant-academy/index.html">← Parcours Quant Academy</a>
+      · <a href="/quant-academy/lab.html">Quant Lab</a>
+    </p>
+
+    <span class="qa-badge" id="qa-module-part">Quant</span>
+    <h1 id="qa-module-title" style="margin:0.25rem 0">Module</h1>
+    <p id="qa-module-desc" style="color:var(--qa-muted);margin:0 0 1rem"></p>
+
+    <div class="crypto-objectives">
+      <h3>Objectifs</h3>
+      <div id="qa-objectives"></div>
+    </div>
+
+    <div class="lesson-progress-wrap" style="margin:1rem 0">
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--qa-muted);margin-bottom:0.35rem">
+        <span id="step-counter">Section 1</span>
+      </div>
+      <div class="progress-bar"><div id="lesson-progress" style="width:0%"></div></div>
+    </div>
+
+    <div class="lesson-layout" style="display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:1rem">
+      <aside>
+        <div id="step-buttons"></div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" id="step-prev">←</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="step-next">→</button>
+        </div>
+      </aside>
+      <div id="step-text" class="lesson-step-text"></div>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <h2>Exercices</h2>
+      <div id="practice-root"></div>
+      <button type="button" class="btn btn-secondary" id="practice-check" style="margin-top:0.75rem">Corriger</button>
+      <div id="practice-result" class="alert" hidden style="margin-top:0.75rem"></div>
+    </div>
+
+    <div style="margin-top:1.5rem">
+      <h2>Quiz de validation</h2>
+      <div id="quiz-root"></div>
+      <button type="button" class="btn btn-primary" id="quiz-check" style="margin-top:0.75rem">Valider le quiz</button>
+      <div id="quiz-result" class="alert" hidden style="margin-top:0.75rem"></div>
+    </div>
+
+    <aside id="qa-side-meta" style="margin-top:1.75rem"></aside>
+  </div>
+
+  <footer data-forge-footer></footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/quant-course-data.js?v=1"></script>
+  <script src="/js/quant-lessons-q1.js?v=1"></script>
+  <script src="/js/quant-lesson.js?v=1"></script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>
