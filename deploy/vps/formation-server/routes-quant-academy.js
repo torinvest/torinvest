@@ -1,15 +1,34 @@
 /**
  * API Quant Academy — progress + grants admin.
+ * Chargement défensif : un MODULE_NOT_FOUND ne doit PAS crasher la-forge (nginx 502).
+ *
  *   app.use(createQuantAcademyRouter({ dataDir, requireAuth }));
  */
 "use strict";
 
 const express = require("express");
 const path = require("path");
-const {
-  createQuantAcademyStore,
-  normalizeEmail,
-} = require("./quant-academy/store");
+
+let createQuantAcademyStore = null;
+let normalizeEmail = function (email) {
+  return String(email || "")
+    .trim()
+    .toLowerCase();
+};
+let quantLoadError = null;
+try {
+  const storeMod = require("./quant-academy/store");
+  createQuantAcademyStore = storeMod.createQuantAcademyStore;
+  if (typeof storeMod.normalizeEmail === "function") {
+    normalizeEmail = storeMod.normalizeEmail;
+  }
+} catch (e) {
+  quantLoadError = e;
+  console.error(
+    "[quant-academy] load failed — router dégradé (site reste up):",
+    e && e.message ? e.message : e
+  );
+}
 
 function parseAdminEmails() {
   const raw = String(
@@ -35,12 +54,45 @@ function sessionUser(req) {
 function createQuantAcademyRouter(options) {
   const opts = options || {};
   const requireAuth = opts.requireAuth;
-  if (typeof requireAuth !== "function") {
-    throw new Error("createQuantAcademyRouter: requireAuth required");
-  }
-  const dataDir = opts.dataDir || path.join(__dirname, "..", "data");
-  const store = createQuantAcademyStore(dataDir);
   const router = express.Router();
+
+  // Ne jamais throw au boot
+  if (quantLoadError || typeof createQuantAcademyStore !== "function") {
+    const msg = quantLoadError
+      ? String(quantLoadError.message || quantLoadError)
+      : "quant store unavailable";
+    console.error("[quant-academy] monté en mode dégradé:", msg);
+    router.use("/api/quant-academy", (req, res) => {
+      res.status(503).json({
+        error: "quant_academy_unavailable",
+        message: msg,
+      });
+    });
+    return router;
+  }
+
+  if (typeof requireAuth !== "function") {
+    console.error("[quant-academy] requireAuth manquant — mode dégradé");
+    router.use("/api/quant-academy", (req, res) => {
+      res.status(503).json({ error: "quant_academy_misconfigured" });
+    });
+    return router;
+  }
+
+  const dataDir = opts.dataDir || path.join(__dirname, "..", "data");
+  let store;
+  try {
+    store = createQuantAcademyStore(dataDir);
+  } catch (e) {
+    console.error("[quant-academy] store init failed:", e.message || e);
+    router.use("/api/quant-academy", (req, res) => {
+      res.status(503).json({
+        error: "quant_academy_store_failed",
+        message: String(e.message || e),
+      });
+    });
+    return router;
+  }
 
   function emailOf(req) {
     return normalizeEmail(sessionUser(req).email);
