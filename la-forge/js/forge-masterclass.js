@@ -48,29 +48,72 @@
     return html;
   }
 
+  function isCalloutText(text) {
+    const t = String(text || "").trim();
+    if (!t) return false;
+    if (/^(Règle|À retenir|Important|Note|Attention|Synthèse|En bref|Principe)\b/i.test(t)) {
+      return true;
+    }
+    if (t.length < 180 && /[«"]/.test(t) && /[»"]/.test(t)) return true;
+    return false;
+  }
+
+  function renderParagraph(text) {
+    const cls = isCalloutText(text) ? ' class="mc-callout"' : "";
+    return "<p" + cls + ">" + esc(text) + "</p>";
+  }
+
   function renderChapterBody(chapter) {
     const tablesById = {};
     (chapter.tables || []).forEach(function (t) {
       tablesById[t.id] = t;
     });
     let html = "";
-    (chapter.sections || []).forEach(function (sec) {
+    (chapter.sections || []).forEach(function (sec, idx) {
+      const n = String(idx + 1).padStart(2, "0");
       html +=
         '<section class="mc-section" id="' +
         esc(sec.id) +
-        '"><h2>' +
+        '" style="transition-delay:' +
+        Math.min(idx * 0.05, 0.35).toFixed(2) +
+        's"><p class="mc-section-index">Bloc ' +
+        n +
+        '</p><h2>' +
         esc(sec.title) +
         "</h2>";
       (sec.blocks || []).forEach(function (b) {
         if (b.type === "table" && tablesById[b.tableId]) {
           html += renderTable(tablesById[b.tableId]);
         } else if (b.type === "p" && b.text) {
-          html += "<p>" + esc(b.text) + "</p>";
+          html += renderParagraph(b.text);
         }
       });
       html += "</section>";
     });
     return html;
+  }
+
+  function observeReveal(root) {
+    if (!root || !window.IntersectionObserver) {
+      (root || document).querySelectorAll(".mc-section").forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+    const io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    root.querySelectorAll(".mc-section").forEach(function (el) {
+      io.observe(el);
+    });
   }
 
   function bindAdmin(catalogAccess) {
@@ -146,29 +189,35 @@
       const chapters = (data.index && data.index.chapters) || [];
       const progress = data.progress || {};
       let list = '<div class="mc-toc">';
-      chapters.forEach(function (ch) {
+      chapters.forEach(function (ch, i) {
         const p = progress[String(ch.number)] || {};
         const badge = p.validated
           ? '<span class="mc-badge mc-badge-ok">Examen validé</span>'
           : p.quiz && p.quiz.passed
             ? '<span class="mc-badge">Quiz OK</span>'
-            : "";
+            : p.completed
+              ? '<span class="mc-badge">Lu</span>'
+              : "";
+        const delay = Math.min(0.08 + i * 0.04, 0.55).toFixed(2);
         list +=
           '<a class="mc-toc-item' +
           (p.validated ? " validated" : p.completed ? " done" : "") +
           '" href="/masterclass-chapter.html?n=' +
           esc(String(ch.number)) +
-          '"><span class="num">' +
+          '" style="animation-delay:' +
+          delay +
+          's"><span class="num">' +
           esc(String(ch.number).padStart(2, "0")) +
           '</span><span class="title">' +
           esc(ch.title) +
+          '</span><span class="mc-toc-badges">' +
           badge +
           "</span></a>";
       });
       list += "</div>";
 
       root.innerHTML =
-        '<div class="mc-hero"><span class="forge-hero-tag">La Forge · optionnel</span>' +
+        '<div class="mc-hero"><span class="mc-hero-tag">La Forge · optionnel</span>' +
         "<h1>" +
         esc((cat.catalog && cat.catalog.title) || "Masterclass") +
         "</h1>" +
@@ -357,15 +406,17 @@
       root.innerHTML =
         '<nav class="mc-chapter-nav"><a href="/masterclass.html">← Sommaire</a>' +
         (prev
-          ? ' · <a href="/masterclass-chapter.html?n=' + prev + '">Chapitre ' + prev + "</a>"
+          ? '<a href="/masterclass-chapter.html?n=' + prev + '">Chapitre ' + prev + "</a>"
           : "") +
-        ' · <a href="/masterclass-chapter.html?n=' +
+        '<a href="/masterclass-chapter.html?n=' +
         next +
         '">Chapitre ' +
         next +
         " →</a>" +
-        ' · <a href="#mc-quiz">Quiz</a> · <a href="#mc-exam">Examen</a></nav>' +
-        '<article class="mc-article"><header class="mc-article-head"><p class="mc-kicker">Chapitre ' +
+        '<a href="#mc-quiz">Quiz</a><a href="#mc-exam">Examen</a></nav>' +
+        '<article class="mc-article"><header class="mc-article-head" data-num="' +
+        esc(String(ch.number).padStart(2, "0")) +
+        '"><p class="mc-kicker">Chapitre ' +
         esc(String(ch.number)) +
         "</p><h1>" +
         esc(ch.title) +
@@ -376,6 +427,7 @@
         renderAssessment(ch.exam, "exam", n) +
         '<div class="mc-chapter-actions"><button type="button" class="btn btn-secondary" id="mc-mark-done">Marquer comme lu</button></div>';
 
+      observeReveal(root);
       bindAssessmentForms(root);
 
       const btn = document.getElementById("mc-mark-done");
