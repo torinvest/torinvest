@@ -16,14 +16,22 @@ const path = require("path");
 const { createChronosStore } = require("../store");
 const jan = require("./months/01-january");
 const rest = require("./months/02-december-batch");
+const { buildFromResearch } = require("./merge-research");
 
 function loadBundle() {
   const a = jan.build();
   const b = rest.build();
+  const baseEvents = a.events.concat(b.events);
+  const research = buildFromResearch(baseEvents);
   return {
-    events: a.events.concat(b.events),
-    relations: a.relations.concat(b.relations),
+    events: baseEvents.concat(research.events),
+    relations: a.relations.concat(b.relations).concat(research.relations),
     syntheses: [a.synthesis].concat(b.syntheses),
+    researchMeta: {
+      added: research.added,
+      skipped: research.skipped,
+      notes: research.notes,
+    },
   };
 }
 
@@ -42,6 +50,74 @@ function isLegacyThematicSeed(ev) {
     sum.indexOf("BROUILLON ÉDITORIAL") >= 0 ||
     ev.updatedBy === "seed"
   );
+}
+
+function upgradePlaceholders(store, year) {
+  const all = store.loadEventsForYear(year);
+  const byId = {};
+  all.forEach((e) => {
+    byId[e.id] = e;
+  });
+
+  // SpaceX: replace research_pending stub with research card if present
+  const spacex = all.find(
+    (e) =>
+      String(e.id).indexOf("spacex") >= 0 ||
+      /spacex/i.test(e.title || "")
+  );
+  const spacexStub = byId.evt_2026_06_spacex_ipo_watch;
+  if (spacexStub && spacex && spacex.id !== spacexStub.id && (spacex.sources || []).length) {
+    store.saveEvent(
+      Object.assign({}, spacexStub, {
+        status: "draft",
+        verification: "sources_collected",
+        title: spacex.title,
+        date: spacex.date,
+        summary: spacex.summary,
+        whatHappened: spacex.whatHappened,
+        sources: spacex.sources,
+        assets: spacex.assets || ["SPCX", "NDX"],
+        primaryDimension: "tech",
+        dimensions: ["tech", "liquidity"],
+        impactParts: spacex.impactParts,
+        impactRationale: spacex.impactRationale,
+        openQuestions: spacex.openQuestions || [],
+        missingData: [],
+        contentBatch: "kb-2026-v1",
+      }),
+      "content-import"
+    );
+  }
+
+  // Binance: upgrade stub from research card
+  const binance = all.find(
+    (e) =>
+      /binance/i.test(e.title || "") &&
+      (e.sources || []).length &&
+      e.verification === "sources_collected"
+  );
+  const binanceStub = byId.evt_2026_10_binance_cyber_watch;
+  if (binanceStub && binance && binance.id !== binanceStub.id) {
+    store.saveEvent(
+      Object.assign({}, binanceStub, {
+        verification: "sources_collected",
+        title: binance.title,
+        date: binance.date,
+        summary: binance.summary,
+        whatHappened: binance.whatHappened,
+        sources: binance.sources,
+        assets: binance.assets || ["BTC", "BNB", "ETH"],
+        primaryDimension: "crypto",
+        dimensions: ["crypto", "liquidity", "geopolitics"],
+        impactParts: binance.impactParts,
+        impactRationale: binance.impactRationale,
+        openQuestions: binance.openQuestions || [],
+        missingData: [],
+        contentBatch: "kb-2026-v1",
+      }),
+      "content-import"
+    );
+  }
 }
 
 function importChronosContent(store, opts) {
@@ -168,6 +244,13 @@ function importChronosContent(store, opts) {
     const v = next.verification || "unknown";
     stats.byVerification[v] = (stats.byVerification[v] || 0) + 1;
   });
+  if (bundle.researchMeta) {
+    stats.researchAdded = bundle.researchMeta.added;
+    stats.researchSkippedDupes = bundle.researchMeta.skipped;
+  }
+
+  // Upgrade placeholders Binance / SpaceX if research events exist
+  upgradePlaceholders(store, year);
 
   // Re-attach month major ids after save
   y = store.loadYear(year);

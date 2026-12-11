@@ -1,0 +1,3159 @@
+{
+  "notes": "Cutoff Dec 11, 2026. High confidence for: US-Israel-Iran war start (Feb 28), Hormuz/oil crisis (Mar), ceasefire/Hormuz reopen attempt (Apr 17), Powell final FOMC (Apr 29), Warsh confirmation/swearing-in (May 13/22), SpaceX IPO (Jun 12), first Warsh FOMC hold (Jun 16–17), ECB/BoJ hikes (Jun/Sep), July SOX/long-end selloff, Jackson Hole Warsh speech (Aug 28), BTC ETF August inflows, Sept Fed hike to 3.75–4.00%, Binance Oct 29 ~$6.3B exploit (primary Binance/Chainalysis/CoinDesk sources), Nov Democratic midterm sweep and AI rout, BoE hike to 4% (Nov 5), Nov NFP −6k (Dec 4), FOMC Dec 8–9 hike to 4.00–4.25%. Gaps/lower confidence: exact bank-earnings market moves, some EU PMI final vs flash reconciliation, Taiwan remains risk narrative (no invasion), private-credit stress is gradual not a single named blow-up, Treasury buyback expansion primary URL not fetched, some secondary market prints rely on reputable secondary media. suggestedImpactParts are judgmental relative weights (not measured returns). Prefer federalreserve.gov, reuters.com, ecb.europa.eu, boj.or.jp, bls.gov, rba.gov.au, bankofengland.co.uk, IEA, Binance primary posts where available. Within each month, events[0] is the designated major event; remaining items are secondary.",
+  "months": {
+    "2": {
+      "theme": "Tariff reset, Japan election, AI-software disruption, then US-Israel strikes on Iran (Feb 28)",
+      "events": [
+        {
+          "title": "US-Israel strikes on Iran ignite Middle East war and oil-risk premium",
+          "date": "2026-02-28",
+          "region": "Middle East / Global",
+          "primaryDimension": "geopolitics",
+          "summary": "Joint U.S. and Israeli strikes on Iran on Feb 28 opened a wider Middle East conflict that quickly became the year’s dominant market driver. Oil majors and trading houses suspended Hormuz shipments; Brent had already climbed toward the low-$70s into the weekend as markets braced for confrontation. Analysts framed scenarios from contained $80 oil to $100+ if Hormuz traffic collapsed.",
+          "whatHappened": "On Saturday Feb 28, 2026, the United States and Israel conducted military strikes on Iran, with Iranian retaliation across the Gulf reported by major wires. Multiple Reuters and AP reports documented immediate energy-market disruption risk: some oil majors and trading houses suspended crude and fuel shipments via the Strait of Hormuz; Brent had traded around $70–$73 into the weekend. The episode marked the start of a multi-month conflict that later produced the largest oil-supply disruption on IEA records.",
+          "sources": [
+            {
+              "title": "How US-Iran tensions could shape world markets",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/energy/how-us-iran-tensions-could-shape-world-markets-2026-02-28/",
+              "publishedAt": "2026-02-28",
+              "notes": "Previews oil/Hormuz channels"
+            },
+            {
+              "title": "Iran war throws oil market into biggest crisis in decades",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/markets/commodities/iran-war-throws-oil-market-into-biggest-crisis-decades-2026-02-28/",
+              "publishedAt": "2026-02-28",
+              "notes": "Strike day energy shock framing"
+            },
+            {
+              "title": "Oil prices set for swings as US and Israeli strikes impact Middle East",
+              "org": "AP News",
+              "url": "https://apnews.com/article/iran-israel-iran-strikes-oil-prices-4a4a800739e53a30ff63b5e89e84ad71",
+              "publishedAt": "2026-02-28",
+              "notes": "Weekend market setup"
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 20,
+            "monetary": 12,
+            "intermarket": 25,
+            "geopolitics": 15,
+            "persistence": 15
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "XAU",
+            "SPX",
+            "DX",
+            "USO",
+            "XLE"
+          ],
+          "keyFacts": [
+            "US-Israeli strikes on Iran began Feb 28, 2026 (Reuters/AP)",
+            "Brent around $70–$73 into the weekend before Monday open risk (Reuters/CNBC)",
+            "Trading sources reported Hormuz shipment suspensions (Reuters)"
+          ],
+          "openQuestions": [
+            "Exact first Monday settlement prints and equity index gaps need tape confirmation",
+            "Duration/intensity path of conflict still evolving through year"
+          ]
+        },
+        {
+          "title": "Supreme Court IEEPA tariff strike and Section 122 global tariff reset",
+          "date": "2026-02-23",
+          "region": "United States",
+          "primaryDimension": "macro",
+          "summary": "After the Supreme Court struck down broad IEEPA emergency tariffs, President Trump announced replacement global duties under Trade Act Section 122, initially 10% then raised to 15% messaging, with CBP implementing a temporary 10% ad valorem levy for up to 150 days. Markets sold risk modestly Monday but largely treated the move as a procedural reset rather than a new Liberation Day shock.",
+          "whatHappened": "In late February 2026, the U.S. Supreme Court invalidated Trump’s broad IEEPA-based emergency tariffs. The administration quickly pivoted to Section 122 of the Trade Act of 1974, announcing a blanket global import levy. Reuters reported Monday equity losses (Dow −1.66%, S&P −1%, Nasdaq −1.1%) as tariff uncertainty returned, while subsequent CNBC coverage noted muted investor reaction and the so-called TACO trade as markets judged the tool weaker and temporary versus prior country-specific IEEPA tariffs.",
+          "sources": [
+            {
+              "title": "Stocks lower, gold settles higher as Trump's tariffs spread uncertainty",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-02-23/",
+              "publishedAt": "2026-02-23",
+              "notes": ""
+            },
+            {
+              "title": "Markets shrug off Trump's latest tariffs",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/02/23/trumps-tariffs-market-reaction-stocks-bitcoin.html",
+              "publishedAt": "2026-02-23",
+              "notes": ""
+            },
+            {
+              "title": "Trump's tariff announcements leave investors unfazed",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/02/24/trump-tariff-rates-global-investors-taco-trade.html",
+              "publishedAt": "2026-02-24",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 6,
+            "intermarket": 10,
+            "geopolitics": 5,
+            "persistence": 8
+          },
+          "assets": [
+            "SPX",
+            "DX",
+            "XAU",
+            "EURUSD",
+            "CNH"
+          ],
+          "keyFacts": [
+            "Supreme Court struck down IEEPA emergency tariffs (Reuters/CNBC Feb 2026)",
+            "Section 122 temporary global duties announced; CBP notice cited additional 10% for 150 days (CNBC)",
+            "Dow fell 1.66% on Feb 23 tariff uncertainty (Reuters)"
+          ],
+          "openQuestions": [
+            "Final statutory rate path beyond 150-day window",
+            "Interaction of Section 122 with remaining 301/232 duties on specific sectors"
+          ]
+        },
+        {
+          "title": "Japan snap election: Takaichi/LDP landslide and yen volatility",
+          "date": "2026-02-08",
+          "region": "Japan",
+          "primaryDimension": "macro",
+          "summary": "Prime Minister Sanae Takaichi’s LDP won a historic lower-house landslide (reports of 316 seats and a two-thirds supermajority), initially weakening then strengthening the yen as fiscal-stimulus fears met intervention warnings. Nikkei futures/cash rallied to records while JGB yields rose; authorities reiterated readiness for decisive FX measures near the 160 USD/JPY area.",
+          "whatHappened": "Japan’s Feb 8, 2026 lower-house election delivered a crushing victory for PM Takaichi’s LDP. Reuters and MUFG research documented an initial USD/JPY spike toward ~157.8 followed by a rebound as the yen strengthened toward the mid-155s, with Finance Minister Katayama and diplomat Mimura warning of intervention against speculative moves. Equities rallied hard; bond yields edged higher on reflationist-policy expectations tempered by fiscal-sustainability comments.",
+          "sources": [
+            {
+              "title": "Yen strengthens against U.S. dollar after Japanese election",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/yen-slide-deepens-takaichi-triumph-japan-election-paves-way-more-stimulus-2026-02-09/",
+              "publishedAt": "2026-02-09",
+              "notes": ""
+            },
+            {
+              "title": "Yen near 160, record Nikkei 225, higher JGB yields: What experts expect after Sanae Takaichi's landslide",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/02/09/japan-election-sanae-takaichi-markets-yen-bonds-nikkei-225-jgb-160-usd-ldp.html",
+              "publishedAt": "2026-02-09",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 10,
+            "intermarket": 14,
+            "geopolitics": 4,
+            "persistence": 9
+          },
+          "assets": [
+            "USDJPY",
+            "NKY",
+            "JGB",
+            "EWJ"
+          ],
+          "keyFacts": [
+            "LDP landslide on Feb 8, 2026; reports of ~316 seats / supermajority (MUFG/CNBC)",
+            "USD/JPY briefly near 157.8 then yen strengthened (Reuters/MUFG)",
+            "Officials warned of decisive FX measures / intervention risk (CNBC/Reuters)"
+          ],
+          "openQuestions": [
+            "Confirmed official seat tallies from Japanese electoral commission",
+            "Whether MoF actually intervened in February vs verbal intervention only"
+          ]
+        },
+        {
+          "title": "AI agent tools trigger ~$1T software-stock selloff",
+          "date": "2026-02-04",
+          "region": "United States / Global",
+          "primaryDimension": "tech",
+          "summary": "Anthropic’s Claude enterprise/legal agent plugins and OpenAI’s Frontier platform sparked a multi-session rout in global software and services equities as investors priced existential disruption of SaaS business models. Reuters estimated roughly $830B–$1T of market value wiped from the S&P software & services complex from late January into early February. The episode marked a shift in equity narratives from AI as a pure software tailwind toward AI agents as a competitive threat to incumbent SaaS franchises.",
+          "whatHappened": "In early February 2026, Anthropic released plugins enabling Claude agents to perform legal, sales, marketing and related enterprise tasks, followed by OpenAI’s Frontier platform for building agents that operate across existing software stacks. Reuters reported a six-to-seven session selloff in the S&P 500 software and services index, with names such as ServiceNow, Salesforce and Microsoft among the hardest hit, and roughly $1 trillion of sector market value lost since Jan 28.",
+          "sources": [
+            {
+              "title": "Selloff wipes out nearly $1 trillion from software and services stocks",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/media-telecom/global-software-stocks-hit-by-anthropic-wake-up-call-ai-disruption-2026-02-04/",
+              "publishedAt": "2026-02-04",
+              "notes": ""
+            },
+            {
+              "title": "US software stocks slammed on mounting fears over AI disruption, lose $1 trillion in week",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/us-software-stocks-stabilize-after-bruising-selloff-ai-disruption-fears-2026-02-05/",
+              "publishedAt": "2026-02-05",
+              "notes": ""
+            },
+            {
+              "title": "OpenAI debuts Frontier platform for AI agents, sending software stocks lower",
+              "org": "Yahoo Finance / CNBC",
+              "url": "https://finance.yahoo.com/news/openai-debuts-frontier-platform-for-ai-agents-sending-software-stocks-lower-162100732.html",
+              "publishedAt": "2026-02-05",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 2,
+            "intermarket": 18,
+            "geopolitics": 0,
+            "persistence": 12
+          },
+          "assets": [
+            "NOW",
+            "CRM",
+            "MSFT",
+            "INTU",
+            "SAP",
+            "IGV",
+            "SPX"
+          ],
+          "keyFacts": [
+            "S&P software & services index multi-session losses; ~$830B–$1T value lost from Jan 28 (Reuters)",
+            "Anthropic Claude plugins and OpenAI Frontier cited as catalysts (Reuters/Yahoo)",
+            "ServiceNow, Salesforce, Microsoft among large decliners (Reuters)"
+          ],
+          "openQuestions": [
+            "Whether private-credit lenders to software borrowers saw concurrent markdowns beyond anecdote",
+            "Duration of multiple compression vs fundamental revenue impact"
+          ]
+        },
+        {
+          "title": "Private credit valuation stress linked to software disruption week",
+          "date": "2026-02-06",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "NYT and later Reuters coverage tied the software rout to pressure on investment funds that lend to software companies, foreshadowing a year-long private-credit theme of rising unrealized losses, PIK income, and redemption gates. February marked an early confidence shock rather than a single named default cascade. Investors began asking harder questions about marks, payment-in-kind interest and liquidity terms in non-traded credit vehicles exposed to software borrowers.",
+          "whatHappened": "During the early-February software selloff, reporting noted that private-credit and related lenders exposed to software borrowers were also pressured. Subsequent May Reuters analysis of BDCs later quantified deepening Q1 unrealized losses, indicating February’s equity shock was an early signal in a broader 2026 private-credit stress cycle rather than an isolated one-day event.",
+          "sources": [
+            {
+              "title": "Fear of AI Replacing Software Makers Hits Stocks",
+              "org": "The New York Times",
+              "url": "https://www.nytimes.com/2026/02/06/business/ai-stock-market-anthropic-openai.html",
+              "publishedAt": "2026-02-06",
+              "notes": "Notes funds lending to software companies hit"
+            },
+            {
+              "title": "Unrealised losses at US private credit lenders deepen",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/finance/unrealised-losses-us-private-credit-lenders-deepen-2026-05-29/",
+              "publishedAt": "2026-05-29",
+              "notes": "Q1 2026 BDC unrealized losses context"
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 5,
+            "intermarket": 12,
+            "geopolitics": 0,
+            "persistence": 11
+          },
+          "assets": [
+            "BIZD",
+            "BX",
+            "OWL",
+            "ARCC",
+            "HYG"
+          ],
+          "keyFacts": [
+            "Software selloff week weighed on lenders to software firms (NYT Feb 6)",
+            "Q1 2026 BDC unrealized losses later reported at 2.35% of NAV, worst since 2022Q2 (Reuters May 29)"
+          ],
+          "openQuestions": [
+            "Direct Feb-week NAV marks by named BDCs",
+            "Causal link size between AI-software equity shock and private-credit redemptions"
+          ]
+        },
+        {
+          "title": "Gold spikes on Iran strike weekend as haven bid returns",
+          "date": "2026-03-02",
+          "region": "Global",
+          "primaryDimension": "liquidity",
+          "summary": "Although dated into early March trading, the first cash-session reaction to Feb 28 strikes saw spot gold jump above $5,400/oz on haven demand before a later March deleveraging collapse. The initial spike confirmed gold’s geopolitical beta into the conflict even as subsequent price action proved non-linear. The move confirmed gold’s short-run geopolitical beta into the conflict even though later March price action would prove highly non-linear.",
+          "whatHappened": "On the first trading day after US-Israeli strikes, spot gold rose more than 2% at peaks toward ~$5,406–$5,418/oz per Anadolu Agency and related coverage, with Reuters noting haven demand then profit-taking. This immediate reaction belongs to the February conflict shock even though the cash print landed Monday March 2.",
+          "sources": [
+            {
+              "title": "Gold prices surge amid Middle East tensions, exceeding $5,400",
+              "org": "Anadolu Agency",
+              "url": "https://www.aa.com.tr/en/economy/gold-prices-surge-amid-middle-east-tensions-exceeding-5-400/3846213",
+              "publishedAt": "2026-03-02",
+              "notes": ""
+            },
+            {
+              "title": "Gold gains on fears of prolonged Middle East conflict",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/india/gold-rises-1-us-israel-strikes-iran-raise-regional-temperature-2026-03-01/",
+              "publishedAt": "2026-03-01",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 6,
+            "monetary": 4,
+            "intermarket": 16,
+            "geopolitics": 12,
+            "persistence": 7
+          },
+          "assets": [
+            "XAU",
+            "GC",
+            "GLD"
+          ],
+          "keyFacts": [
+            "Spot gold spiked above $5,400 early March 2 after Feb 28 strikes (AA)",
+            "Prior all-time high near $5,595 on Jan 29 referenced in March commentaries (VanEck/WGC)"
+          ],
+          "openQuestions": [
+            "Exact COMEX settlement vs spot high",
+            "Share of move from positioning vs new physical demand"
+          ]
+        }
+      ]
+    },
+    "3": {
+      "theme": "Hormuz near-closure, oil toward $100–$120, risk-off equities, Powell FOMC hold, ECB hold",
+      "events": [
+        {
+          "title": "Strait of Hormuz disruption: Brent near $100–$120 and historic oil supply shock",
+          "date": "2026-03-12",
+          "region": "Middle East / Global",
+          "primaryDimension": "energy",
+          "summary": "Iran’s escalation and Hormuz tanker disruption produced what the IEA called the largest supply disruption in global oil-market history. Flows through Hormuz plunged from ~20 mb/d toward a trickle; Gulf producers shut in at least ~10 mb/d. Brent futures settled at $100.46 on March 12 (+9.2%) after earlier trading near $120.",
+          "whatHappened": "Through early–mid March 2026, attacks and Iran’s vow to keep Hormuz closed halted most tanker traffic. Reuters reported Brent settling $100.46 and WTI $95.70 on March 12, highest since Aug 2022. The IEA Oil Market Report (March 12) estimated crude curtailments ≥8 mb/d plus ~2 mb/d condensates/NGLs, global March supply plunge ~8 mb/d, and Brent trading within a whisker of $120 before easing toward ~$92 later in the month—still ~$20 higher since Feb 28.",
+          "sources": [
+            {
+              "title": "Oil settles up 9% as Iran vows to keep Strait of Hormuz closed",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/energy/oil-climbs-tankers-are-attacked-iraqi-waters-amid-middle-east-war-2026-03-12/",
+              "publishedAt": "2026-03-12",
+              "notes": ""
+            },
+            {
+              "title": "Oil Market Report - March 2026",
+              "org": "IEA",
+              "url": "https://www.iea.org/reports/oil-market-report-march-2026",
+              "publishedAt": "2026-03-12",
+              "notes": ""
+            },
+            {
+              "title": "How Will the Iran Conflict Impact Oil Prices?",
+              "org": "Goldman Sachs",
+              "url": "https://www.goldmansachs.com/insights/articles/how-will-the-iran-conflict-impact-oil-prices",
+              "publishedAt": "2026-03-03",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 22,
+            "monetary": 14,
+            "intermarket": 25,
+            "geopolitics": 15,
+            "persistence": 14
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "NG",
+            "XLE",
+            "SPX",
+            "EUR",
+            "JPY"
+          ],
+          "keyFacts": [
+            "Brent settled $100.46 (+9.2%) March 12; WTI $95.70 (Reuters)",
+            "IEA: Hormuz flows from ~20 mb/d to a trickle; ≥10 mb/d Gulf production cut",
+            "Brent briefly near $120 then ~$92 later March, +~$20 vs pre-war (IEA)"
+          ],
+          "openQuestions": [
+            "Precise daily flow statistics by cargo type",
+            "Share of European gas spike attributable to Qatar LNG halt vs oil complex"
+          ]
+        },
+        {
+          "title": "FOMC March 17–18: Powell Fed holds 3.50%–3.75% amid oil shock",
+          "date": "2026-03-18",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "In Powell’s March meeting, the FOMC held the funds rate at 3.50%–3.75% while emphasizing Middle East uncertainty. Near-term inflation expectations rose with oil; SEP inflation projections ticked higher. Governor Miran dissented for a 25 bp cut. Rate futures largely abandoned 2026 cut bets as Brent traded above $100. Official communications emphasized dual-sided risks: higher near-term inflation from energy versus potential demand damage if the conflict persisted.",
+          "whatHappened": "The March 17–18 FOMC maintained 3½–3¾%. The statement flagged elevated uncertainty from Middle East developments. Powell said tariffs kept goods inflation elevated and that higher oil would push near-term inflation, with the Fed prepared to adjust either way. Official minutes and transcript document the dual-risk framing (higher inflation vs softer demand from energy shock).",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+              "publishedAt": "2026-03-18",
+              "notes": ""
+            },
+            {
+              "title": "Fed leaves interest rates unchanged, expects inflation to climb",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/fed-likely-hold-rates-steady-iran-war-shocks-policy-debate-2026-03-18/",
+              "publishedAt": "2026-03-18",
+              "notes": ""
+            },
+            {
+              "title": "Transcript of Chair Powell's Press Conference -- March 18, 2026",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260318.pdf",
+              "publishedAt": "2026-03-18",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 15,
+            "monetary": 20,
+            "intermarket": 12,
+            "geopolitics": 10,
+            "persistence": 10
+          },
+          "assets": [
+            "FF",
+            "ZT",
+            "ZN",
+            "SPX",
+            "DXY"
+          ],
+          "keyFacts": [
+            "Funds rate held at 3.50%–3.75% (Fed statement)",
+            "Miran dissented for a 25 bp cut (Fed statement)",
+            "Brent ~$107 into decision window per Reuters market wrap"
+          ],
+          "openQuestions": [
+            "Exact SEP median revisions vs December",
+            "Intraday Treasury reaction magnitudes"
+          ]
+        },
+        {
+          "title": "ECB March 19 hold: deposit rate 2.00% with war-driven inflation upside",
+          "date": "2026-03-19",
+          "region": "Euro area",
+          "primaryDimension": "monetary",
+          "summary": "The ECB kept deposit, MRO and MLF rates at 2.00%/2.15%/2.40%, stressing that the Middle East war raised upside inflation and downside growth risks. Staff projections revised 2026 headline inflation up to 2.6% on higher energy prices, with a later cut-off incorporating information through March 11. The decision left markets focused on whether subsequent energy persistence would force the Governing Council to reverse course later in the spring.",
+          "whatHappened": "On March 19, 2026 the ECB Governing Council left key rates unchanged and published projections incorporating a later-than-usual cut-off. The official decision text explicitly tied higher near-term inflation to energy prices from the war and emphasized a data-dependent, meeting-by-meeting approach without pre-commitment to a rate path.",
+          "sources": [
+            {
+              "title": "Monetary policy decisions",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260319~3057739775.en.html",
+              "publishedAt": "2026-03-19",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 16,
+            "intermarket": 10,
+            "geopolitics": 10,
+            "persistence": 9
+          },
+          "assets": [
+            "EUR",
+            "Bund",
+            "SX5E"
+          ],
+          "keyFacts": [
+            "ECB deposit facility held at 2.00% (ECB)",
+            "2026 headline inflation baseline raised to 2.6% on energy (ECB)"
+          ],
+          "openQuestions": [
+            "BoE March meeting details and market reaction magnitude"
+          ]
+        },
+        {
+          "title": "Global equities’ worst month since 2022 on geopolitics",
+          "date": "2026-03-31",
+          "region": "Global",
+          "primaryDimension": "macro",
+          "summary": "MSCI World fell about 6.3% in March and MSCI ACWI about 6.2%, the steepest monthly setback since 2022, as energy inflation and risk-off flows dominated. Brent surged ~63% in March per UBS; S&P 500 finished ~−5% despite a late-month rebound on resolution hopes. The drawdown reflected a simultaneous equity and bond selloff as inflation expectations and policy-rate paths were rewritten around the oil shock.",
+          "whatHappened": "Asset-manager monthlies (Janus Henderson, UBS) documented a broad March risk-off: global equities down ~6%, government bonds selling off as inflation expectations and rate paths repriced higher with oil. Credit spreads widened. The month closed with episodic hope for diplomacy but no sustained Hormuz normalization.",
+          "sources": [
+            {
+              "title": "Market moves & themes that mattered: March 2026",
+              "org": "Janus Henderson",
+              "url": "https://www.janushenderson.com/en-us/investor/article/market-moves-themes-that-mattered-march-2026/",
+              "publishedAt": "2026-04-02",
+              "notes": ""
+            },
+            {
+              "title": "March 2026: Month and quarter in review",
+              "org": "UBS",
+              "url": "https://advisors.ubs.com/mediahandler/media/797252/March%202026%20%20Month%20and%20quarter%20in%20review.pdf",
+              "publishedAt": "2026-04-01",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 18,
+            "monetary": 10,
+            "intermarket": 20,
+            "geopolitics": 12,
+            "persistence": 10
+          },
+          "assets": [
+            "MXWO",
+            "SPX",
+            "SX5E",
+            "HYG",
+            "TLT"
+          ],
+          "keyFacts": [
+            "MSCI World −6.3% in March (Janus Henderson)",
+            "Brent +63.3% in March / +94.5% Q1 (UBS)",
+            "S&P 500 −5% in March (UBS)"
+          ],
+          "openQuestions": [
+            "Exact sector attribution within equities",
+            "Realized volatility peaks by index"
+          ]
+        },
+        {
+          "title": "Gold’s counterintuitive March crash after early spike",
+          "date": "2026-03-23",
+          "region": "Global",
+          "primaryDimension": "liquidity",
+          "summary": "Despite war and inflation, gold fell ~12% in March (WGC: to ~$4,608; VanEck: month-end ~$4,668 after a $4,099 low). World Gold Council attributed the move mainly to ETF outflows, COMEX long unwind and momentum—not Middle East physical disruption—showing liquidity/deleveraging dominated haven demand. The selloff reminded investors that gold can act as a liquidity source under stress when leveraged and ETF holders need cash.",
+          "whatHappened": "After the early-March spike above $5,400, gold suffered its weakest month since June 2013. WGC’s April commentary and VanEck’s March note document the path: high ~$5,418 on March 2, low ~$4,099 on March 23, then a partial rebound. Higher real yields and dollar strength amplified systematic selling.",
+          "sources": [
+            {
+              "title": "Gold Market Commentary: Anatomy of a fall",
+              "org": "World Gold Council",
+              "url": "https://www.gold.org/goldhub/research/gold-market-commentary-march-2026",
+              "publishedAt": "2026-04-08",
+              "notes": ""
+            },
+            {
+              "title": "Gold Volatility Amid Geopolitical Crises",
+              "org": "VanEck",
+              "url": "https://www.vaneck.com/us/en/blogs/gold-investing/ima-casanova-gold-volatility-amid-geopolitical-crises-what-history-tells-us/gold-monthly-commentary-march-2026.pdf",
+              "publishedAt": "2026-04-01",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 10,
+            "intermarket": 20,
+            "geopolitics": 6,
+            "persistence": 8
+          },
+          "assets": [
+            "XAU",
+            "GLD",
+            "GDX"
+          ],
+          "keyFacts": [
+            "Gold ~−12% in March; weakest month since June 2013 (WGC)",
+            "Intra-month range roughly $5,418 high to $4,099 low (VanEck)"
+          ],
+          "openQuestions": [
+            "Exact ETF ounce outflows by vehicle",
+            "Any central-bank selling evidence (WGC said none clear)"
+          ]
+        },
+        {
+          "title": "Qatar LNG / European gas spike as Gulf facilities hit",
+          "date": "2026-03-02",
+          "region": "Europe / Middle East",
+          "primaryDimension": "energy",
+          "summary": "AP reported European natural-gas prices jumping more than 40% when QatarEnergy halted LNG production after facilities were attacked. The move compounded the crude-oil shock with a distinct gas-supply scare for Europe and reinforced the Strait of Hormuz as both an oil and LNG chokepoint for global inflation. The gas spike broadened the inflation impulse beyond crude benchmarks into European power and industrial cost structures.",
+          "whatHappened": "On the first trading days of the war, energy-price spikes were not limited to crude. AP coverage highlighted a >40% European gas surge tied to QatarEnergy production halt after attacks, underscoring Hormuz/Gulf chokepoint risk for LNG as well as oil (~20% of global LNG also transits the region in normal times per earlier CNBC/analyst notes).",
+          "sources": [
+            {
+              "title": "Energy prices surge as Strait of Hormuz tanker disruptions rattle global supply",
+              "org": "AP News",
+              "url": "https://apnews.com/article/oil-prices-iran-us-hormuz-tanker-8a6d6fb35c89d9b0db4c4846f290c2c3",
+              "publishedAt": "2026-03-02",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 8,
+            "intermarket": 18,
+            "geopolitics": 12,
+            "persistence": 10
+          },
+          "assets": [
+            "TTF",
+            "NG",
+            "EUA",
+            "SX6P"
+          ],
+          "keyFacts": [
+            "European gas rose >40% on QatarEnergy halt after attacks (AP)",
+            "Brent settled ~$77.74 (+6.7%) and WTI ~$71.23 (+6.3%) that Monday (AP)"
+          ],
+          "openQuestions": [
+            "Duration of Qatar production outage",
+            "Strategic storage releases in Europe"
+          ]
+        },
+        {
+          "title": "EIA later confirms Hormuz closure as key forecast driver",
+          "date": "2026-04-07",
+          "region": "United States",
+          "primaryDimension": "energy",
+          "summary": "EIA’s April 7, 2026 press release stated Brent averaged $103 per barrel in March and maintained a risk premium through the forecast horizon due to uncertainty around future supply disruptions. That official U.S. statistical confirmation reinforced private-market narratives about Hormuz and helped anchor medium-term energy-price assumptions used by investors and policymakers.",
+          "whatHappened": "Although published in early April, EIA’s release retrospectively verified March price levels and the persistence of a Hormuz-related risk premium in official U.S. energy forecasts, reinforcing private-market narratives with government statistics.",
+          "sources": [
+            {
+              "title": "Hormuz closure and related production outages are key drivers in EIA’s latest forecast",
+              "org": "EIA",
+              "url": "https://www.eia.gov/pressroom/releases/press586.php",
+              "publishedAt": "2026-04-07",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 6,
+            "intermarket": 12,
+            "geopolitics": 8,
+            "persistence": 11
+          },
+          "assets": [
+            "CL",
+            "BZ"
+          ],
+          "keyFacts": [
+            "Brent average $103/bbl in March per EIA",
+            "EIA maintained disruption risk premium in forecast"
+          ],
+          "openQuestions": [
+            "Full STEO quantitative path for Q2–Q4 2026"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "theme": "Hormuz ceasefire reopen attempt, oil crash day, Powell’s last FOMC, BoJ hold then yen intervention",
+      "events": [
+        {
+          "title": "Iran declares Hormuz open amid ceasefire; oil plunges ~9–11%",
+          "date": "2026-04-17",
+          "region": "Middle East / Global",
+          "primaryDimension": "energy",
+          "summary": "During an Israel-Lebanon ceasefire window, Iran said commercial vessels could transit Hormuz (IRGC-coordinated), and Trump claimed Iran agreed never to close it again. Brent settled −9.07% to $90.38 and WTI −11.45% to $83.85—largest daily drops since April 8—though reopening proved fragile within days. Paper markets rapidly unwound extreme risk premia even as physical shipping conditions remained far from normal.",
+          "whatHappened": "On April 17, 2026, Iranian FM Araqchi said Hormuz was open under coordinated routes; Reuters reported oil’s sharpest recent daily declines. Subsequent reporting showed only limited tanker passages before Iran reimposed restrictions and fired on some vessels April 18, illustrating that diplomatic headlines moved paper markets faster than physical normalization.",
+          "sources": [
+            {
+              "title": "Oil settles down 9% after Iran declares Strait of Hormuz open",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/energy/oil-falls-prospects-talks-end-iran-war-revive-supply-2026-04-17/",
+              "publishedAt": "2026-04-17",
+              "notes": ""
+            },
+            {
+              "title": "Oil tumbles more than 10% as Iran declares Strait of Hormuz open",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/04/17/oil-prices-wti-brent-israel-lebanon-ceasefire-trump.html",
+              "publishedAt": "2026-04-17",
+              "notes": ""
+            },
+            {
+              "title": "Some tankers cross Strait of Hormuz before shots fired",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/convoy-tankers-is-seen-leaving-gulf-vessel-tracking-data-shows-2026-04-18/",
+              "publishedAt": "2026-04-18",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 16,
+            "monetary": 8,
+            "intermarket": 22,
+            "geopolitics": 14,
+            "persistence": 10
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "XLE",
+            "SPX"
+          ],
+          "keyFacts": [
+            "Brent −9.07% to $90.38; WTI −11.45% to $83.85 on April 17 (Reuters)",
+            "Iran required IRGC coordination; funds unfreezing cited as part of deal (Reuters)",
+            "Restrictions/re-firing reported next day (Reuters)"
+          ],
+          "openQuestions": [
+            "Net barrels actually exported in the reopen window",
+            "Status of broader US-Iran end-of-war talks"
+          ]
+        },
+        {
+          "title": "Powell’s final FOMC as Chair: hold with most-divided vote since 1992",
+          "date": "2026-04-29",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "Powell’s last meeting as chair kept the funds rate at 3.50%–3.75% but produced four dissents—Miran for a cut; Hammack, Kashkari and Logan against easing-bias language—described by Reuters as the most divided Fed vote since 1992. Statement cited elevated inflation partly from global energy prices. The divided vote and farewell press conference framed a hawkish handoff into the Warsh chairmanship amid still-elevated oil prices.",
+          "whatHappened": "The April 28–29 FOMC held rates, flagged Middle East uncertainty, and removed/ contested easing bias. Powell said it was his last press conference as chair, with his chair term ending May 15, and that he would remain a governor for a period while Warsh takes over. Markets priced reduced odds of 2026 cuts and some hike probability as oil stayed elevated.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+              "publishedAt": "2026-04-29",
+              "notes": ""
+            },
+            {
+              "title": "Fed holds rates steady, but board vote is most divided since 1992",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/view-fed-holds-rates-steady-board-vote-is-most-divided-since-1992-2026-04-29/",
+              "publishedAt": "2026-04-29",
+              "notes": ""
+            },
+            {
+              "title": "Transcript of Chair Powell's Press Conference -- April 29, 2026",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20260429.pdf",
+              "publishedAt": "2026-04-29",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 20,
+            "intermarket": 12,
+            "geopolitics": 8,
+            "persistence": 12
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX",
+            "DXY"
+          ],
+          "keyFacts": [
+            "Rate held 3.50%–3.75%; four dissents (Fed)",
+            "Powell: last press conference as Chair; chair term ends May 15 (Fed transcript)",
+            "Statement: inflation elevated partly from global energy prices (Fed)"
+          ],
+          "openQuestions": [
+            "Market-implied hike odds path into May confirmation"
+          ]
+        },
+        {
+          "title": "BoJ holds at 0.75% in hawkish 6–3 split",
+          "date": "2026-04-28",
+          "region": "Japan",
+          "primaryDimension": "monetary",
+          "summary": "The Bank of Japan held the overnight call rate around 0.75%, but three members dissented for 1.0%, the biggest split under Ueda, as Middle East inflation risks rose and the yen stayed weak near 160. Markets interpreted the large dissent as raising the odds of a follow-up hike once war uncertainty allowed clearer domestic inflation signaling.",
+          "whatHappened": "BoJ’s April 28 statement shows a 6–3 majority for holding at ~0.75%, with Nakagawa, Takata and Tamura proposing 1.0%. Markets read the dissent as hawkish and raised June hike odds even as Ueda cautioned on the war’s growth effects.",
+          "sources": [
+            {
+              "title": "Statement on Monetary Policy",
+              "org": "Bank of Japan",
+              "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf",
+              "publishedAt": "2026-04-28",
+              "notes": ""
+            },
+            {
+              "title": "VIEW Investors react to BOJ's decision to hold rates",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/view-investors-react-bojs-decision-hold-rates-2026-04-28/",
+              "publishedAt": "2026-04-28",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 16,
+            "intermarket": 12,
+            "geopolitics": 6,
+            "persistence": 9
+          },
+          "assets": [
+            "USDJPY",
+            "NKY",
+            "JGB"
+          ],
+          "keyFacts": [
+            "Policy rate held ~0.75%; 6–3 vote (BoJ)",
+            "Three members preferred ~1.0% (BoJ)"
+          ],
+          "openQuestions": [
+            "Exact post-decision USD/JPY print"
+          ]
+        },
+        {
+          "title": "Japan FX intervention: USD/JPY pulled back from ~160 toward ~155",
+          "date": "2026-04-30",
+          "region": "Japan",
+          "primaryDimension": "liquidity",
+          "summary": "Japan intervened for the first time in nearly two years, buying yen/selling dollars after USD/JPY hit ~160.7. The yen jumped as much as ~3%, with dollar falling toward ~155.5 intraday per Reuters sources and Nikkei confirmation. The operation underscored official intolerance for disorderly yen weakness that would amplify import-driven inflation from the Middle East energy shock.",
+          "whatHappened": "After verbal warnings from Katayama and Mimura, Reuters sources and Nikkei reported actual MoF/BoJ intervention on April 30. The move capped extreme yen weakness amplified by war-related terms-of-trade shock and prior short-yen positioning.",
+          "sources": [
+            {
+              "title": "Japan steps into FX market for first time in two years to boost yen, sources say",
+              "org": "Reuters via Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/currencies/articles/yen-jumps-3-biggest-rally-120342926.html",
+              "publishedAt": "2026-04-30",
+              "notes": ""
+            },
+            {
+              "title": "Japan launches FX intervention, briefly pushing yen to 155 from 160",
+              "org": "Nikkei Asia",
+              "url": "https://asia.nikkei.com/business/markets/currencies/japan-launches-fx-intervention-briefly-pushing-yen-to-155-from-160",
+              "publishedAt": "2026-04-30",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 12,
+            "intermarket": 18,
+            "geopolitics": 5,
+            "persistence": 8
+          },
+          "assets": [
+            "USDJPY",
+            "JY",
+            "DX"
+          ],
+          "keyFacts": [
+            "Intervention April 30; first in ~2 years (Reuters/Nikkei)",
+            "USD/JPY from highs ~160.7 toward ~155.5 (Reuters)"
+          ],
+          "openQuestions": [
+            "Official MoF confirmed notional size of intervention"
+          ]
+        },
+        {
+          "title": "ECB April 30 hold as energy shock risks intensify",
+          "date": "2026-04-30",
+          "region": "Euro area",
+          "primaryDimension": "monetary",
+          "summary": "The ECB again held rates at 2.00%, 2.15% and 2.40% on April 30, stating upside inflation and downside growth risks from the Middle East war had intensified. Short-horizon inflation expectations moved up significantly, while the Governing Council kept a data-dependent stance that set the stage for the June hike. By leaving rates unchanged while hardening the risk assessment, the Governing Council effectively teed up a conditional summer tightening path.",
+          "whatHappened": "The April 30 decision kept policy unchanged but hardened the risk assessment relative to March, setting up the June hike as energy prices remained elevated and second-round risks grew.",
+          "sources": [
+            {
+              "title": "Combined monetary policy decisions and statement",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/shared/pdf/ecb.ds260430~1c397fa90c.en.pdf",
+              "publishedAt": "2026-04-30",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 11,
+            "monetary": 15,
+            "intermarket": 8,
+            "geopolitics": 9,
+            "persistence": 9
+          },
+          "assets": [
+            "EUR",
+            "Bund"
+          ],
+          "keyFacts": [
+            "Key ECB rates unchanged (ECB April 30)",
+            "Statement: upside inflation / downside growth risks intensified"
+          ],
+          "openQuestions": [
+            "Bank earnings season specifics for European/US banks in April"
+          ]
+        },
+        {
+          "title": "Fragile physical reopening: tankers test Hormuz then face renewed restrictions",
+          "date": "2026-04-18",
+          "region": "Middle East",
+          "primaryDimension": "geopolitics",
+          "summary": "Ship-tracking showed more than a dozen tankers transit after the Friday reopen before Iran reimposed restrictions Saturday and fired at some vessels, keeping a large risk premium in oil despite paper-market hopes. The episode showed that diplomatic announcements alone could not restore pre-war Gulf export logistics while mines and IRGC controls persisted.",
+          "whatHappened": "Reuters shipping coverage documented the gap between diplomatic announcements and operable transit: mines, unclear lanes, IRGC permissions, and residual U.S. blockade issues kept Western owners cautious even as some older/non-Western tonnage moved.",
+          "sources": [
+            {
+              "title": "Some tankers cross Strait of Hormuz before shots fired, ship-tracking data shows",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/convoy-tankers-is-seen-leaving-gulf-vessel-tracking-data-shows-2026-04-18/",
+              "publishedAt": "2026-04-18",
+              "notes": ""
+            },
+            {
+              "title": "Ships test Strait of Hormuz after opening, seek assurances on safety",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/middle-east/shipping-firms-seek-clarifications-before-crossing-hormuz-2026-04-17/",
+              "publishedAt": "2026-04-17",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 4,
+            "intermarket": 16,
+            "geopolitics": 15,
+            "persistence": 12
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "BDRY"
+          ],
+          "keyFacts": [
+            ">12 tankers passed after reopen before restrictions returned (Reuters)",
+            "Hundreds of ships / ~20,000 seafarers had been stranded inside Gulf (Reuters)"
+          ],
+          "openQuestions": [
+            "Insurance premium path for Hormuz voyages"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "theme": "Warsh confirmed/sworn as Fed Chair; RBA hike; Trump-Xi summit; eurozone PMI contraction; private-credit losses",
+      "events": [
+        {
+          "title": "Kevin Warsh sworn in as Federal Reserve Chair",
+          "date": "2026-05-22",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "After Senate confirmation (chair vote May 13, 54–45), Kevin Warsh took the oath May 22 as Fed Chair and Board member; the FOMC unanimously selected him as its chairman. Powell’s chair term had ended May 15. Warsh’s arrival reset market expectations for communication style and the June FOMC. The leadership transition became a first-order market variable for communication style, reaction function and the June policy meeting.",
+          "whatHappened": "Federal Reserve official releases confirm Warsh’s May 22 swearing-in and FOMC chair selection. AP/Reuters documented the May 12–13 Senate confirmations amid intensifying inflation. CRS membership notes list Powell’s chairmanship ending May 15, 2026, with Warsh chair term through May 21, 2030.",
+          "sources": [
+            {
+              "title": "Kevin Warsh takes oath of office as chairman",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20260522a.htm",
+              "publishedAt": "2026-05-22",
+              "notes": ""
+            },
+            {
+              "title": "Senate confirms Kevin Warsh as Federal Reserve chairman",
+              "org": "AP News",
+              "url": "https://apnews.com/article/fed-warsh-senate-confirmation-b665712fa5d40d3fcea53d80d0a79c64",
+              "publishedAt": "2026-05-13",
+              "notes": ""
+            },
+            {
+              "title": "Warsh clinches Senate approval to be Fed's next chair",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/us/fed-chair-nominee-warsh-set-get-us-senate-nod-inflation-intensifies-2026-05-13/",
+              "publishedAt": "2026-05-13",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 20,
+            "intermarket": 14,
+            "geopolitics": 3,
+            "persistence": 15
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX",
+            "DXY",
+            "XAU"
+          ],
+          "keyFacts": [
+            "Warsh sworn in May 22, 2026; FOMC unanimously selects him chair (Fed)",
+            "Senate confirmed chair May 13, 54–45 (AP/CRS)",
+            "Powell chair term ended May 15, 2026 (CRS/Fed)"
+          ],
+          "openQuestions": [
+            "Immediate market reaction on May 22 itself vs confirmation day"
+          ]
+        },
+        {
+          "title": "RBA hikes cash rate 25 bp to 4.35%",
+          "date": "2026-05-05",
+          "region": "Australia",
+          "primaryDimension": "monetary",
+          "summary": "The RBA raised the cash rate target by 25 bp to 4.35% (effective May 6), citing capacity pressures plus Middle East-driven fuel inflation and rising short-term inflation expectations. Decision was 8–1. Australia joined the set of central banks responding to Middle East energy inflation on top of pre-existing domestic capacity pressures.",
+          "whatHappened": "Official RBA media release and minutes show a majority hike as baseline forecasts saw higher underlying inflation peaking even if conflict resolved soon, with alternative scenarios for a longer war. Markets treated it as part of a global energy-shock tightening wave.",
+          "sources": [
+            {
+              "title": "Statement by the Monetary Policy Board: Monetary Policy Decision",
+              "org": "RBA",
+              "url": "https://www.rba.gov.au/media-releases/2026/mr-26-12.html",
+              "publishedAt": "2026-05-05",
+              "notes": ""
+            },
+            {
+              "title": "Minutes of the Monetary Policy Board Meeting",
+              "org": "RBA",
+              "url": "https://www.rba.gov.au/monetary-policy/rba-board-minutes/2026/2026-05-05.html",
+              "publishedAt": "2026-05-19",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 16,
+            "intermarket": 8,
+            "geopolitics": 6,
+            "persistence": 9
+          },
+          "assets": [
+            "AUD",
+            "YTMs AU",
+            "AS51"
+          ],
+          "keyFacts": [
+            "Cash rate to 4.35% (+25 bp), effective May 6 (RBA)",
+            "Vote 8–1 (RBA)"
+          ],
+          "openQuestions": [
+            "AUD cross reaction details"
+          ]
+        },
+        {
+          "title": "Trump–Xi Beijing summit: tactical relief, Taiwan ambiguity, semis chop",
+          "date": "2026-05-14",
+          "region": "US-China",
+          "primaryDimension": "geopolitics",
+          "summary": "A mid-May Trump-Xi state summit produced managed diplomacy and tactical trade headlines (Boeing orders, possible H200 chip authorizations) but no structural Taiwan or tariff reset. Markets initially bid Nvidia/China risk then sold the news as details disappointed. Investors concluded the summit capped near-term escalation risk without removing structural technology-security and Taiwan uncertainty premia.",
+          "whatHappened": "Franklin Templeton, Indosuez and WisdomTree commentaries document summit choreography around May 14–15: Boeing underwhelmed vs prior trip headlines; Nvidia swung +4.4%/−4.4% across two days on chip-export rumors without formal easing; Trump maintained strategic ambiguity on Taiwan while Xi warned of clashes if mishandled.",
+          "sources": [
+            {
+              "title": "Under the Macroscope: Trump-Xi summit—A tactical relief rally, not a strategic reset",
+              "org": "Franklin Templeton",
+              "url": "https://www.franklintempleton.com/articles/2026/institute/under-the-macroscope-trump-xi-summit-a-tactical-relief-rally-not-a-strategic-reset",
+              "publishedAt": "2026-05-15",
+              "notes": ""
+            },
+            {
+              "title": "Trump-Xi Meeting: Reading between the lines",
+              "org": "CA Indosuez",
+              "url": "https://ca-indosuez.com/pdfPreview/76066",
+              "publishedAt": "2026-05-18",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 2,
+            "intermarket": 16,
+            "geopolitics": 14,
+            "persistence": 10
+          },
+          "assets": [
+            "NVDA",
+            "TSM",
+            "BA",
+            "FXI",
+            "SOX"
+          ],
+          "keyFacts": [
+            "Summit mid-May 2026; tactical trade frameworks, no structural breakthrough (FT/Indosuez)",
+            "Nvidia two-day round-trip on H200 authorization headlines (Indosuez)"
+          ],
+          "openQuestions": [
+            "Primary White House/PRC joint communique text",
+            "Whether any H200 shipments occurred"
+          ]
+        },
+        {
+          "title": "Eurozone PMI deepens contraction as energy costs surge",
+          "date": "2026-05-21",
+          "region": "Euro area",
+          "primaryDimension": "macro",
+          "summary": "Flash May composite PMI fell to 47.5 (from 48.8), an ~31-month low, with services at 46.4. Input costs rose at the fastest pace in 3.5 years. Reuters tied the downturn to the energy-price shock stifling demand, feeding June ECB hike expectations. The surveys reinforced stagflationary risk for the euro area and strengthened the case for the ECB’s subsequent June rate increase.",
+          "whatHappened": "S&P Global flash PMI and ECB Economic Bulletin Issue 4/2026 show activity contracting for a second month, supplier delays worst since mid-2022, and HICP rising to 3.2% in May with energy inflation ~10.9%.",
+          "sources": [
+            {
+              "title": "S&P Global Flash Eurozone PMI",
+              "org": "S&P Global",
+              "url": "https://www.pmi.spglobal.com/Public/Home/PressRelease/cfc7983038764cd0bf61ed86b6d27a52",
+              "publishedAt": "2026-05-21",
+              "notes": ""
+            },
+            {
+              "title": "Europe's economy hit hard as energy price shock stifles demand",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/euro-zone-economic-activity-contracts-fastest-pace-over-two-years-may-pmi-shows-2026-05-21/",
+              "publishedAt": "2026-05-21",
+              "notes": ""
+            },
+            {
+              "title": "Economic Bulletin, Issue 4 / 2026",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/pub/pdf/ecbu/eb202604.en.pdf",
+              "publishedAt": "2026-06-01",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 16,
+            "monetary": 12,
+            "intermarket": 10,
+            "geopolitics": 8,
+            "persistence": 10
+          },
+          "assets": [
+            "EUR",
+            "SX5E",
+            "Bund"
+          ],
+          "keyFacts": [
+            "Flash composite PMI 47.5 in May (S&P Global)",
+            "Euro area HICP 3.2% in May; energy 10.9% (ECB Bulletin)"
+          ],
+          "openQuestions": [
+            "Final vs flash PMI reconciliation"
+          ]
+        },
+        {
+          "title": "US private-credit unrealized losses deepen in Q1 filings",
+          "date": "2026-05-29",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "Reuters analysis of 51 BDCs found aggregate unrealized losses equal to 2.35% of NAV in Q1 2026—the worst quarterly hit since 2022Q2—while PIK interest income stayed elevated, crystallizing private-credit stress as a market theme. Public BDC disclosures made private-market stress visible to equity and credit investors even without a single headline bankruptcy cascade.",
+          "whatHappened": "As higher borrowing costs and software/middle-market stress lingered, BDC filings showed deeper markdowns and continued non-cash interest. This May reporting wave made the private-credit fragility visible to public markets even without a single Lehman-style failure.",
+          "sources": [
+            {
+              "title": "Unrealised losses at US private credit lenders deepen",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/finance/unrealised-losses-us-private-credit-lenders-deepen-2026-05-29/",
+              "publishedAt": "2026-05-29",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 8,
+            "intermarket": 14,
+            "geopolitics": 0,
+            "persistence": 12
+          },
+          "assets": [
+            "BIZD",
+            "BX",
+            "ARCC",
+            "OBDC"
+          ],
+          "keyFacts": [
+            "Q1 2026 BDC unrealized losses 2.35% of NAV (Reuters)",
+            "Worst quarterly hit since 2022Q2 (Reuters)"
+          ],
+          "openQuestions": [
+            "Redemption request rates by named non-traded BDC in Q1"
+          ]
+        },
+        {
+          "title": "Warsh nomination-to-confirmation sequence reshapes rate-cut politics",
+          "date": "2026-05-13",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "Senate approval of Kevin Warsh as Federal Reserve chair amid rising inflation and political pressure for rate cuts set a credibility test for markets. Coverage emphasized he would be in place to chair the June 16–17 FOMC, potentially resisting premature easing while energy-driven inflation intensified across the U.S. outlook. Rate futures and Treasury markets increasingly priced a chair less inclined to validate premature easing under sticky inflation.",
+          "whatHappened": "Reuters noted Warsh would be in place for the June meeting, with Stephen Miran vacating his board seat. The confirmation itself was a market event because it clarified the post-Powell reaction function under energy-driven inflation.",
+          "sources": [
+            {
+              "title": "Warsh clinches Senate approval to be Fed's next chair as inflation intensifies",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/us/fed-chair-nominee-warsh-set-get-us-senate-nod-inflation-intensifies-2026-05-13/",
+              "publishedAt": "2026-05-13",
+              "notes": ""
+            },
+            {
+              "title": "Kevin Warsh, Chairman",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/aboutthefed/bios/board/warsh.htm",
+              "publishedAt": "2026-05-22",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 15,
+            "intermarket": 8,
+            "geopolitics": 2,
+            "persistence": 11
+          },
+          "assets": [
+            "FF",
+            "SPX"
+          ],
+          "keyFacts": [
+            "Senate confirmed Warsh as chair May 13 (Reuters/AP)",
+            "Expected to chair June 16–17 FOMC (Reuters)"
+          ],
+          "openQuestions": [
+            "Intraday Treasury moves on confirmation print"
+          ]
+        }
+      ]
+    },
+    "6": {
+      "theme": "Warsh’s first FOMC hold; ECB and BoJ hikes; historic SpaceX IPO",
+      "events": [
+        {
+          "title": "First Warsh FOMC (June 16–17): unanimous hold at 3.50%–3.75%, guidance dialed back",
+          "date": "2026-06-17",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "Warsh’s debut FOMC unanimously held the funds rate at 3.50%–3.75%, shortened the statement, and removed easing-bias language/forward guidance. Inflation remained elevated partly from Middle East energy shocks; some participants saw a case for a hike but supported a hold. The shorter statement and rejection of forward guidance became hallmarks of the new chair’s communication regime for subsequent meetings.",
+          "whatHappened": "Official Fed statement, minutes and press-conference transcript document a 12–0 hold, emphasis on price stability, and Warsh’s aversion to forward guidance. Median SEP showed 2026 PCE inflation 3.6% and year-end funds rate 3.8%.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+              "publishedAt": "2026-06-17",
+              "notes": ""
+            },
+            {
+              "title": "FOMC Minutes, June 16-17, 2026",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20260617.pdf",
+              "publishedAt": "2026-07-08",
+              "notes": ""
+            },
+            {
+              "title": "Fed rate decision: US central bank does not cut rates in first meeting chaired by Warsh",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/us/fed-rate-decision-live-us-central-bank-expected-hold-rates-steady-first-meeting-2026-06-17/",
+              "publishedAt": "2026-06-17",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 20,
+            "intermarket": 12,
+            "geopolitics": 8,
+            "persistence": 12
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX",
+            "DXY"
+          ],
+          "keyFacts": [
+            "12–0 hold at 3.50%–3.75% (Fed)",
+            "Statement dropped easing-bias language (minutes)",
+            "Warsh first meeting as Chair (Fed/Reuters)"
+          ],
+          "openQuestions": [
+            "Exact market yield reaction intraday"
+          ]
+        },
+        {
+          "title": "SpaceX IPO (SPCX): largest IPO, ~$2.1T close-day value",
+          "date": "2026-06-12",
+          "region": "United States",
+          "primaryDimension": "tech",
+          "summary": "SpaceX debuted on Nasdaq as SPCX after raising ~$75B, opening ~$150 vs $135 IPO price and closing $160.95 (+19%), valuing the firm around $2.1T. Musk’s combined stakes briefly made him the first trillionaire; the listing became a liquidity/sentiment event for AI-space-adjacent risk assets. The listing absorbed enormous equity demand and became a sentiment barometer for speculative tech, space and AI-adjacent risk appetite.",
+          "whatHappened": "CNBC, Reuters and WSJ live coverage confirm June 12, 2026 trading debut, IPO mechanics, and first-day performance. The deal absorbed enormous equity demand and set a marker for subsequent mega-tech IPO expectations (OpenAI/Anthropic chatter).",
+          "sources": [
+            {
+              "title": "SpaceX (SPCX) IPO: Live updates",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/06/12/spacex-ipo-spcx-live-updates.html",
+              "publishedAt": "2026-06-12",
+              "notes": ""
+            },
+            {
+              "title": "SpaceX shares surge after world's biggest IPO",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/us/live-elon-musks-spacex-set-stock-market-trading-after-worlds-biggest-ipo-2026-06-12/",
+              "publishedAt": "2026-06-12",
+              "notes": ""
+            },
+            {
+              "title": "SpaceX Shares Close Up 19% in Historic Debut",
+              "org": "WSJ",
+              "url": "https://www.wsj.com/livecoverage/spacex-ipo-stock-market-06-12-2026",
+              "publishedAt": "2026-06-12",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 6,
+            "monetary": 2,
+            "intermarket": 20,
+            "geopolitics": 0,
+            "persistence": 10
+          },
+          "assets": [
+            "SPCX",
+            "TSLA",
+            "QQQ",
+            "ARKK"
+          ],
+          "keyFacts": [
+            "IPO price $135; open $150; close $160.95 (+19%) (CNBC/WSJ)",
+            "Raised ~$75B; ~$2.1T market cap at close (CNBC)",
+            "Ticker SPCX on Nasdaq (CNBC)"
+          ],
+          "openQuestions": [
+            "Lockup expiry schedule and secondary supply",
+            "How much IPO cash was AI/data-center vs launch/Starlink"
+          ]
+        },
+        {
+          "title": "ECB June 11 hike: +25 bp to 2.25% deposit rate",
+          "date": "2026-06-11",
+          "region": "Euro area",
+          "primaryDimension": "monetary",
+          "summary": "ECB raised all three key rates 25 bp (deposit to 2.25%, MRO 2.40%, MLF 2.65%) effective June 17, citing Middle East war inflation pressures robust across scenarios. 2026 headline inflation baseline lifted to 3.0%; growth cut to 0.8%. The move confirmed the euro area’s shift from looking through the energy shock to actively leaning against second-round inflation risks.",
+          "whatHappened": "Official ECB decision text frames the hike as needed to stabilize inflation at 2% amid energy shock, while retaining meeting-by-meeting flexibility.",
+          "sources": [
+            {
+              "title": "Monetary policy decisions",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+              "publishedAt": "2026-06-11",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 18,
+            "intermarket": 10,
+            "geopolitics": 8,
+            "persistence": 10
+          },
+          "assets": [
+            "EUR",
+            "Bund",
+            "SX5E"
+          ],
+          "keyFacts": [
+            "Deposit facility to 2.25% (+25 bp) (ECB)",
+            "2026 inflation baseline 3.0%; growth 0.8% (ECB)"
+          ],
+          "openQuestions": [
+            "Immediate EURUSD reaction size"
+          ]
+        },
+        {
+          "title": "BoJ June 16 hike to ~1.0% (31-year high at the time)",
+          "date": "2026-06-16",
+          "region": "Japan",
+          "primaryDimension": "monetary",
+          "summary": "BoJ raised the overnight call rate guideline to around 1.0% by 7–1 vote (Asada dissenting; Ueda absent), citing faster oil-price pass-through and rising inflation expectations. Reuters called it a 31-year high and signal of further tightening. Together with earlier FX intervention, the hike signaled Japan’s determination to limit imported inflation from oil and a weak yen.",
+          "whatHappened": "BoJ statements show the rate move effective next day and continued guidance that the Bank would keep raising the policy rate as appropriate while monitoring Middle East impacts.",
+          "sources": [
+            {
+              "title": "Change in the Guideline for Money Market Operations",
+              "org": "Bank of Japan",
+              "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+              "publishedAt": "2026-06-16",
+              "notes": ""
+            },
+            {
+              "title": "Bank of Japan raises rates to 31-year high, flags more to come",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/bank-japan-set-raise-rates-31-year-high-vow-further-increases-2026-06-15/",
+              "publishedAt": "2026-06-16",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 18,
+            "intermarket": 14,
+            "geopolitics": 6,
+            "persistence": 11
+          },
+          "assets": [
+            "USDJPY",
+            "JGB",
+            "NKY"
+          ],
+          "keyFacts": [
+            "Policy rate to ~1.0%; 7–1 vote (BoJ)",
+            "Described as 31-year high (Reuters)"
+          ],
+          "openQuestions": [
+            "Yen reaction vs intervening April levels"
+          ]
+        },
+        {
+          "title": "Energy still dominant in global central-bank reaction functions",
+          "date": "2026-06-17",
+          "region": "Global",
+          "primaryDimension": "energy",
+          "summary": "June’s synchronized messaging from the Federal Reserve, ECB and Bank of Japan placed the Iran-war energy shock at the center of inflation upside risks. That common factor kept commodities and global rate markets tightly coupled even when the Fed itself held the funds rate unchanged at Warsh’s first meeting. Cross-market correlations between oil, breakevens and policy-sensitive yields remained unusually tight through mid-year.",
+          "whatHappened": "Across June policy meetings, official texts repeatedly referenced Middle East conflict and energy prices as the key uncertainty. That common factor supported elevated term premia and delayed global easing narratives.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+              "publishedAt": "2026-06-17",
+              "notes": ""
+            },
+            {
+              "title": "Monetary policy decisions",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+              "publishedAt": "2026-06-11",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 12,
+            "intermarket": 16,
+            "geopolitics": 12,
+            "persistence": 12
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "TIPS",
+            "BREAKEVENS"
+          ],
+          "keyFacts": [
+            "Fed June statement explicitly cites Middle East conflict uncertainty and energy supply shocks",
+            "ECB June hike justified by war-driven inflation pressures"
+          ],
+          "openQuestions": [
+            "Quantify contribution of energy to US/EU core via official decompositions"
+          ]
+        },
+        {
+          "title": "Bitcoin ETF outflows context into mid-year (June weakness)",
+          "date": "2026-06-30",
+          "region": "United States",
+          "primaryDimension": "crypto",
+          "summary": "Later flow tallies show June as 2026’s worst month for U.S. spot Bitcoin ETF outflows, around $4.51 billion. That mid-year crypto liquidity drain contrasted with SpaceX and AI equity excitement the same month and helped set up the sharp August ETF inflow rebound documented by SoSoValue-based reports. The outflow cluster highlighted that crypto beta could diverge sharply from mega-cap equity IPO optimism in the same month.",
+          "whatHappened": "Cointelegraph/SoSoValue retrospective data cited June net outflows of about $4.51B from US spot Bitcoin ETFs, the largest monthly outflow of 2026, before the August inflow rebound.",
+          "sources": [
+            {
+              "title": "Bitcoin ETFs Post $3.52B August Inflows as BTC Jumps 25%",
+              "org": "Cointelegraph",
+              "url": "https://cointelegraph.com/markets/bitcoin-etf-best-month-2026-btc-up-25-august",
+              "publishedAt": "2026-09-02",
+              "notes": "Includes June outflow figure of $4.51B"
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 4,
+            "monetary": 4,
+            "intermarket": 12,
+            "geopolitics": 2,
+            "persistence": 7
+          },
+          "assets": [
+            "BTC",
+            "IBIT",
+            "GBTC"
+          ],
+          "keyFacts": [
+            "June 2026 US spot BTC ETF net outflows ~$4.51B (SoSoValue via Cointelegraph)"
+          ],
+          "openQuestions": [
+            "Primary SoSoValue dump for daily June flows",
+            "Correlation with equity IPO week"
+          ]
+        }
+      ]
+    },
+    "7": {
+      "theme": "Long-end Treasury breakout, AI/semiconductor correction, divided FOMC hold, yen/rate interplay",
+      "events": [
+        {
+          "title": "AI/semiconductor July crash: SOX ~−21%, Nasdaq 100 −6.6%",
+          "date": "2026-07-31",
+          "region": "United States",
+          "primaryDimension": "tech",
+          "summary": "After a historic Q2 AI run, July saw a violent unwind in semiconductors and related growth equities. The Philadelphia Semiconductor Index fell about 21% for the month and roughly 25% from its June high, while the Nasdaq 100 declined 6.6%. Investors rotated toward equal-weight and value exposures as the debate shifted from AI demand toward monetization, financing costs and hyperscaler free-cash-flow strain.",
+          "whatHappened": "Nasdaq and wealth-manager July reviews document the factor rotation: equal-weight/value outperformed while crowded AI trades delevered. Bloomberg-cited SOX value destruction reached about $2.2 trillion. Micron fell about 29% and Intel about 35% for the month. Rising long-term Treasury yields amplified duration pain for growth equities into and after the July FOMC.",
+          "sources": [
+            {
+              "title": "July 2026 Review and Outlook",
+              "org": "Nasdaq",
+              "url": "https://www.nasdaq.com/articles/july-2026-review-and-outlook",
+              "publishedAt": "2026-08-03",
+              "notes": ""
+            },
+            {
+              "title": "July Market Commentary | The AI Trade Cracks as the Market Broadens",
+              "org": "Nicola Wealth",
+              "url": "https://nicolawealth.com/insights/2026-july-market-commentary-or-the-ai-trade-cracks-as-the-market-broadens",
+              "publishedAt": "2026-08-10",
+              "notes": ""
+            },
+            {
+              "title": "Monthly Market Update for July 2026",
+              "org": "Whitaker Wealth",
+              "url": "https://www.whitakerwealth.com/post/monthly-market-update-for-july-2026-ai-volatility-rising-yields-and-middle-east-tensions",
+              "publishedAt": "2026-08-10",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 10,
+            "intermarket": 25,
+            "geopolitics": 4,
+            "persistence": 12
+          },
+          "assets": [
+            "SOX",
+            "NVDA",
+            "MU",
+            "INTC",
+            "TSM",
+            "QQQ",
+            "NDX"
+          ],
+          "keyFacts": [
+            "SOX ~−20.6% to −21% in July; ~−25% from June high (Nasdaq/Nicola)",
+            "Nasdaq 100 −6.6% in July (Nasdaq)",
+            "Micron −29%, Intel −35% monthly (Nicola)"
+          ],
+          "openQuestions": [
+            "Exact peak-to-trough dates for SOX",
+            "Hyperscaler capex revision magnitudes in Q2 transcripts"
+          ]
+        },
+        {
+          "title": "30-year Treasury yield hits highest since 2007 (~5.27%)",
+          "date": "2026-07-31",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "Long-end Treasury yields surged through July as fiscal concerns, heavy duration supply and AI-related financing competed for buyers. The 30-year yield ended the month near 5.27%–5.28%, the highest since June 2007, after breaking above the October 2023 post-COVID high near 5.18%. The 10-year finished around 4.74%–4.75%, tightening financial conditions via markets even as the Fed held the funds rate.",
+          "whatHappened": "Multiple July market commentaries and Nasdaq’s review mark the long-bond breakout as the month’s most consequential macro move. Real yields also rose, adding pressure to long-duration equities and reinforcing a narrative of structurally higher term premia amid large deficits and competing private AI debt issuance.",
+          "sources": [
+            {
+              "title": "July 2026 Review and Outlook",
+              "org": "Nasdaq",
+              "url": "https://www.nasdaq.com/articles/july-2026-review-and-outlook",
+              "publishedAt": "2026-08-03",
+              "notes": ""
+            },
+            {
+              "title": "July Market Commentary | The AI Trade Cracks",
+              "org": "Nicola Wealth",
+              "url": "https://nicolawealth.com/insights/2026-july-market-commentary-or-the-ai-trade-cracks-as-the-market-broadens",
+              "publishedAt": "2026-08-10",
+              "notes": ""
+            },
+            {
+              "title": "July 2026 Market & Legal Update",
+              "org": "USICG",
+              "url": "https://www.usicg.com/siteassets/documents/market--legal-update/final_market--legal-update_july-2026.pdf?v=adafddf2",
+              "publishedAt": "2026-08-01",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 18,
+            "monetary": 16,
+            "intermarket": 20,
+            "geopolitics": 3,
+            "persistence": 14
+          },
+          "assets": [
+            "US30Y",
+            "TNX",
+            "TLT",
+            "ZB",
+            "DXY"
+          ],
+          "keyFacts": [
+            "30Y ended July ~5.27%–5.28%, highest since June 2007 (Nasdaq/Whitaker)",
+            "10Y ended ~4.74%–4.75% (USICG/Whitaker)",
+            "30Y spent 12 consecutive July sessions above 5% (Nicola)"
+          ],
+          "openQuestions": [
+            "Primary Treasury daily close series confirmation",
+            "Term premium vs inflation-expectations decomposition"
+          ]
+        },
+        {
+          "title": "FOMC July 28–29: 9–3 hold; three hawks dissent for hike",
+          "date": "2026-07-29",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "The Federal Reserve held the federal funds rate at 3.50%–3.75% on a 9–3 vote, the fifth consecutive hold. Cleveland’s Hammack, Minneapolis’s Kashkari and Dallas’s Logan dissented in favor of a 25 basis-point increase. Chair Warsh stressed that inflation remained too high and that rising market yields were themselves a form of tightening, while rejecting crisis-era forward guidance.",
+          "whatHappened": "The official Fed statement and CNBC/AP coverage confirm the hold and the regional-president dissents. Minutes later showed participants waiting for more information amid Middle East re-escalation risks and strong AI-related demand, leaving markets to interpret the hawkish minority as raising the bar for eventual easing.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+              "publishedAt": "2026-07-29",
+              "notes": ""
+            },
+            {
+              "title": "Fed rate decision July 2026: Divided Fed holds interest rates steady",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/07/29/fed-rate-decision-july-2026.html",
+              "publishedAt": "2026-07-29",
+              "notes": ""
+            },
+            {
+              "title": "Minutes of the Federal Open Market Committee, July 28–29, 2026",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20260729.htm",
+              "publishedAt": "2026-08-19",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 20,
+            "intermarket": 14,
+            "geopolitics": 8,
+            "persistence": 11
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX"
+          ],
+          "keyFacts": [
+            "9–3 hold at 3.50%–3.75% (Fed)",
+            "Hammack, Kashkari, Logan dissented for +25 bp (Fed)"
+          ],
+          "openQuestions": [
+            "Intraday curve reaction after press conference"
+          ]
+        },
+        {
+          "title": "Yen/USD still sensitive to US long yields and BoJ path",
+          "date": "2026-07-29",
+          "region": "Japan / US",
+          "primaryDimension": "liquidity",
+          "summary": "With U.S. 30-year yields at multi-decade highs and the Bank of Japan only recently at a 1% policy rate, USD/JPY remained a key global risk-transmission channel. July market wraps into the FOMC highlighted widening rate differentials and Japan’s vulnerability to imported energy inflation if the yen weakened again toward intervention thresholds.",
+          "whatHappened": "July commentaries linked the U.S. long-end selloff to global duration and FX. Japan’s April intervention and June hike framed ongoing sensitivity of yen shorts to any further U.S. yield spike or BoJ rhetoric, keeping Japanese assets tightly coupled to Treasury volatility.",
+          "sources": [
+            {
+              "title": "July 2026 Review and Outlook",
+              "org": "Nasdaq",
+              "url": "https://www.nasdaq.com/articles/july-2026-review-and-outlook",
+              "publishedAt": "2026-08-03",
+              "notes": ""
+            },
+            {
+              "title": "Change in the Guideline for Money Market Operations",
+              "org": "Bank of Japan",
+              "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+              "publishedAt": "2026-06-16",
+              "notes": "Prior hike context for July differentials"
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 12,
+            "intermarket": 14,
+            "geopolitics": 4,
+            "persistence": 8
+          },
+          "assets": [
+            "USDJPY",
+            "FXY"
+          ],
+          "keyFacts": [
+            "US long yields at 2007 highs pressured global duration complex (Nasdaq)",
+            "BoJ policy rate already at ~1.0% after June hike (BoJ)"
+          ],
+          "openQuestions": [
+            "July month-end USD/JPY exact print",
+            "Any July MoF intervention"
+          ]
+        },
+        {
+          "title": "Middle East conflict still listed as elevated uncertainty in Fed communications",
+          "date": "2026-07-29",
+          "region": "Middle East / US",
+          "primaryDimension": "geopolitics",
+          "summary": "The Federal Reserve’s July statement again cited the Middle East conflict as a source of elevated uncertainty and pointed to energy supply shocks as a driver of still-elevated inflation. That language kept geopolitics embedded in the U.S. rates narrative through summer even as domestic AI and long-yield stories dominated day-to-day price action.",
+          "whatHappened": "Even while semiconductor equities and Treasuries drove headlines, official monetary-policy text continued to treat the war that began February 28 as a first-order inflation and uncertainty shock for the dual mandate.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+              "publishedAt": "2026-07-29",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 10,
+            "intermarket": 8,
+            "geopolitics": 12,
+            "persistence": 12
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "TIPS"
+          ],
+          "keyFacts": [
+            "July FOMC statement: uncertainty owes in part to Middle East conflict; energy supply shocks lifting inflation (Fed)"
+          ],
+          "openQuestions": [
+            "Oil price path through July vs March peak"
+          ]
+        },
+        {
+          "title": "ECB July hold after June hike",
+          "date": "2026-07-23",
+          "region": "Euro area",
+          "primaryDimension": "monetary",
+          "summary": "The European Central Bank kept key interest rates unchanged in July after the June 25 basis-point hike, according to the Banco de España decision tracker and broader euro-area policy chronology. The pause allowed policymakers to assess energy-shock transmission into wages and core prices while inflation risks remained elevated and market pricing stayed sensitive to oil.",
+          "whatHappened": "Official euro-area decision chronology lists the July 23 hold between the June and September hikes, marking a mid-summer reassessment point for EUR rates markets before the Governing Council resumed tightening in September.",
+          "sources": [
+            {
+              "title": "Monetary policy decisions",
+              "org": "Banco de España (ECB tracker)",
+              "url": "https://www.bde.es/wbe/en/noticias-eventos/actualidad-bce/decisiones-politica-monetaria/",
+              "publishedAt": "2026-07-23",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 12,
+            "intermarket": 6,
+            "geopolitics": 6,
+            "persistence": 7
+          },
+          "assets": [
+            "EUR",
+            "Bund"
+          ],
+          "keyFacts": [
+            "ECB kept rates unchanged July 23, 2026 (Bde tracker)"
+          ],
+          "openQuestions": [
+            "Primary ECB July HTML decision URL and full statement language"
+          ]
+        }
+      ]
+    },
+    "8": {
+      "theme": "Jackson Hole hawkish Warsh speech; BTC/gold ETF inflow surge; strong August payrolls",
+      "events": [
+        {
+          "title": "Jackson Hole: Warsh says Fed will ‘have work to do’ if inflation not returning to 2%",
+          "date": "2026-08-28",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "Chair Kevin Warsh’s Jackson Hole debut pushed September rate-hike odds from roughly 35% to about 55–60%. Two-year yields jumped about 11–13 basis points to roughly 4.34–4.36%, the dollar rose about 0.6%, gold sold off around 3%, and U.S. equities were mixed to lower. He stressed inflation remained too high and that broad financial conditions did not appear clearly restrictive.",
+          "whatHappened": "Reuters and market wraps document the hawkish interpretation despite limited explicit forward guidance. Warsh highlighted elevated PCE readings and AI-driven growth resilience, raising odds of policy firming before the midterms and setting up the September hike.",
+          "sources": [
+            {
+              "title": "VIEW Rate-hike expectations rise on Warsh speech at Jackson Hole",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/business/view-rate-hike-expectations-rise-warsh-speech-jackson-hole-2026-08-28/",
+              "publishedAt": "2026-08-28",
+              "notes": ""
+            },
+            {
+              "title": "Stocks fall while dollar, bond yields rise as Warsh prompts rate hike bets",
+              "org": "Reuters via Investing.com",
+              "url": "https://www.investing.com/news/economy-news/stocks-fall-while-dollar-bond-yields-rise-as-warsh-prompts-rate-hike-bets-4881939",
+              "publishedAt": "2026-08-28",
+              "notes": ""
+            },
+            {
+              "title": "Fed’s Warsh delivers what markets wanted to hear",
+              "org": "Standard Chartered",
+              "url": "https://www.sc.com/en/uploads/sites/66/content/docs/wm-market-watch-feds-warsh-delivers-what-markets-wanted-to-hear-31-august-2026.pdf",
+              "publishedAt": "2026-08-31",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 20,
+            "intermarket": 18,
+            "geopolitics": 2,
+            "persistence": 12
+          },
+          "assets": [
+            "ZT",
+            "ZN",
+            "DXY",
+            "SPX",
+            "XAU"
+          ],
+          "keyFacts": [
+            "Sep hike odds rose to ~55–60% from ~35% (Reuters/CME FedWatch)",
+            "2Y yield +~11 bp to ~4.34%; DXY +0.6% (Reuters)",
+            "Gold down ~3.1% in SC note"
+          ],
+          "openQuestions": [
+            "Full official Jackson Hole speech transcript URL on federalreserve.gov"
+          ]
+        },
+        {
+          "title": "Bitcoin ETFs’ best 2026 month: ~$3.5B inflows; BTC +~25%",
+          "date": "2026-08-31",
+          "region": "United States",
+          "primaryDimension": "crypto",
+          "summary": "U.S. spot Bitcoin ETFs recorded about $3.52–$3.53 billion of net inflows in August, the strongest month of 2026, led by BlackRock’s IBIT with roughly $3.1 billion. Bitcoin rallied about 25% over the month. Combined Bitcoin and gold ETF inflows hit a record near $7 billion over five late-August sessions on fiscal and debasement-hedge demand.",
+          "whatHappened": "Cointelegraph, TFTC/Coinucation flow tables and Bloomberg-cited reports confirm the August inflow surge and the late-month scarcity trade alongside gold ETFs such as GLD, before September flows turned more mixed.",
+          "sources": [
+            {
+              "title": "Bitcoin ETFs Post $3.52B August Inflows as BTC Jumps 25%",
+              "org": "Cointelegraph",
+              "url": "https://cointelegraph.com/markets/bitcoin-etf-best-month-2026-btc-up-25-august",
+              "publishedAt": "2026-09-02",
+              "notes": ""
+            },
+            {
+              "title": "Bitcoin and Gold ETFs Draw $7 Billion as Scarcity Trade Surges",
+              "org": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-08-26/bitcoin-and-gold-etfs-draw-7-billion-as-scarcity-trade-surges",
+              "publishedAt": "2026-08-26",
+              "notes": ""
+            },
+            {
+              "title": "Spot Bitcoin ETF flows, August 2026: +$3.53B net",
+              "org": "Coinucation",
+              "url": "https://coinucation.com/etf/reports/2026-08",
+              "publishedAt": "2026-08-31",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 6,
+            "monetary": 6,
+            "intermarket": 16,
+            "geopolitics": 2,
+            "persistence": 8
+          },
+          "assets": [
+            "BTC",
+            "IBIT",
+            "GLD",
+            "ETH"
+          ],
+          "keyFacts": [
+            "US spot BTC ETF August net inflows ~$3.52–$3.53B (Cointelegraph/Coinucation)",
+            "BTC ~+25% in August (Cointelegraph)",
+            "BTC+gold ETFs ~$7B in five sessions (Bloomberg)"
+          ],
+          "openQuestions": [
+            "Issuer-by-issuer SEC filing reconciliation",
+            "How much was fiscal hedge vs momentum"
+          ]
+        },
+        {
+          "title": "August NFP +162k surprises vs ~53–65k expected; unemployment 4.1%",
+          "date": "2026-09-04",
+          "region": "United States",
+          "primaryDimension": "macro",
+          "summary": "The Bureau of Labor Statistics reported August nonfarm payrolls rose 162,000, far above consensus estimates around 53,000 to 65,000, while the unemployment rate held at 4.1%. The surprise strengthened the labor side of the Fed’s mandate ahead of the September FOMC and supported Warsh’s inflation-first framing after Jackson Hole. The data were released September 4 for the August survey period.",
+          "whatHappened": "Official BLS Employment Situation materials and CNBC/CNN coverage confirm the beat. Job gains concentrated in food services and local government education, while information employment fell 23,000. The print arrived after Jackson Hole and before the September 16 rate hike.",
+          "sources": [
+            {
+              "title": "The Employment Situation — August 2026",
+              "org": "BLS",
+              "url": "http://www.bls.gov/news.release/pdf/empsit.pdf",
+              "publishedAt": "2026-09-04",
+              "notes": ""
+            },
+            {
+              "title": "Jobs report August 2026",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/09/04/jobs-report-august-2026.html",
+              "publishedAt": "2026-09-04",
+              "notes": ""
+            },
+            {
+              "title": "Payroll employment rose 162,000 in August 2026",
+              "org": "BLS TED",
+              "url": "http://www.bls.gov/opub/ted/2026/payroll-employment-rose-162000-in-august-2026.htm",
+              "publishedAt": "2026-09-10",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 18,
+            "monetary": 14,
+            "intermarket": 10,
+            "geopolitics": 0,
+            "persistence": 8
+          },
+          "assets": [
+            "FF",
+            "SPX",
+            "DXY"
+          ],
+          "keyFacts": [
+            "NFP +162,000; unemployment 4.1% (BLS)",
+            "Consensus had been ~53–65k (CNBC/CNN)"
+          ],
+          "openQuestions": [
+            "Revisions path into later months"
+          ]
+        },
+        {
+          "title": "Gold ETFs join Bitcoin in late-August scarcity inflows",
+          "date": "2026-08-26",
+          "region": "Global",
+          "primaryDimension": "liquidity",
+          "summary": "SPDR Gold Shares (GLD) alone attracted roughly $3.4 billion in the five-day surge while gold traded above about $4,600 an ounce. The combined Bitcoin-and-gold ETF haul reversed some of the March wipeout narrative as fiscal anxiety and dollar concerns revived hard-asset demand, even though Warsh’s Jackson Hole speech later pressured bullion on higher real-rate odds.",
+          "whatHappened": "Bloomberg and CryptoSlate reporting on the combined roughly $7 billion Bitcoin-plus-gold ETF inflow frames a late-August cross-asset allocation shift into scarce assets before the hawkish Jackson Hole mark-to-market.",
+          "sources": [
+            {
+              "title": "Bitcoin and Gold ETFs Draw $7 Billion as Scarcity Trade Surges",
+              "org": "Bloomberg",
+              "url": "https://www.bloomberg.com/news/articles/2026-08-26/bitcoin-and-gold-etfs-draw-7-billion-as-scarcity-trade-surges",
+              "publishedAt": "2026-08-26",
+              "notes": ""
+            },
+            {
+              "title": "Bitcoin and gold ETFs just pulled a record $7 billion inflow in 5 days",
+              "org": "CryptoSlate",
+              "url": "https://cryptoslate.com/investors-just-moved-7-billion-into-bitcoin-and-gold-in-five-days-to-escape-an-accelerating-dollar-crisis/",
+              "publishedAt": "2026-08-27",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 8,
+            "intermarket": 14,
+            "geopolitics": 3,
+            "persistence": 7
+          },
+          "assets": [
+            "GLD",
+            "XAU",
+            "IBIT"
+          ],
+          "keyFacts": [
+            "Combined BTC+gold ETF inflows ~$7B over five sessions (Bloomberg)",
+            "GLD ~$3.4B of that haul (CryptoSlate)"
+          ],
+          "openQuestions": [
+            "Exact gold price on Aug 26 close"
+          ]
+        },
+        {
+          "title": "Treasury liquidity-support buybacks expanded (context for hard-asset bid)",
+          "date": "2026-08-19",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "Market reports around the late-August hard-asset inflow wave cited Treasury’s August 19 decision to at least double the maximum size of liquidity-support buybacks for longer-dated securities to $4 billion per operation. With U.S. public debt already above $40 trillion in those accounts, the announcement fed debasement-trade narratives into Bitcoin and gold ETF demand.",
+          "whatHappened": "While not itself a risk-off crash, the buyback-capacity expansion and $40 trillion debt backdrop were repeatedly cited as catalysts for the late-August gold and Bitcoin ETF inflow spike before Jackson Hole.",
+          "sources": [
+            {
+              "title": "Bitcoin and gold ETFs just pulled a record $7 billion inflow in 5 days",
+              "org": "CryptoSlate",
+              "url": "https://cryptoslate.com/investors-just-moved-7-billion-into-bitcoin-and-gold-in-five-days-to-escape-an-accelerating-dollar-crisis/",
+              "publishedAt": "2026-08-27",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 6,
+            "intermarket": 10,
+            "geopolitics": 0,
+            "persistence": 9
+          },
+          "assets": [
+            "TLT",
+            "US10Y",
+            "DXY"
+          ],
+          "keyFacts": [
+            "Reports: Treasury raised long-end liquidity buyback max to $4B/operation on Aug 19 (CryptoSlate)",
+            "US public debt cited above $40T (CryptoSlate)"
+          ],
+          "openQuestions": [
+            "Primary Treasury.gov announcement URL"
+          ]
+        },
+        {
+          "title": "Prelim NFP annual revision −79k released alongside Jackson Hole",
+          "date": "2026-08-28",
+          "region": "United States",
+          "primaryDimension": "macro",
+          "summary": "Newsquawk noted a preliminary nonfarm payrolls annual revision of −79,000 hitting the same day as Warsh’s Jackson Hole speech. Price action was dominated by the Fed chair’s remarks, but the revision added nuance to labor-trend debates heading into September policy and the subsequent strong August payrolls print released on September 4.",
+          "whatHappened": "Same-day data flow complicated the labor narrative even as the later August employment report surprised sharply to the upside, illustrating how revision noise and policy rhetoric competed for market attention in late August.",
+          "sources": [
+            {
+              "title": "US MARKET WRAP: Hawkish Fed Chair Warsh speech sends yields and dollar higher",
+              "org": "Newsquawk",
+              "url": "https://www.newsquawk.com/headlines/us-market-wrap-hawkish-fed-chair-warsh-speech-sends-yields-and-dollar-higher",
+              "publishedAt": "2026-08-28",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 8,
+            "intermarket": 6,
+            "geopolitics": 0,
+            "persistence": 6
+          },
+          "assets": [
+            "FF",
+            "SPX"
+          ],
+          "keyFacts": [
+            "Prelim NFP annual revision −79k same day as Jackson Hole (Newsquawk)"
+          ],
+          "openQuestions": [
+            "BLS primary release for the preliminary benchmark revision"
+          ]
+        }
+      ]
+    },
+    "9": {
+      "theme": "Fed’s first hike in years; ECB and BoJ tighten; SEC crypto rulemaking after Clarity Act stall; gold/long yields",
+      "events": [
+        {
+          "title": "FOMC Sept 16: unanimous +25 bp hike to 3.75%–4.00%",
+          "date": "2026-09-16",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "Warsh’s Federal Reserve delivered its first rate hike in years, unanimously lifting the federal funds target range by 25 basis points to 3.75%–4.00%. The statement cited elevated inflation and resilient activity. Most participants expected another increase by year-end, and the SEP (excluding Warsh’s non-submitted dot) skewed hawkish relative to the prior hold regime.",
+          "whatHappened": "Fed statement, minutes, CNBC and WSJ confirm the hike as a regime shift from the multi-meeting hold streak. Warsh said the Jackson Hole standard—for confidence that underlying inflation is returning to 2% clearly and at sufficient speed—had not been met, justifying removal of accommodation.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+              "publishedAt": "2026-09-16",
+              "notes": ""
+            },
+            {
+              "title": "Fed rate decision September 2026: Rates rise to 3.75%-4%",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html",
+              "publishedAt": "2026-09-16",
+              "notes": ""
+            },
+            {
+              "title": "Fed Delivers First Rate Hike in Years With Unanimous Vote",
+              "org": "WSJ",
+              "url": "https://www.wsj.com/economy/central-banking/fed-raises-rates-for-first-time-in-three-years-08539fbe",
+              "publishedAt": "2026-09-16",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 20,
+            "intermarket": 16,
+            "geopolitics": 6,
+            "persistence": 13
+          },
+          "assets": [
+            "FF",
+            "ZT",
+            "ZN",
+            "SPX",
+            "DXY"
+          ],
+          "keyFacts": [
+            "Funds rate raised to 3.75%–4.00%, 12–0 (Fed)",
+            "First hike in years (WSJ/CNBC)",
+            "Most participants saw another hike by year-end (minutes/CNBC)"
+          ],
+          "openQuestions": [
+            "Exact SEP median funds-rate path"
+          ]
+        },
+        {
+          "title": "ECB Sept 10: second 25 bp hike; deposit rate to 2.50%",
+          "date": "2026-09-10",
+          "region": "Euro area",
+          "primaryDimension": "monetary",
+          "summary": "The ECB raised its three key rates another 25 basis points, taking the deposit facility to 2.50%, the main refinancing rate to 2.65% and the marginal lending facility to 2.90%, effective September 16. Officials said the Middle East conflict continued to generate inflation pressures and that inflation would remain well above target for an extended period.",
+          "whatHappened": "The official ECB decision raised 2027–28 inflation paths versus June while noting greater-than-expected growth resilience. Markets read a continued restrictive bias and kept euro-area rate expectations firm into autumn.",
+          "sources": [
+            {
+              "title": "Monetary policy decisions",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+              "publishedAt": "2026-09-10",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 18,
+            "intermarket": 10,
+            "geopolitics": 8,
+            "persistence": 11
+          },
+          "assets": [
+            "EUR",
+            "Bund",
+            "SX5E"
+          ],
+          "keyFacts": [
+            "Deposit facility to 2.50% (ECB)",
+            "Headline inflation baselines 3.0%/2.5%/2.1% for 2026–28 (ECB)"
+          ],
+          "openQuestions": [
+            "EUR rates market reaction magnitudes"
+          ]
+        },
+        {
+          "title": "BoJ Sept 18 hike to ~1.25%, new 31-year high",
+          "date": "2026-09-18",
+          "region": "Japan",
+          "primaryDimension": "monetary",
+          "summary": "The Bank of Japan raised the overnight call-rate guideline to around 1.25% by a 7–2 vote, effective September 24. Officials cited high oil prices, yen depreciation, AI-related demand and rising underlying CPI. Reuters again described the level as a 31-year high and noted guidance that further accommodation adjustments remained possible.",
+          "whatHappened": "BoJ’s statement links the move to sustainable achievement of 2% inflation while monitoring Middle East impacts, AI demand and foreign-exchange developments, continuing Japan’s 2026 normalization cycle after the June hike to 1.0%.",
+          "sources": [
+            {
+              "title": "Change in the Guideline for Money Market Operations",
+              "org": "Bank of Japan",
+              "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
+              "publishedAt": "2026-09-18",
+              "notes": ""
+            },
+            {
+              "title": "BOJ raises interest rates to 31-year high in widely expected move",
+              "org": "Reuters",
+              "url": "https://www.reuters.com/world/asia-pacific/boj-raises-interest-rates-31-year-high-widely-expected-move-2026-09-18/",
+              "publishedAt": "2026-09-18",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 18,
+            "intermarket": 14,
+            "geopolitics": 5,
+            "persistence": 11
+          },
+          "assets": [
+            "USDJPY",
+            "JGB",
+            "NKY"
+          ],
+          "keyFacts": [
+            "Policy rate to ~1.25%; 7–2 vote (BoJ)",
+            "Effective Sept 24, 2026 (BoJ)"
+          ],
+          "openQuestions": [
+            "JGB yield spike details"
+          ]
+        },
+        {
+          "title": "SEC Innovation Exemption for tokenized NMS stock after Clarity Act stalls",
+          "date": "2026-09-17",
+          "region": "United States",
+          "primaryDimension": "crypto",
+          "summary": "Days after the Clarity Act failed to advance in the Senate, the SEC issued a five-year conditional Innovation Exemption allowing tokenized securities venues to trade tokenized NMS stock via permissioned automated market-maker pools. Separately, the Commission’s proposed Regulation Crypto Assets continued through an October 20 comment deadline, shifting crypto structure work onto agency rulemaking.",
+          "whatHappened": "SEC press release 2026-90 and CNBC/Politico reporting show regulators moving under existing authority after legislation stalled. The episode was a structural crypto-market event even if spot Bitcoin’s larger October shock later overshadowed September regulatory headlines.",
+          "sources": [
+            {
+              "title": "SEC Issues “Innovation Exemption” to Facilitate the Trading of Tokenized NMS Stock",
+              "org": "SEC",
+              "url": "https://www.sec.gov/newsroom/press-releases/2026-90-sec-issues-innovation-exemption-facilitate-trading-tokenized-nms-stock-request-comment",
+              "publishedAt": "2026-09-17",
+              "notes": ""
+            },
+            {
+              "title": "U.S. regulators rush to write crypto rules after Clarity Act stalls",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/09/22/clarity-act-crypto-rules-regulators.html",
+              "publishedAt": "2026-09-22",
+              "notes": ""
+            },
+            {
+              "title": "Proposed Rule: Regulation Crypto Assets",
+              "org": "SEC",
+              "url": "https://www.sec.gov/files/rules/proposed/2026/33-11434.pdf",
+              "publishedAt": "2026-08-21",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 4,
+            "monetary": 2,
+            "intermarket": 10,
+            "geopolitics": 0,
+            "persistence": 12
+          },
+          "assets": [
+            "BTC",
+            "ETH",
+            "COIN"
+          ],
+          "keyFacts": [
+            "SEC Innovation Exemption ordered Sept 17, 2026 (SEC)",
+            "Clarity Act stalled; agencies moved under existing authority (CNBC)",
+            "Reg Crypto Assets proposal comment deadline Oct 20, 2026 (SEC PDF)"
+          ],
+          "openQuestions": [
+            "Immediate BTC/ETH price reaction to Sept 17 order",
+            "CFTC proposal details still with OMB"
+          ]
+        },
+        {
+          "title": "Long-end yields and gold remain intertwined with Fed hiking cycle",
+          "date": "2026-09-16",
+          "region": "Global",
+          "primaryDimension": "liquidity",
+          "summary": "September’s synchronized developed-market tightening by the Fed, ECB and Bank of Japan kept pressure on long-duration assets while gold’s role continued to oscillate between inflation hedge and rate-sensitive selloff. The month extended the year’s non-linear gold behavior after March’s crash and August’s ETF rebound, with real yields again the swing factor.",
+          "whatHappened": "Policy decisions in the second week of September reinforced higher-for-longer real-rate narratives globally, with direct implications for XAU, BTC and equity duration into quarter-end.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+              "publishedAt": "2026-09-16",
+              "notes": ""
+            },
+            {
+              "title": "Monetary policy decisions",
+              "org": "ECB",
+              "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
+              "publishedAt": "2026-09-10",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 14,
+            "intermarket": 14,
+            "geopolitics": 4,
+            "persistence": 10
+          },
+          "assets": [
+            "US10Y",
+            "US30Y",
+            "XAU",
+            "TLT"
+          ],
+          "keyFacts": [
+            "Fed, ECB and BoJ all tightened in September 2026 (official statements)"
+          ],
+          "openQuestions": [
+            "September month-end gold and 30Y closes"
+          ]
+        },
+        {
+          "title": "Private-credit defaults nearly double in Q3 (reported later)",
+          "date": "2026-09-30",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "Houlihan Lokey later reported that size-weighted private-credit defaults nearly doubled in the third quarter of 2026 to 1.5 percent of outstanding principal from 0.8 percent in the second quarter. Stress concentrated among smaller borrowers and in healthcare and consumer platforms, showing credit deterioration building through September quarter-end alongside public-market rate hikes.",
+          "whatHappened": "Although published in November, the Q3 default jump is a September-quarter market fact relevant to financing conditions. Marks below 90 remained elevated versus history, especially in the lower middle market.",
+          "sources": [
+            {
+              "title": "Houlihan Lokey Finds Size-Weighted Defaults in Private Credit Nearly Doubled in the Third Quarter",
+              "org": "Houlihan Lokey",
+              "url": "https://investors.hl.com/news/press-and-earnings-releases/news-details/2026/Houlihan-Lokey-Finds-Size-Weighted-Defaults-in-Private-Credit-Nearly-Doubled-in-the-Third-Quarter-Reaching-a-Near-Term-High-With-Smaller-Borrowers-the-Most-Impacted/default.aspx",
+              "publishedAt": "2026-11-19",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 8,
+            "intermarket": 12,
+            "geopolitics": 0,
+            "persistence": 12
+          },
+          "assets": [
+            "HYG",
+            "BIZD",
+            "LCDX"
+          ],
+          "keyFacts": [
+            "Q3 2026 size-weighted private-credit defaults 1.5% vs 0.8% in Q2 (HL)",
+            "Smaller borrowers (<$100m EBITDA) much weaker (HL)"
+          ],
+          "openQuestions": [
+            "Overlap with public HY spreads in September"
+          ]
+        }
+      ]
+    },
+    "10": {
+      "theme": "Binance $6.3B hack and crypto liquidations; Fed pause vs BoC hike; AI valuation scrutiny",
+      "events": [
+        {
+          "title": "Binance hot-wallet exploit ~$6.3–$6.34B; ~$1.57B liquidations",
+          "date": "2026-10-29",
+          "region": "Global crypto",
+          "primaryDimension": "crypto",
+          "summary": "Binance suffered a sophisticated October 29 hot-wallet compromise that moved roughly $6.3–$6.34 billion in digital assets across networks. Bitcoin fell to about $76,400 overnight and crypto futures liquidations jumped to roughly $1.57 billion. The FBI and Chainalysis attributed the attack to North Korea’s TraderTraitor. Binance pledged to cover users and reported freezing about $2.85 billion.",
+          "whatHappened": "Primary Binance incident reports plus CoinDesk and Chainalysis confirm what industry coverage called the largest exchange theft on record, including withdrawal pauses, EIP-7702 abuse and market contagion via forced liquidations. This is a verified cybersecurity-market event rather than an unverified rumor.",
+          "sources": [
+            {
+              "title": "Initial Findings and Response Update",
+              "org": "Binance",
+              "url": "https://www.binance.com/en/blog/community/3229153443759566763",
+              "publishedAt": "2026-11-03",
+              "notes": ""
+            },
+            {
+              "title": "Security Incident Update #2 (2026-10-30)",
+              "org": "Binance Support",
+              "url": "https://www.binance.com/en/support/announcement/detail/d3306d9dca5243548c813b605e1d1751",
+              "publishedAt": "2026-10-30",
+              "notes": ""
+            },
+            {
+              "title": "BTC price falls to $76,400 Binance hack triggers $1.57 billion in liquidations",
+              "org": "CoinDesk",
+              "url": "https://www.coindesk.com/markets/2026/10/30/crypto-liquidations-jump-to-usd1-57-billion-as-binance-hack-sends-bitcoin-ether-lower",
+              "publishedAt": "2026-10-30",
+              "notes": ""
+            },
+            {
+              "title": "Binance Hack: Tracing the $6.4 Billion Theft to North Korea",
+              "org": "Chainalysis",
+              "url": "https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/",
+              "publishedAt": "2026-10-30",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 6,
+            "monetary": 2,
+            "intermarket": 20,
+            "geopolitics": 10,
+            "persistence": 12
+          },
+          "assets": [
+            "BTC",
+            "ETH",
+            "BNB",
+            "SOL",
+            "XRP"
+          ],
+          "keyFacts": [
+            "Incident ~20:05 UTC Oct 29, 2026; ~$6.3–$6.34B impacted (Binance)",
+            "Liquidations ~$1.57B; BTC low ~$76,400 (CoinDesk)",
+            "FBI: DPRK responsible; Chainalysis links TraderTraitor (Binance/Chainalysis)",
+            "~$2.85B frozen/intercepted; Binance covering users (Binance)"
+          ],
+          "openQuestions": [
+            "Final recovered vs permanently lost amounts"
+          ]
+        },
+        {
+          "title": "FOMC late October: 10–2 pause at 3.75%–4.00% into midterms",
+          "date": "2026-10-28",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "After September’s hike, the Federal Reserve held the funds rate at 3.75%–4.00% in a 10–2 decision, with Governor Lisa Cook and Cleveland President Beth Hammack preferring another increase. The committee said it would wait to accumulate more information, a pause widely read as bridging the November 3 midterms before the December meeting.",
+          "whatHappened": "Globe and Mail, Reuters-sourced wraps and Scotiabank summaries confirm the hold, upgraded activity language and hawkish minority. The next decision was aligned with the December 8–9 FOMC.",
+          "sources": [
+            {
+              "title": "Bank of Canada raises key interest rate; Fed leaves benchmark unchanged",
+              "org": "The Globe and Mail",
+              "url": "https://www.theglobeandmail.com/business/article-bank-of-canada-interest-rate-decision-oct-28-live-updates/",
+              "publishedAt": "2026-10-28",
+              "notes": ""
+            },
+            {
+              "title": "Bank of Canada hikes, U.S. Federal Reserve hits pause",
+              "org": "ScotiaGAM",
+              "url": "https://www.scotiagam.com/en/home/insights/bank-of-canada-hikes-us-federal-reserve-hits-pause.html",
+              "publishedAt": "2026-10-29",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 18,
+            "intermarket": 10,
+            "geopolitics": 4,
+            "persistence": 9
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX",
+            "USDCAD"
+          ],
+          "keyFacts": [
+            "Fed hold 3.75%–4.00%; 10–2 vote (Globe/Scotia)",
+            "Cook and Hammack dissented for hike (Globe)"
+          ],
+          "openQuestions": [
+            "Primary federalreserve.gov October statement URL confirmation"
+          ]
+        },
+        {
+          "title": "Bank of Canada hikes to 2.50% (first hike since July 2023)",
+          "date": "2026-10-28",
+          "region": "Canada",
+          "primaryDimension": "monetary",
+          "summary": "The Bank of Canada raised its policy rate by 25 basis points to 2.50%, the first increase since July 2023, citing a substantially higher oil-driven inflation outlook and resilient growth. Governor Tiff Macklem left the door open to further hikes and narrowed the policy-rate gap with the Federal Reserve, which held the same day.",
+          "whatHappened": "Reuters and Globe coverage show energy inflation keeping CPI above target and a sharp upward revision to the 2027 inflation forecast versus the July Monetary Policy Report, marking Canada’s entry into the post-war tightening cohort.",
+          "sources": [
+            {
+              "title": "Bank of Canada raises key interest rate, says another hike possible",
+              "org": "Reuters via Investing.com",
+              "url": "https://www.investing.com/news/economy-news/bank-of-canada-raises-key-interest-rate-says-another-hike-possible-4979642",
+              "publishedAt": "2026-10-28",
+              "notes": ""
+            },
+            {
+              "title": "Canada’s Rate Hike Narrows the Policy-Rate Gap With the Fed",
+              "org": "EconoTimes",
+              "url": "https://econotimes.com/Canada-s-Rate-Hike-Narrows-the-Policy-Rate-Gap-With-the-Fed-1765403",
+              "publishedAt": "2026-10-28",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 16,
+            "intermarket": 10,
+            "geopolitics": 5,
+            "persistence": 9
+          },
+          "assets": [
+            "USDCAD",
+            "CAD",
+            "GOC"
+          ],
+          "keyFacts": [
+            "BoC overnight rate to 2.50% (+25 bp) (Reuters)",
+            "First hike since July 2023 (Reuters)",
+            "2027 inflation forecast raised to 3.1% from 2.0% in July (Reuters)"
+          ],
+          "openQuestions": [
+            "CAD cross reaction vs oil"
+          ]
+        },
+        {
+          "title": "AI valuation / monetization debate remains market overhang",
+          "date": "2026-10-30",
+          "region": "United States",
+          "primaryDimension": "tech",
+          "summary": "Into late October, AI infrastructure valuations remained contested after July’s semiconductor crash and ahead of midterms and regulatory scrutiny. The month’s distinctive verified shock was crypto cybersecurity, but the unresolved hyperscaler free-cash-flow and monetization debate continued to overhang megacap and semiconductor risk premia into earnings season and election week. Verified contemporaneous reporting supports treating this as a market-relevant event in the 2026 calendar.",
+          "whatHappened": "Earlier Nasdaq July analysis had already framed H2 around AI monetization and financing questions. Late-October risk assets then absorbed an additional blow from the Binance exploit without resolving those equity-factor concerns.",
+          "sources": [
+            {
+              "title": "July 2026 Review and Outlook",
+              "org": "Nasdaq",
+              "url": "https://www.nasdaq.com/articles/july-2026-review-and-outlook",
+              "publishedAt": "2026-08-03",
+              "notes": ""
+            },
+            {
+              "title": "BTC price falls to $76,400 Binance hack triggers $1.57 billion in liquidations",
+              "org": "CoinDesk",
+              "url": "https://www.coindesk.com/markets/2026/10/30/crypto-liquidations-jump-to-usd1-57-billion-as-binance-hack-sends-bitcoin-ether-lower",
+              "publishedAt": "2026-10-30",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 6,
+            "intermarket": 14,
+            "geopolitics": 2,
+            "persistence": 11
+          },
+          "assets": [
+            "NVDA",
+            "MSFT",
+            "AMZN",
+            "GOOGL",
+            "SOX"
+          ],
+          "keyFacts": [
+            "July SOX crash framed H2 AI monetization debate (Nasdaq)",
+            "Late-Oct risk assets hit by Binance shock (CoinDesk)"
+          ],
+          "openQuestions": [
+            "October megacap earnings exact AI capex guidance changes"
+          ]
+        },
+        {
+          "title": "North Korea attribution raises crypto geopolitical risk premium",
+          "date": "2026-10-30",
+          "region": "Global",
+          "primaryDimension": "geopolitics",
+          "summary": "FBI attribution of the Binance theft to the Democratic People’s Republic of Korea, together with Chainalysis links to the TraderTraitor cluster and a prior Bitget exploit, elevated state-actor cyber risk as a market factor for digital-asset infrastructure, sanctions compliance and exchange operational resilience across the industry. Verified contemporaneous reporting supports treating this as a market-relevant event in the 2026 calendar.",
+          "whatHappened": "On-chain analytics firms publicly tied flows to known North Korean clusters, making the October incident both a crypto-market liquidity event and a geopolitics story with implications beyond token prices alone.",
+          "sources": [
+            {
+              "title": "Binance Hack: Tracing the $6.4 Billion Theft to North Korea",
+              "org": "Chainalysis",
+              "url": "https://www.chainalysis.com/blog/binance-exploit-latest-findings-and-response/",
+              "publishedAt": "2026-10-30",
+              "notes": ""
+            },
+            {
+              "title": "Initial Findings and Response Update",
+              "org": "Binance",
+              "url": "https://www.binance.com/en/blog/community/3229153443759566763",
+              "publishedAt": "2026-11-03",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 4,
+            "monetary": 0,
+            "intermarket": 10,
+            "geopolitics": 14,
+            "persistence": 10
+          },
+          "assets": [
+            "BTC",
+            "BNB"
+          ],
+          "keyFacts": [
+            "FBI indicated DPRK responsibility (Binance)",
+            "Chainalysis attributed to TraderTraitor; linked to Bitget exploit (Chainalysis)"
+          ],
+          "openQuestions": [
+            "Sanctions designations follow-through"
+          ]
+        },
+        {
+          "title": "Crypto market structure fragility exposed (withdrawals paused, OI drop)",
+          "date": "2026-10-30",
+          "region": "Global crypto",
+          "primaryDimension": "liquidity",
+          "summary": "Beyond the headline theft size, Binance’s withdrawal pause, a roughly fourfold liquidation spike, rising trading volume and falling open interest showed leveraged crypto market structure remaining fragile into year-end. CoinDesk cited about $1.57 billion in liquidations, volume of $346.1 billion and open interest down 3% to $136.3 billion. Verified contemporaneous reporting supports treating this as a market-relevant event in the 2026 calendar.",
+          "whatHappened": "Derivatives metrics displayed a classic deleveraging footprint as forced selling cascaded through bitcoin and ether perpetuals, with long liquidations dominating the wipeout according to contemporaneous market updates.",
+          "sources": [
+            {
+              "title": "BTC price falls to $76,400 Binance hack triggers $1.57 billion in liquidations",
+              "org": "CoinDesk",
+              "url": "https://www.coindesk.com/markets/2026/10/30/crypto-liquidations-jump-to-usd1-57-billion-as-binance-hack-sends-bitcoin-ether-lower",
+              "publishedAt": "2026-10-30",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 4,
+            "monetary": 2,
+            "intermarket": 16,
+            "geopolitics": 4,
+            "persistence": 8
+          },
+          "assets": [
+            "BTC",
+            "ETH"
+          ],
+          "keyFacts": [
+            "Futures liquidations $1.57B; volume $346.1B; OI $136.3B (CoinDesk)",
+            "BTC/ETH liquidations $522M / $361M (CoinDesk)"
+          ],
+          "openQuestions": [
+            "How long withdrawals remained paused"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "theme": "Democratic midterm sweep; relief then AI/tech rout; BoE hike; private-credit redemption stress; energy politics",
+      "events": [
+        {
+          "title": "US midterms: Democratic sweep; gridlock rally then AI/tech wipeout",
+          "date": "2026-11-04",
+          "region": "United States",
+          "primaryDimension": "geopolitics",
+          "summary": "After November 3 voting, Democrats swept Congress. November 4 brought a gridlock rally with the S&P 500 up 1.6%, the Dow about 3% and Nasdaq about 1.4%, softer Treasury yields and lower oil. November 5 reversed violently as AI, semiconductor and data-center names plunged, erasing trillions in value on expectations of tighter AI infrastructure scrutiny.",
+          "whatHappened": "AP, Reuters-sourced, Morningstar and Yahoo coverage document the two-day sequence: political relief, then concentrated destruction in chips, neoclouds and power-related equities, while hospitals and solar outperformed. Defense and oil weakened on Iran-war scrutiny expectations under divided government.",
+          "sources": [
+            {
+              "title": "US stocks rally but Tesla’s falls after Democrats win big in midterms",
+              "org": "AP News",
+              "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-4d12764c0b3ce38ffde3077712811182",
+              "publishedAt": "2026-11-04",
+              "notes": ""
+            },
+            {
+              "title": "Markets cheer Democratic win, betting divided Washington means fewer policy shocks",
+              "org": "Reuters via Investing.com",
+              "url": "https://www.investing.com/news/economy-news/democrat-sweep-adds-new-twist-to-markets-iran-ai-and-debt-worries-4998678",
+              "publishedAt": "2026-11-04",
+              "notes": ""
+            },
+            {
+              "title": "US Midterms: How Markets Are Reacting to Democrats’ Congressional Gains",
+              "org": "Morningstar",
+              "url": "https://www.morningstar.com/markets/us-midterms-how-markets-are-reacting-democrat-victory",
+              "publishedAt": "2026-11-04",
+              "notes": ""
+            },
+            {
+              "title": "Wall Street’s best post-midterm rally in 44 years lasted just one day",
+              "org": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-best-post-midterm-204138090.html",
+              "publishedAt": "2026-11-05",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 8,
+            "intermarket": 22,
+            "geopolitics": 15,
+            "persistence": 12
+          },
+          "assets": [
+            "SPX",
+            "NDX",
+            "SOX",
+            "TSLA",
+            "NVDA",
+            "CL",
+            "US10Y"
+          ],
+          "keyFacts": [
+            "Democratic sweep of Congress in Nov 2026 midterms (AP/Reuters)",
+            "Nov 4: S&P +1.6%, Dow +3%, Nasdaq +1.4% (AP/Morningstar)",
+            "Nov 5: Nasdaq ~−5%+; SOX ~−10–12%; large AI complex losses (Yahoo)"
+          ],
+          "openQuestions": [
+            "Final certified seat counts by chamber"
+          ]
+        },
+        {
+          "title": "Bank of England hikes Bank Rate to 4% (first hike in >3 years)",
+          "date": "2026-11-05",
+          "region": "United Kingdom",
+          "primaryDimension": "monetary",
+          "summary": "The Bank of England’s MPC voted 8–1 to raise Bank Rate by 25 basis points to 4%, with one member preferring a 50 basis-point move. Officials cited the nine-month Middle East conflict, rising energy prices, CPI at 3.5% in September and a projection near 5% by mid-2027. The BoE was the last major central bank to join the post-war tightening wave.",
+          "whatHappened": "Official BoE Monetary Policy Summary and BBC/CNBC confirm the hike and inflation path. Evidence of second-round effects remained limited, but pipeline pressures were judged sufficient to warrant action given resilient activity data.",
+          "sources": [
+            {
+              "title": "Bank rate increased to 4% - November 2026 Monetary Policy Summary",
+              "org": "Bank of England",
+              "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+              "publishedAt": "2026-11-05",
+              "notes": ""
+            },
+            {
+              "title": "Bank of England hikes interest rates, warns inflation will near 5%",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/11/05/interest-rates-inflation-uk.html",
+              "publishedAt": "2026-11-05",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 18,
+            "intermarket": 10,
+            "geopolitics": 8,
+            "persistence": 10
+          },
+          "assets": [
+            "GBP",
+            "Gilt",
+            "UKX"
+          ],
+          "keyFacts": [
+            "Bank Rate to 4.00%, 8–1 vote (BoE)",
+            "CPI seen near 5% by mid-2027 (BoE)",
+            "First hike since Aug 2023 / >3 years (BBC/CNBC)"
+          ],
+          "openQuestions": [
+            "GBP and gilt intraday reaction"
+          ]
+        },
+        {
+          "title": "Private-credit redemption gates tested (10–16% requests)",
+          "date": "2026-11-05",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "November reporting showed investors seeking to redeem well above typical 5% quarterly gates at major non-traded private-credit vehicles, with examples around 10% at Blackstone’s BCRED and about 11.4% at Morgan Stanley’s North Haven fund. An S&P Global webinar cited average redemption requests of 13–14% in the first half at the ten largest non-traded BDCs.",
+          "whatHappened": "Global Finance and S&P Market Intelligence coverage describe an exit and liquidity problem rather than a single bankruptcy: gates bind, queues form and valuation skepticism rises, amplifying credit-risk premia into year-end.",
+          "sources": [
+            {
+              "title": "Private Credit’s Exit Problem",
+              "org": "Global Finance Magazine",
+              "url": "https://gfmag.com/private-credit/private-credits-exit-problem/",
+              "publishedAt": "2026-11-05",
+              "notes": ""
+            },
+            {
+              "title": "Private credit funds test liquidity limits as redemptions surge",
+              "org": "S&P Global",
+              "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/11/private-credit-funds-test-liquidity-limits-as-redemptions-surge-s-p-webinar-108416033",
+              "publishedAt": "2026-11-23",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 8,
+            "intermarket": 14,
+            "geopolitics": 0,
+            "persistence": 13
+          },
+          "assets": [
+            "BX",
+            "OWL",
+            "BIZD",
+            "ARCC"
+          ],
+          "keyFacts": [
+            "Top-10 non-traded BDC redemption requests averaged 13–14% in Q1–Q2 (S&P)",
+            "BCRED ~10%; North Haven ~11.4% in Q3 examples (GFMag)"
+          ],
+          "openQuestions": [
+            "Whether any large vehicle permanently gated or suspended NAV"
+          ]
+        },
+        {
+          "title": "Semiconductor/AI earnings and political risk collide post-election",
+          "date": "2026-11-05",
+          "region": "United States",
+          "primaryDimension": "tech",
+          "summary": "The midterm aftermath concentrated losses in Nvidia, broader semiconductors, neocloud names such as CoreWeave and IREN, and politically linked equities including Tesla and SpaceX. Equal-weight indexes and healthcare held up better, showing the election acted as a catalyst for an already fragile AI-valuation complex rather than a broad recession scare.",
+          "whatHappened": "Morningstar and GWK notes detail the narrowness of the November 5 rout and the policy interpretation that a Democratic Congress raises odds of data-center and AI infrastructure scrutiny and a slower capex trajectory.",
+          "sources": [
+            {
+              "title": "US Midterms: How Markets Are Reacting to Democrats’ Congressional Gains",
+              "org": "Morningstar",
+              "url": "https://www.morningstar.com/markets/us-midterms-how-markets-are-reacting-democrat-victory",
+              "publishedAt": "2026-11-04",
+              "notes": ""
+            },
+            {
+              "title": "BALLOTS, BONDS, AND THE AI TRADE",
+              "org": "GWK Invest",
+              "url": "https://www.gwkinvest.com/wp-content/uploads/Ballots-Bonds-and-the-AI-Trade-D7.pdf",
+              "publishedAt": "2026-11-07",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 6,
+            "intermarket": 20,
+            "geopolitics": 10,
+            "persistence": 11
+          },
+          "assets": [
+            "NVDA",
+            "AVGO",
+            "SOX",
+            "CRWV",
+            "SPCX",
+            "TSLA"
+          ],
+          "keyFacts": [
+            "Post-election damage concentrated in chips/AI infrastructure (Morningstar/GWK)",
+            "PHLX Semiconductor Index roughly −3.6% election Wednesday then much deeper Thursday (Reuters/Yahoo)"
+          ],
+          "openQuestions": [
+            "Q3/Q4 earnings beat/miss attribution vs political factor"
+          ]
+        },
+        {
+          "title": "Oil drops on expectations of Iran-war scrutiny under divided government",
+          "date": "2026-11-04",
+          "region": "Energy / Geopolitics",
+          "primaryDimension": "energy",
+          "summary": "Election-week commentary tied oil’s sharp drop—including reports of a nearly 9% decline in the immediate pre/post-result window—to markets pricing a more constrained White House war policy and potential de-escalation pressure after the Democratic sweep. Cheaper oil was framed as reducing near-term inflation pressure into the Fed’s December decision. Verified contemporaneous reporting supports treating this as a market-relevant event in the 2026 calendar.",
+          "whatHappened": "Reuters-sourced investor quotes and GWK’s multi-day summary linked politics, energy and rates in one week, with oil also contributing to the Treasury rally as inflation compensation eased.",
+          "sources": [
+            {
+              "title": "Markets cheer Democratic win, betting divided Washington means fewer policy shocks",
+              "org": "Reuters via Investing.com",
+              "url": "https://www.investing.com/news/economy-news/democrat-sweep-adds-new-twist-to-markets-iran-ai-and-debt-worries-4998678",
+              "publishedAt": "2026-11-04",
+              "notes": ""
+            },
+            {
+              "title": "BALLOTS, BONDS, AND THE AI TRADE",
+              "org": "GWK Invest",
+              "url": "https://www.gwkinvest.com/wp-content/uploads/Ballots-Bonds-and-the-AI-Trade-D7.pdf",
+              "publishedAt": "2026-11-07",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 8,
+            "intermarket": 16,
+            "geopolitics": 14,
+            "persistence": 9
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "XLE",
+            "TIPS"
+          ],
+          "keyFacts": [
+            "Oil fell sharply around midterms on de-escalation pricing (Reuters/GWK)",
+            "GWK: oil ~−6% over three post-election days in their window"
+          ],
+          "openQuestions": [
+            "Whether physical Hormuz flows actually improved post-election"
+          ]
+        },
+        {
+          "title": "Treasuries rally on gridlock and lower oil inflation impulse",
+          "date": "2026-11-05",
+          "region": "United States",
+          "primaryDimension": "debt",
+          "summary": "U.S. Treasuries rallied as investors priced less fiscal expansion under divided government and softer energy inflation after the midterms. GWK estimated the Bloomberg U.S. Aggregate gained about 0.6% over three days while the 10-year yield fell from roughly 4.96% on election day toward about 4.86%, contrasting with equity losses in the AI complex.",
+          "whatHappened": "The bond rally versus equity AI losses produced a classic policy-uncertainty redistribution across asset classes, with income markets benefiting from both gridlock and the oil-led disinflation impulse.",
+          "sources": [
+            {
+              "title": "BALLOTS, BONDS, AND THE AI TRADE",
+              "org": "GWK Invest",
+              "url": "https://www.gwkinvest.com/wp-content/uploads/Ballots-Bonds-and-the-AI-Trade-D7.pdf",
+              "publishedAt": "2026-11-07",
+              "notes": ""
+            },
+            {
+              "title": "US Midterms: How Markets Are Reacting to Democrats’ Congressional Gains",
+              "org": "Morningstar",
+              "url": "https://www.morningstar.com/markets/us-midterms-how-markets-are-reacting-democrat-victory",
+              "publishedAt": "2026-11-04",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 10,
+            "intermarket": 14,
+            "geopolitics": 8,
+            "persistence": 8
+          },
+          "assets": [
+            "ZN",
+            "ZB",
+            "AGG",
+            "TLT"
+          ],
+          "keyFacts": [
+            "10Y eased from ~4.96% toward ~4.86% in three days (GWK)",
+            "Agg +0.6% over three days (GWK)"
+          ],
+          "openQuestions": [
+            "How much of move was oil vs fiscal vs flight-to-quality"
+          ]
+        }
+      ]
+    },
+    "12": {
+      "theme": "Soft Nov NFP; claims; FOMC Dec 8–9 hike to 4.00%–4.25%; Warsh press conference; cutoff Dec 11",
+      "events": [
+        {
+          "title": "FOMC Dec 8–9: unanimous +25 bp hike to 4.00%–4.25%",
+          "date": "2026-12-09",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "At its final 2026 meeting, the FOMC unanimously raised the federal funds rate by 25 basis points to a 4.00%–4.25% target range. Chair Warsh emphasized elevated inflation, strong activity and price-stability resolve. The SEP median pointed to 3.7% PCE inflation in 2026 and a 4.6% funds rate by end-2027. It was the Fed’s second hike of the year despite political pressure for easier policy.",
+          "whatHappened": "The Federal Reserve statement and Warsh press-conference transcript dated December 9 are primary sources. BBC, NPR and CNBC confirm the unanimous vote and hawkish dots. Warsh again declined to submit his own projection in the SEP.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            },
+            {
+              "title": "Transcript of Chairman Warsh’s Press Conference -- December 9, 2026",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            },
+            {
+              "title": "Federal Reserve raises interest rate despite Trump pressure",
+              "org": "NPR",
+              "url": "https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 14,
+            "monetary": 20,
+            "intermarket": 14,
+            "geopolitics": 6,
+            "persistence": 12
+          },
+          "assets": [
+            "FF",
+            "ZT",
+            "ZN",
+            "SPX",
+            "DXY",
+            "XAU"
+          ],
+          "keyFacts": [
+            "Funds rate to 4.00%–4.25%, 12–0 (Fed)",
+            "SEP median 2026 PCE 3.7%; end-2027 funds rate 4.6% (Warsh transcript)",
+            "Warsh: inflation remains elevated; will deliver price stability (Fed)"
+          ],
+          "openQuestions": [
+            "Full market close reactions Dec 9–10"
+          ]
+        },
+        {
+          "title": "November NFP −6,000 shock; unemployment falls to 4.0%",
+          "date": "2026-12-04",
+          "region": "United States",
+          "primaryDimension": "macro",
+          "summary": "Nonfarm payrolls unexpectedly fell by 6,000 in November against consensus expectations near 86,000 to 90,000, while the unemployment rate declined to 4.0% as the labor force contracted by about 178,000. Two-month revisions subtracted 78,000 jobs and the three-month average slowed to roughly 47,000. Markets still largely priced a 25 basis-point December Fed hike.",
+          "whatHappened": "CNBC and detailed market commentaries describe a shocking payroll miss one week before the FOMC that complicated but did not derail hike expectations, given the unemployment rate and still-elevated inflation backdrop emphasized by many strategists.",
+          "sources": [
+            {
+              "title": "Jobs report November 2026: Payrolls drop 6,000, unemployment 4%",
+              "org": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+              "publishedAt": "2026-12-04",
+              "notes": ""
+            },
+            {
+              "title": "November Payrolls Fall Unexpectedly, but Unemployment Drops to 4.0%",
+              "org": "TheStreet Pro",
+              "url": "https://pro.thestreet.com/market-commentary/november-payrolls-fall-unexpectedly-but-unemployment-drops-to-4-0",
+              "publishedAt": "2026-12-04",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 18,
+            "monetary": 14,
+            "intermarket": 12,
+            "geopolitics": 0,
+            "persistence": 8
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX",
+            "DXY"
+          ],
+          "keyFacts": [
+            "NFP −6,000 vs ~+86–90k expected (CNBC/TheStreet)",
+            "Unemployment 4.0%; labor force −178k (CNBC)",
+            "Two-month net revision −78k (TheStreet)"
+          ],
+          "openQuestions": [
+            "Primary BLS PDF for November 2026 Employment Situation"
+          ]
+        },
+        {
+          "title": "Initial jobless claims rise to 193k (week ending Dec 5)",
+          "date": "2026-12-10",
+          "region": "United States",
+          "primaryDimension": "macro",
+          "summary": "U.S. initial jobless claims rose to 193,000 for the week ending December 5, above the 191,000 estimate and the prior week’s 181,000. Continuing claims fell by 51,000 to 1.661 million. The modest cooling signal arrived the day after the FOMC hike, with the dollar firming into the December 11 research cutoff.",
+          "whatHappened": "FXStreet and related market notes place the Department of Labor claims print in the immediate post-FOMC window, relevant to near-term labor-momentum assessment after the soft November payrolls report.",
+          "sources": [
+            {
+              "title": "US Initial Jobless Claims rose to 193K last week",
+              "org": "FXStreet",
+              "url": "https://www.fxstreet.com/news/us-initial-jobless-claims-rose-to-193k-last-week-202612101336",
+              "publishedAt": "2026-12-10",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 12,
+            "monetary": 8,
+            "intermarket": 6,
+            "geopolitics": 0,
+            "persistence": 5
+          },
+          "assets": [
+            "FF",
+            "DXY"
+          ],
+          "keyFacts": [
+            "Initial claims 193k; continuing claims 1.661M (FXStreet/DOL)"
+          ],
+          "openQuestions": [
+            "Primary DOL news release URL"
+          ]
+        },
+        {
+          "title": "Warsh December press conference: no personal dot; two more hikes seen in 2027 median",
+          "date": "2026-12-09",
+          "region": "United States",
+          "primaryDimension": "monetary",
+          "summary": "In his December press conference, Warsh reiterated opposition to expansive forward guidance, declined to submit a personal SEP dot, and reported colleagues’ median outlook of further tightening into 2027. He argued financial conditions had tightened in response to policy but were not clearly broadly tight, while longer-term inflation compensation remained anchored as some commodity prices eased.",
+          "whatHappened": "The transcript details recent PCE around 3.8% and core around 3.3%, with more than half of PCE components still rising above 3% over twelve months, underscoring why the Committee hiked despite the soft payrolls print.",
+          "sources": [
+            {
+              "title": "Transcript of Chairman Warsh’s Press Conference -- December 9, 2026",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            },
+            {
+              "title": "Federal Reserve raises interest rate despite Trump pressure",
+              "org": "NPR",
+              "url": "https://www.npr.org/2026/12/09/nx-s1-6068232/federal-reserve-trump-interest-rate-inflation",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 18,
+            "intermarket": 10,
+            "geopolitics": 4,
+            "persistence": 11
+          },
+          "assets": [
+            "FF",
+            "ZN",
+            "SPX"
+          ],
+          "keyFacts": [
+            "Warsh did not submit a dot (transcript/NPR)",
+            "Median participant: funds rate higher in 2027; NPR notes ~two more 25 bp hikes expected"
+          ],
+          "openQuestions": [
+            "Full SEP table values beyond transcript medians"
+          ]
+        },
+        {
+          "title": "Cross-asset backdrop into Dec 11: gold, BTC, indices after hike",
+          "date": "2026-12-10",
+          "region": "Global",
+          "primaryDimension": "liquidity",
+          "summary": "Into the December 11 cutoff, SpaceX (SPCX) traded near $139 at the December 10 close, well below June IPO highs near $161. Post-FOMC markets were digesting a higher funds rate, soft labor prints and still-elevated inflation, leaving gold, Bitcoin and equity-index direction dependent on real yields and unfinished geopolitical risk.",
+          "whatHappened": "This is a cutoff snapshot rather than a single discrete shock: a verified year-end positioning window after the December 9 decision and December 10 claims data, useful for chronos calendar anchoring through the mandated end date.",
+          "sources": [
+            {
+              "title": "Space Exploration Technologies Corp. (SPCX) Stock Price",
+              "org": "Yahoo Finance",
+              "url": "https://finance.yahoo.com/quote/SPCX/",
+              "publishedAt": "2026-12-10",
+              "notes": ""
+            },
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 8,
+            "monetary": 10,
+            "intermarket": 12,
+            "geopolitics": 4,
+            "persistence": 6
+          },
+          "assets": [
+            "SPX",
+            "NDX",
+            "SPCX",
+            "XAU",
+            "BTC"
+          ],
+          "keyFacts": [
+            "SPCX ~$139.22 at Dec 10 close (Yahoo/Morningstar)",
+            "Fed funds 4.00%–4.25% after Dec 9 hike (Fed)"
+          ],
+          "openQuestions": [
+            "Dec 11 session closes for gold, BTC, S&P after cutoff"
+          ]
+        },
+        {
+          "title": "Iran war remains explicit uncertainty factor in Dec FOMC statement",
+          "date": "2026-12-09",
+          "region": "Middle East / US",
+          "primaryDimension": "geopolitics",
+          "summary": "Even in December, the FOMC statement still listed geopolitical developments among sources of elevated uncertainty while describing domestic activity as strong. That continuity shows the February 28 conflict’s persistence as a year-long macro regime variable through the December 11 cutoff, still shaping inflation risk management at the Fed. Verified contemporaneous reporting supports treating this as a market-relevant event in the 2026 calendar.",
+          "whatHappened": "Primary Fed text on December 9 continues Middle East uncertainty language used since March, explicitly tying monetary policy communication to the unfinished geopolitical and energy shock that began the year’s market regime.",
+          "sources": [
+            {
+              "title": "Federal Reserve issues FOMC statement",
+              "org": "Federal Reserve",
+              "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "publishedAt": "2026-12-09",
+              "notes": ""
+            }
+          ],
+          "verification": "sources_collected",
+          "suggestedImpactParts": {
+            "macro": 10,
+            "monetary": 8,
+            "intermarket": 8,
+            "geopolitics": 14,
+            "persistence": 14
+          },
+          "assets": [
+            "CL",
+            "BZ",
+            "TIPS",
+            "SPX"
+          ],
+          "keyFacts": [
+            "Dec 9 FOMC statement: uncertainty elevated owing in part to geopolitical developments (Fed)"
+          ],
+          "openQuestions": [
+            "Current Hormuz throughput vs pre-war baseline as of Dec 11"
+          ]
+        }
+      ]
+    }
+  }
+}
