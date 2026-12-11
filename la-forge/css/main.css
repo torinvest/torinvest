@@ -95,7 +95,8 @@ img[src*="forge-anvil"],
 img[src*="torinvest-logo-full"] {
   object-fit: contain;
   background: transparent !important;
-  mix-blend-mode: lighten;
+  /* lighten mangeait l’anti-alias du T (ailes / haut des glyphes) */
+  mix-blend-mode: normal;
 }
 .hero-logo-full {
   max-width: min(420px, 90vw);
@@ -110,8 +111,13 @@ img[src*="torinvest-logo-full"] {
 }
 .forge-logo-lockup {
   width: auto;
-  max-width: min(220px, 52vw);
-  height: 40px;
+  max-width: min(280px, 60vw);
+  height: 44px;
+  object-fit: contain;
+  object-position: left center;
+  padding: 2px 4px;
+  box-sizing: content-box;
+  overflow: visible;
 }
 .forge-logo-hero .forge-logo-lockup {
   height: auto;

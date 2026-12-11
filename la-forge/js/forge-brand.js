@@ -10,8 +10,8 @@ const FORGE_BRAND = {
   /** Site principal TORINVEST (hors app formation) — URL absolue pour app.* */
   homeUrl: "https://www.torinvest-trading.com/",
   logos: {
-    anvil: "/la-forge/img/forge-anvil.png?v=20261211",
-    full: "/la-forge/img/torinvest-logo-full.png?v=20261211",
+    anvil: "/la-forge/img/forge-anvil.png?v=20261211d",
+    full: "/la-forge/img/torinvest-logo-full.png?v=20261211d",
     liveBanner: "/la-forge/img/live-trading-banner.png",
     bull: "/la-forge/img/icon-bull.svg?v=1",
     bear: "/la-forge/img/icon-bear.svg?v=1",
@@ -68,8 +68,8 @@ function forgePublicUrl(path) {
 function applyForgeAppLogos() {
   if (!isForgeAppHost()) return;
   FORGE_BRAND.logos = {
-    anvil: "/img/forge-anvil.png?v=20261211",
-    full: "/img/torinvest-logo-full.png?v=20261211",
+    anvil: "/img/forge-anvil.png?v=20261211d",
+    full: "/img/torinvest-logo-full.png?v=20261211d",
     liveBanner: "/img/live-trading-banner.png",
     bull: "/img/icon-bull.svg?v=1",
     bear: "/img/icon-bear.svg?v=1",
