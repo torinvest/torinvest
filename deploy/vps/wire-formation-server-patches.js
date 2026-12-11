@@ -484,34 +484,52 @@ function ensureMasterclassMounted() {
 }
 
 function ensureChronosMounted() {
-  if (
-    !/createMasterclassRouter|createMacroEdgeRouter|createChartExercisesRouter|createCalendarRouter/.test(
-      content
-    )
-  ) {
-    return;
-  }
   if (hasChronos()) {
     console.log("OK — chronos déjà monté.");
     return;
   }
+  // Require : ancrer sur n'importe quel router server-patches existant
   if (!/createChronosRouter/.test(content)) {
-    const replaced = content.replace(
+    const reqPatterns = [
       /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
-      '$1\nconst createChronosRouter = require("./server-patches/routes-chronos");'
-    );
-    if (replaced !== content) {
-      content = replaced;
-    } else {
-      content = content.replace(
-        /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
+      /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
+      /(const createQuantAcademyRouter = require\(["']\.\/server-patches\/routes-quant-academy["']\);)/,
+      /(const createChartExercisesRouter = require\(["']\.\/server-patches\/routes-chart-exercises["']\);)/,
+      /(const createProgressRouter = require\(["']\.\/server-patches\/routes-progress["']\);)/,
+    ];
+    let injected = false;
+    for (const re of reqPatterns) {
+      const replaced = content.replace(
+        re,
         '$1\nconst createChronosRouter = require("./server-patches/routes-chronos");'
       );
+      if (replaced !== content) {
+        content = replaced;
+        injected = true;
+        break;
+      }
+    }
+    if (!injected) {
+      console.warn("WARN — require Chronos : ancre introuvable.");
+      return;
     }
   }
-  const mcUseRe = /app\.use\(\s*createMasterclassRouter\(\{[\s\S]*?\}\)\s*\);/m;
-  const meUseRe = /app\.use\(\s*createMacroEdgeRouter\(\{[\s\S]*?\}\)\s*\);/m;
-  const anchorMatch = content.match(mcUseRe) || content.match(meUseRe);
+  if (/app\.use\(\s*createChronosRouter\(/.test(content)) {
+    console.log("OK — chronos use déjà présent (require ajouté).");
+    return;
+  }
+  const usePatterns = [
+    /app\.use\(\s*createMasterclassRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createMacroEdgeRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createQuantAcademyRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createChartExercisesRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createProgressRouter\(\{[\s\S]*?\}\)\s*\);/m,
+  ];
+  let anchorMatch = null;
+  for (const re of usePatterns) {
+    anchorMatch = content.match(re);
+    if (anchorMatch) break;
+  }
   if (!anchorMatch) {
     console.warn("WARN — point d'insertion chronos introuvable.");
     return;
