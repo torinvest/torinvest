@@ -29,6 +29,15 @@ bash /tmp/d-chronos.sh
 
 Puis Ctrl+Shift+R sur `https://app.torinvest-trading.com/chronos.html`.
 
+## Si 502 Bad Gateway après deploy
+
+```bash
+curl -fsSL "https://raw.githubusercontent.com/torinvest/torinvest/main/deploy/vps/HOTFIX-CHRONOS-502.sh" -o /tmp/hotfix-ch-502.sh
+bash /tmp/hotfix-ch-502.sh
+```
+
+Le hotfix démonte Chronos pour remonter le site, puis remonte le module en mode défensif.
+
 ## Règle éditoriale
 
 Les événements seed sont des **thèmes provisoires**, pas des faits validés.  
