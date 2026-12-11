@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CHRONOS — La mécanique de l'histoire financière — La Forge</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="TORINVEST CHRONOS — bibliothèque interactive de l'histoire économique, monétaire et financière." />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/forge-chronos.css?v=1" />
+</head>
+<body class="ch-page">
+  <header class="site-header" data-forge-member-header="chronos"></header>
+
+  <div class="container" style="max-width:1280px">
+    <div id="chronos-root"><p class="ch-loading">Chargement CHRONOS…</p></div>
+  </div>
+
+  <footer data-forge-footer></footer>
+
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/forge-chronos.js?v=1"></script>
+  <script>
+    (function () {
+      var root = document.getElementById("chronos-root");
+      function fail(msg) {
+        if (root) root.innerHTML = '<p class="ch-loading">' + msg + "</p>";
+      }
+      if (typeof getMe !== "function") {
+        fail("Script auth manquant — redéploie puis hard refresh.");
+        return;
+      }
+      initForgeGate({ requirePremium: true })
+        .then(function (me) {
+          if (!me) {
+            fail("Redirection connexion…");
+            return;
+          }
+          return initChronos(me);
+        })
+        .catch(function (err) {
+          fail("Erreur : " + (err && err.message ? err.message : String(err)));
+        });
+    })();
+  </script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

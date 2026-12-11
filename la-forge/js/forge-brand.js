@@ -216,6 +216,7 @@ function pickForgeWallpaper(path) {
     [/fondamental/, "bear-pour"],
     [/swing-analyses/, "bear-grind"],
     [/macro-edge/, "bear-grind"],
+    [/chronos/, "bear-grind"],
     [/indicateurs-atlas/, "bull-quench"],
     [/psycho-atlas/, "bear"],
     [/styles-atlas/, "bear-pour"],
@@ -243,7 +244,7 @@ function initForgeAmbient() {
 
   // Plus présent sur dashboard + hubs membres principaux
   if (
-    /dashboard|start\.html|course\/index|course\/?$|atlas\.html|ict-atlas|styles-atlas|psycho-atlas|indicateurs-atlas|strategies|swing-analyses|macro-edge|journal|fondamental|calendar\.html|books|resources|coaching-fiche/.test(
+    /dashboard|start\.html|course\/index|course\/?$|atlas\.html|ict-atlas|styles-atlas|psycho-atlas|indicateurs-atlas|strategies|swing-analyses|macro-edge|chronos|journal|fondamental|calendar\.html|books|resources|coaching-fiche/.test(
       path
     )
   ) {
@@ -425,6 +426,7 @@ function initMemberHeader(active) {
     memberNavLink(base + "/strategies.html", "strategies", "Stratégies", "orange", active) +
     memberNavLink(base + "/swing-analyses.html", "swing-analyses", "Analyses", "sky", active) +
     memberNavLink(base + "/macro-edge.html", "macro-edge", "Macro Edge", "bull", active) +
+    memberNavLink(base + "/chronos.html", "chronos", "Chronos", "gold", active) +
     memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass", "gold", active) +
     memberNavLink(base + "/books.html", "books", "Livres", "sand", active) +
     memberNavLink(base + "/resources.html", "resources", "Ressources", "teal", active) +
