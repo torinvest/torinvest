@@ -22,6 +22,32 @@ const RELATION_TYPES = [
   { id: "torinvest", label: "Interprétation Torinvest", tone: "glow" },
 ];
 
+/** Sous-types pédagogiques (stockés sur link.subtype). */
+const RELATION_SUBTYPES = [
+  "trigger",
+  "amplification",
+  "transmission",
+  "monetary_reaction",
+  "economic_consequence",
+  "financial_consequence",
+  "anticipation_change",
+  "capital_rotation",
+  "neutralization",
+  "inversion",
+  "regime_shift",
+];
+
+const VERIFICATION_STATUSES = [
+  "draft",
+  "research_pending",
+  "sources_collected",
+  "data_verified",
+  "editorial_review",
+  "published",
+  "needs_fix",
+  "unverified",
+];
+
 const REGIMES = [
   "expansion",
   "slowdown",
@@ -101,6 +127,8 @@ function mergeConfig(raw) {
 module.exports = {
   DIMENSIONS,
   RELATION_TYPES,
+  RELATION_SUBTYPES,
+  VERIFICATION_STATUSES,
   REGIMES,
   IMPACT_BANDS,
   impactBand,
