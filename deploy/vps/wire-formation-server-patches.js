@@ -79,6 +79,9 @@ function hasMacroEdge() {
 function hasMasterclass() {
   return /createMasterclassRouter|routes-masterclass/.test(content);
 }
+function hasChronos() {
+  return /createChronosRouter|routes-chronos/.test(content);
+}
 
 function extractDataDirFromProgressBlock(block) {
   if (!block) return "path.join(__dirname, \"data\")";
@@ -108,6 +111,7 @@ function managedBlock(dataDirExpr) {
     "const createJournalTradesRouter = require(\"./server-patches/routes-journal-trades\");",
     "const createMacroEdgeRouter = require(\"./server-patches/routes-macro-edge\");",
     "const createMasterclassRouter = require(\"./server-patches/routes-masterclass\");",
+    "const createChronosRouter = require(\"./server-patches/routes-chronos\");",
     "const requireSubscribedForCourse = require(\"./server-patches/middleware-require-subscribed\");",
     "",
     "// Paywall Premium — avant express.static(\"public\")",
@@ -175,6 +179,12 @@ function managedBlock(dataDirExpr) {
     ");",
     "app.use(",
     "  createMasterclassRouter({",
+    "    dataDir: " + dataDirExpr + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+    "app.use(",
+    "  createChronosRouter({",
     "    dataDir: " + dataDirExpr + ",",
     "    requireAuth,",
     "  })",
@@ -342,6 +352,7 @@ ensureChartExercisesMounted();
 ensureJournalTradesMounted();
 ensureMacroEdgeMounted();
 ensureMasterclassMounted();
+ensureChronosMounted();
 ensureQuantAcademyMounted();
 
 function hasQuantAcademy() {
@@ -470,6 +481,54 @@ function ensureMasterclassMounted() {
   ].join("\n");
   content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
   console.log("Masterclass router ajouté.");
+}
+
+function ensureChronosMounted() {
+  if (
+    !/createMasterclassRouter|createMacroEdgeRouter|createChartExercisesRouter|createCalendarRouter/.test(
+      content
+    )
+  ) {
+    return;
+  }
+  if (hasChronos()) {
+    console.log("OK — chronos déjà monté.");
+    return;
+  }
+  if (!/createChronosRouter/.test(content)) {
+    const replaced = content.replace(
+      /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
+      '$1\nconst createChronosRouter = require("./server-patches/routes-chronos");'
+    );
+    if (replaced !== content) {
+      content = replaced;
+    } else {
+      content = content.replace(
+        /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
+        '$1\nconst createChronosRouter = require("./server-patches/routes-chronos");'
+      );
+    }
+  }
+  const mcUseRe = /app\.use\(\s*createMasterclassRouter\(\{[\s\S]*?\}\)\s*\);/m;
+  const meUseRe = /app\.use\(\s*createMacroEdgeRouter\(\{[\s\S]*?\}\)\s*\);/m;
+  const anchorMatch = content.match(mcUseRe) || content.match(meUseRe);
+  if (!anchorMatch) {
+    console.warn("WARN — point d'insertion chronos introuvable.");
+    return;
+  }
+  const dataDirExpr =
+    (anchorMatch[0].match(/dataDir:\s*([\s\S]*?),\s*requireAuth/) || [])[1] ||
+    'path.join(__dirname, "data")';
+  const use = [
+    "app.use(",
+    "  createChronosRouter({",
+    "    dataDir: " + dataDirExpr.trim() + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+  ].join("\n");
+  content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
+  console.log("CHRONOS router ajouté.");
 }
 
 function ensureMacroEdgeMounted() {
