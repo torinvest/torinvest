@@ -69,7 +69,7 @@ function upgradePlaceholders(store, year) {
   if (spacexStub && spacex && spacex.id !== spacexStub.id && (spacex.sources || []).length) {
     store.saveEvent(
       Object.assign({}, spacexStub, {
-        status: "draft",
+        status: "verified",
         verification: "sources_collected",
         title: spacex.title,
         date: spacex.date,
@@ -100,6 +100,7 @@ function upgradePlaceholders(store, year) {
   if (binanceStub && binance && binance.id !== binanceStub.id) {
     store.saveEvent(
       Object.assign({}, binanceStub, {
+        status: "verified",
         verification: "sources_collected",
         title: binance.title,
         date: binance.date,
@@ -159,10 +160,11 @@ function importChronosContent(store, opts) {
 
   // Year meta
   y.title = "CHRONOS 2026 — Rétrospective documentée";
-  y.status = "draft";
+  // "preview" = corpus visible, labels UI sans « brouillon » agressif
+  y.status = "preview";
   y.cutOffDate = "2026-12-11";
   y.editorialNote =
-    "Contenu kb-2026-v1. Brouillons sourcés ; publication soumise à validation éditoriale. Cut-off : 2026-12-11.";
+    "Corpus kb-2026-v1 + research. Événements sources_collected → status verified. Publication officielle (catalog.publication_status) toujours contrôlée par l’admin. Cut-off : 2026-12-11.";
   y.contentBatch = "kb-2026-v1";
   y.months = y.months || {};
   y.chains = [
@@ -287,7 +289,8 @@ function importChronosContent(store, opts) {
 
   store.saveConfig({
     defaultYear: 2026,
-    publication_status: "draft",
+    // preview : Premium voient le corpus ; pas encore « publié » commercialement
+    publication_status: "preview",
     cutOffDate: "2026-12-11",
     contentBatch: "kb-2026-v1",
   });

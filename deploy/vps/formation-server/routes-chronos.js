@@ -192,9 +192,11 @@ function createChronosRouter(options) {
       .map((s) => s.trim())
       .filter(Boolean);
     const cfg = store.loadConfig();
-    // Pendant la phase éditoriale (publication_status=draft), les Premium voient
-    // les brouillons clairement marqués — jamais présentés comme faits validés.
-    const editorialDraft = String(cfg.publication_status || "") === "draft";
+    // draft = phase brouillon (tout visible, marqué)
+    // preview = corpus documenté (verified/published) sans label « brouillon »
+    // published = catalogue commercial final
+    const pub = String(cfg.publication_status || "draft");
+    const editorialDraft = pub === "draft";
     const includeDrafts =
       isAdmin(req) || req.query.drafts === "1" || editorialDraft;
     const graph = store.buildGraph(year, {
@@ -210,14 +212,19 @@ function createChronosRouter(options) {
         })
         .filter(Boolean);
     }
-    res.json({ graph, editorialDraft: !!editorialDraft });
+    res.json({
+      graph,
+      editorialDraft: !!editorialDraft,
+      publicationStatus: pub,
+    });
   });
 
   router.get("/api/chronos/events/:id", requireAuth, gate, (req, res) => {
     const ev = store.loadEvent(req.params.id);
     if (!ev) return res.status(404).json({ error: "not_found" });
     const cfg = store.loadConfig();
-    const editorialDraft = String(cfg.publication_status || "") === "draft";
+    const pub = String(cfg.publication_status || "draft");
+    const editorialDraft = pub === "draft";
     if (
       !isAdmin(req) &&
       !editorialDraft &&

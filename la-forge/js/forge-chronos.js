@@ -31,7 +31,40 @@
     transform: { x: 0, y: 0, k: 1 },
     playback: { idx: 0, timer: null, speed: 1, playing: false },
     positions: {},
+    publicationStatus: "preview",
   };
+
+  function eventStatusLabel(ev) {
+    if (!ev) return "";
+    var v = ev.verification || "";
+    var st = ev.status || "";
+    if (st === "published") return "Publié";
+    if (st === "verified" || v === "sources_collected" || v === "data_verified") {
+      return "Documenté";
+    }
+    if (v === "research_pending" || v === "unverified" || st === "draft") {
+      return "Brouillon";
+    }
+    return st || v || "";
+  }
+
+  function yearStatusSuffix(y) {
+    if (!y) return "";
+    if (y.status === "draft") return " (brouillon)";
+    if (y.status === "preview") return " · documenté";
+    return "";
+  }
+
+  function filteredEvents() {
+    var events = (state.graph && state.graph.events) || [];
+    return events.filter(function (e) {
+      var dims = [e.primaryDimension].concat(e.dimensions || []);
+      for (var i = 0; i < dims.length; i++) {
+        if (dims[i] && state.filters[dims[i]] === false) return false;
+      }
+      return true;
+    });
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -266,7 +299,7 @@
         (e.role || "secondary") +
         (selected ? " is-selected" : "") +
         (related ? " is-related" : "") +
-        (e.status === "draft" ? " is-draft" : "");
+        (eventStatusLabel(e) === "Brouillon" ? " is-draft" : "");
       gears +=
         '<g class="' +
         cls +
@@ -344,13 +377,13 @@
           (y.year === state.year ? " selected" : "") +
           ">" +
           y.year +
-          (y.status === "draft" ? " (brouillon)" : "") +
+          yearStatusSuffix(y) +
           "</option>"
         );
       })
       .join("");
     if (!yearOpts) {
-      yearOpts = '<option value="2026">2026</option>';
+      yearOpts = '<option value="2026">2026 · documenté</option>';
     }
 
     var dims = ((state.catalog && state.catalog.taxonomy) || {}).dimensions || [];
@@ -371,6 +404,18 @@
         );
       })
       .join("");
+
+    function modeBtn(id, label) {
+      return (
+        '<button type="button" class="ch-mode' +
+        (state.mode === id ? " is-active" : "") +
+        '" data-mode="' +
+        id +
+        '">' +
+        label +
+        "</button>"
+      );
+    }
 
     return (
       '<div class="ch-toolbar">' +
@@ -394,15 +439,11 @@
       yearOpts +
       "</select></label>" +
       '<div class="ch-modes" role="tablist">' +
-      '<button type="button" class="ch-mode' +
-      (state.mode === "explore" ? " is-active" : "") +
-      '" data-mode="explore">Exploration</button>' +
-      '<button type="button" class="ch-mode' +
-      (state.mode === "playback" ? " is-active" : "") +
-      '" data-mode="playback">Machine temporelle</button>' +
-      '<button type="button" class="ch-mode is-planned" data-mode="seismo" title="Phase 3">Sismographe</button>' +
-      '<button type="button" class="ch-mode is-planned" data-mode="causality" title="Phase 3">Causalités</button>' +
-      '<button type="button" class="ch-mode is-planned" data-mode="academy" title="Phase 4">Académie</button>' +
+      modeBtn("explore", "Exploration") +
+      modeBtn("playback", "Machine temporelle") +
+      modeBtn("seismo", "Sismographe") +
+      modeBtn("causality", "Causalités") +
+      modeBtn("academy", "Académie") +
       "</div>" +
       '<div class="ch-filters">' +
       filters +
@@ -482,7 +523,8 @@
       '<button type="button" class="ch-drawer-close" id="ch-drawer-close">✕</button>' +
       '<p class="ch-drawer-kicker">' +
       esc(ev.role === "major" ? "Événement majeur" : "Événement secondaire") +
-      (ev.status === "draft" ? " · BROUILLON" : "") +
+      " · " +
+      esc(eventStatusLabel(ev)) +
       " · Impact " +
       esc(String(ev.impactScore || 0)) +
       "/100</p>" +
@@ -601,13 +643,23 @@
       "<li><strong>Pointillés</strong> — hypothèse / brouillon</li>" +
       "<li><strong>Score</strong> — CHRONOS IMPACT (éditorial Torinvest)</li>" +
       "</ul>" +
-      '<p class="ch-muted">Ne confondez pas corrélation et causalité. Les brouillons 2026 sont thématiques jusqu’à vérification.</p>' +
+      '<p class="ch-muted">Ne confondez pas corrélation et causalité. « Documenté » = sources collectées ; pas encore validation éditoriale finale.</p>' +
       "</div>"
     );
   }
 
   function renderStats() {
     var s = (state.graph && state.graph.stats) || {};
+    var events = (state.graph && state.graph.events) || [];
+    var documented = events.filter(function (e) {
+      return (
+        e.status === "verified" ||
+        e.status === "published" ||
+        e.verification === "sources_collected" ||
+        e.verification === "data_verified"
+      );
+    }).length;
+    var pending = events.length - documented;
     return (
       '<div class="ch-stats">' +
       "<div><span>" +
@@ -619,7 +671,222 @@
       "<div><span>" +
       esc(String(s.systemic || 0)) +
       "</span>systémiques</div>" +
-      '<div><span class="ch-draft-tag">DRAFT</span>vérification requise</div></div>'
+      "<div><span>" +
+      esc(String(documented)) +
+      "</span>documentés</div>" +
+      (pending > 0
+        ? '<div><span class="ch-draft-tag">À vérifier</span>' +
+          esc(String(pending)) +
+          "</div>"
+        : '<div><span class="ch-ok-tag">OK</span>corpus sourcé</div>') +
+      "</div>"
+    );
+  }
+
+  function renderSeismo() {
+    var events = filteredEvents().slice().sort(function (a, b) {
+      return String(a.date).localeCompare(String(b.date));
+    });
+    var byMonth = {};
+    for (var m = 1; m <= 12; m++) byMonth[m] = { max: 0, sum: 0, n: 0, events: [] };
+    events.forEach(function (e) {
+      var mo = Number(e.month) || Number(String(e.date || "").slice(5, 7)) || 0;
+      if (!byMonth[mo]) return;
+      var sc = Number(e.impactScore) || 0;
+      byMonth[mo].max = Math.max(byMonth[mo].max, sc);
+      byMonth[mo].sum += sc;
+      byMonth[mo].n += 1;
+      byMonth[mo].events.push(e);
+    });
+    var bars = "";
+    for (var i = 1; i <= 12; i++) {
+      var row = byMonth[i];
+      var h = Math.max(4, Math.round((row.max / 100) * 160));
+      var avg = row.n ? Math.round(row.sum / row.n) : 0;
+      bars +=
+        '<button type="button" class="ch-seismo-bar" data-month="' +
+        i +
+        '" title="' +
+        esc(MONTHS_FR[i] + " — pic " + row.max + " · moy " + avg) +
+        '">' +
+        '<span class="ch-seismo-fill" style="height:' +
+        h +
+        'px"></span>' +
+        "<em>" +
+        esc(MONTHS_FR[i].slice(0, 3)) +
+        "</em>" +
+        "<small>" +
+        esc(String(row.max || "—")) +
+        "</small></button>";
+    }
+    var top = events
+      .slice()
+      .sort(function (a, b) {
+        return (b.impactScore || 0) - (a.impactScore || 0);
+      })
+      .slice(0, 8)
+      .map(function (e) {
+        return (
+          '<button type="button" class="ch-related" data-id="' +
+          esc(e.id) +
+          '"><span class="ch-rel-type">' +
+          esc(String(e.impactScore || 0)) +
+          "</span>" +
+          esc(e.title) +
+          "</button>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="ch-panel ch-seismo" id="ch-panel">' +
+      "<h2>Sismographe 2026</h2>" +
+      '<p class="ch-muted">Intensité CHRONOS Impact Score par mois (pic mensuel). Cliquez une barre pour ouvrir le majeur du mois.</p>' +
+      '<div class="ch-seismo-chart">' +
+      bars +
+      "</div>" +
+      "<h3>Plus fortes secousses</h3>" +
+      '<div class="ch-related-list">' +
+      (top || '<p class="ch-muted">Aucun événement.</p>') +
+      "</div></div>"
+    );
+  }
+
+  function renderCausality() {
+    var events = filteredEvents();
+    var byId = {};
+    events.forEach(function (e) {
+      byId[e.id] = e;
+    });
+    var links = ((state.graph && state.graph.links) || []).filter(function (l) {
+      return byId[l.from] && byId[l.to];
+    });
+    var rows = links
+      .slice()
+      .sort(function (a, b) {
+        return (b.confidence || b.strength || 0) - (a.confidence || a.strength || 0);
+      })
+      .map(function (l) {
+        var a = byId[l.from];
+        var b = byId[l.to];
+        return (
+          '<article class="ch-cause-card">' +
+          '<p class="ch-cause-type">' +
+          esc(l.type || "") +
+          (l.subtype ? " · " + esc(l.subtype) : "") +
+          "</p>" +
+          '<button type="button" class="ch-related" data-id="' +
+          esc(a.id) +
+          '">' +
+          esc(a.title) +
+          "</button>" +
+          '<p class="ch-cause-arrow">→ ' +
+          esc(l.label || l.explanation || "lien") +
+          "</p>" +
+          '<button type="button" class="ch-related" data-id="' +
+          esc(b.id) +
+          '">' +
+          esc(b.title) +
+          "</button>" +
+          '<p class="ch-muted">Confiance ' +
+          esc(String(Math.round((l.confidence || l.strength || 0) * 100))) +
+          "%</p></article>"
+        );
+      })
+      .join("");
+    var chains = ((state.graph && state.graph.year && state.graph.year.chains) || [])
+      .map(function (c) {
+        return (
+          "<li><strong>" +
+          esc(c.label || c.id) +
+          "</strong> — " +
+          esc(c.steps || "") +
+          "</li>"
+        );
+      })
+      .join("");
+    return (
+      '<div class="ch-panel ch-causality" id="ch-panel">' +
+      "<h2>Causalités & corrélations</h2>" +
+      '<p class="ch-muted">' +
+      esc(String(links.length)) +
+      " relations visibles (filtres dimensions appliqués).</p>" +
+      (chains
+        ? "<h3>Parcours macro</h3><ul class=\"ch-chain-list\">" + chains + "</ul>"
+        : "") +
+      '<div class="ch-cause-grid">' +
+      (rows || '<p class="ch-muted">Aucune relation pour ces filtres.</p>') +
+      "</div></div>"
+    );
+  }
+
+  function renderAcademy() {
+    var year = (state.graph && state.graph.year) || {};
+    var months = year.months || {};
+    var events = filteredEvents();
+    var pedagogy = events
+      .filter(function (e) {
+        return e.pedagogy && (e.pedagogy.question || e.pedagogy.answer);
+      })
+      .slice(0, 12)
+      .map(function (e) {
+        return (
+          '<details class="ch-academy-item"><summary>' +
+          esc(e.pedagogy.question || e.title) +
+          "</summary>" +
+          "<p>" +
+          esc(e.pedagogy.answer || "") +
+          '</p><button type="button" class="ch-related" data-id="' +
+          esc(e.id) +
+          '">Voir l’événement</button></details>'
+        );
+      })
+      .join("");
+    var synth = "";
+    for (var m = 1; m <= 12; m++) {
+      var s = months[String(m)] || months[m];
+      if (!s) continue;
+      synth +=
+        '<article class="ch-month-synth"><h3>' +
+        esc(MONTHS_FR[m]) +
+        (s.theme ? " — " + esc(s.theme) : "") +
+        "</h3>" +
+        (s.closingLine ? "<p>" + esc(s.closingLine) + "</p>" : "") +
+        (s.majorEventId
+          ? '<button type="button" class="ch-related" data-id="' +
+            esc(s.majorEventId) +
+            '">Événement majeur</button>'
+          : "") +
+        "</article>";
+    }
+    var annual = year.annualSynthesis
+      ? "<h3>Synthèse annuelle</h3><ul>" +
+        ((year.annualSynthesis.regimeChanges || [])
+          .map(function (x) {
+            return "<li>" + esc(x) + "</li>";
+          })
+          .join("") ||
+          "<li class=\"ch-muted\">—</li>") +
+        "</ul>" +
+        ((year.annualSynthesis.breakPoints || []).length
+          ? "<p class=\"ch-muted\">Ruptures : " +
+            esc((year.annualSynthesis.breakPoints || []).join(" · ")) +
+            "</p>"
+          : "")
+      : "";
+    return (
+      '<div class="ch-panel ch-academy" id="ch-panel">' +
+      "<h2>Académie CHRONOS</h2>" +
+      '<p class="ch-muted">Questions pédagogiques et synthèses — comprendre les mécanismes, pas trader un signal.</p>' +
+      "<h3>Questions</h3>" +
+      '<div class="ch-academy-list">' +
+      (pedagogy || '<p class="ch-muted">Pas encore de Q/R sur les filtres actifs.</p>') +
+      "</div>" +
+      "<h3>Synthèses mensuelles</h3>" +
+      '<div class="ch-month-synth-grid">' +
+      (synth || '<p class="ch-muted">Re-seed requis pour les synthèses.</p>') +
+      "</div>" +
+      annual +
+      "</div>"
     );
   }
 
@@ -664,19 +931,30 @@
   function paint() {
     var root = document.getElementById("chronos-root");
     if (!root) return;
+    var stageBody = "";
+    if (state.mode === "seismo") {
+      stageBody = renderSeismo() + renderDrawer();
+    } else if (state.mode === "causality") {
+      stageBody = renderCausality() + renderDrawer();
+    } else if (state.mode === "academy") {
+      stageBody = renderAcademy() + renderDrawer();
+    } else {
+      stageBody =
+        '<div class="ch-machine" id="ch-machine">' +
+        renderMachine() +
+        "</div>" +
+        renderDrawer() +
+        renderLegend();
+    }
     root.innerHTML =
       '<div class="ch-shell" id="ch-shell">' +
       renderToolbar() +
       renderStats() +
       '<div class="ch-stage" id="ch-stage">' +
-      '<div class="ch-machine" id="ch-machine">' +
-      renderMachine() +
-      "</div>" +
-      renderDrawer() +
-      renderLegend() +
+      stageBody +
       "</div>" +
       renderAdmin() +
-      '<p class="ch-footnote">Ne subis plus l’histoire des marchés. Comprends sa mécanique. · Modes Sismographe / Causalités / Académie : phases suivantes.</p>' +
+      '<p class="ch-footnote">Ne subis plus l’histoire des marchés. Comprends sa mécanique.</p>' +
       "</div>";
     bindUi();
   }
@@ -736,15 +1014,31 @@
     document.querySelectorAll(".ch-mode").forEach(function (btn) {
       btn.onclick = function () {
         var mode = btn.getAttribute("data-mode");
-        if (btn.classList.contains("is-planned")) {
-          alert(
-            "Ce mode est prévu dans une phase ultérieure du plan CHRONOS. Exploration et Machine temporelle sont disponibles maintenant."
-          );
-          return;
-        }
         stopPlayback();
-        state.mode = mode;
+        state.mode = mode || "explore";
         paint();
+      };
+    });
+    document.querySelectorAll(".ch-seismo-bar").forEach(function (btn) {
+      btn.onclick = function () {
+        var mo = Number(btn.getAttribute("data-month"));
+        var events = filteredEvents();
+        var major = null;
+        for (var i = 0; i < events.length; i++) {
+          if (Number(events[i].month) === mo && events[i].role === "major") {
+            major = events[i];
+            break;
+          }
+        }
+        if (!major) {
+          for (var j = 0; j < events.length; j++) {
+            if (Number(events[j].month) === mo) {
+              major = events[j];
+              break;
+            }
+          }
+        }
+        if (major) selectEvent(major.id);
       };
     });
     document.querySelectorAll(".ch-filter").forEach(function (btn) {
@@ -968,6 +1262,7 @@
     var q = state.catalog && state.catalog.access && state.catalog.access.isAdmin ? "?drafts=1" : "";
     var data = await api("/api/chronos/years/" + year + "/graph" + q);
     state.graph = data.graph;
+    state.publicationStatus = data.publicationStatus || "preview";
     state.selectedId = null;
     state.transform = { x: 0, y: 0, k: 1 };
     paint();

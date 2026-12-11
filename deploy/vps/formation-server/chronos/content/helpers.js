@@ -72,13 +72,25 @@ function event(p) {
     geopolitics: 3,
     persistence: 5,
   };
+  const verification = p.verification || "research_pending";
+  // sources_collected / data_verified → verified (même si le lot passait encore status:draft)
+  let status = p.status || "draft";
+  if (status === "published") {
+    /* keep */
+  } else if (
+    verification === "sources_collected" ||
+    verification === "data_verified" ||
+    verification === "published"
+  ) {
+    status = "verified";
+  }
   return {
     id,
     year: p.year || 2026,
     month: p.month,
     role: p.role || "secondary",
-    status: p.status || "draft",
-    verification: p.verification || "research_pending",
+    status,
+    verification,
     title: p.title,
     subtitle: p.subtitle || "",
     date: p.date,
