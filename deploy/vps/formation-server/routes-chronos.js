@@ -74,29 +74,49 @@ function canReadChronos(req, cfg) {
   return { ok: true, role: isSubscribed(req) ? "premium" : "public" };
 }
 
+function degradedChronos(router, message) {
+  console.error("[chronos] monté en mode dégradé:", message);
+  router.use("/api/chronos", (req, res) => {
+    res.status(503).json({
+      error: "chronos_unavailable",
+      message: String(message || "unavailable"),
+    });
+  });
+  return router;
+}
+
 function createChronosRouter(options) {
   const opts = options || {};
   const requireAuth = opts.requireAuth;
   const router = express.Router();
 
-  if (chronosLoadError) {
-    router.use("/api/chronos", (req, res) => {
-      res.status(503).json({
-        error: "chronos_unavailable",
-        message: String(chronosLoadError.message || chronosLoadError),
-      });
-    });
-    return router;
+  // Ne jamais throw ici : un throw au boot = PM2 crash loop = nginx 502.
+  if (chronosLoadError || typeof createChronosStore !== "function") {
+    return degradedChronos(
+      router,
+      chronosLoadError
+        ? chronosLoadError.message || chronosLoadError
+        : "chronos store unavailable"
+    );
   }
 
-  const dataDir = opts.dataDir || path.join(__dirname, "..", "data");
-  const store = createChronosStore(dataDir);
+  if (typeof requireAuth !== "function") {
+    return degradedChronos(router, "requireAuth manquant");
+  }
 
-  // Bootstrap seed if empty
+  let store;
+  try {
+    const dataDir = opts.dataDir || path.join(__dirname, "..", "data");
+    store = createChronosStore(dataDir);
+  } catch (e) {
+    return degradedChronos(router, e && e.message ? e.message : e);
+  }
+
+  // Bootstrap seed if empty (jamais bloquant)
   try {
     const idx = store.loadIndex();
     if (!idx.years || !idx.years.length) {
-      buildSeed2026(store);
+      if (typeof buildSeed2026 === "function") buildSeed2026(store);
     }
   } catch (e) {
     console.error("[chronos] seed bootstrap:", e && e.message);

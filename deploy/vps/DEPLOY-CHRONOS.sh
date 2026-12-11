@@ -41,15 +41,31 @@ pull "$RAW/deploy/vps/formation-server/chronos/store.js" "$APP_DIR/server-patche
 pull "$RAW/deploy/vps/formation-server/chronos/seed-2026.js" "$APP_DIR/server-patches/chronos/seed-2026.js"
 pull "$RAW/deploy/vps/wire-formation-server-patches.js" "$APP_DIR/wire-formation-server-patches.js"
 
+BAK_WIRE="$APP_DIR/server.js.bak.pre-chronos-deploy.$(date +%s)"
+cp -a "$APP_DIR/server.js" "$BAK_WIRE"
+
 node "$APP_DIR/wire-formation-server-patches.js" "$APP_DIR"
-node --check "$APP_DIR/server.js"
+
+if ! node --check "$APP_DIR/server.js" 2>/tmp/chronos-deploy-check.err; then
+  echo "ERREUR: wire a cassé server.js — rollback $BAK_WIRE"
+  cat /tmp/chronos-deploy-check.err || true
+  cp -a "$BAK_WIRE" "$APP_DIR/server.js"
+  exit 3
+fi
 node --check "$APP_DIR/server-patches/routes-chronos.js"
 node --check "$APP_DIR/server-patches/chronos/store.js"
 node --check "$APP_DIR/server-patches/chronos/seed-2026.js"
 node --check "$APP_DIR/public/js/forge-chronos.js"
 
-# Seed via require one-shot
-APP_DIR="$APP_DIR" node - <<'NODE'
+# Smoke require (évite MODULE_NOT_FOUND au boot PM2)
+node -e "
+require('$APP_DIR/server-patches/routes-chronos');
+require('$APP_DIR/server-patches/chronos/store');
+console.log('OK require chronos');
+"
+
+# Seed via require one-shot (non bloquant pour le restart)
+APP_DIR="$APP_DIR" node - <<'NODE' || echo "WARN seed"
 const path = require("path");
 const app = process.env.APP_DIR || path.join(process.env.HOME || "", "torinvest-formation");
 const { createChronosStore } = require(path.join(app, "server-patches/chronos/store"));
@@ -66,7 +82,18 @@ elif pm2 describe torinvest-formation >/dev/null 2>&1; then
   pm2 restart torinvest-formation --update-env
 fi
 
-sleep 3
+sleep 4
+LOGIN="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 http://127.0.0.1:3001/login.html || echo 000)"
+echo "local login.html → $LOGIN"
+if [[ "$LOGIN" != "200" ]]; then
+  echo "ERREUR post-restart — rollback wire + restart"
+  cp -a "$BAK_WIRE" "$APP_DIR/server.js"
+  if pm2 describe la-forge >/dev/null 2>&1; then pm2 restart la-forge; else pm2 restart torinvest-formation; fi
+  sleep 3
+  echo "login après rollback → $(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 http://127.0.0.1:3001/login.html || echo 000)"
+  echo "Relance HOTFIX-CHRONOS-502.sh"
+  exit 5
+fi
 echo "local chronos.html → $(curl -sS -o /dev/null -w '%{http_code}' --max-time 8 http://127.0.0.1:3001/chronos.html || echo 000)"
 echo "→ https://app.torinvest-trading.com/chronos.html (Premium)"
 echo "======== DONE ========"
