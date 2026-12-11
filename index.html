@@ -492,7 +492,7 @@
     }
 
     .hero-copy,
-    .hero-side {
+    .terminal {
       border: 1px solid var(--border);
       background:
         radial-gradient(ellipse at 12% 0%, rgba(255, 180, 0, 0.1), transparent 42%),
@@ -503,25 +503,19 @@
       position: relative;
       animation: hero-rise 0.7s ease-out both;
     }
-    .hero-side { animation-delay: 0.12s; }
+    .terminal {
+      background: linear-gradient(180deg, rgba(16,16,27,.88), rgba(7,7,13,.86));
+      animation-delay: 0.12s;
+    }
     @keyframes hero-rise {
       from { transform: translateY(12px); }
       to { transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-copy, .hero-side { animation: none; }
-      .parcours-item { transition: none; }
+      .hero-copy, .terminal { animation: none; }
     }
 
     .hero-copy { padding: 34px; min-height: 480px; }
-    .terminal {
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(16,16,27,.88), rgba(7,7,13,.86));
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      position: relative;
-    }
     .hero-copy::after {
       content: "";
       position: absolute;
@@ -776,9 +770,8 @@
     }
 
     .terminal {
-      min-height: 0;
+      min-height: 480px;
       padding: 0;
-      display: none; /* remplacé par .hero-side — IDs marché conservés hors hero si besoin */
     }
 
     .terminal-top {
@@ -1213,7 +1206,7 @@
 
     @media (max-width: 1050px) {
       .hero { grid-template-columns: 1fr; }
-      .hero-side { min-height: 0; }
+      .terminal { min-height: 0; }
       .topbar { position: relative; top: 0; }
       .stats-row, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .flow { grid-template-columns: 1fr; }
@@ -1544,45 +1537,65 @@
               <div class="stat-value">Discord</div>
             </div>
           </div>
+          <div hidden aria-hidden="true">
+            <div id="stat-worker"></div>
+            <div id="stat-market-count"></div>
+            <div id="stat-news-risk"></div>
+          </div>
         </div>
 
-        <aside class="hero-side" aria-label="Parcours TORINVEST">
-          <div class="hero-side-kicker">Parcours membre</div>
-          <h2>Formation d’abord. Outils ensuite.</h2>
-          <div class="parcours-list">
-            <a class="parcours-item" href="/la-forge/">
-              <strong>La Forge Élite</strong>
-              <span>Parcours structuré ICT-SMC, price action, macro — Apprenti → Forgeron → Élite.</span>
-            </a>
-            <a class="parcours-item" href="/formation.html">
-              <strong>Accompagnement</strong>
-              <span>Lives chart, coaching, Discord privé, routine et discipline d’exécution.</span>
-            </a>
-            <a class="parcours-item" href="https://app.torinvest-trading.com/login.html">
-              <strong>Espace privé</strong>
-              <span>Modules, journal, exercices, Chronos, outils pédagogiques membres.</span>
-            </a>
+        <aside class="terminal" aria-label="Dashboard TORINVEST Command Center">
+          <div class="terminal-top">
+            <div class="traffic"><span></span><span></span><span></span></div>
+            <div class="terminal-title">TORINVEST COMMAND CENTER</div>
           </div>
-          <div class="robot-option">
-            <div class="robot-option-title">
-              <span>Option technique</span>
-              <span class="robot-pause-pill">En pause</span>
+
+          <div class="terminal-body">
+            <div class="regime-panel">
+              <div class="regime-header">
+                <div>
+                  <div class="regime-title">Régime marché</div>
+                  <div id="regime-value" class="regime-value">SYNC...</div>
+                </div>
+                <div class="status-pill" style="margin:0"><span class="dot"></span> live</div>
+              </div>
+              <div class="bar"><div id="regime-bar" class="bar-fill"></div></div>
             </div>
-            <p>Le Robot Access / couche MT5 reste disponible sur le site mais n’est plus mis en avant. Les nouvelles inscriptions robot sont en pause.</p>
-            <a href="/robot-trading-torinvest.html">En savoir plus sur le robot →</a>
+
+            <div class="market-grid">
+              <div class="market-card">
+                <div class="market-head"><span>Gold</span><span>XAUUSD</span></div>
+                <div id="m-xau-price" class="market-price">--</div>
+                <div class="market-meta"><span>Change</span><span id="m-xau-change">--</span></div>
+              </div>
+              <div class="market-card">
+                <div class="market-head"><span>Dollar</span><span>DXY</span></div>
+                <div id="m-dxy-price" class="market-price">--</div>
+                <div class="market-meta"><span>Change</span><span id="m-dxy-change">--</span></div>
+              </div>
+              <div class="market-card">
+                <div class="market-head"><span>Bitcoin</span><span>BTCUSD</span></div>
+                <div id="m-btc-price" class="market-price">--</div>
+                <div class="market-meta"><span>Change</span><span id="m-btc-change">--</span></div>
+              </div>
+              <div class="market-card">
+                <div class="market-head"><span>Risk</span><span>VIX</span></div>
+                <div id="m-vix-price" class="market-price">--</div>
+                <div class="market-meta"><span>Change</span><span id="m-vix-change">--</span></div>
+              </div>
+            </div>
+
+            <div class="signal-panel">
+              <div class="signal-title">
+                <span>Contexte live — accès licencié</span>
+                <span id="signal-time"></span>
+              </div>
+              <div id="signal-status" class="signal-main neutral">Réservé aux clients TORINVEST</div>
+              <p id="signal-text" class="signal-text">Le cockpit marché reste disponible pour les licences actives. L’offre principale reste la formation La Forge.</p>
+              <p class="signal-text" style="margin-top:10px"><a href="/ai-access.html" style="color:var(--gold2);text-decoration:none;font-weight:600">→ Ouvrir AI Access</a></p>
+            </div>
           </div>
         </aside>
-
-        <!-- IDs legacy pour scripts marché (hors écran) -->
-        <div hidden aria-hidden="true">
-          <div id="regime-value"></div><div id="regime-bar"></div>
-          <div id="m-xau-price"></div><div id="m-xau-change"></div>
-          <div id="m-dxy-price"></div><div id="m-dxy-change"></div>
-          <div id="m-btc-price"></div><div id="m-btc-change"></div>
-          <div id="m-vix-price"></div><div id="m-vix-change"></div>
-          <div id="signal-status"></div><div id="signal-text"></div><div id="signal-time"></div>
-          <div id="stat-worker"></div><div id="stat-market-count"></div><div id="stat-news-risk"></div>
-        </div>
       </section>
 
       <span id="trading" class="section-anchor" aria-hidden="true"></span>
