@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Branche l’API Chronos dans le VRAI process PM2 (corrige 404 HTML sur /api/chronos/*).
-# Détecte automatiquement le répertoire de l’app via pm2.
+# Injection SÛRE : ancre sur masterclass/macro (jamais avant app.listen, jamais dataDir coupé au ,).
 #
 #   curl -fsSL \
-#     "https://raw.githubusercontent.com/torinvest/torinvest/cursor/hotfix-chronos-api-wire-691a/deploy/vps/HOTFIX-CHRONOS-WIRE-API.sh" \
+#     "https://raw.githubusercontent.com/torinvest/torinvest/main/deploy/vps/HOTFIX-CHRONOS-WIRE-API.sh" \
 #     -o /tmp/ch-wire.sh && bash /tmp/ch-wire.sh
 #
 set -euo pipefail
 
-REF="${REF:-cursor/hotfix-chronos-api-wire-691a}"
+REF="${REF:-main}"
 RAW="https://raw.githubusercontent.com/torinvest/torinvest/${REF}"
 
 source ~/.profile 2>/dev/null || true
@@ -82,40 +82,10 @@ pull "$RAW/deploy/vps/formation-server/chronos/seed-2026.js" "$APP_DIR/server-pa
 pull "$RAW/deploy/vps/app-shells/chronos.html" "$APP_DIR/public/chronos.html"
 pull "$RAW/la-forge/js/forge-chronos.js" "$APP_DIR/public/js/forge-chronos.js"
 pull "$RAW/la-forge/css/forge-chronos.css" "$APP_DIR/public/css/forge-chronos.css"
-
-# Helper attach module (évite de casser server.js avec un gros patch)
-cat > "$APP_DIR/server-patches/attach-chronos.js" <<'JS'
-"use strict";
-/**
- * Attache CHRONOS sur une app Express déjà créée.
- * Usage dans server.js :
- *   require("./server-patches/attach-chronos")(app, { dataDir, requireAuth });
- */
-module.exports = function attachChronos(app, opts) {
-  opts = opts || {};
-  if (!app || typeof app.use !== "function") {
-    console.error("[chronos] attach: app invalide");
-    return false;
-  }
-  try {
-    const createChronosRouter = require("./routes-chronos");
-    app.use(
-      createChronosRouter({
-        dataDir: opts.dataDir,
-        requireAuth: opts.requireAuth,
-      })
-    );
-    console.log("[chronos] router attached");
-    return true;
-  } catch (e) {
-    console.error("[chronos] attach failed:", e && e.message ? e.message : e);
-    return false;
-  }
-};
-JS
+pull "$RAW/deploy/vps/inject-chronos-safe.js" "$APP_DIR/inject-chronos-safe.js"
 
 node --check "$APP_DIR/server-patches/routes-chronos.js"
-node --check "$APP_DIR/server-patches/attach-chronos.js"
+node --check "$APP_DIR/inject-chronos-safe.js"
 node -e "require('$APP_DIR/server-patches/routes-chronos'); console.log('OK require')"
 
 echo ""
@@ -126,87 +96,13 @@ BAK="$SERVER.bak.ch-wire.$(date +%s)"
 cp -a "$SERVER" "$BAK"
 echo "Backup → $BAK"
 
-python3 - "$SERVER" <<'PY'
-from pathlib import Path
-import re, sys
-
-p = Path(sys.argv[1])
-text = p.read_text(encoding="utf-8", errors="replace")
-orig = text
-
-# Remove broken half-mounts
-text = re.sub(
-    r"\n?app\.use\(\s*createChronosRouter\(\{[\s\S]*?\}\)\s*\);?\n?",
-    "\n",
-    text,
-)
-text = re.sub(
-    r"\n?const createChronosRouter\s*=\s*require\([\"']\.\/server-patches\/routes-chronos[\"']\);?\n?",
-    "\n",
-    text,
-)
-text = re.sub(
-    r"\n?require\([\"']\.\/server-patches\/attach-chronos[\"']\)\([^;]*\);?\n?",
-    "\n",
-    text,
-)
-
-# Resolve dataDir expression from an existing router
-data_dir = 'path.join(__dirname, "data")'
-m = re.search(
-    r"create(?:Masterclass|MacroEdge|Progress|QuantAcademy)Router\(\{\s*dataDir:\s*([^,\n]+)",
-    text,
-)
-if m:
-    data_dir = m.group(1).strip()
-
-attach = (
-    "\n// --- TORINVEST CHRONOS (auto-attach) ---\n"
-    "try {\n"
-    '  require("./server-patches/attach-chronos")(app, {\n'
-    f"    dataDir: {data_dir},\n"
-    "    requireAuth,\n"
-    "  });\n"
-    "} catch (e) {\n"
-    '  console.error("[chronos] attach skipped:", e && e.message ? e.message : e);\n'
-    "}\n"
-)
-
-# Insert before listen / http.createServer listen / module.exports
-inserted = False
-for pat in (
-    r"\napp\.listen\(",
-    r"\nserver\.listen\(",
-    r"\nhttpServer\.listen\(",
-    r"\nmodule\.exports\s*=",
-):
-    m = re.search(pat, text)
-    if m:
-        text = text[: m.start()] + attach + text[m.start() :]
-        inserted = True
-        print("Attached before", pat.strip())
-        break
-
-if not inserted:
-    # After last app.use(createXRouter
-    lasts = list(re.finditer(r"app\.use\(\s*create\w+Router\([\s\S]*?\}\)\s*\);", text))
-    if lasts:
-        last = lasts[-1]
-        text = text[: last.end()] + attach + text[last.end() :]
-        inserted = True
-        print("Attached after last create*Router use")
-
-if not inserted:
-    text = text + attach
-    print("Attached at end of file (fallback)")
-
-text = re.sub(r"\n{4,}", "\n\n\n", text)
-p.write_text(text, encoding="utf-8")
-if "attach-chronos" not in text:
-    print("ERREUR: attach-chronos absent après écriture", file=sys.stderr)
-    sys.exit(2)
-print("OK — attach-chronos présent dans server.js")
-PY
+echo ""
+echo "==> Injection sûre (ancre masterclass/macro, dataDir fixe)"
+if ! node "$APP_DIR/inject-chronos-safe.js" "$APP_DIR"; then
+  echo "Injection échouée — restauration backup"
+  cp -a "$BAK" "$SERVER"
+  exit 3
+fi
 
 if ! node --check "$SERVER" 2>/tmp/ch-wire-check.err; then
   echo "Syntaxe cassée — rollback"
@@ -215,9 +111,15 @@ if ! node --check "$SERVER" 2>/tmp/ch-wire-check.err; then
   exit 3
 fi
 
+if ! grep -q 'createChronosRouter' "$SERVER"; then
+  echo "ERREUR — createChronosRouter absent après injection"
+  cp -a "$BAK" "$SERVER"
+  exit 3
+fi
+
 echo ""
 echo "==> Après injection"
-grep -n "attach-chronos\|CHRONOS" "$SERVER" | head -20
+grep -n "createChronosRouter\|routes-chronos\|CHRONOS" "$SERVER" | head -20
 
 # Seed
 APP_DIR="$APP_DIR" node - <<'NODE' || echo "WARN seed"
@@ -286,8 +188,8 @@ if [[ "$API" == "404" ]]; then
   echo "ÉCHEC: Chronos toujours 404 en local."
   echo "--- pm2 err ---"
   pm2 logs "${NAME:-la-forge}" --err --lines 40 --nostream 2>/dev/null || true
-  echo "--- server.js attach ---"
-  grep -n "attach-chronos\|createChronos" "$SERVER" | head -20 || true
+  echo "--- server.js chronos ---"
+  grep -n "createChronos\|routes-chronos" "$SERVER" | head -20 || true
   exit 6
 fi
 
