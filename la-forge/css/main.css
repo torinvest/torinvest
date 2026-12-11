@@ -108,6 +108,20 @@ img[src*="torinvest-logo-full"] {
   display: block;
   flex-shrink: 0;
 }
+.forge-logo-lockup {
+  width: auto;
+  max-width: min(220px, 52vw);
+  height: 40px;
+}
+.forge-logo-hero .forge-logo-lockup {
+  height: auto;
+  max-width: min(420px, 90vw);
+}
+.footer-anvil.forge-logo-lockup {
+  width: auto;
+  height: 36px;
+  max-width: 180px;
+}
 .forge-logo-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .forge-logo-text strong {
   color: var(--gold);

@@ -10,8 +10,8 @@ const FORGE_BRAND = {
   /** Site principal TORINVEST (hors app formation) — URL absolue pour app.* */
   homeUrl: "https://www.torinvest-trading.com/",
   logos: {
-    anvil: "/la-forge/img/forge-anvil.png?v=20260630",
-    full: "/la-forge/img/torinvest-logo-full.png?v=20260630",
+    anvil: "/la-forge/img/forge-anvil.png?v=20261211",
+    full: "/la-forge/img/torinvest-logo-full.png?v=20261211",
     liveBanner: "/la-forge/img/live-trading-banner.png",
     bull: "/la-forge/img/icon-bull.svg?v=1",
     bear: "/la-forge/img/icon-bear.svg?v=1",
@@ -68,8 +68,8 @@ function forgePublicUrl(path) {
 function applyForgeAppLogos() {
   if (!isForgeAppHost()) return;
   FORGE_BRAND.logos = {
-    anvil: "/img/forge-anvil.png?v=20260630",
-    full: "/img/torinvest-logo-full.png?v=20260630",
+    anvil: "/img/forge-anvil.png?v=20261211",
+    full: "/img/torinvest-logo-full.png?v=20261211",
     liveBanner: "/img/live-trading-banner.png",
     bull: "/img/icon-bull.svg?v=1",
     bear: "/img/icon-bear.svg?v=1",
@@ -272,23 +272,17 @@ function forgeLogoHtml(size) {
   const s = size || "header";
   if (s === "header") {
     return (
-      '<a href="' + forgePublicUrl("/la-forge/") + '" class="forge-logo forge-logo-header" aria-label="TORINVEST La Forge">' +
-      '<img src="' + FORGE_BRAND.logos.anvil + '" alt="" width="36" height="36" class="forge-logo-img" decoding="async" />' +
-      '<span class="forge-logo-text forge-logo-compact">' +
-      '<strong>TORINVEST</strong>' +
-      '<span class="forge-logo-sub">LA FORGE</span>' +
-      "</span></a>"
+      '<a href="' + forgePublicUrl("/la-forge/") + '" class="forge-logo forge-logo-header" aria-label="TORINVEST Trading — La Forge">' +
+      '<img src="' + FORGE_BRAND.logos.full + '" alt="TORINVEST Trading — La Forge" height="40" class="forge-logo-img forge-logo-lockup" decoding="async" />' +
+      "</a>"
     );
   }
   const cls = s === "hero" ? "forge-logo forge-logo-hero" : "forge-logo forge-logo-header";
+  const h = s === "hero" ? 96 : 44;
   return (
-    '<a href="' + forgePublicUrl("/la-forge/") + '" class="' + cls + '" aria-label="TORINVEST La Forge">' +
-    '<img src="' + FORGE_BRAND.logos.anvil + '" alt="La Forge — enclume TORINVEST" class="forge-logo-img" width="' + (s === "hero" ? 120 : 44) + '" height="' + (s === "hero" ? 120 : 44) + '" decoding="async" />' +
-    '<span class="forge-logo-text">' +
-    '<strong>TORINVEST</strong>' +
-    '<span class="forge-logo-sub">LA FORGE</span>' +
-    '<em>' + FORGE_BRAND.slogan + '</em>' +
-    "</span></a>"
+    '<a href="' + forgePublicUrl("/la-forge/") + '" class="' + cls + '" aria-label="TORINVEST Trading — La Forge">' +
+    '<img src="' + FORGE_BRAND.logos.full + '" alt="TORINVEST Trading — La Forge" class="forge-logo-img forge-logo-lockup" height="' + h + '" decoding="async" />' +
+    "</a>"
   );
 }
 
@@ -337,7 +331,7 @@ function renderForgeFooter() {
     .join("");
   return (
     '<div class="footer-brand">' +
-    '<img src="' + FORGE_BRAND.logos.anvil + '" alt="" width="36" height="36" class="footer-anvil" />' +
+    '<img src="' + FORGE_BRAND.logos.full + '" alt="TORINVEST Trading — La Forge" height="36" class="footer-anvil forge-logo-lockup" />' +
     "<div><strong>" + FORGE_BRAND.title + "</strong><br/><em>" + FORGE_BRAND.slogan + "</em></div>" +
     "</div>" +
     '<div class="footer-social">' + social + "</div>" +
