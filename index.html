@@ -2,27 +2,27 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>TORINVEST — Robot trading MT5, formation ICT-SMC & signaux IA</title>
+  <title>TORINVEST — Formation trading ICT-SMC & accompagnement</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- AdSense chargé uniquement après consentement marketing (assets/torinvest-rgpd.js) -->
   <meta name="google-adsense-account" content="ca-pub-7026076448428574">
 
   <!-- TORINVEST META SEO -->
-  <meta name="description" content="Infrastructure trading TORINVEST : robot MetaTrader 5 dès 79€/mois, formation La Forge ICT-SMC price action, accompagnement trader. Macro, smart money et exécution MT5." />
-  <meta name="keywords" content="robot trading MT5, formation ICT SMC, price action, trading or XAUUSD, accompagnement trader, TORINVEST, smart money" />
+  <meta name="description" content="TORINVEST — formation La Forge ICT-SMC, price action, macro &amp; liquidité, accompagnement trader. Apprends à décider avec méthode. Robot MT5 disponible en option (accès en pause)." />
+  <meta name="keywords" content="formation ICT SMC, trading price action, accompagnement trader, La Forge TORINVEST, macro liquidité, trading or XAUUSD" />
   <meta name="author" content="TORINVEST" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://www.torinvest-trading.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="TORINVEST" />
-  <meta property="og:title" content="TORINVEST — Robot trading MT5, formation ICT-SMC & signaux IA" />
-  <meta property="og:description" content="Robot MT5, formation La Forge ICT-SMC et accompagnement trader. Infrastructure macro, smart money et intelligence de marché." />
+  <meta property="og:title" content="TORINVEST — Formation trading ICT-SMC & accompagnement" />
+  <meta property="og:description" content="Formation La Forge ICT-SMC, accompagnement trader, macro et discipline d’exécution. Le cœur de TORINVEST, c’est l’apprentissage." />
   <meta property="og:url" content="https://www.torinvest-trading.com/" />
   <meta property="og:image" content="https://www.torinvest-trading.com/la-forge/img/torinvest-logo-full.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TORINVEST — Robot trading MT5, formation ICT-SMC & signaux IA" />
-  <meta name="twitter:description" content="Robot MT5, formation La Forge ICT-SMC et accompagnement trader. Infrastructure macro, smart money et intelligence de marché." />
+  <meta name="twitter:title" content="TORINVEST — Formation trading ICT-SMC & accompagnement" />
+  <meta name="twitter:description" content="Formation La Forge ICT-SMC, accompagnement trader, macro et discipline d’exécution." />
   <meta name="twitter:image" content="https://www.torinvest-trading.com/la-forge/img/torinvest-logo-full.png" />
   <meta name="theme-color" content="#040407" />
   <link rel="icon" href="/forge-logo.png" type="image/png" />
@@ -30,7 +30,7 @@
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","name":"TORINVEST","url":"https://www.torinvest-trading.com/","inLanguage":"fr-FR"},
     {"@type":"Organization","name":"TORINVEST","url":"https://www.torinvest-trading.com/","logo":"https://www.torinvest-trading.com/la-forge/img/torinvest-logo-full.png"},
-    {"@type":"WebPage","name":"TORINVEST — Robot trading MT5, formation ICT-SMC & signaux IA","description":"Infrastructure trading TORINVEST : robot MT5, formation La Forge ICT-SMC, accompagnement trader.","url":"https://www.torinvest-trading.com/","inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","name":"TORINVEST","url":"https://www.torinvest-trading.com/"}}
+    {"@type":"WebPage","name":"TORINVEST — Formation trading ICT-SMC & accompagnement","description":"Formation La Forge ICT-SMC, accompagnement trader, macro et discipline d’exécution.","url":"https://www.torinvest-trading.com/","inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","name":"TORINVEST","url":"https://www.torinvest-trading.com/"}}
   ]}
   </script>
 <style>
@@ -485,13 +485,35 @@
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.75fr);
       gap: 22px;
       align-items: stretch;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .hero-copy,
+    .hero-side {
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(255, 180, 0, 0.1), transparent 42%),
+        linear-gradient(165deg, rgba(22, 18, 12, 0.94), rgba(7, 7, 13, 0.9));
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+      animation: hero-rise 0.7s ease-out both;
+    }
+    .hero-side { animation-delay: 0.12s; }
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-copy, .hero-side { animation: none; }
+      .parcours-item { transition: none; }
+    }
+
+    .hero-copy { padding: 34px; min-height: 480px; }
     .terminal {
       border: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(16,16,27,.88), rgba(7,7,13,.86));
@@ -500,8 +522,6 @@
       overflow: hidden;
       position: relative;
     }
-
-    .hero-copy { padding: 34px; min-height: 520px; }
     .hero-copy::after {
       content: "";
       position: absolute;
@@ -569,6 +589,14 @@
       display: grid;
       place-items: center;
       box-shadow: 0 0 24px rgba(255, 180, 0, 0.12);
+      animation: mark-pulse 3.6s ease-in-out infinite;
+    }
+    @keyframes mark-pulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 180, 0, 0.1); }
+      50% { box-shadow: 0 0 28px rgba(255, 180, 0, 0.22); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-chart-mark { animation: none; }
     }
 
     .hero-chart-mark svg {
@@ -644,9 +672,113 @@
       font-weight: 900;
     }
 
+    .hero-side {
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 480px;
+    }
+    .hero-side-kicker {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold2);
+    }
+    .hero-side h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+    .parcours-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .parcours-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      padding: 14px 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.28);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .parcours-item:hover {
+      border-color: rgba(255, 180, 0, 0.35);
+      transform: translateY(-1px);
+    }
+    .parcours-item strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      color: var(--gold2);
+    }
+    .parcours-item span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .robot-option {
+      margin-top: auto;
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .robot-option-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .robot-pause-pill {
+      border: 1px solid rgba(255, 189, 46, 0.35);
+      color: #ffd36a;
+      background: rgba(255, 189, 46, 0.08);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+    .robot-option p {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .robot-option a {
+      color: var(--gold2);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .plan.is-paused .btn-pay {
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .plan-pause-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #ffd36a;
+      text-align: center;
+      line-height: 1.45;
+    }
+
     .terminal {
-      min-height: 520px;
+      min-height: 0;
       padding: 0;
+      display: none; /* remplacé par .hero-side — IDs marché conservés hors hero si besoin */
     }
 
     .terminal-top {
@@ -922,8 +1054,9 @@
 
     .plans {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.75fr);
       gap: 14px;
+      align-items: stretch;
     }
 
     .plan {
@@ -937,8 +1070,24 @@
 
     .plan.featured {
       border-color: rgba(255,180,0,.42);
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(255, 180, 0, 0.12), transparent 48%),
+        rgba(255,255,255,.04);
       box-shadow: 0 0 0 1px rgba(255,180,0,.08), 0 22px 60px rgba(255,180,0,.08);
+      transform: translateY(-2px);
     }
+
+    .plan.is-paused {
+      opacity: 0.62;
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.22);
+      padding: 16px;
+    }
+    .plan.is-paused .plan-name { font-size: 16px; }
+    .plan.is-paused .plan-desc { min-height: 0; font-size: 12px; }
+    .plan.is-paused .plan-list { font-size: 12px; gap: 7px; }
+    .plan.is-paused .price-current { font-size: 22px; }
 
     .plan-badge {
       display: inline-block;
@@ -1064,6 +1213,7 @@
 
     @media (max-width: 1050px) {
       .hero { grid-template-columns: 1fr; }
+      .hero-side { min-height: 0; }
       .topbar { position: relative; top: 0; }
       .stats-row, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .flow { grid-template-columns: 1fr; }
@@ -1243,14 +1393,13 @@
       </a>
 
       <nav>
-        <a href="#engine">AI Engine</a>
-        <a href="#access">Abonnements</a>
         <a href="/la-forge/">La Forge</a>
         <a href="/formation.html">Formation</a>
+        <a href="#access">Offres</a>
         <a href="/la-forge/pricing.html">Tarifs</a>
-        <a href="#mt5">MT5</a>
         <a href="#research">Research</a>
-        <a href="/ai-access.html">AI Access</a>
+        <a href="#engine">Méthode</a>
+        <a href="/robot-trading-torinvest.html">Robot</a>
 
         <div class="nav-dropdown">
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">
@@ -1293,18 +1442,20 @@
           <a class="btn btn-ghost" href="/membres.html?mode=login">Connexion</a>
         </div>
         <a class="btn btn-discord" href="https://discord.gg/vwkPp2aeEM" target="_blank" rel="noopener">Discord</a>
-        <a class="btn btn-primary" href="#access">Accès IA</a>
+        <a class="btn btn-primary" href="/la-forge/">La Forge</a>
       </div>
     </header>
 
     <div class="ticker">
       <div class="ticker-track">
-        <span><strong>TORINVEST AI</strong> — infrastructure décisionnelle macro & smart money</span>
-        <span>MT5 connecté par licences • Worker Cloudflare • IA multi-agents</span>
-        <span>Gold • Forex • Indices • Crypto • Taux • Crédit • Géopolitique</span>
-        <span>Aucun conseil financier — outil éducatif, analytique et expérimental</span>
-        <span><strong>TORINVEST AI</strong> — infrastructure décisionnelle macro & smart money</span>
-        <span>MT5 connecté par licences • Worker Cloudflare • IA multi-agents</span>
+        <span><strong>TORINVEST</strong> — formation ICT-SMC &amp; accompagnement trader</span>
+        <span>La Forge Élite • lives • Discord • journal • discipline d’exécution</span>
+        <span>Gold • Forex • Indices • Crypto • Macro • Liquidité</span>
+        <span>Aucun conseil financier — contenu éducatif</span>
+        <span><strong>TORINVEST</strong> — formation ICT-SMC &amp; accompagnement trader</span>
+        <span>La Forge Élite • lives • Discord • journal • discipline d’exécution</span>
+        <span>Gold • Forex • Indices • Crypto • Macro • Liquidité</span>
+        <span>Aucun conseil financier — contenu éducatif</span>
       </div>
     </div>
 
@@ -1336,7 +1487,7 @@
     <main>
       <section class="hero">
         <div class="hero-copy">
-          <div class="status-pill"><span class="dot"></span> formation ouverte • la forge élite</div>
+          <div class="status-pill"><span class="dot"></span> formation &amp; accompagnement • la forge élite</div>
 
           <h1>
             <span class="hero-brand-row">
@@ -1351,131 +1502,114 @@
               </span>
               <span class="grad">TORINVEST</span>
             </span>
-            Rejoins La Forge — forme-toi à des décisions de trading éclairées et cohérentes.
+            Apprends à lire le marché. Forge des décisions cohérentes.
           </h1>
 
           <p class="hero-sub">
-            Le programme de formation TORINVEST pour lire le marché avec méthode : structure ICT-SMC,
-            liquidité, contexte macro et discipline d’exécution. Un cadre clair pour décider sans bruit,
-            et trader avec cohérence.
+            TORINVEST, c’est d’abord une <strong style="color:var(--text)">formation</strong> et un
+            <strong style="color:var(--text)">accompagnement</strong> : ICT-SMC, liquidité, macro,
+            psychologie et discipline d’exécution. Un cadre clair pour décider sans bruit —
+            pas un robot qui trade à ta place.
           </p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="/la-forge/">Rejoindre La Forge</a>
-            <a class="btn btn-ghost" href="/la-forge/pricing.html">Voir les tarifs</a>
-            <a class="btn btn-ghost" href="https://app.torinvest-trading.com/login.html">Accès formation</a>
+            <a class="btn btn-ghost" href="/la-forge/pricing.html">Voir l’offre formation</a>
+            <a class="btn btn-ghost" href="https://app.torinvest-trading.com/login.html">Espace membres</a>
           </div>
 
           <div class="hero-tags">
-            <span class="tag">ICT-SMC</span>
-            <span class="tag">Price Action</span>
+            <span class="tag">Formation ICT-SMC</span>
+            <span class="tag">Accompagnement</span>
+            <span class="tag">Lives &amp; coaching</span>
+            <span class="tag">Journal &amp; routine</span>
             <span class="tag">Macro &amp; liquidité</span>
-            <span class="tag">Décisions structurées</span>
-            <span class="tag">Coaching live</span>
           </div>
 
           <div class="stats-row">
             <div class="stat">
-              <div class="stat-label">Infrastructure</div>
-              <div class="stat-value" id="stat-worker">Cloud AI</div>
+              <div class="stat-label">Parcours</div>
+              <div class="stat-value">La Forge</div>
             </div>
             <div class="stat">
-              <div class="stat-label">Marchés suivis</div>
-              <div class="stat-value" id="stat-market-count">--</div>
+              <div class="stat-label">Modules</div>
+              <div class="stat-value">37+</div>
             </div>
             <div class="stat">
-              <div class="stat-label">News risk</div>
-              <div class="stat-value" id="stat-news-risk">--</div>
+              <div class="stat-label">Format</div>
+              <div class="stat-value">12 mois</div>
             </div>
             <div class="stat">
-              <div class="stat-label">Mode</div>
-              <div class="stat-value">SaaS</div>
+              <div class="stat-label">Communauté</div>
+              <div class="stat-value">Discord</div>
             </div>
           </div>
         </div>
 
-        <aside class="terminal" aria-label="Dashboard TORINVEST AI">
-          <div class="terminal-top">
-            <div class="traffic"><span></span><span></span><span></span></div>
-            <div class="terminal-title">TORINVEST COMMAND CENTER</div>
+        <aside class="hero-side" aria-label="Parcours TORINVEST">
+          <div class="hero-side-kicker">Parcours membre</div>
+          <h2>Formation d’abord. Outils ensuite.</h2>
+          <div class="parcours-list">
+            <a class="parcours-item" href="/la-forge/">
+              <strong>La Forge Élite</strong>
+              <span>Parcours structuré ICT-SMC, price action, macro — Apprenti → Forgeron → Élite.</span>
+            </a>
+            <a class="parcours-item" href="/formation.html">
+              <strong>Accompagnement</strong>
+              <span>Lives chart, coaching, Discord privé, routine et discipline d’exécution.</span>
+            </a>
+            <a class="parcours-item" href="https://app.torinvest-trading.com/login.html">
+              <strong>Espace privé</strong>
+              <span>Modules, journal, exercices, Chronos, outils pédagogiques membres.</span>
+            </a>
           </div>
-
-          <div class="terminal-body">
-            <div class="regime-panel">
-              <div class="regime-header">
-                <div>
-                  <div class="regime-title">Régime marché IA</div>
-                  <div id="regime-value" class="regime-value">SYNC...</div>
-                </div>
-                <div class="status-pill" style="margin:0"><span class="dot"></span> live</div>
-              </div>
-              <div class="bar"><div id="regime-bar" class="bar-fill"></div></div>
+          <div class="robot-option">
+            <div class="robot-option-title">
+              <span>Option technique</span>
+              <span class="robot-pause-pill">En pause</span>
             </div>
-
-            <div class="market-grid">
-              <div class="market-card">
-                <div class="market-head"><span>Gold</span><span>XAUUSD</span></div>
-                <div id="m-xau-price" class="market-price">--</div>
-                <div class="market-meta"><span>Change</span><span id="m-xau-change">--</span></div>
-              </div>
-              <div class="market-card">
-                <div class="market-head"><span>Dollar</span><span>DXY</span></div>
-                <div id="m-dxy-price" class="market-price">--</div>
-                <div class="market-meta"><span>Change</span><span id="m-dxy-change">--</span></div>
-              </div>
-              <div class="market-card">
-                <div class="market-head"><span>Bitcoin</span><span>BTCUSD</span></div>
-                <div id="m-btc-price" class="market-price">--</div>
-                <div class="market-meta"><span>Change</span><span id="m-btc-change">--</span></div>
-              </div>
-              <div class="market-card">
-                <div class="market-head"><span>Risk</span><span>VIX</span></div>
-                <div id="m-vix-price" class="market-price">--</div>
-                <div class="market-meta"><span>Change</span><span id="m-vix-change">--</span></div>
-              </div>
-            </div>
-
-            <div class="signal-panel">
-              <div class="signal-title">
-                <span>Signaux IA — accès licencié</span>
-                <span id="signal-time"></span>
-              </div>
-              <div id="signal-status" class="signal-main neutral">Réservé aux clients TORINVEST</div>
-              <p id="signal-text" class="signal-text">Les signaux live sont disponibles dans le cockpit après connexion avec votre licence VIP.</p>
-              <p class="signal-text" style="margin-top:10px"><a href="/ai-access.html" style="color:var(--gold2);text-decoration:none;font-weight:600">→ Se connecter à AI Access</a></p>
-            </div>
+            <p>Le Robot Access / couche MT5 reste disponible sur le site mais n’est plus mis en avant. Les nouvelles inscriptions robot sont en pause.</p>
+            <a href="/robot-trading-torinvest.html">En savoir plus sur le robot →</a>
           </div>
         </aside>
+
+        <!-- IDs legacy pour scripts marché (hors écran) -->
+        <div hidden aria-hidden="true">
+          <div id="regime-value"></div><div id="regime-bar"></div>
+          <div id="m-xau-price"></div><div id="m-xau-change"></div>
+          <div id="m-dxy-price"></div><div id="m-dxy-change"></div>
+          <div id="m-btc-price"></div><div id="m-btc-change"></div>
+          <div id="m-vix-price"></div><div id="m-vix-change"></div>
+          <div id="signal-status"></div><div id="signal-text"></div><div id="signal-time"></div>
+          <div id="stat-worker"></div><div id="stat-market-count"></div><div id="stat-news-risk"></div>
+        </div>
       </section>
 
       <span id="trading" class="section-anchor" aria-hidden="true"></span>
       <section id="engine" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">AI Decision System</div>
-            <h2>Un moteur multi-agents pour lire le marché en profondeur.</h2>
+            <div class="eyebrow">Méthode TORINVEST</div>
+            <h2>Comprendre avant d’exécuter.</h2>
             <p class="section-sub">
-              TORINVEST AI ne regarde pas seulement un signal. Il pondère le contexte : macro, news,
-              structure, liquidité, volatilité, corrélations et risque.
+              Le cœur du projet, c’est ta capacité à lire le marché : structure, liquidité, macro,
+              psychologie et risque. Les outils techniques restent optionnels — jamais le produit principal.
             </p>
           </div>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="card-icon">🧠</div>
-            <h3 class="card-title">Macro Agent</h3>
-            <p class="card-text">Dollar, taux US, banques centrales, cycles économiques, inflation, dette et flux globaux.</p>
+            <h3 class="card-title">Formation La Forge</h3>
+            <p class="card-text">Parcours ICT-SMC &amp; price action : modules, exercices, rangs Apprenti → Forgeron → Élite.</p>
           </article>
           <article class="card">
-            <div class="card-icon">⚡</div>
-            <h3 class="card-title">Smart Money Engine</h3>
-            <p class="card-text">Sweep, inducement, MSS/BOS/CHOCH, premium/discount, FVG, OB, POC, VAH/VAL.</p>
+            <h3 class="card-title">Accompagnement</h3>
+            <p class="card-text">Lives chart, coaching, Discord privé, routines et suivi pour ancrer la discipline.</p>
           </article>
           <article class="card">
-            <div class="card-icon">🛡️</div>
-            <h3 class="card-title">Risk Engine</h3>
-            <p class="card-text">Le risque ne bloque pas tout : il ajuste l’exposition, la confiance, les TP et le niveau d’exécution.</p>
+            <h3 class="card-title">Outils pédagogiques</h3>
+            <p class="card-text">Journal, exercices, Chronos, recherche macro — pour entraîner le jugement, pas déléguer la décision.</p>
           </article>
         </div>
       </section>
@@ -1483,114 +1617,93 @@
       <section id="access" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">TORINVEST AI Access</div>
-            <h2>Une offre pensée comme une infrastructure, pas comme un simple robot.</h2>
+            <div class="eyebrow">Offre principale</div>
+            <h2>Formation &amp; accompagnement — le centre de TORINVEST.</h2>
             <p class="section-sub">
-              Chaque abonné reçoit une licence individuelle. L’EA MT5 se connecte au Worker TORINVEST,
-              qui valide l’accès et transmet les signaux autorisés.
+              L’offre mise en avant est pédagogique. Le Robot Access existe toujours sur le site
+              mais reste en pause pour les nouvelles souscriptions.
             </p>
           </div>
         </div>
 
         <div class="plans">
-          <article class="plan">
-            <h3 class="plan-name">Signal Public</h3>
-            <p class="plan-desc">Une porte d’entrée gratuite pour découvrir la logique TORINVEST sans abonnement.</p>
+          <article class="plan featured" data-offer="FORMATION">
+            <div class="plan-badge" data-offer-badge="FORMATION">Offre principale</div>
+            <h3 class="plan-name">Formation de Trading</h3>
+            <p class="plan-desc">
+              Accompagnement complet pour apprendre le trading sérieusement :
+              macro, psychologie, lecture de marché, exécution, routine et discipline.
+            </p>
+            <div class="plan-price">
+              <span class="price-current" data-offer-price="FORMATION">349€/an</span>
+              <span class="price-old" data-offer-old="FORMATION">499€</span>
+              <span class="price-badge">offre actuelle</span>
+            </div>
             <ul class="plan-list">
-              <li>Signaux live dans le cockpit AI Access (licence requise)</li>
-              <li>Lecture simple du contexte : actif, biais, niveau de risque</li>
-              <li>Aperçu de la logique IA / Smart Money</li>
-              <li>Accès public sans exécution automatique MT5</li>
+              <li>Parcours guidé 12 mois — Premiers pas + Semaine Forge</li>
+              <li>Rangs Apprenti → Forgeron → Élite</li>
+              <li>~70 h · 37 modules ICT/SMC + Fondamental</li>
+              <li>Trading Journal Pro + bibliothèque PDF</li>
+              <li>Discord privé + lives chart</li>
+              <li>Coaching &amp; suivi communautaire</li>
             </ul>
-            <a class="btn btn-ghost" href="#contact">Recevoir les alertes gratuites</a>
+            <div class="plan-actions">
+              <a class="btn btn-pay"
+                 data-offer-link="FORMATION"
+                 href="https://buy.stripe.com/aFabJ10CLeurf2S827d7q01"
+                 target="_blank"
+                 rel="noopener">
+                 Rejoindre maintenant
+              </a>
+              <a class="btn btn-ghost" href="/la-forge/">Découvrir La Forge</a>
+              <p data-offer-advantage="FORMATION" style="margin-top:12px;font-size:12px;color:var(--gold);text-align:center;line-height:1.45">
+                <strong>TORPASS</strong><br />
+                Offre de lancement : aucun KRM requis.<br />
+                <span style="color:var(--muted)">Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.</span>
+              </p>
+              <p style="margin-top:10px;font-size:12px;color:var(--muted);text-align:center">
+                1. Payer → 2. Email avec clé → 3. <a href="/activation-accompagnement.html" style="color:var(--gold)">Compléter profil</a>
+              </p>
+            </div>
           </article>
 
-          <article class="plan featured" data-offer="ROBOT">
-            <div class="plan-badge" data-offer-badge="ROBOT">Lancement · aucun KRM requis</div>
-            <h3 class="plan-name">Robot Access</h3>
-            <p class="plan-desc">EA MT5 connecté à l’infrastructure décisionnelle TORINVEST avec licence individuelle. Produit distinct de la Formation Trading.</p>
+          <article class="plan">
+            <h3 class="plan-name">Communauté &amp; veille</h3>
+            <p class="plan-desc">Reste connecté à la pédagogie TORINVEST sans engagement robot.</p>
+            <ul class="plan-list">
+              <li>Discord &amp; réseaux TORINVEST</li>
+              <li>Actualités &amp; recherche macro</li>
+              <li>Présentation La Forge / parcours</li>
+              <li>Liste d’attente ouvertures formation</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact">Rester informé</a>
+          </article>
 
+          <article class="plan is-paused" data-offer="ROBOT">
+            <div class="plan-badge" data-offer-badge="ROBOT">Option · en pause</div>
+            <h3 class="plan-name">Robot Access</h3>
+            <p class="plan-desc">EA MT5 historique TORINVEST. Produit secondaire, distinct de la Formation. Nouvelles souscriptions temporairement fermées.</p>
             <div class="plan-price">
               <span class="price-current" data-offer-price="ROBOT">79€/mois</span>
               <span class="price-old" data-offer-old="ROBOT">149€</span>
-              <span class="price-badge">prix promo</span>
+              <span class="price-badge">pause</span>
             </div>
-
             <ul class="plan-list">
               <li>Licence client individuelle</li>
-              <li>EA MT5 connecté au Worker TORINVEST</li>
-              <li>Signaux IA / Smart Money / Risk Engine</li>
-              <li>Multi-assets selon disponibilité du Worker</li>
-              <li>Contrôle expiration et accès abonné</li>
+              <li>EA MT5 (clients déjà abonnés)</li>
+              <li>Documentation &amp; pages techniques accessibles</li>
             </ul>
-
             <div class="plan-actions">
-              <a class="btn btn-pay" data-offer-link="ROBOT" href="https://buy.stripe.com/eVq14nclt5XV3ka0zFd7q02" target="_blank" rel="noopener">Payer maintenant</a>
-              <a class="btn btn-primary" href="#contact">Demander l’accès</a>
+              <a class="btn btn-ghost" href="/robot-trading-torinvest.html">Voir la page robot</a>
+              <a class="btn btn-ghost" href="#contact">Être prévenu d’une réouverture</a>
             </div>
-            <p data-offer-advantage="ROBOT" style="margin-top:12px;font-size:12px;color:var(--gold);text-align:center;line-height:1.45">
-              <strong>TORPASS</strong><br />
-              Offre de lancement : aucun KRM requis.<br />
-              <span style="color:var(--muted)">Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.</span>
-            </p>
-            <p style="margin-top:10px;font-size:12px;color:var(--muted);text-align:center">
-              1. Payer → 2. Email avec clé → 3. <a href="/activation.html" style="color:var(--gold)">Compléter profil</a>
-            </p>
-            <p style="margin-top:6px;font-size:11px;color:var(--muted);text-align:center">
-              Guide MT5 disponible après activation (via AI Access).
-            </p>
+            <p class="plan-pause-note">Inscriptions Robot Access en pause — l’offre principale reste la formation.</p>
+            <p data-offer-advantage="ROBOT" style="margin-top:12px;font-size:12px;color:var(--muted);text-align:center;line-height:1.45;display:none"></p>
+            <a data-offer-link="ROBOT" href="/robot-trading-torinvest.html" hidden>Robot</a>
           </article>
-<article class="plan" data-offer="FORMATION">
-  <div class="plan-badge" data-offer-badge="FORMATION">Lancement · aucun KRM requis</div>
-
-  <h3 class="plan-name">Formation de Trading</h3>
-
-  <p class="plan-desc">
-    Accompagnement complet pour apprendre le trading sérieusement :
-    macro, psychologie, lecture de marché, exécution, routine et discipline.
-    Produit distinct du Robot Access.
-  </p>
-
-  <div class="plan-price">
-    <span class="price-current" data-offer-price="FORMATION">349€/an</span>
-    <span class="price-old" data-offer-old="FORMATION">499€</span>
-    <span class="price-badge">offre lancement</span>
-  </div>
-
-  <ul class="plan-list">
-    <li>Parcours guidé 12 mois — Premiers pas + Semaine Forge</li>
-    <li>Rangs Apprenti → Forgeron → Élite</li>
-    <li>~70 h · 37 modules ICT/SMC + Fondamental</li>
-    <li>Trading Journal Pro + bibliothèque PDF</li>
-    <li>Discord privé + lives chart</li>
-    <li>Aide MT5 / setup + suivi communautaire</li>
-  </ul>
-
-  <div class="plan-actions">
-    <a class="btn btn-pay"
-       data-offer-link="FORMATION"
-       href="https://buy.stripe.com/aFabJ10CLeurf2S827d7q01"
-       target="_blank"
-       rel="noopener">
-       Rejoindre maintenant
-    </a>
-
-    <a class="btn btn-ghost" href="#contact">
-       Demander des informations
-    </a>
-    <p data-offer-advantage="FORMATION" style="margin-top:12px;font-size:12px;color:var(--gold);text-align:center;line-height:1.45">
-      <strong>TORPASS</strong><br />
-      Offre de lancement : aucun KRM requis.<br />
-      <span style="color:var(--muted)">Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.</span>
-    </p>
-    <p style="margin-top:10px;font-size:12px;color:var(--muted);text-align:center">
-      1. Payer → 2. Email avec clé → 3. <a href="/activation-accompagnement.html" style="color:var(--gold)">Compléter profil</a>
-    </p>
-  </div>
-</article>
         </div>
         <p style="margin-top:18px;font-size:13px;color:var(--muted);text-align:center;max-width:720px;margin-left:auto;margin-right:auto">
-          Euros = produits principaux · KRM = statut TorPass et services ponctuels.
+          Formation = produit principal · Robot = option technique en pause · KRM = TorPass.
           <a href="/torpass" style="color:var(--gold)">Voir TorPass</a>
         </p>
       </section>
@@ -1598,21 +1711,21 @@
       <section id="mt5" class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">MT5 Execution Layer</div>
-            <h2>Le cerveau reste dans le cloud. L’EA devient l’exécutant.</h2>
+            <div class="eyebrow">Parcours membre</div>
+            <h2>De la formation à la pratique — dans cet ordre.</h2>
             <p class="section-sub">
-              Le client ne récupère pas ton système décisionnel complet. Il installe un EA connecté,
-              colle sa licence, et le Worker autorise ou bloque l’accès.
+              Le fil conducteur TORINVEST : apprendre, s’accompagner, pratiquer.
+              Les couches techniques (dont le robot MT5) restent optionnelles et en pause pour les nouveaux.
             </p>
           </div>
         </div>
 
         <div class="flow">
-          <div class="flow-step"><div class="step-num">01</div><div class="step-title">Abonnement</div><p class="step-text">Le client obtient une licence TORINVEST.</p></div>
-          <div class="flow-step"><div class="step-num">02</div><div class="step-title">EA MT5</div><p class="step-text">Installation du fichier .ex5 sur MetaTrader.</p></div>
-          <div class="flow-step"><div class="step-num">03</div><div class="step-title">Worker</div><p class="step-text">Validation licence + statut abonnement.</p></div>
-          <div class="flow-step"><div class="step-num">04</div><div class="step-title">AI Engine</div><p class="step-text">Analyse macro, smart money, risque et signal.</p></div>
-          <div class="flow-step"><div class="step-num">05</div><div class="step-title">Execution</div><p class="step-text">MT5 exécute seulement si le signal est autorisé.</p></div>
+          <div class="flow-step"><div class="step-num">01</div><div class="step-title">Formation</div><p class="step-text">Méthode, structure, macro, psychologie.</p></div>
+          <div class="flow-step"><div class="step-num">02</div><div class="step-title">Accompagnement</div><p class="step-text">Lives, Discord, routines, coaching.</p></div>
+          <div class="flow-step"><div class="step-num">03</div><div class="step-title">Pratique</div><p class="step-text">Journal, exercices, revue de trades.</p></div>
+          <div class="flow-step"><div class="step-num">04</div><div class="step-title">Outils</div><p class="step-text">Espace membres &amp; recherche.</p></div>
+          <div class="flow-step"><div class="step-num">05</div><div class="step-title">Robot (opt.)</div><p class="step-text">Couche MT5 — en pause pour les nouveaux.</p></div>
         </div>
       </section>
 
@@ -1671,10 +1784,10 @@
         <div class="contact-card">
           <div>
             <div class="eyebrow">Liste d’attente</div>
-            <h2>Recevoir les accès TORINVEST AI.</h2>
+            <h2>Rester informé sur la formation TORINVEST.</h2>
             <p class="section-sub">
-              Laisse ton email pour être prévenu des ouvertures : dashboard, robot connecté,
-              accès IA, modules et communauté privée.
+              Laisse ton email pour les ouvertures La Forge, l’accompagnement, les lives
+              et la communauté privée. (Le robot reste en pause pour les nouveaux.)
             </p>
           </div>
 
@@ -1696,7 +1809,7 @@
 
     <footer>
       <span>© <span id="year"></span> TORINVEST. Tous droits réservés.</span>
-      <span>Aucun conseil financier — outil éducatif, analytique et expérimental.</span>
+      <span>Aucun conseil financier — contenu éducatif et accompagnement trader.</span>
       <span>
         <a href="/mentions-legales.html">Mentions légales</a>
         · <a href="/confidentialite.html">Confidentialité</a>
