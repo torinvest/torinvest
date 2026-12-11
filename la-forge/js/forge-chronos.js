@@ -500,6 +500,11 @@
       '<section><h3>Présentation</h3><p>' +
       esc(ev.summary || "—") +
       "</p></section>" +
+      (ev.centralQuestion
+        ? '<section><h3>Question centrale</h3><p class="ch-question">' +
+          esc(ev.centralQuestion) +
+          "</p></section>"
+        : "") +
       '<section><h3>Que s’est-il passé ?</h3><p>' +
       esc(ev.whatHappened || "Contenu à documenter.") +
       "</p></section>" +
@@ -509,6 +514,22 @@
       '<section><h3>Pourquoi c’est important</h3><p>' +
       esc(ev.whyItMatters || "—") +
       "</p></section>" +
+      (ev.economicMechanics && ev.economicMechanics.length
+        ? "<section><h3>Mécanique économique</h3><ol class=\"ch-mechanics\">" +
+          ev.economicMechanics
+            .map(function (step) {
+              return "<li>" + esc(step) + "</li>";
+            })
+            .join("") +
+          "</ol></section>"
+        : "") +
+      (ev.pedagogy && (ev.pedagogy.question || ev.pedagogy.answer)
+        ? "<section><h3>Enseignement pédagogique</h3><p><strong>Q.</strong> " +
+          esc(ev.pedagogy.question || "") +
+          "</p><p><strong>R.</strong> " +
+          esc(ev.pedagogy.answer || "") +
+          "</p></section>"
+        : "") +
       '<section><h3>CHRONOS IMPACT SCORE</h3>' +
       '<div class="ch-score"><strong>' +
       esc(String(ev.impactScore || 0)) +
@@ -516,6 +537,22 @@
       esc(ev.impactBand || "") +
       '</span></div><p class="ch-muted">' +
       esc(ev.impactRationale || "Évaluation éditoriale Torinvest.") +
+      "</p>" +
+      (ev.impactParts
+        ? '<ul class="ch-score-parts"><li>Macro ' +
+          esc(String(ev.impactParts.macro || 0)) +
+          "/25</li><li>Monétaire " +
+          esc(String(ev.impactParts.monetary || 0)) +
+          "/20</li><li>Intermarket " +
+          esc(String(ev.impactParts.intermarket || 0)) +
+          "/25</li><li>Géo " +
+          esc(String(ev.impactParts.geopolitics || 0)) +
+          "/15</li><li>Persistance " +
+          esc(String(ev.impactParts.persistence || 0)) +
+          "/15</li></ul>"
+        : "") +
+      '<p class="ch-muted">Vérification : ' +
+      esc(ev.verification || "unverified") +
       "</p></section>" +
       '<section><h3>Événements associés</h3><div class="ch-related-list">' +
       (relatedHtml || '<p class="ch-muted">Aucune relation publiée.</p>') +
@@ -523,7 +560,11 @@
       '<section class="ch-analysis"><h3>Analyse Torinvest</h3><p>' +
       (ev.torinvestAnalysis && ev.torinvestAnalysis.locked
         ? esc(ev.torinvestAnalysis.message)
-        : esc((ev.torinvestAnalysis && ev.torinvestAnalysis.text) || "Non renseignée.")) +
+        : esc(
+            (ev.torinvestAnalysis && ev.torinvestAnalysis.text) ||
+              (ev.torinvestAnalysis && ev.torinvestAnalysis.message) ||
+              "Emplacement réservé aux archives Torinvest."
+          )) +
       "</p></section>" +
       '<section><h3>Sources</h3><ul class="ch-sources">' +
       ((ev.sources || [])
@@ -533,7 +574,12 @@
             esc(s.url || "#") +
             '" target="_blank" rel="noopener">' +
             esc(s.title || s.url || "Source") +
-            "</a></li>"
+            "</a>" +
+            (s.org ? ' <span class="ch-muted">(' + esc(s.org) + ")</span>" : "") +
+            (s.verifies
+              ? '<div class="ch-muted">' + esc(s.verifies) + "</div>"
+              : "") +
+            "</li>"
           );
         })
         .join("") ||

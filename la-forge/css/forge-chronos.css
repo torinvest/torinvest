@@ -411,6 +411,29 @@ body.ch-page {
 .ch-sources { margin: 0; padding-left: 1.1rem; color: var(--ch-muted); font-size: 0.84rem; }
 .ch-sources a { color: var(--ch-gold2); }
 .ch-muted { color: var(--ch-muted) !important; font-size: 0.84rem !important; }
+.ch-question {
+  font-style: italic;
+  color: var(--ch-gold2) !important;
+  border-left: 2px solid rgba(255, 180, 0, 0.45);
+  padding-left: 0.65rem;
+}
+.ch-mechanics {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  color: var(--ch-text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.ch-score-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 0.75rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--ch-muted);
+}
 
 .ch-legend {
   position: absolute;
