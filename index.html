@@ -109,18 +109,23 @@
       gap: 12px;
       min-width: 0;
       flex: 0 0 auto;
-      max-width: min(260px, 48vw);
+      max-width: min(340px, 62vw);
+      overflow: visible;
     }
 
     .logo-img {
-      height: 52px;
+      height: 60px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
-      mix-blend-mode: lighten;
+      object-position: left center;
+      /* pas de mix-blend-mode: lighten — ça mange l’anti-alias du T */
+      mix-blend-mode: normal;
       background: transparent;
       border: none;
-      border-radius: 0;
+      border-radius: 8px;
+      padding: 2px 4px;
+      box-sizing: content-box;
     }
 
     .brand-text-fallback { display: none; }
