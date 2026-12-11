@@ -59,6 +59,7 @@ pull "$RAW/deploy/vps/formation-server/chronos/content/merge-research.js" "$APP_
 pull "$RAW/deploy/vps/formation-server/chronos/content/research/2026-market-events.json" "$APP_DIR/server-patches/chronos/content/research/2026-market-events.json"
 pull "$RAW/deploy/vps/formation-server/routes-chronos.js" "$APP_DIR/server-patches/routes-chronos.js"
 pull "$RAW/la-forge/js/forge-chronos.js" "$APP_DIR/public/js/forge-chronos.js"
+pull "$RAW/la-forge/css/forge-chronos.css" "$APP_DIR/public/css/forge-chronos.css"
 pull "$RAW/deploy/vps/formation-server/chronos/CHRONOS_CONTENT_PROGRESS.md" "$APP_DIR/server-patches/chronos/CHRONOS_CONTENT_PROGRESS.md" || true
 
 node --check "$APP_DIR/server-patches/chronos/content/import-content.js"
