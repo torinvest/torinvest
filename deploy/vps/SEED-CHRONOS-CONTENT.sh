@@ -54,6 +54,9 @@ pull "$RAW/deploy/vps/formation-server/chronos/content/import-content.js" "$APP_
 pull "$RAW/deploy/vps/formation-server/chronos/content/month-themes-legacy.js" "$APP_DIR/server-patches/chronos/content/month-themes-legacy.js"
 pull "$RAW/deploy/vps/formation-server/chronos/content/months/01-january.js" "$APP_DIR/server-patches/chronos/content/months/01-january.js"
 pull "$RAW/deploy/vps/formation-server/chronos/content/months/02-december-batch.js" "$APP_DIR/server-patches/chronos/content/months/02-december-batch.js"
+mkdir -p "$APP_DIR/server-patches/chronos/content/research"
+pull "$RAW/deploy/vps/formation-server/chronos/content/merge-research.js" "$APP_DIR/server-patches/chronos/content/merge-research.js"
+pull "$RAW/deploy/vps/formation-server/chronos/content/research/2026-market-events.json" "$APP_DIR/server-patches/chronos/content/research/2026-market-events.json"
 pull "$RAW/deploy/vps/formation-server/routes-chronos.js" "$APP_DIR/server-patches/routes-chronos.js"
 pull "$RAW/la-forge/js/forge-chronos.js" "$APP_DIR/public/js/forge-chronos.js"
 pull "$RAW/deploy/vps/formation-server/chronos/CHRONOS_CONTENT_PROGRESS.md" "$APP_DIR/server-patches/chronos/CHRONOS_CONTENT_PROGRESS.md" || true
