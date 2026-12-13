@@ -10,8 +10,8 @@ const FORGE_BRAND = {
   /** Site principal TORINVEST (hors app formation) — URL absolue pour app.* */
   homeUrl: "https://www.torinvest-trading.com/",
   logos: {
-    anvil: "/la-forge/img/forge-anvil.png?v=20261211d",
-    full: "/la-forge/img/torinvest-logo-full.png?v=20261211d",
+    anvil: "/la-forge/img/forge-anvil.png?v=20261213a",
+    full: "/la-forge/img/torinvest-logo-full.png?v=20261213a",
     liveBanner: "/la-forge/img/live-trading-banner.png",
     bull: "/la-forge/img/icon-bull.svg?v=1",
     bear: "/la-forge/img/icon-bear.svg?v=1",
@@ -68,8 +68,8 @@ function forgePublicUrl(path) {
 function applyForgeAppLogos() {
   if (!isForgeAppHost()) return;
   FORGE_BRAND.logos = {
-    anvil: "/img/forge-anvil.png?v=20261211d",
-    full: "/img/torinvest-logo-full.png?v=20261211d",
+    anvil: "/img/forge-anvil.png?v=20261213a",
+    full: "/img/torinvest-logo-full.png?v=20261213a",
     liveBanner: "/img/live-trading-banner.png",
     bull: "/img/icon-bull.svg?v=1",
     bear: "/img/icon-bear.svg?v=1",
@@ -207,32 +207,8 @@ function forgeMarketLegendHtml() {
 }
 
 function pickForgeWallpaper(path) {
-  // Galerie cinematic : variante stable par page (type hub membre)
-  var map = [
-    [/dashboard/, "bull"],
-    [/start\.html/, "bull-quench"],
-    [/login\.html|forgot-password|account-password/, "bull"],
-    [/journal/, "bear-grind"],
-    [/fondamental/, "bear-pour"],
-    [/swing-analyses/, "bear-grind"],
-    [/macro-edge/, "bear-grind"],
-    [/chronos/, "bear-grind"],
-    [/indicateurs-atlas/, "bull-quench"],
-    [/psycho-atlas/, "bear"],
-    [/styles-atlas/, "bear-pour"],
-    [/ict-atlas/, "duo"],
-    [/strategies/, "duo"],
-    [/atlas\.html$/, "duo"],
-    [/course\//, "bear"],
-    [/calendar/, "bull-quench"],
-    [/books/, "bear-grind"],
-    [/resources/, "bear-pour"],
-    [/coaching-fiche/, "duo"],
-  ];
-  for (var i = 0; i < map.length; i++) {
-    if (map[i][0].test(path)) return map[i][1];
-  }
-  return "bull";
+  // Fond unique pro sur toutes les rubriques (bull-quench cinematic)
+  return "bull-quench";
 }
 
 function initForgeAmbient() {
@@ -242,14 +218,15 @@ function initForgeAmbient() {
   var wall = pickForgeWallpaper(path);
   document.body.setAttribute("data-forge-wall", wall);
 
-  // Plus présent sur dashboard + hubs membres principaux
-  if (
-    /dashboard|start\.html|course\/index|course\/?$|atlas\.html|ict-atlas|styles-atlas|psycho-atlas|indicateurs-atlas|strategies|swing-analyses|macro-edge|chronos|journal|fondamental|calendar\.html|books|resources|coaching-fiche/.test(
-      path
-    )
-  ) {
-    document.body.classList.add("forge-wall-strong");
+  // www : wallpapers sous /la-forge/img (app utilise /img via CSS)
+  if (!isForgeAppHost()) {
+    var wallBase = "/la-forge/img/forge-wallpaper-" + wall;
+    document.body.style.setProperty("--forge-wall-img", 'url("' + wallBase + '.webp")');
+    document.body.style.setProperty("--forge-wall-img-fallback", 'url("' + wallBase + '.jpg")');
   }
+
+  // Même intensité de fond sur toutes les pages membres
+  document.body.classList.add("forge-wall-strong");
 
   document.querySelectorAll(".forge-logo-img, .footer-anvil").forEach((img) => {
     img.classList.add("forge-logo-img");
@@ -257,6 +234,10 @@ function initForgeAmbient() {
   document.querySelectorAll("[data-forge-emblem]").forEach((el) => {
     const size = Number(el.getAttribute("data-forge-emblem")) || 120;
     el.innerHTML = forgeEmblemHtml({ size: size });
+  });
+  document.querySelectorAll("[data-forge-hero-logo]").forEach((el) => {
+    el.classList.add("forge-dash-brand");
+    el.innerHTML = forgeLogoHtml("hero");
   });
   document.querySelectorAll("[data-forge-market-legend]").forEach((el) => {
     el.innerHTML = forgeMarketLegendHtml();

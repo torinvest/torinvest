@@ -75,7 +75,7 @@ header.site-header {
   align-items: center;
   flex: 0 0 auto;
   min-width: 0;
-  max-width: min(200px, 38vw);
+  max-width: min(280px, 52vw);
 }
 .forge-logo {
   display: flex;
@@ -118,6 +118,9 @@ img[src*="torinvest-logo-full"] {
   padding: 2px 4px;
   box-sizing: content-box;
   overflow: visible;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  animation: none !important;
 }
 .forge-logo-hero .forge-logo-lockup {
   height: auto;
@@ -231,12 +234,34 @@ img[src*="torinvest-logo-full"] {
   border-color: color-mix(in srgb, var(--nav-bear) 45%, transparent);
 }
 
-/* Onglets dashboard colorés + animés */
+/* Onglets dashboard — groupes + style pro */
 .dash-tabs {
   display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 215, 0, 0.14);
+  background:
+    linear-gradient(165deg, rgba(22, 22, 32, 0.92), rgba(12, 12, 18, 0.88));
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+.dash-tabs-group {
+  display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 1.15rem;
+  align-items: center;
+  gap: 0.4rem;
+}
+.dash-tabs-label {
+  flex: 0 0 auto;
+  min-width: 4.6rem;
+  margin-right: 0.15rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.72);
 }
 .dash-tab {
   --tab-accent: var(--nav-gold);
@@ -244,13 +269,13 @@ img[src*="torinvest-logo-full"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.48rem 0.85rem;
-  border-radius: 10px;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--tab-accent) 28%, var(--border));
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--tab-accent) 12%, var(--panel2)), var(--panel2));
+    linear-gradient(180deg, color-mix(in srgb, var(--tab-accent) 10%, rgba(255,255,255,0.03)), rgba(0,0,0,0.22));
   color: var(--text);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none !important;
   overflow: hidden;
@@ -264,25 +289,17 @@ img[src*="torinvest-logo-full"] {
     color 0.2s ease,
     background 0.2s ease;
 }
-.dash-tab:nth-child(1) { animation-delay: 0.02s; }
-.dash-tab:nth-child(2) { animation-delay: 0.04s; }
-.dash-tab:nth-child(3) { animation-delay: 0.06s; }
-.dash-tab:nth-child(4) { animation-delay: 0.08s; }
-.dash-tab:nth-child(5) { animation-delay: 0.1s; }
-.dash-tab:nth-child(6) { animation-delay: 0.12s; }
-.dash-tab:nth-child(7) { animation-delay: 0.14s; }
-.dash-tab:nth-child(8) { animation-delay: 0.16s; }
-.dash-tab:nth-child(9) { animation-delay: 0.18s; }
-.dash-tab:nth-child(10) { animation-delay: 0.2s; }
-.dash-tab:nth-child(11) { animation-delay: 0.22s; }
-.dash-tab:nth-child(12) { animation-delay: 0.24s; }
-.dash-tab:nth-child(13) { animation-delay: 0.26s; }
-.dash-tab:nth-child(14) { animation-delay: 0.28s; }
-.dash-tab:nth-child(15) { animation-delay: 0.3s; }
-.dash-tab:nth-child(16) { animation-delay: 0.32s; }
-.dash-tab:nth-child(17) { animation-delay: 0.34s; }
-.dash-tab:nth-child(18) { animation-delay: 0.36s; }
-.dash-tab:nth-child(19) { animation-delay: 0.38s; }
+@media (max-width: 720px) {
+  .dash-tabs-label {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 0.15rem;
+  }
+}
+.dash-tabs-group:nth-child(1) .dash-tab { animation-delay: 0.03s; }
+.dash-tabs-group:nth-child(2) .dash-tab { animation-delay: 0.07s; }
+.dash-tabs-group:nth-child(3) .dash-tab { animation-delay: 0.11s; }
+.dash-tabs-group:nth-child(4) .dash-tab { animation-delay: 0.15s; }
 .dash-tab::before {
   content: "";
   position: absolute;
@@ -471,11 +488,14 @@ nav a.active, nav a:hover { color: var(--text); }
 .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
 
 .card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background:
+    linear-gradient(165deg, rgba(22, 22, 32, 0.96), rgba(14, 14, 22, 0.94));
+  border: 1px solid rgba(255, 215, 0, 0.12);
+  border-radius: 16px;
   padding: 1.5rem;
   margin-bottom: 1rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
 
 .card h2, .card h3 { margin-bottom: 0.75rem; color: var(--gold); }
@@ -813,11 +833,13 @@ footer.site-footer {
 .badge-progress { background: rgba(255, 215, 0, 0.15); color: var(--gold); }
 
 .overall-progress {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem 1.25rem;
+  background:
+    linear-gradient(165deg, rgba(24, 24, 36, 0.94), rgba(14, 14, 22, 0.9));
+  border: 1px solid rgba(255, 215, 0, 0.16);
+  border-radius: 16px;
+  padding: 1.15rem 1.35rem;
   margin-bottom: 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 .overall-progress h3 { font-size: 1rem; color: var(--gold); margin-bottom: 0.5rem; }
 
@@ -1053,10 +1075,10 @@ footer.site-footer {
   font-size: 0.78rem;
 }
 
-/* ——— Identité Forge : ambient + wallpapers taureau / ours (style fond membre) ——— */
+/* ——— Identité Forge : ambient + wallpaper unique (toutes rubriques) ——— */
 body.forge-ambient {
-  --forge-wall-img: url("/img/forge-wallpaper-bull.webp");
-  --forge-wall-img-fallback: url("/img/forge-wallpaper-bull.jpg");
+  --forge-wall-img: url("/img/forge-wallpaper-bull-quench.webp");
+  --forge-wall-img-fallback: url("/img/forge-wallpaper-bull-quench.jpg");
   background-color: var(--bg);
   background-image:
     linear-gradient(
@@ -1127,11 +1149,27 @@ body.forge-ambient.forge-wall-strong header.site-header {
 }
 
 body.forge-ambient.forge-wall-strong .card,
-body.forge-ambient.forge-wall-strong .card.dash-card {
-  background: rgba(18, 18, 26, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-color: rgba(255, 215, 0, 0.16);
+body.forge-ambient.forge-wall-strong .card.dash-card,
+body.forge-ambient.forge-wall-strong .overall-progress,
+body.forge-ambient.forge-wall-strong .forge-rank-card,
+body.forge-ambient.forge-wall-strong .forge-week-card {
+  background:
+    linear-gradient(165deg, rgba(24, 24, 36, 0.92), rgba(12, 12, 20, 0.88));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 16px;
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+body.forge-ambient.forge-wall-strong .card.dash-card:hover,
+body.forge-ambient.forge-wall-strong .forge-feature-card:hover {
+  border-color: rgba(255, 215, 0, 0.32);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 215, 0, 0.08);
+  transform: translateY(-2px);
 }
 
 body.forge-ambient::before {
@@ -1184,9 +1222,30 @@ body.forge-ambient > * {
   /* Pas d'animation sur le logo principal login — ça faisait « sauter » la page */
   animation: none;
 }
-.forge-emblem .forge-logo-img,
-.header-brand .forge-logo-img {
+/* Lockup horizontal : jamais en cercle (sinon le T / wordmark est coupé) */
+.forge-logo-img.forge-logo-lockup,
+.footer-anvil.forge-logo-lockup,
+img.forge-logo-lockup,
+img[src*="torinvest-logo-full"] {
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+.forge-emblem .forge-logo-img:not(.forge-logo-lockup),
+.header-brand .forge-logo-img:not(.forge-logo-lockup) {
   animation: forgeEmber 3.6s ease-in-out infinite;
+}
+.forge-dash-brand {
+  display: flex;
+  align-items: center;
+  max-width: min(340px, 88vw);
+}
+.forge-dash-brand .forge-logo-hero .forge-logo-lockup,
+.forge-dash-brand .forge-logo-lockup {
+  height: auto;
+  max-height: 72px;
+  max-width: min(320px, 88vw);
+  width: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   .forge-emblem .forge-logo-img,
