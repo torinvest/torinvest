@@ -114,7 +114,7 @@
     }
 
     .logo-img {
-      height: 60px;
+      height: 72px;
       width: auto;
       max-width: 100%;
       object-fit: contain;
@@ -123,7 +123,7 @@
       mix-blend-mode: normal;
       background: transparent;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 2px 4px;
       box-sizing: content-box;
     }
@@ -135,33 +135,44 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
-      font-size: 12px;
+      gap: 2px 4px;
+      font-size: 13px;
       color: var(--muted);
       min-width: 0;
     }
 
     nav > a {
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      color: #d7d7e4;
+      position: relative;
+      padding: 10px 12px;
+      border-radius: 0;
+      border: none;
+      color: rgba(215, 215, 228, 0.82);
       font-weight: 650;
-      letter-spacing: 0.01em;
-      transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      letter-spacing: 0.03em;
+      transition: color .18s ease;
     }
 
-    nav > a:nth-child(1) { background: rgba(90, 167, 255, 0.10); border-color: rgba(90, 167, 255, 0.22); color: #cfe4ff; }
-    nav > a:nth-child(2) { background: rgba(255, 180, 0, 0.10); border-color: rgba(255, 180, 0, 0.24); color: #ffe3a0; }
-    nav > a:nth-child(3) { background: rgba(21, 209, 107, 0.10); border-color: rgba(21, 209, 107, 0.22); color: #b6f5cf; }
-    nav > a:nth-child(4) { background: rgba(255, 75, 92, 0.10); border-color: rgba(255, 75, 92, 0.22); color: #ffc2c9; }
-    nav > a:nth-child(5) { background: rgba(168, 85, 247, 0.10); border-color: rgba(168, 85, 247, 0.22); color: #e4ccff; }
-    nav > a:nth-child(6) { background: rgba(34, 211, 238, 0.10); border-color: rgba(34, 211, 238, 0.22); color: #b8f5ff; }
+    nav > a::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 1px;
+      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+      transform: scaleX(0);
+      transition: transform .18s ease;
+    }
 
-    nav > a:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
-      filter: brightness(1.12);
+    nav > a:hover,
+    nav > a:focus-visible {
+      color: #fff4d0;
+    }
+
+    nav > a:hover::after,
+    nav > a:focus-visible::after {
+      transform: scaleX(1);
     }
 
     .nav-dropdown {
@@ -171,22 +182,41 @@
     }
 
     .nav-drop-btn {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 180, 0, 0.28);
-      background: linear-gradient(135deg, rgba(255, 180, 0, 0.16), rgba(255, 75, 92, 0.10));
+      position: relative;
+      padding: 10px 12px;
+      border-radius: 0;
+      border: none;
+      background: transparent;
       color: #ffe3a0;
       cursor: pointer;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 750;
-      transition: .18s ease;
+      letter-spacing: 0.03em;
+      transition: color .18s ease;
     }
 
-    .nav-drop-btn:hover {
+    .nav-drop-btn::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 1px;
+      background: linear-gradient(90deg, transparent, #ffd700, transparent);
+      transform: scaleX(0);
+      transition: transform .18s ease;
+    }
+
+    .nav-drop-btn:hover,
+    .nav-drop-btn:focus-visible {
       color: #fff4d0;
-      border-color: rgba(255, 180, 0, 0.45);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(255, 180, 0, 0.12);
+    }
+
+    .nav-drop-btn:hover::after,
+    .nav-dropdown.open .nav-drop-btn::after,
+    .nav-dropdown:focus-within .nav-drop-btn::after {
+      transform: scaleX(1);
     }
 
     .nav-drop-menu {
@@ -573,34 +603,17 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .hero-chart-mark {
-      flex: 0 0 auto;
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 180, 0, 0.28);
-      background:
-        radial-gradient(circle at 30% 20%, rgba(255, 211, 106, 0.18), transparent 55%),
-        rgba(0, 0, 0, 0.35);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 24px rgba(255, 180, 0, 0.12);
-      animation: mark-pulse 3.6s ease-in-out infinite;
-    }
-    @keyframes mark-pulse {
-      0%, 100% { box-shadow: 0 0 18px rgba(255, 180, 0, 0.1); }
-      50% { box-shadow: 0 0 28px rgba(255, 180, 0, 0.22); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-chart-mark { animation: none; }
-    }
-
-    .hero-chart-mark svg {
-      width: 30px;
-      height: 30px;
+    .hero-logo-full {
+      width: auto;
+      height: auto;
+      max-width: min(420px, 88vw);
+      max-height: 110px;
+      object-fit: contain;
+      object-position: left center;
+      border-radius: 12px;
       display: block;
     }
 
@@ -634,12 +647,15 @@
     }
 
     .tag {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.035);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 6px 10px;
+      border: none;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.28);
+      background: transparent;
+      color: rgba(232, 232, 239, 0.82);
+      border-radius: 0;
+      padding: 6px 2px;
       font-size: 12px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
     }
 
     .stats-row {
@@ -1487,19 +1503,10 @@
         <div class="hero-copy">
           <div class="status-pill"><span class="dot"></span> formation &amp; accompagnement • la forge élite</div>
 
+          <div class="hero-brand-row">
+            <img src="forge-logo.png" alt="TORINVEST Trading — La Forge" class="hero-logo-full" width="420" height="152" decoding="async" />
+          </div>
           <h1>
-            <span class="hero-brand-row">
-              <span class="hero-chart-mark" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 22 L9 16 L14 19 L21 9 L29 13" stroke="#ffb400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M3 22 L9 16 L14 19 L21 9 L29 13" stroke="#ffd36a" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
-                  <path d="M3 26 H29" stroke="rgba(255,255,255,.22)" stroke-width="1.2" stroke-linecap="round"/>
-                  <circle cx="21" cy="9" r="2.2" fill="#ff4b5c"/>
-                  <circle cx="29" cy="13" r="1.6" fill="#15d16b"/>
-                </svg>
-              </span>
-              <span class="grad">TORINVEST</span>
-            </span>
             Apprends à lire le marché. Forge des décisions cohérentes.
           </h1>
 
