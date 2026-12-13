@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Espace membre — TORINVEST La Forge</title>
-  <link rel="icon" href="/la-forge/img/forge-anvil.png" type="image/png" />
-  <link rel="stylesheet" href="/la-forge/css/main.css?v=dashpro1" />
+  <link rel="icon" href="/la-forge/img/torinvest-logo-full.png" type="image/png" />
+  <link rel="stylesheet" href="/la-forge/css/main.css?v=menuredesign1" />
   <link rel="stylesheet" href="/la-forge/css/legal.css" />
 </head>
 <body>
@@ -16,7 +16,7 @@
       Accès formation réservé aux abonnés Premium. <a href="https://www.torinvest-trading.com/la-forge/pricing.html">Voir les offres</a>
     </div>
 
-    <div style="display:flex;align-items:center;gap:1.1rem;margin-bottom:1rem;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.15rem;flex-wrap:wrap">
       <div data-forge-hero-logo aria-hidden="true"></div>
       <div>
         <span class="forge-hero-tag">torinvest-trading.com</span>
@@ -27,24 +27,28 @@
     <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
     <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~70 h · 37 modules + Fondamental · 11 parties</p>
 
-    <nav class="dash-tabs" aria-label="Raccourcis La Forge">
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Parcours</span>
-        <span class="dash-tab is-active" data-accent="gold" aria-current="page">Dashboard</span>
-        <a class="dash-tab" data-accent="amber" href="https://app.torinvest-trading.com/start.html">Premiers pas</a>
-        <a class="dash-tab" data-accent="ember" href="https://app.torinvest-trading.com/course/index.html">Formation</a>
-        <a class="dash-tab" data-accent="teal" href="https://app.torinvest-trading.com/crypto/index.html">Crypto</a>
-        <a class="dash-tab" data-accent="aqua" href="https://app.torinvest-trading.com/fondamental.html">Fondamental</a>
+    <nav class="dash-rail" aria-label="Navigation La Forge">
+      <div class="dash-rail-row">
+        <span class="dash-rail-link is-active" aria-current="page">Dashboard</span>
+        <a class="dash-rail-link" href="https://app.torinvest-trading.com/start.html">Premiers pas</a>
+        <a class="dash-rail-link" href="https://app.torinvest-trading.com/course/index.html">Formation</a>
+        <a class="dash-rail-link" href="https://app.torinvest-trading.com/crypto/index.html">Crypto</a>
+        <a class="dash-rail-link" href="https://app.torinvest-trading.com/fondamental.html">Fondamental</a>
+        <a class="dash-rail-link" href="https://app.torinvest-trading.com/journal.html">Journal</a>
+        <details class="dash-rail-more">
+          <summary>Plus</summary>
+        </details>
       </div>
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Pratique</span>
-        <a class="dash-tab" data-accent="mint" href="https://app.torinvest-trading.com/journal.html">Journal</a>
-        <a class="dash-tab" data-accent="blue" href="https://app.torinvest-trading.com/calendar.html">Calendrier</a>
-        <a class="dash-tab" data-accent="ember" href="https://app.torinvest-trading.com/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
-      </div>
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Ressources</span>
-        <a class="dash-tab" data-accent="sand" href="https://app.torinvest-trading.com/books.html">Livres</a>
+      <div class="dash-rail-panel" id="dash-rail-panel" hidden>
+        <div class="dash-rail-col">
+          <span class="dash-rail-col-title">Pratique</span>
+          <a href="https://app.torinvest-trading.com/calendar.html">Calendrier</a>
+          <a href="https://app.torinvest-trading.com/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
+        </div>
+        <div class="dash-rail-col">
+          <span class="dash-rail-col-title">Ressources</span>
+          <a href="https://app.torinvest-trading.com/books.html">Livres</a>
+        </div>
       </div>
     </nav>
 
@@ -158,7 +162,17 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/la-forge/js/forge-brand.js?v=dashpro1"></script>
+  <script src="/la-forge/js/forge-brand.js?v=menuredesign1"></script>
+  <script>
+    (function () {
+      var more = document.querySelector(".dash-rail-more");
+      var panel = document.getElementById("dash-rail-panel");
+      if (!more || !panel) return;
+      more.addEventListener("toggle", function () {
+        panel.hidden = !more.open;
+      });
+    })();
+  </script>
   <script src="/la-forge/js/auth.js"></script>
   <script src="/la-forge/js/forge-gate.js"></script>
   <script src="/la-forge/js/progress.js"></script>

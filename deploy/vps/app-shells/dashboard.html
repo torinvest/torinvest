@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Espace membre — TORINVEST La Forge</title>
-  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
-  <link rel="stylesheet" href="/css/main.css?v=dashpro1" />
+  <link rel="icon" href="/img/torinvest-logo-full.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css?v=menuredesign1" />
   <link rel="stylesheet" href="/css/legal.css" />
 </head>
 <body>
@@ -16,7 +16,7 @@
       Accès formation réservé aux abonnés Premium. <a href="https://www.torinvest-trading.com/la-forge/pricing.html">Voir les offres</a>
     </div>
 
-    <div style="display:flex;align-items:center;gap:1.1rem;margin-bottom:1rem;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.15rem;flex-wrap:wrap">
       <div data-forge-hero-logo aria-hidden="true"></div>
       <div>
         <span class="forge-hero-tag">torinvest-trading.com</span>
@@ -27,40 +27,44 @@
     <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
     <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~70 h · 37 modules + Fondamental · 11 parties</p>
 
-    <nav class="dash-tabs" aria-label="Raccourcis La Forge">
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Parcours</span>
-        <span class="dash-tab is-active" data-accent="gold" aria-current="page">Dashboard</span>
-        <a class="dash-tab" data-accent="amber" href="/start.html">Premiers pas</a>
-        <a class="dash-tab" data-accent="ember" href="/course/index.html">Formation</a>
-        <a class="dash-tab" data-accent="teal" href="/crypto/index.html">Crypto</a>
-        <a class="dash-tab" data-accent="gold" href="/quant-academy/index.html">Quant</a>
-        <a class="dash-tab" data-accent="aqua" href="/fondamental.html">Fondamental</a>
+    <nav class="dash-rail" aria-label="Navigation La Forge">
+      <div class="dash-rail-row">
+        <span class="dash-rail-link is-active" aria-current="page">Dashboard</span>
+        <a class="dash-rail-link" href="/start.html">Premiers pas</a>
+        <a class="dash-rail-link" href="/course/index.html">Formation</a>
+        <a class="dash-rail-link" href="/crypto/index.html">Crypto</a>
+        <a class="dash-rail-link" href="/quant-academy/index.html">Quant</a>
+        <a class="dash-rail-link" href="/fondamental.html">Fondamental</a>
+        <a class="dash-rail-link" href="/journal.html">Journal</a>
+        <details class="dash-rail-more">
+          <summary>Plus</summary>
+        </details>
       </div>
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Pratique</span>
-        <a class="dash-tab" data-accent="mint" href="/journal.html">Journal</a>
-        <a class="dash-tab" data-accent="blue" href="/calendar.html">Calendrier</a>
-        <a class="dash-tab" data-accent="gold" href="/chronos.html">Chronos</a>
-        <a class="dash-tab" data-accent="gold" href="/masterclass.html" id="dash-tab-masterclass" hidden>Masterclass</a>
-        <a class="dash-tab" data-accent="ember" href="/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
-        <a class="dash-tab" data-accent="cyan" href="/chart-exercises-admin.html" data-cex-admin-nav hidden>Exercices chart</a>
-      </div>
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Desk</span>
-        <a class="dash-tab" data-accent="steel" href="/atlas.html">Atlas</a>
-        <a class="dash-tab" data-accent="cyan" href="/ict-atlas.html">Atlas ICT</a>
-        <a class="dash-tab" data-accent="rose" href="/styles-atlas.html">Atlas Styles</a>
-        <a class="dash-tab" data-accent="violet" href="/psycho-atlas.html">Atlas Psycho</a>
-        <a class="dash-tab" data-accent="lime" href="/indicateurs-atlas.html">Atlas Indicateurs</a>
-        <a class="dash-tab" data-accent="orange" href="/strategies.html">Stratégies</a>
-        <a class="dash-tab" data-accent="sky" href="/swing-analyses.html">Analyses swing</a>
-        <a class="dash-tab" data-accent="bull" href="/macro-edge.html">Macro Edge</a>
-      </div>
-      <div class="dash-tabs-group">
-        <span class="dash-tabs-label">Ressources</span>
-        <a class="dash-tab" data-accent="sand" href="/books.html">Livres</a>
-        <a class="dash-tab" data-accent="teal" href="/resources.html">Ressources</a>
+      <div class="dash-rail-panel" id="dash-rail-panel" hidden>
+        <div class="dash-rail-col">
+          <span class="dash-rail-col-title">Pratique</span>
+          <a href="/calendar.html">Calendrier</a>
+          <a href="/chronos.html">Chronos</a>
+          <a href="/masterclass.html" id="dash-tab-masterclass" hidden>Masterclass</a>
+          <a href="/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
+          <a href="/chart-exercises-admin.html" data-cex-admin-nav hidden>Exercices chart</a>
+        </div>
+        <div class="dash-rail-col">
+          <span class="dash-rail-col-title">Desk</span>
+          <a href="/atlas.html">Atlas</a>
+          <a href="/ict-atlas.html">Atlas ICT</a>
+          <a href="/styles-atlas.html">Atlas Styles</a>
+          <a href="/psycho-atlas.html">Atlas Psycho</a>
+          <a href="/indicateurs-atlas.html">Atlas Indicateurs</a>
+          <a href="/strategies.html">Stratégies</a>
+          <a href="/swing-analyses.html">Analyses swing</a>
+          <a href="/macro-edge.html">Macro Edge</a>
+        </div>
+        <div class="dash-rail-col">
+          <span class="dash-rail-col-title">Ressources</span>
+          <a href="/books.html">Livres</a>
+          <a href="/resources.html">Ressources</a>
+        </div>
       </div>
     </nav>
 
@@ -329,7 +333,17 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/js/forge-brand.js?v=dashpro1"></script>
+  <script src="/js/forge-brand.js?v=menuredesign1"></script>
+  <script>
+    (function () {
+      var more = document.querySelector(".dash-rail-more");
+      var panel = document.getElementById("dash-rail-panel");
+      if (!more || !panel) return;
+      more.addEventListener("toggle", function () {
+        panel.hidden = !more.open;
+      });
+    })();
+  </script>
   <script src="/js/auth.js?v=dashfix1"></script>
   <script src="/js/forge-gate.js"></script>
   <script src="/js/progress.js"></script>
