@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Espace membre — TORINVEST La Forge</title>
   <link rel="icon" href="/la-forge/img/forge-anvil.png" type="image/png" />
-  <link rel="stylesheet" href="/la-forge/css/main.css?v=dashvis1" />
+  <link rel="stylesheet" href="/la-forge/css/main.css?v=dashpro1" />
   <link rel="stylesheet" href="/la-forge/css/legal.css" />
 </head>
 <body>
@@ -17,7 +17,7 @@
     </div>
 
     <div style="display:flex;align-items:center;gap:1.1rem;margin-bottom:1rem;flex-wrap:wrap">
-      <div data-forge-emblem="88" aria-hidden="true"></div>
+      <div data-forge-hero-logo aria-hidden="true"></div>
       <div>
         <span class="forge-hero-tag">torinvest-trading.com</span>
         <h1 style="margin:0.15rem 0">La Forge — ÉLITE</h1>
@@ -27,17 +27,26 @@
     <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
     <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~70 h · 37 modules + Fondamental · 11 parties</p>
 
-    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
-      <span class="btn btn-secondary" style="pointer-events:none;opacity:0.9">Dashboard</span>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/start.html">Premiers pas</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/course/index.html">Formation</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/crypto/index.html">Crypto</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/fondamental.html">Fondamental</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/journal.html">Journal</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/books.html">Livres</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/calendar.html">Calendrier</a>
-      <a class="btn btn-secondary" href="https://app.torinvest-trading.com/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
-    </div>
+    <nav class="dash-tabs" aria-label="Raccourcis La Forge">
+      <div class="dash-tabs-group">
+        <span class="dash-tabs-label">Parcours</span>
+        <span class="dash-tab is-active" data-accent="gold" aria-current="page">Dashboard</span>
+        <a class="dash-tab" data-accent="amber" href="https://app.torinvest-trading.com/start.html">Premiers pas</a>
+        <a class="dash-tab" data-accent="ember" href="https://app.torinvest-trading.com/course/index.html">Formation</a>
+        <a class="dash-tab" data-accent="teal" href="https://app.torinvest-trading.com/crypto/index.html">Crypto</a>
+        <a class="dash-tab" data-accent="aqua" href="https://app.torinvest-trading.com/fondamental.html">Fondamental</a>
+      </div>
+      <div class="dash-tabs-group">
+        <span class="dash-tabs-label">Pratique</span>
+        <a class="dash-tab" data-accent="mint" href="https://app.torinvest-trading.com/journal.html">Journal</a>
+        <a class="dash-tab" data-accent="blue" href="https://app.torinvest-trading.com/calendar.html">Calendrier</a>
+        <a class="dash-tab" data-accent="ember" href="https://app.torinvest-trading.com/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
+      </div>
+      <div class="dash-tabs-group">
+        <span class="dash-tabs-label">Ressources</span>
+        <a class="dash-tab" data-accent="sand" href="https://app.torinvest-trading.com/books.html">Livres</a>
+      </div>
+    </nav>
 
     <p style="color:var(--muted);font-size:0.92rem;margin-bottom:1rem;line-height:1.6;border-left:3px solid rgba(255,215,0,.45);padding-left:0.85rem">
       <strong style="color:var(--gold)">Chemin guidé</strong> — une prochaine étape, puis formation / Crypto / Fondamental / Journal / lives.
@@ -149,7 +158,7 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/la-forge/js/forge-brand.js"></script>
+  <script src="/la-forge/js/forge-brand.js?v=dashpro1"></script>
   <script src="/la-forge/js/auth.js"></script>
   <script src="/la-forge/js/forge-gate.js"></script>
   <script src="/la-forge/js/progress.js"></script>
