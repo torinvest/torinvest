@@ -314,27 +314,38 @@
           bridge.id = "part1-coaching-bridge";
           bridge.setAttribute("data-video-id", "part1-coaching-bridge");
           bridge.setAttribute("aria-label", "Coaching clôture Partie I");
-          var videoBlock = subscribed
-            ? '<figure class="forge-lesson-video forge-lesson-video--protected" id="part1-coaching-bridge-video">' +
+          if (!subscribed) {
+            bridge.classList.add("locked");
+            bridge.innerHTML =
+              '<div class="mod-info">' +
+              '<strong><span class="mod-num">COACH</span>Clôture Partie I — F0 → F5</strong>' +
+              '<div class="mod-meta">Examen coaching final des modules F0 à F5 · ~16 min</div>' +
+              "</div>" +
+              '<span class="badge badge-progress">Coaching</span>' +
+              '<a class="btn btn-secondary" href="' +
+              (typeof forgePricingUrl === "function" ? forgePricingUrl() : "/la-forge/pricing.html") +
+              '">Premium</a>';
+          } else {
+            bridge.innerHTML =
+              '<div class="course-coaching-bridge-row">' +
+              '<div class="mod-info">' +
+              '<strong><span class="mod-num">COACH</span>Clôture Partie I — F0 → F5</strong>' +
+              '<div class="mod-meta">Examen coaching final des modules F0 à F5 · attentes · avant Partie II · ~16 min</div>' +
+              "</div>" +
+              '<span class="badge badge-progress">Coaching</span>' +
+              "</div>" +
+              '<details class="course-coaching-bridge-details">' +
+              '<summary class="btn btn-secondary course-coaching-bridge-toggle">Voir la vidéo</summary>' +
+              '<div class="course-coaching-bridge-stage">' +
+              '<figure class="forge-lesson-video forge-lesson-video--protected" id="part1-coaching-bridge-video">' +
               '<video controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false">' +
               '<source src="/course/videos/part1-coaching-bridge.mp4" type="video/mp4" />' +
               "Votre navigateur ne lit pas la vidéo HTML5." +
               "</video>" +
-              "<figcaption>TORINVEST La Forge — Coaching clôture Partie I (F0 → F5)</figcaption>" +
-              "</figure>"
-            : '<div class="course-coaching-bridge-locked">Vidéo réservée aux abonnés Premium.</div>';
-          bridge.innerHTML =
-            '<div class="course-coaching-bridge-head">' +
-            '<div class="mod-info">' +
-            '<strong><span class="mod-num">COACH</span>Clôture Partie I — F0 → F5</strong>' +
-            '<div class="mod-meta">' +
-            "Vidéo coaching qui regroupe les 6 premiers modules : attentes, clôture Partie I, avant Partie II (macro)." +
-            "</div></div>" +
-            '<span class="badge badge-progress">Coaching</span>' +
-            "</div>" +
-            '<div class="course-coaching-bridge-body">' +
-            videoBlock +
-            "</div>";
+              "</figure>" +
+              "</div>" +
+              "</details>";
+          }
           list.appendChild(bridge);
         }
       }
