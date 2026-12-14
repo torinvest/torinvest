@@ -311,8 +311,9 @@
         if (showBridge) {
           var bridge = document.createElement("li");
           bridge.className = "course-coaching-bridge-item";
-          bridge.style.cssText =
-            "display:block;border:none;background:transparent;padding:0.85rem 0 0.35rem";
+          bridge.id = "part1-coaching-bridge";
+          bridge.setAttribute("data-video-id", "part1-coaching-bridge");
+          bridge.setAttribute("aria-label", "Coaching clôture Partie I");
           var videoBlock = subscribed
             ? '<figure class="forge-lesson-video forge-lesson-video--protected" id="part1-coaching-bridge-video">' +
               '<video controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false">' +
@@ -323,15 +324,17 @@
               "</figure>"
             : '<div class="course-coaching-bridge-locked">Vidéo réservée aux abonnés Premium.</div>';
           bridge.innerHTML =
-            '<section class="course-coaching-bridge" id="part1-coaching-bridge" data-video-id="part1-coaching-bridge" aria-label="Coaching clôture Partie I">' +
-            '<div class="course-coaching-bridge-inner">' +
-            '<p class="course-coaching-bridge-kicker">Clôture Partie I</p>' +
-            '<h2 class="course-coaching-bridge-title">Coaching — F0 → F5</h2>' +
-            '<p class="course-coaching-bridge-lead">' +
-            "Cette vidéo regroupe les 6 premiers modules (F0 à F5) : ce que j’attends de toi dans ce coaching, " +
-            "et comment clôturer la première partie avant d’entrer en Partie II (macro).</p>" +
+            '<div class="course-coaching-bridge-head">' +
+            '<div class="mod-info">' +
+            '<strong><span class="mod-num">COACH</span>Clôture Partie I — F0 → F5</strong>' +
+            '<div class="mod-meta">' +
+            "Vidéo coaching qui regroupe les 6 premiers modules : attentes, clôture Partie I, avant Partie II (macro)." +
+            "</div></div>" +
+            '<span class="badge badge-progress">Coaching</span>' +
+            "</div>" +
+            '<div class="course-coaching-bridge-body">' +
             videoBlock +
-            "</div></section>";
+            "</div>";
           list.appendChild(bridge);
         }
       }
