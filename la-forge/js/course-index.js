@@ -304,6 +304,37 @@
           action;
         list.appendChild(li);
       });
+
+      // Coaching clôture Partie I — entre F5 et Partie II (pas dans un module)
+      if (part.id === "fondamentaux") {
+        var showBridge = !subscribed || unlockFn("f05");
+        if (showBridge) {
+          var bridge = document.createElement("li");
+          bridge.className = "course-coaching-bridge-item";
+          bridge.style.cssText =
+            "display:block;border:none;background:transparent;padding:0.85rem 0 0.35rem";
+          var videoBlock = subscribed
+            ? '<figure class="forge-lesson-video forge-lesson-video--protected" id="part1-coaching-bridge-video">' +
+              '<video controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false">' +
+              '<source src="/course/videos/part1-coaching-bridge.mp4" type="video/mp4" />' +
+              "Votre navigateur ne lit pas la vidéo HTML5." +
+              "</video>" +
+              "<figcaption>TORINVEST La Forge — Coaching clôture Partie I (F0 → F5)</figcaption>" +
+              "</figure>"
+            : '<div class="course-coaching-bridge-locked">Vidéo réservée aux abonnés Premium.</div>';
+          bridge.innerHTML =
+            '<section class="course-coaching-bridge" id="part1-coaching-bridge" data-video-id="part1-coaching-bridge" aria-label="Coaching clôture Partie I">' +
+            '<div class="course-coaching-bridge-inner">' +
+            '<p class="course-coaching-bridge-kicker">Clôture Partie I</p>' +
+            '<h2 class="course-coaching-bridge-title">Coaching — F0 → F5</h2>' +
+            '<p class="course-coaching-bridge-lead">' +
+            "Cette vidéo regroupe les 6 premiers modules (F0 à F5) : ce que j’attends de toi dans ce coaching, " +
+            "et comment clôturer la première partie avant d’entrer en Partie II (macro).</p>" +
+            videoBlock +
+            "</div></section>";
+          list.appendChild(bridge);
+        }
+      }
     });
 
     if (subscribed) {
