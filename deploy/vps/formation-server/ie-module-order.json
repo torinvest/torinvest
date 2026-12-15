@@ -17,31 +17,31 @@
   },
   {
     "id": "ie05-origines-autrichienne",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie06-action-humaine",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie07-epargne-capital",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie08-monnaie-credit",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie09-abct",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie10-banques-centrales",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie11-autrichienne-marches",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie12-origines-keynes",

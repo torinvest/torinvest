@@ -72,13 +72,13 @@ const MODULES = [
   mod("ie03-monnaie-systeme-bancaire", "ie-fondements", "IE03", "La monnaie et le système bancaire", "Fiduciaire · crédit · agrégats · banques centrales · ~90 min", 90, true),
   mod("ie04-cycles-economiques", "ie-fondements", "IE04", "Les cycles économiques", "Expansion · récession · crédit · indicateurs · ~80 min", 80, true),
 
-  mod("ie05-origines-autrichienne", "ie-autrichienne", "IE05", "Origines de l'école autrichienne", "Menger → Schiff · biographies intellectuelles · ~90 min", 90, false),
-  mod("ie06-action-humaine", "ie-autrichienne", "IE06", "L'action humaine et la valeur subjective", "Praxéologie · utilité marginale · entrepreneur · ~90 min", 90, false),
-  mod("ie07-epargne-capital", "ie-autrichienne", "IE07", "Épargne, capital et préférence temporelle", "Triangle de Hayek · taux naturel · ~90 min", 90, false),
-  mod("ie08-monnaie-credit", "ie-autrichienne", "IE08", "Monnaie et expansion du crédit", "Régression monétaire · Cantillon · ~90 min", 90, false),
-  mod("ie09-abct", "ie-autrichienne", "IE09", "Théorie autrichienne des cycles (ABCT)", "Malinvestment · bulles · liquidation · ~100 min", 100, false),
-  mod("ie10-banques-centrales", "ie-autrichienne", "IE10", "Banques centrales et interventionnisme", "QE/QT · aléa moral · zombies · ~90 min", 90, false),
-  mod("ie11-autrichienne-marches", "ie-autrichienne", "IE11", "Application autrichienne aux marchés", "Crédit · spreads · or · Bitcoin · ~90 min", 90, false),
+  mod("ie05-origines-autrichienne", "ie-autrichienne", "IE05", "Origines de l'école autrichienne", "Menger → Schiff · biographies intellectuelles · ~90 min", 90, true),
+  mod("ie06-action-humaine", "ie-autrichienne", "IE06", "L'action humaine et la valeur subjective", "Praxéologie · utilité marginale · entrepreneur · ~90 min", 90, true),
+  mod("ie07-epargne-capital", "ie-autrichienne", "IE07", "Épargne, capital et préférence temporelle", "Triangle de Hayek · taux naturel · ~90 min", 90, true),
+  mod("ie08-monnaie-credit", "ie-autrichienne", "IE08", "Monnaie et expansion du crédit", "Régression monétaire · Cantillon · ~90 min", 90, true),
+  mod("ie09-abct", "ie-autrichienne", "IE09", "Théorie autrichienne des cycles (ABCT)", "Malinvestment · bulles · liquidation · ~100 min", 100, true),
+  mod("ie10-banques-centrales", "ie-autrichienne", "IE10", "Banques centrales et interventionnisme", "QE/QT · aléa moral · zombies · ~90 min", 90, true),
+  mod("ie11-autrichienne-marches", "ie-autrichienne", "IE11", "Application autrichienne aux marchés", "Crédit · spreads · or · Bitcoin · ~90 min", 90, true),
 
   mod("ie12-origines-keynes", "ie-keynesienne", "IE12", "Origines du keynésianisme", "Grande Dépression · Keynes → Minsky · ~90 min", 90, false),
   mod("ie13-demande-effective", "ie-keynesienne", "IE13", "La demande effective", "PMC · paradoxe de l'épargne · animal spirits · ~90 min", 90, false),
@@ -123,6 +123,13 @@ const contentMap = {
   "ie02-fonctionnement-economie": content.m02,
   "ie03-monnaie-systeme-bancaire": content.m03,
   "ie04-cycles-economiques": content.m04,
+  "ie05-origines-autrichienne": content.m05,
+  "ie06-action-humaine": content.m06,
+  "ie07-epargne-capital": content.m07,
+  "ie08-monnaie-credit": content.m08,
+  "ie09-abct": content.m09,
+  "ie10-banques-centrales": content.m10,
+  "ie11-autrichienne-marches": content.m11,
 };
 
 for (const m of MODULES) {
