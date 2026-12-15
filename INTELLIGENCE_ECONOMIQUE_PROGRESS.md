@@ -63,8 +63,14 @@
 - Keynésianisme présenté comme grille concurrente (jamais vérité absolue)
 - `scripts/ie-content/m12.js` … `m18.js` ; index m01–m18 ; générateur à jour
 
-## Lots 6–7, 11–13 — À FAIRE
-- Modules 19–30 contenus complets (monétariste + confrontation)
+## Lot 6 — Modules 19–24 (école monétariste) — FAIT
+- IE19–IE24 : origines, MV=PY, inflation/déflation, Phillips/NAIRU, règles Taylor/QE-QT, application marchés
+- ~2000–4000 mots/module, 14 steps, practice + quiz avec `wrongExplain`, limites/critiques, sources réelles
+- Monétarisme présenté comme grille concurrente (Fisher, Friedman–Schwartz, anticipations — jamais vérité absolue)
+- `scripts/ie-content/m19.js` … `m24.js` ; index m01–m24 ; générateur `ready:true` + contentMap
+
+## Lots 7, 11–13 — À FAIRE
+- Modules 25–30 contenus complets (confrontation & application)
 - Données FRED / desk (cache serveur)
 - 60 exercices globaux, 300 QCM, examen final, certificat interne
 - Tests E2E permissions / progression / simus

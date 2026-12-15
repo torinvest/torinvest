@@ -88,12 +88,12 @@ const MODULES = [
   mod("ie17-chomage-inflation", "ie-keynesienne", "IE17", "Chômage, inflation et anticipations", "Phillips · Minsky · rigidités · ~90 min", 90, true),
   mod("ie18-keynes-marches", "ie-keynesienne", "IE18", "Application keynésienne aux marchés", "NFP · PMI · consommation · ~90 min", 90, true),
 
-  mod("ie19-origines-monetarisme", "ie-monetariste", "IE19", "Origines du monétarisme", "Fisher · Friedman · stagflation · ~90 min", 90, false),
-  mod("ie20-theorie-quantitative", "ie-monetariste", "IE20", "Théorie quantitative de la monnaie", "MV = PY · vélocité · M2 · ~100 min", 100, false),
-  mod("ie21-inflation-deflation", "ie-monetariste", "IE21", "Inflation et déflation", "CPI · stagflation · hyperinflation · ~90 min", 90, false),
-  mod("ie22-phillips-anticipations", "ie-monetariste", "IE22", "Anticipations et courbe de Phillips", "NAIRU · court/long terme · ~90 min", 90, false),
-  mod("ie23-regles-monetaires", "ie-monetariste", "IE23", "Règles monétaires et banques centrales", "Taylor · ciblage · forward guidance · ~90 min", 90, false),
-  mod("ie24-monetarisme-marches", "ie-monetariste", "IE24", "Application monétariste aux marchés", "Bilan Fed · taux réels · liquidité · ~90 min", 90, false),
+  mod("ie19-origines-monetarisme", "ie-monetariste", "IE19", "Origines du monétarisme", "Fisher · Friedman · stagflation · ~90 min", 90, true),
+  mod("ie20-theorie-quantitative", "ie-monetariste", "IE20", "Théorie quantitative de la monnaie", "MV = PY · vélocité · M2 · ~100 min", 100, true),
+  mod("ie21-inflation-deflation", "ie-monetariste", "IE21", "Inflation et déflation", "CPI · stagflation · hyperinflation · ~90 min", 90, true),
+  mod("ie22-phillips-anticipations", "ie-monetariste", "IE22", "Anticipations et courbe de Phillips", "NAIRU · court/long terme · ~90 min", 90, true),
+  mod("ie23-regles-monetaires", "ie-monetariste", "IE23", "Règles monétaires et banques centrales", "Taylor · ciblage · forward guidance · ~90 min", 90, true),
+  mod("ie24-monetarisme-marches", "ie-monetariste", "IE24", "Application monétariste aux marchés", "Bilan Fed · taux réels · liquidité · ~90 min", 90, true),
 
   mod("ie25-comparaison-ecoles", "ie-confrontation", "IE25", "Comparaison intégrale des trois écoles", "Tableaux · hypothèses · limites · ~100 min", 100, false),
   mod("ie26-etudes-historiques", "ie-confrontation", "IE26", "Dix grandes études historiques", "1923 → 2020 · lectures croisées · ~120 min", 120, false),
@@ -137,6 +137,12 @@ const contentMap = {
   "ie16-is-lm": content.m16,
   "ie17-chomage-inflation": content.m17,
   "ie18-keynes-marches": content.m18,
+  "ie19-origines-monetarisme": content.m19,
+  "ie20-theorie-quantitative": content.m20,
+  "ie21-inflation-deflation": content.m21,
+  "ie22-phillips-anticipations": content.m22,
+  "ie23-regles-monetaires": content.m23,
+  "ie24-monetarisme-marches": content.m24,
 };
 
 for (const m of MODULES) {

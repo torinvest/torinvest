@@ -19,4 +19,10 @@ module.exports = {
   m16: require("./m16"),
   m17: require("./m17"),
   m18: require("./m18"),
+  m19: require("./m19"),
+  m20: require("./m20"),
+  m21: require("./m21"),
+  m22: require("./m22"),
+  m23: require("./m23"),
+  m24: require("./m24"),
 };
