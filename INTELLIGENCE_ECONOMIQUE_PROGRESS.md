@@ -53,8 +53,18 @@
 ## Lot 10 — Dictionnaire — AMORCE
 - 40 concepts définis (cible 150+)
 
-## Lots 4–7, 11–13 — À FAIRE
-- Modules 05–30 contenus complets
+## Lot 4 — Modules 05–11 (école autrichienne) — FAIT
+- IE05–IE11 : contenus complets, practice + quiz, glossaires, sources
+- `ready:true` dans generate + `ie-module-order.json`
+
+## Lot 5 — Modules 12–18 (école keynésienne) — FAIT
+- IE12–IE18 : origines, demande effective, multiplicateur, politiques budgétaires, IS-LM, chômage/inflation/Minsky, application marchés
+- ~2000–4000 mots/module, 14 steps, practice + quiz avec `wrongExplain`, limites/critiques, sources réelles
+- Keynésianisme présenté comme grille concurrente (jamais vérité absolue)
+- `scripts/ie-content/m12.js` … `m18.js` ; index m01–m18 ; générateur à jour
+
+## Lots 6–7, 11–13 — À FAIRE
+- Modules 19–30 contenus complets (monétariste + confrontation)
 - Données FRED / desk (cache serveur)
 - 60 exercices globaux, 300 QCM, examen final, certificat interne
 - Tests E2E permissions / progression / simus

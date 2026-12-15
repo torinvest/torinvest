@@ -45,31 +45,31 @@
   },
   {
     "id": "ie12-origines-keynes",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie13-demande-effective",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie14-multiplicateur",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie15-politiques-budgetaires",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie16-is-lm",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie17-chomage-inflation",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie18-keynes-marches",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie19-origines-monetarisme",

@@ -80,13 +80,13 @@ const MODULES = [
   mod("ie10-banques-centrales", "ie-autrichienne", "IE10", "Banques centrales et interventionnisme", "QE/QT · aléa moral · zombies · ~90 min", 90, true),
   mod("ie11-autrichienne-marches", "ie-autrichienne", "IE11", "Application autrichienne aux marchés", "Crédit · spreads · or · Bitcoin · ~90 min", 90, true),
 
-  mod("ie12-origines-keynes", "ie-keynesienne", "IE12", "Origines du keynésianisme", "Grande Dépression · Keynes → Minsky · ~90 min", 90, false),
-  mod("ie13-demande-effective", "ie-keynesienne", "IE13", "La demande effective", "PMC · paradoxe de l'épargne · animal spirits · ~90 min", 90, false),
-  mod("ie14-multiplicateur", "ie-keynesienne", "IE14", "Le multiplicateur keynésien", "Dépenses · fuites · limites · ~90 min", 90, false),
-  mod("ie15-politiques-budgetaires", "ie-keynesienne", "IE15", "Les politiques budgétaires", "Déficits · austérité · éviction · ~90 min", 90, false),
-  mod("ie16-is-lm", "ie-keynesienne", "IE16", "Le modèle IS-LM", "IS · LM · trappe à liquidité · IS-MP · ~100 min", 100, false),
-  mod("ie17-chomage-inflation", "ie-keynesienne", "IE17", "Chômage, inflation et anticipations", "Phillips · Minsky · rigidités · ~90 min", 90, false),
-  mod("ie18-keynes-marches", "ie-keynesienne", "IE18", "Application keynésienne aux marchés", "NFP · PMI · consommation · ~90 min", 90, false),
+  mod("ie12-origines-keynes", "ie-keynesienne", "IE12", "Origines du keynésianisme", "Grande Dépression · Keynes → Minsky · ~90 min", 90, true),
+  mod("ie13-demande-effective", "ie-keynesienne", "IE13", "La demande effective", "PMC · paradoxe de l'épargne · animal spirits · ~90 min", 90, true),
+  mod("ie14-multiplicateur", "ie-keynesienne", "IE14", "Le multiplicateur keynésien", "Dépenses · fuites · limites · ~90 min", 90, true),
+  mod("ie15-politiques-budgetaires", "ie-keynesienne", "IE15", "Les politiques budgétaires", "Déficits · austérité · éviction · ~90 min", 90, true),
+  mod("ie16-is-lm", "ie-keynesienne", "IE16", "Le modèle IS-LM", "IS · LM · trappe à liquidité · IS-MP · ~100 min", 100, true),
+  mod("ie17-chomage-inflation", "ie-keynesienne", "IE17", "Chômage, inflation et anticipations", "Phillips · Minsky · rigidités · ~90 min", 90, true),
+  mod("ie18-keynes-marches", "ie-keynesienne", "IE18", "Application keynésienne aux marchés", "NFP · PMI · consommation · ~90 min", 90, true),
 
   mod("ie19-origines-monetarisme", "ie-monetariste", "IE19", "Origines du monétarisme", "Fisher · Friedman · stagflation · ~90 min", 90, false),
   mod("ie20-theorie-quantitative", "ie-monetariste", "IE20", "Théorie quantitative de la monnaie", "MV = PY · vélocité · M2 · ~100 min", 100, false),
@@ -130,6 +130,13 @@ const contentMap = {
   "ie09-abct": content.m09,
   "ie10-banques-centrales": content.m10,
   "ie11-autrichienne-marches": content.m11,
+  "ie12-origines-keynes": content.m12,
+  "ie13-demande-effective": content.m13,
+  "ie14-multiplicateur": content.m14,
+  "ie15-politiques-budgetaires": content.m15,
+  "ie16-is-lm": content.m16,
+  "ie17-chomage-inflation": content.m17,
+  "ie18-keynes-marches": content.m18,
 };
 
 for (const m of MODULES) {
