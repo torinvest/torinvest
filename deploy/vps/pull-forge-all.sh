@@ -43,11 +43,18 @@ pull_shell "deploy/vps/app-shells/quant-academy/index.html" "public/quant-academ
 pull_shell "deploy/vps/app-shells/quant-academy/module.html" "public/quant-academy/module.html"
 pull_shell "deploy/vps/app-shells/quant-academy/lab.html" "public/quant-academy/lab.html"
 pull_shell "deploy/vps/app-shells/quant-academy/desk.html" "public/quant-academy/desk.html"
+mkdir -p "$APP_DIR/public/intelligence-economique"
+pull_shell "deploy/vps/app-shells/intelligence-economique/index.html" "public/intelligence-economique/index.html"
+pull_shell "deploy/vps/app-shells/intelligence-economique/module.html" "public/intelligence-economique/module.html"
+pull_shell "deploy/vps/app-shells/intelligence-economique/lab.html" "public/intelligence-economique/lab.html"
+pull_shell "deploy/vps/app-shells/intelligence-economique/dictionnaire.html" "public/intelligence-economique/dictionnaire.html"
+pull_shell "deploy/vps/app-shells/intelligence-economique/atlas.html" "public/intelligence-economique/atlas.html"
+pull_shell "deploy/vps/app-shells/intelligence-economique/economistes.html" "public/intelligence-economique/economistes.html"
 
 echo "==> Patches serveur (server-patches/)"
 PATCHES_DIR="$APP_DIR/server-patches"
 mkdir -p "$PATCHES_DIR"
-for f in routes-progress.js middleware-require-subscribed.js routes-calendar.js routes-coaching-lives.js coaching-reminders-lib.js routes-collective-lives.js collective-reminders-lib.js weekly-digest-lib.js routes-coaching-fiches.js forge-unlock-server.js forge-progress-rules.js routes-formation-auth.js routes-fondamental-bridge.js routes-journal-bridge.js routes-journal-trade-screens.js routes-journal-trades.js routes-atlas-bridge.js routes-books.js routes-live-resources.js routes-macro-edge.js routes-masterclass.js routes-chronos.js routes-quant-academy.js middleware-require-quant.js routes-swing-analyses.js routes-chart-exercises.js routes-module-qa.js fondamental-bridge-lib.js formation-users-lib.js accompagnement-worker-lib.js; do
+for f in routes-progress.js ie-module-order.json course-module-order.json middleware-require-subscribed.js routes-calendar.js routes-coaching-lives.js coaching-reminders-lib.js routes-collective-lives.js collective-reminders-lib.js weekly-digest-lib.js routes-coaching-fiches.js forge-unlock-server.js forge-progress-rules.js routes-formation-auth.js routes-fondamental-bridge.js routes-journal-bridge.js routes-journal-trade-screens.js routes-journal-trades.js routes-atlas-bridge.js routes-books.js routes-live-resources.js routes-macro-edge.js routes-masterclass.js routes-chronos.js routes-quant-academy.js middleware-require-quant.js routes-swing-analyses.js routes-chart-exercises.js routes-module-qa.js fondamental-bridge-lib.js formation-users-lib.js accompagnement-worker-lib.js; do
   echo "  server-patches/$f"
   curl -fsSL "${RAW_ROOT}/deploy/vps/formation-server/${f}" -o "$PATCHES_DIR/${f}"
 done

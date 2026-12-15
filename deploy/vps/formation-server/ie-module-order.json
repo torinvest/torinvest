@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ie01-science-economique",
+    "ready": true
+  },
+  {
+    "id": "ie02-fonctionnement-economie",
+    "ready": true
+  },
+  {
+    "id": "ie03-monnaie-systeme-bancaire",
+    "ready": true
+  },
+  {
+    "id": "ie04-cycles-economiques",
+    "ready": true
+  },
+  {
+    "id": "ie05-origines-autrichienne",
+    "ready": false
+  },
+  {
+    "id": "ie06-action-humaine",
+    "ready": false
+  },
+  {
+    "id": "ie07-epargne-capital",
+    "ready": false
+  },
+  {
+    "id": "ie08-monnaie-credit",
+    "ready": false
+  },
+  {
+    "id": "ie09-abct",
+    "ready": false
+  },
+  {
+    "id": "ie10-banques-centrales",
+    "ready": false
+  },
+  {
+    "id": "ie11-autrichienne-marches",
+    "ready": false
+  },
+  {
+    "id": "ie12-origines-keynes",
+    "ready": false
+  },
+  {
+    "id": "ie13-demande-effective",
+    "ready": false
+  },
+  {
+    "id": "ie14-multiplicateur",
+    "ready": false
+  },
+  {
+    "id": "ie15-politiques-budgetaires",
+    "ready": false
+  },
+  {
+    "id": "ie16-is-lm",
+    "ready": false
+  },
+  {
+    "id": "ie17-chomage-inflation",
+    "ready": false
+  },
+  {
+    "id": "ie18-keynes-marches",
+    "ready": false
+  },
+  {
+    "id": "ie19-origines-monetarisme",
+    "ready": false
+  },
+  {
+    "id": "ie20-theorie-quantitative",
+    "ready": false
+  },
+  {
+    "id": "ie21-inflation-deflation",
+    "ready": false
+  },
+  {
+    "id": "ie22-phillips-anticipations",
+    "ready": false
+  },
+  {
+    "id": "ie23-regles-monetaires",
+    "ready": false
+  },
+  {
+    "id": "ie24-monetarisme-marches",
+    "ready": false
+  },
+  {
+    "id": "ie25-comparaison-ecoles",
+    "ready": false
+  },
+  {
+    "id": "ie26-etudes-historiques",
+    "ready": false
+  },
+  {
+    "id": "ie27-regimes-macro",
+    "ready": false
+  },
+  {
+    "id": "ie28-intermarches",
+    "ready": false
+  },
+  {
+    "id": "ie29-dashboard-torinvest",
+    "ready": false
+  },
+  {
+    "id": "ie30-these-independante",
+    "ready": false
+  }
+]

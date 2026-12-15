@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Macro Lab — Intelligence Économique | TORINVEST</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-ie.css?v=1" />
+</head>
+<body class="ie-shell forge-ambient" data-forge-wall="bull-quench">
+  <header class="site-header" data-forge-member-header="ie"></header>
+  <div class="container">
+    <p style="margin:0 0 0.65rem"><a class="ie-back" href="/intelligence-economique/index.html">← Parcours</a></p>
+    <span class="ie-badge">Macro Lab</span>
+    <h1 style="color:var(--ie-gold);margin:0.35rem 0">Le laboratoire économique de La Forge</h1>
+    <p class="ie-lead">Simulateurs pédagogiques interactifs. Ce ne sont <strong>pas</strong> des outils de prévision certaine ni des signaux de trading.</p>
+
+    <div class="ie-tabs">
+      <a class="btn btn-secondary" href="/intelligence-economique/index.html">Parcours</a>
+      <a class="btn btn-primary" href="/intelligence-economique/lab.html">Macro Lab</a>
+      <a class="btn btn-secondary" href="/intelligence-economique/dictionnaire.html">Dictionnaire</a>
+    </div>
+
+    <div class="ie-lab-grid">
+      <section class="ie-sim" aria-labelledby="sim-qty">
+        <h3 id="sim-qty">1 · Théorie quantitative (MV=PY)</h3>
+        <p class="ie-sim-note">P = MV / Y — identité sous hypothèses ; la vélocité n’est pas constante.</p>
+        <label>Masse monétaire M <input id="lab-m" type="number" step="1" value="100" /></label>
+        <label>Vélocité V <input id="lab-v" type="number" step="0.05" value="1.2" /></label>
+        <label>Production réelle Y <input id="lab-y" type="number" step="1" value="100" /></label>
+        <div class="ie-meter"><span id="lab-qty-bar"></span></div>
+        <div class="ie-sim-out">P implicite : <strong id="lab-qty-p">—</strong><p id="lab-qty-explain"></p></div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-mult">
+        <h3 id="sim-mult">2 · Multiplicateur keynésien</h3>
+        <p class="ie-sim-note">Vagues de dépenses avec fuites fiscales et d’importations.</p>
+        <label>Dépenses ΔG <input id="lab-g" type="number" step="1" value="10" /></label>
+        <label>PMC c <input id="lab-c" type="number" step="0.05" min="0" max="0.95" value="0.8" /></label>
+        <label>Taux fiscal t <input id="lab-t" type="number" step="0.05" min="0" max="0.6" value="0.2" /></label>
+        <label>Prop. import m <input id="lab-imp" type="number" step="0.05" min="0" max="0.4" value="0.1" /></label>
+        <div class="ie-sim-out">k ≈ <strong id="lab-mult-k">—</strong> · ΔY ≈ <strong id="lab-mult-dy">—</strong>
+          <ol id="lab-mult-waves"></ol>
+          <p id="lab-mult-explain"></p>
+        </div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-abct">
+        <h3 id="sim-abct">3 · Tension crédit (grille ABCT)</h3>
+        <p class="ie-sim-note">Indice pédagogique de déséquilibre — pas une prévision.</p>
+        <label>Taux d’intérêt (%) <input id="lab-rate" type="number" step="0.25" value="2" /></label>
+        <label>Croissance du crédit <input id="lab-credit" type="number" step="0.5" value="8" /></label>
+        <label>Endettement <input id="lab-debt" type="number" step="1" value="60" /></label>
+        <label>Durée des projets <input id="lab-dur" type="number" step="0.5" value="5" /></label>
+        <label>Rentabilité ROI <input id="lab-roi" type="number" step="0.25" value="6" /></label>
+        <label>Coût refinancement <input id="lab-refi" type="number" step="0.25" value="5" /></label>
+        <div class="ie-meter"><span id="lab-abct-bar"></span></div>
+        <div class="ie-sim-out">Score : <strong id="lab-abct-score">—</strong> — <span id="lab-abct-label"></span><p id="lab-abct-explain"></p></div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-real">
+        <h3 id="sim-real">7 · Taux d’intérêt réel</h3>
+        <p class="ie-sim-note">r ≈ i − πᵉ</p>
+        <label>Taux nominal (%) <input id="lab-nom" type="number" step="0.1" value="4" /></label>
+        <label>Inflation anticipée (%) <input id="lab-inf" type="number" step="0.1" value="2.5" /></label>
+        <div class="ie-sim-out">Taux réel ≈ <strong id="lab-real-r">—</strong><p id="lab-real-explain"></p></div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-debt" style="grid-column:1/-1">
+        <h3 id="sim-debt">8 · Soutenabilité de la dette publique</h3>
+        <p class="ie-sim-note">Approximation dₜ = dₜ₋₁(1+r−g) − s·100</p>
+        <label>Dette/PIB initiale (%) <input id="lab-d0" type="number" step="1" value="100" /></label>
+        <label>Croissance nominale g (%) <input id="lab-growth" type="number" step="0.1" value="3" /></label>
+        <label>Taux effectif r (%) <input id="lab-rint" type="number" step="0.1" value="4" /></label>
+        <label>Solde primaire (% PIB) <input id="lab-primary" type="number" step="0.1" value="0" /></label>
+        <label>Horizon (années) <input id="lab-years" type="number" step="1" value="10" /></label>
+        <div class="ie-sim-out">Ratio final ≈ <strong id="lab-debt-final">—</strong>
+          <ol id="lab-debt-path"></ol>
+          <p id="lab-debt-explain"></p>
+        </div>
+      </section>
+    </div>
+    <p class="ie-disclaimer" style="margin-top:1.5rem">Simulateurs 4–6, 9–10 (refi entreprises, IS-LM, Phillips, courbe des taux, matrice de régimes) : lots suivants — déjà planifiés dans le suivi de projet.</p>
+  </div>
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/ie-lab.js?v=1"></script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

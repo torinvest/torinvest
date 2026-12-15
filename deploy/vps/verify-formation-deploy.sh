@@ -33,6 +33,8 @@ for f in \
   public/img/forge-anvil.png \
   public/img/dash-crypto.svg \
   public/js/crypto-course-data.js \
+  public/js/ie-course-data.js \
+  public/intelligence-economique/index.html \
   public/js/crypto-course-index.js \
   public/js/crypto-schemas.js \
   public/js/crypto-lesson.js \
@@ -81,6 +83,7 @@ grep -q 'module-list' "$APP_DIR/public/course/index.html" && echo "  OK course i
 grep -q 'forge-unlock.js' "$APP_DIR/public/course/index.html" && echo "  OK unlock scripts index" || { echo "  MISSING forge-unlock on index"; FAIL=$((FAIL + 1)); }
 grep -q 'module-list' "$APP_DIR/public/crypto/index.html" && echo "  OK crypto index shell" || { echo "  MISSING crypto index"; FAIL=$((FAIL + 1)); }
 grep -q 'CRYPTO_MODULES' "$APP_DIR/public/js/crypto-course-data.js" && echo "  OK crypto curriculum" || { echo "  MISSING CRYPTO_MODULES"; FAIL=$((FAIL + 1)); }
+grep -q 'IE_MODULES' "$APP_DIR/public/js/ie-course-data.js" && echo "  OK IE curriculum" || { echo "  MISSING IE_MODULES"; FAIL=$((FAIL + 1)); }
 grep -q 'crypto-chip' "$APP_DIR/public/css/forge-crypto.css" && echo "  OK crypto CSS futuriste" || { echo "  MISSING crypto-chip CSS (assets stale?)"; FAIL=$((FAIL + 1)); }
 grep -q 'crypto-ticker' "$APP_DIR/public/crypto/index.html" && echo "  OK crypto ticker HTML" || { echo "  MISSING crypto-ticker"; FAIL=$((FAIL + 1)); }
 grep -q 'crypto/index.html' "$APP_DIR/public/js/forge-brand.js" && echo "  OK crypto nav" || { echo "  MISSING crypto nav"; FAIL=$((FAIL + 1)); }
