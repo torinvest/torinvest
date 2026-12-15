@@ -69,8 +69,14 @@
 - Monétarisme présenté comme grille concurrente (Fisher, Friedman–Schwartz, anticipations — jamais vérité absolue)
 - `scripts/ie-content/m19.js` … `m24.js` ; index m01–m24 ; générateur `ready:true` + contentMap
 
-## Lots 7, 11–13 — À FAIRE
-- Modules 25–30 contenus complets (confrontation & application)
+## Lot 7 — Modules 25–30 (confrontation & application) — FAIT
+- IE25–IE30 : comparaison intégrale, dix dossiers historiques (1923→2020), régimes, intermarchés, dashboard triple Torinvest, thèse indépendante
+- ~2500–4000+ mots surtout IE25 / IE26 / IE30 ; 14+ steps, practice + quiz (`wrongExplain`), glossaires, sources
+- Aucune école couronnée ; pas de signaux/promesses de trading
+- `scripts/ie-content/m25.js` … `m30.js` ; index m01–m30 ; générateur `ready:true` + contentMap
+- **30/30 leçons ready**
+
+## Lots 11–13 — À FAIRE
 - Données FRED / desk (cache serveur)
 - 60 exercices globaux, 300 QCM, examen final, certificat interne
 - Tests E2E permissions / progression / simus

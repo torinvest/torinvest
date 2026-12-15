@@ -95,12 +95,12 @@ const MODULES = [
   mod("ie23-regles-monetaires", "ie-monetariste", "IE23", "Règles monétaires et banques centrales", "Taylor · ciblage · forward guidance · ~90 min", 90, true),
   mod("ie24-monetarisme-marches", "ie-monetariste", "IE24", "Application monétariste aux marchés", "Bilan Fed · taux réels · liquidité · ~90 min", 90, true),
 
-  mod("ie25-comparaison-ecoles", "ie-confrontation", "IE25", "Comparaison intégrale des trois écoles", "Tableaux · hypothèses · limites · ~100 min", 100, false),
-  mod("ie26-etudes-historiques", "ie-confrontation", "IE26", "Dix grandes études historiques", "1923 → 2020 · lectures croisées · ~120 min", 120, false),
-  mod("ie27-regimes-macro", "ie-confrontation", "IE27", "Les régimes macroéconomiques", "Goldilocks · chocs · retournements · ~90 min", 90, false),
-  mod("ie28-intermarches", "ie-confrontation", "IE28", "L'analyse intermarchés", "Or · equities · DXY · yields · VIX · ~100 min", 100, false),
-  mod("ie29-dashboard-torinvest", "ie-confrontation", "IE29", "Tableau de bord macro Torinvest", "Diagnostics AT / Keynes / monétaire · ~100 min", 100, false),
-  mod("ie30-these-independante", "ie-confrontation", "IE30", "Construire une thèse macro indépendante", "Scénarios · invalidation · Price Action · ~120 min", 120, false),
+  mod("ie25-comparaison-ecoles", "ie-confrontation", "IE25", "Comparaison intégrale des trois écoles", "Tableaux · hypothèses · limites · ~100 min", 100, true),
+  mod("ie26-etudes-historiques", "ie-confrontation", "IE26", "Dix grandes études historiques", "1923 → 2020 · lectures croisées · ~120 min", 120, true),
+  mod("ie27-regimes-macro", "ie-confrontation", "IE27", "Les régimes macroéconomiques", "Goldilocks · chocs · retournements · ~90 min", 90, true),
+  mod("ie28-intermarches", "ie-confrontation", "IE28", "L'analyse intermarchés", "Or · equities · DXY · yields · VIX · ~100 min", 100, true),
+  mod("ie29-dashboard-torinvest", "ie-confrontation", "IE29", "Tableau de bord macro Torinvest", "Diagnostics AT / Keynes / monétaire · ~100 min", 100, true),
+  mod("ie30-these-independante", "ie-confrontation", "IE30", "Construire une thèse macro indépendante", "Scénarios · invalidation · Price Action · ~120 min", 120, true),
 ];
 
 function buildLesson(raw) {
@@ -143,6 +143,12 @@ const contentMap = {
   "ie22-phillips-anticipations": content.m22,
   "ie23-regles-monetaires": content.m23,
   "ie24-monetarisme-marches": content.m24,
+  "ie25-comparaison-ecoles": content.m25,
+  "ie26-etudes-historiques": content.m26,
+  "ie27-regimes-macro": content.m27,
+  "ie28-intermarches": content.m28,
+  "ie29-dashboard-torinvest": content.m29,
+  "ie30-these-independante": content.m30,
 };
 
 for (const m of MODULES) {

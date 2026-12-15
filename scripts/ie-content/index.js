@@ -25,4 +25,10 @@ module.exports = {
   m22: require("./m22"),
   m23: require("./m23"),
   m24: require("./m24"),
+  m25: require("./m25"),
+  m26: require("./m26"),
+  m27: require("./m27"),
+  m28: require("./m28"),
+  m29: require("./m29"),
+  m30: require("./m30"),
 };

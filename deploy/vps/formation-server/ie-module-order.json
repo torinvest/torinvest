@@ -97,26 +97,26 @@
   },
   {
     "id": "ie25-comparaison-ecoles",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie26-etudes-historiques",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie27-regimes-macro",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie28-intermarches",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie29-dashboard-torinvest",
-    "ready": false
+    "ready": true
   },
   {
     "id": "ie30-these-independante",
-    "ready": false
+    "ready": true
   }
 ]
