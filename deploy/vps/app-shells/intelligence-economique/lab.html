@@ -69,7 +69,41 @@
         <div class="ie-sim-out">Taux réel ≈ <strong id="lab-real-r">—</strong><p id="lab-real-explain"></p></div>
       </section>
 
-      <section class="ie-sim" aria-labelledby="sim-debt" style="grid-column:1/-1">
+      <section class="ie-sim" aria-labelledby="sim-refi">
+        <h3 id="sim-refi">4 · Refinancement des entreprises</h3>
+        <p class="ie-sim-note">ICR et cash-flow net simplifiés — seuil de fragilité pédagogique.</p>
+        <label>Dette <input id="lab-refi-debt" type="number" step="1" value="100" /></label>
+        <label>EBIT / résultat op. <input id="lab-refi-ebit" type="number" step="0.5" value="12" /></label>
+        <label>Cash-flow <input id="lab-refi-cf" type="number" step="0.5" value="10" /></label>
+        <label>Taux d’intérêt (%) <input id="lab-refi-rate" type="number" step="0.25" value="5" /></label>
+        <label>Échéance (années) <input id="lab-refi-years" type="number" step="1" value="5" /></label>
+        <div class="ie-sim-out">
+          Intérêts : <strong id="lab-refi-int">—</strong> · ICR : <strong id="lab-refi-icr">—</strong><br />
+          Résultat CF : <strong id="lab-refi-res">—</strong> — <span id="lab-refi-flag"></span>
+          <p id="lab-refi-explain"></p>
+        </div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-islm">
+        <h3 id="sim-islm">5 · IS-LM (stylisé)</h3>
+        <p class="ie-sim-note">Équilibre biens/monnaie — illustration, pas une carte de l’économie réelle.</p>
+        <label>Impulsion budgétaire G <input id="lab-is-g" type="number" step="1" value="10" /></label>
+        <label>Masse monétaire M <input id="lab-lm-m" type="number" step="1" value="100" /></label>
+        <div class="ie-sim-out">Y* ≈ <strong id="lab-islm-y">—</strong> · i* ≈ <strong id="lab-islm-i">—</strong><p id="lab-islm-explain"></p></div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-ph">
+        <h3 id="sim-ph">6 · Courbe de Phillips (court terme)</h3>
+        <p class="ie-sim-note">π ≈ πᵉ − α(u−u*) + choc d’offre</p>
+        <label>Chômage u (%) <input id="lab-ph-u" type="number" step="0.1" value="5" /></label>
+        <label>u* / NAIRU (%) <input id="lab-ph-un" type="number" step="0.1" value="4.5" /></label>
+        <label>Inflation anticipée (%) <input id="lab-ph-pie" type="number" step="0.1" value="2" /></label>
+        <label>Sensibilité α <input id="lab-ph-a" type="number" step="0.1" value="0.5" /></label>
+        <label>Choc d’offre <input id="lab-ph-shock" type="number" step="0.1" value="0" /></label>
+        <div class="ie-sim-out">Inflation implicite ≈ <strong id="lab-ph-pi">—</strong><p id="lab-ph-explain"></p></div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-debt">
         <h3 id="sim-debt">8 · Soutenabilité de la dette publique</h3>
         <p class="ie-sim-note">Approximation dₜ = dₜ₋₁(1+r−g) − s·100</p>
         <label>Dette/PIB initiale (%) <input id="lab-d0" type="number" step="1" value="100" /></label>
@@ -82,14 +116,39 @@
           <p id="lab-debt-explain"></p>
         </div>
       </section>
+
+      <section class="ie-sim" aria-labelledby="sim-curve">
+        <h3 id="sim-curve">9 · Courbe des rendements</h3>
+        <p class="ie-sim-note">Pente, inversion, steepening / flattening (schéma).</p>
+        <label>Rendement 2Y (%) <input id="lab-y2" type="number" step="0.05" value="4.2" /></label>
+        <label>Rendement 10Y (%) <input id="lab-y10" type="number" step="0.05" value="4.0" /></label>
+        <label>Rendement 30Y (%) <input id="lab-y30" type="number" step="0.05" value="4.3" /></label>
+        <label>Δ 2Y (scénario) <input id="lab-dy2" type="number" step="0.05" value="0" /></label>
+        <label>Δ 10Y (scénario) <input id="lab-dy10" type="number" step="0.05" value="0" /></label>
+        <svg viewBox="0 0 400 180" width="100%" height="120" aria-hidden="true" style="background:#0d0d14;border:1px solid rgba(255,215,0,.18);margin-top:0.5rem">
+          <polyline id="lab-curve-svg" fill="none" stroke="#ffd700" stroke-width="2.5" points="40,80 200,90 360,70" />
+        </svg>
+        <div class="ie-sim-out">Pente 10s−2s : <strong id="lab-curve-slope">—</strong> — <span id="lab-curve-shape"></span><br />Régime : <strong id="lab-curve-regime">—</strong><p id="lab-curve-explain"></p></div>
+      </section>
+
+      <section class="ie-sim" aria-labelledby="sim-reg" style="grid-column:1/-1">
+        <h3 id="sim-reg">10 · Matrice des régimes macroéconomiques</h3>
+        <p class="ie-sim-note">Diagnostic conditionnel multi-variables — hypothèses, pas un oracle.</p>
+        <label>Croissance (%) <input id="lab-reg-g" type="number" step="0.1" value="2" /></label>
+        <label>Inflation (%) <input id="lab-reg-i" type="number" step="0.1" value="2.5" /></label>
+        <label>Crédit <input id="lab-reg-c" type="number" step="0.5" value="5" /></label>
+        <label>Chômage (%) <input id="lab-reg-e" type="number" step="0.1" value="4" /></label>
+        <label>Liquidité (−1…+1) <input id="lab-reg-l" type="number" step="0.1" value="0" /></label>
+        <div class="ie-sim-out">Régime : <strong id="lab-reg-label">—</strong><p id="lab-reg-explain"></p></div>
+      </section>
     </div>
-    <p class="ie-disclaimer" style="margin-top:1.5rem">Simulateurs 4–6, 9–10 (refi entreprises, IS-LM, Phillips, courbe des taux, matrice de régimes) : lots suivants — déjà planifiés dans le suivi de projet.</p>
+    <p class="ie-disclaimer" style="margin-top:1.5rem">Les dix simulateurs sont pédagogiques : aucune promesse de rendement, aucun signal de trading.</p>
   </div>
   <footer data-forge-footer></footer>
   <script src="/js/forge-brand.js"></script>
   <script src="/js/auth.js?v=7"></script>
   <script src="/js/forge-gate.js"></script>
-  <script src="/js/ie-lab.js?v=1"></script>
+  <script src="/js/ie-lab.js?v=2"></script>
   <script src="/js/forge-legal.js"></script>
 </body>
 </html>

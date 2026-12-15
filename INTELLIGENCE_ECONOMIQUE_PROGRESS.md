@@ -41,11 +41,10 @@
 ## Lot 3 — Modules 01–04 — FAIT (contenu réel)
 - IE01–IE04 : ~2400–2600 mots chacun, 14 steps, practice, 9 QCM, fiche, glossaire, sources
 - Schémas SVG : circuit, AD/AS, création monétaire, agrégats, cycle, indicateurs
-- Modules 05–30 : **catalogue + feuille de route** (pas de coquille de cours)
 
-## Lot 8 — Macro Lab — PARTIEL
-- Simulateurs livrés : 1 (MV=PY), 2 (multiplicateur), 3 (tension ABCT), 7 (taux réel), 8 (dette)
-- Restent : 4 refi, 5 IS-LM, 6 Phillips, 9 courbe des taux, 10 matrice régimes
+## Lot 8 — Macro Lab — FAIT (10/10)
+- Simulateurs : MV=PY, multiplicateur, tension ABCT, refi entreprises, IS-LM, Phillips, taux réel, dette, courbe des taux, matrice de régimes
+- Tous interactifs + avertissements « pas de prévision / pas de signal »
 
 ## Lot 9 — Atlas & économistes — AMORCE
 - 3 fiches archives + 5 fiches économistes (enrichissement à poursuivre)

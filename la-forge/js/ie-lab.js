@@ -152,6 +152,162 @@
     );
   }
 
+  /** Sim 4 — Refinancement entreprises */
+  function runRefi() {
+    var debt = num("lab-refi-debt", 100);
+    var ebit = Math.max(0.01, num("lab-refi-ebit", 12));
+    var cf = num("lab-refi-cf", 10);
+    var rate = num("lab-refi-rate", 5) / 100;
+    var years = Math.max(1, num("lab-refi-years", 5));
+    var interest = debt * rate;
+    var icr = ebit / interest;
+    var result = cf - interest;
+    var fragile = icr < 2 || result < 0;
+    setText("lab-refi-int", interest.toFixed(2));
+    setText("lab-refi-icr", icr.toFixed(2) + "x");
+    setText("lab-refi-res", result.toFixed(2));
+    setText("lab-refi-flag", fragile ? "Seuil de fragilité : OUI" : "Seuil de fragilité : non (schéma)");
+    setText(
+      "lab-refi-explain",
+      "Charges d’intérêt ≈ " +
+        interest.toFixed(2) +
+        " ; ICR = EBIT/intérêts ≈ " +
+        icr.toFixed(2) +
+        "x ; cash-flow net simplifié ≈ " +
+        result.toFixed(2) +
+        ". Échéance moyenne " +
+        years +
+        " ans. Modèle pédagogique (pas de covenants ni amortissement détaillé)."
+    );
+  }
+
+  /** Sim 5 — IS-LM stylisé : Y et i d'équilibre */
+  function runIslm() {
+    var G = num("lab-is-g", 10);
+    var M = num("lab-lm-m", 100);
+    // IS: Y = A + gG - b*i  ; LM: M/P = kY - h*i  → solve stylisé
+    var A = 50;
+    var g = 1.2;
+    var b = 2;
+    var k = 0.5;
+    var h = 4;
+    var P = 1;
+    // From LM: i = (kY - M/P)/h
+    // IS: Y = A + gG - b*(kY - M/P)/h
+    // Y + (b k /h) Y = A + gG + (b/h)(M/P)
+    var coef = b * k / h;
+    var Y = (A + g * G + (b / h) * (M / P)) / (1 + coef);
+    var i = (k * Y - M / P) / h;
+    setText("lab-islm-y", Y.toFixed(2));
+    setText("lab-islm-i", i.toFixed(2));
+    setText(
+      "lab-islm-explain",
+      "Équilibre stylisé IS-LM : Y≈" +
+        Y.toFixed(2) +
+        ", i≈" +
+        i.toFixed(2) +
+        ". ↑G déplace IS (activité↑) ; ↑M déplace LM (taux↓ ceteris paribus). Trappe à liquidité et IS-MP modernes non modélisées ici."
+    );
+  }
+
+  /** Sim 6 — Phillips court terme */
+  function runPhillips() {
+    var u = num("lab-ph-u", 5);
+    var un = num("lab-ph-un", 4.5);
+    var pie = num("lab-ph-pie", 2);
+    var alpha = num("lab-ph-a", 0.5);
+    var supply = num("lab-ph-shock", 0);
+    var pi = pie - alpha * (u - un) + supply;
+    setText("lab-ph-pi", pi.toFixed(2) + " %");
+    setText(
+      "lab-ph-explain",
+      "π ≈ πᵉ − α(u−u*) + choc d’offre = " +
+        pi.toFixed(2) +
+        "%. Court terme seulement : à long terme, beaucoup de modèles ramènent u vers u* (NAIRU) si anticipations s’ajustent. Pas une loi empirique fixe."
+    );
+  }
+
+  /** Sim 9 — Courbe des taux */
+  function runCurve() {
+    var y2 = num("lab-y2", 4.2);
+    var y10 = num("lab-y10", 4.0);
+    var y30 = num("lab-y30", 4.3);
+    var slope = y10 - y2;
+    var shape =
+      slope < -0.15 ? "Inversion (2s10s)" : slope > 0.4 ? "Pentification" : "Aplatissement / neutre";
+    var move2 = num("lab-dy2", 0);
+    var move10 = num("lab-dy10", 0);
+    var regime = "—";
+    if (move2 < 0 && move10 < 0 && Math.abs(move10) > Math.abs(move2)) regime = "Bull steepening (schéma)";
+    else if (move2 > 0 && move10 > 0 && move2 > move10) regime = "Bear flattening (schéma)";
+    else if (move2 < 0 && move10 < 0 && Math.abs(move2) > Math.abs(move10)) regime = "Bull flattening (schéma)";
+    else if (move2 > 0 && move10 > 0 && move10 > move2) regime = "Bear steepening (schéma)";
+    setText("lab-curve-slope", slope.toFixed(2) + " pts");
+    setText("lab-curve-shape", shape);
+    setText("lab-curve-regime", regime);
+    setText(
+      "lab-curve-explain",
+      "2s=" +
+        y2.toFixed(2) +
+        "% · 10s=" +
+        y10.toFixed(2) +
+        "% · 30s=" +
+        y30.toFixed(2) +
+        "%. Pente 10s−2s = " +
+        slope.toFixed(2) +
+        ". Une inversion est un indicateur avancé imparfait — pas un timer de marché."
+    );
+    var svg = el("lab-curve-svg");
+    if (svg) {
+      var pts = [
+        [40, 160 - y2 * 18],
+        [200, 160 - y10 * 18],
+        [360, 160 - y30 * 18],
+      ];
+      svg.setAttribute(
+        "points",
+        pts
+          .map(function (p) {
+            return p[0] + "," + Math.max(20, Math.min(170, p[1]));
+          })
+          .join(" ")
+      );
+    }
+  }
+
+  /** Sim 10 — Matrice régimes */
+  function runRegime() {
+    var growth = num("lab-reg-g", 2);
+    var infl = num("lab-reg-i", 2.5);
+    var credit = num("lab-reg-c", 5);
+    var emp = num("lab-reg-e", 4);
+    var liq = num("lab-reg-l", 0);
+    var label = "Transition / mixte";
+    if (growth > 2 && infl >= 1.5 && infl <= 3 && credit < 8) label = "Goldilocks (hypothèse)";
+    else if (growth > 2.5 && infl > 3.5) label = "Surchauffe / late-cycle (hypothèse)";
+    else if (growth < 0.5 && infl > 3) label = "Stagflation (hypothèse)";
+    else if (growth < 0 && infl < 1.5) label = "Récession désinflationniste (hypothèse)";
+    else if (growth > 1.5 && infl < 1.2 && liq > 0) label = "Reflation douce / liquidité (hypothèse)";
+    else if (credit > 10 && emp < 4) label = "Expansion créditée — vigilance ABCT (hypothèse)";
+    setText("lab-reg-label", label);
+    setText(
+      "lab-reg-explain",
+      "Diagnostic conditionnel : « " +
+        label +
+        " ». Croissance " +
+        growth +
+        "%, inflation " +
+        infl +
+        "%, crédit " +
+        credit +
+        ", chômage " +
+        emp +
+        "%, liquidité " +
+        liq +
+        ". Toujours confronter aux trois grilles (structurelle / conjoncturelle / monétaire) et définir des invalidations."
+    );
+  }
+
   function bind(id, fn) {
     var node = el(id);
     if (!node) return;
@@ -169,17 +325,39 @@
     ["lab-rate", "lab-credit", "lab-debt", "lab-dur", "lab-roi", "lab-refi"].forEach(function (id) {
       bind(id, runAbct);
     });
+    ["lab-refi-debt", "lab-refi-ebit", "lab-refi-cf", "lab-refi-rate", "lab-refi-years"].forEach(
+      function (id) {
+        bind(id, runRefi);
+      }
+    );
+    ["lab-is-g", "lab-lm-m"].forEach(function (id) {
+      bind(id, runIslm);
+    });
+    ["lab-ph-u", "lab-ph-un", "lab-ph-pie", "lab-ph-a", "lab-ph-shock"].forEach(function (id) {
+      bind(id, runPhillips);
+    });
     ["lab-nom", "lab-inf"].forEach(function (id) {
       bind(id, runReal);
     });
     ["lab-d0", "lab-growth", "lab-rint", "lab-primary", "lab-years"].forEach(function (id) {
       bind(id, runDebt);
     });
+    ["lab-y2", "lab-y10", "lab-y30", "lab-dy2", "lab-dy10"].forEach(function (id) {
+      bind(id, runCurve);
+    });
+    ["lab-reg-g", "lab-reg-i", "lab-reg-c", "lab-reg-e", "lab-reg-l"].forEach(function (id) {
+      bind(id, runRegime);
+    });
     runQty();
     runMult();
     runAbct();
+    runRefi();
+    runIslm();
+    runPhillips();
     runReal();
     runDebt();
+    runCurve();
+    runRegime();
   }
 
   document.addEventListener("DOMContentLoaded", async function () {
