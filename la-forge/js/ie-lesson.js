@@ -273,14 +273,50 @@
     var partEl = document.getElementById("ie-module-part");
     if (partEl && part) partEl.textContent = part.title;
 
+    // Afficher le cadre tout de suite — sinon un throw quiz/practice laisse la page vide.
+    if (root) root.hidden = false;
+
     renderObjectives(lesson.objectives || []);
     initIeSteps(id, lesson.steps || [], lesson.totalSteps || (lesson.steps || []).length);
 
-    if (typeof initPractice === "function" && lesson.practice) {
-      initPractice(id, lesson.practice);
+    function normQuiz(items) {
+      return (items || []).map(function (q) {
+        return {
+          q: q.q,
+          a: q.a || q.options || [],
+          correct: q.correct != null ? q.correct : q.answer,
+          explain: q.explain || "",
+        };
+      });
     }
-    if (typeof initQuiz === "function" && lesson.quiz) {
-      initQuiz(id, lesson.quiz, lesson.totalSteps || lesson.steps.length);
+    function normPractice(items) {
+      return (items || []).map(function (p) {
+        var out = {
+          q: p.q,
+          options: p.options || p.a || [],
+          correct: p.correct != null ? p.correct : p.answer,
+          explain: p.explain || "",
+        };
+        if (p.type) out.type = p.type;
+        return out;
+      });
+    }
+
+    try {
+      if (typeof initPractice === "function" && lesson.practice) {
+        initPractice(id, normPractice(lesson.practice));
+      }
+      if (typeof initQuiz === "function" && lesson.quiz) {
+        initQuiz(id, normQuiz(lesson.quiz), lesson.totalSteps || lesson.steps.length);
+      }
+    } catch (err) {
+      var qr = document.getElementById("quiz-result");
+      if (qr) {
+        qr.hidden = false;
+        qr.className = "alert alert-warn";
+        qr.textContent = "Quiz/exercices temporairement indisponibles — le cours reste lisible.";
+      }
+      if (typeof console !== "undefined" && console.warn) console.warn("IE quiz/practice", err);
     }
 
     renderReview(lesson);
@@ -291,8 +327,6 @@
     if (typeof renderModuleNav === "function") {
       renderModuleNav(nav.prev, nav.next);
     }
-
-    if (root) root.hidden = false;
   };
 })();
 

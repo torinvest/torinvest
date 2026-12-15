@@ -103,14 +103,40 @@ const MODULES = [
   mod("ie30-these-independante", "ie-confrontation", "IE30", "Construire une thèse macro indépendante", "Scénarios · invalidation · Price Action · ~120 min", 120, true),
 ];
 
+/** Aligné sur lesson-core.js : quiz = { q, a, correct } ; practice = { q, options, correct } */
+function normalizeQuiz(items) {
+  return (items || []).map(function (q) {
+    return {
+      q: q.q,
+      a: q.a || q.options || [],
+      correct: q.correct != null ? q.correct : q.answer,
+      explain: q.explain || "",
+      wrongExplain: q.wrongExplain || "",
+    };
+  });
+}
+
+function normalizePractice(items) {
+  return (items || []).map(function (p) {
+    const out = {
+      q: p.q,
+      options: p.options || p.a || [],
+      correct: p.correct != null ? p.correct : p.answer,
+      explain: p.explain || "",
+    };
+    if (p.type) out.type = p.type;
+    return out;
+  });
+}
+
 function buildLesson(raw) {
   const steps = raw.steps || [];
   return {
     objectives: raw.objectives || [],
     steps: steps,
     totalSteps: Math.max(12, steps.length),
-    practice: raw.practice || [],
-    quiz: raw.quiz || [],
+    practice: normalizePractice(raw.practice),
+    quiz: normalizeQuiz(raw.quiz),
     review: raw.review || null,
     glossary: raw.glossary || [],
     sources: raw.sources || [],
