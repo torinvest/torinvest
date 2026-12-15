@@ -1,0 +1,371 @@
+/* L'Intelligence Économique — desk macro Torinvest */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap");
+
+:root {
+  --ie-bg: #0a0a0f;
+  --ie-panel: #12121a;
+  --ie-panel-2: #181822;
+  --ie-gold: #ffd700;
+  --ie-text: #f2f2f5;
+  --ie-muted: #9aa3b2;
+  --ie-line: rgba(255, 215, 0, 0.18);
+  --ie-autrichienne: #ffd700;
+  --ie-keynesienne: #5b8def;
+  --ie-monetariste: #3dba7a;
+}
+
+body.ie-shell,
+body.ie-lesson {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--ie-text);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 215, 0, 0.08), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(91, 141, 239, 0.06), transparent 50%),
+    var(--ie-bg);
+}
+
+.ie-shell h1,
+.ie-shell h2,
+.ie-lesson h1,
+.ie-lesson h2,
+.ie-lesson h4 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ie-hero {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1.25rem 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--ie-line);
+}
+
+.ie-hero h1 {
+  margin: 0.15rem 0;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  color: var(--ie-gold);
+}
+
+.ie-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111;
+  background: var(--ie-gold);
+  padding: 0.2rem 0.55rem;
+  font-weight: 700;
+}
+
+.ie-sub {
+  margin: 0.35rem 0 0;
+  color: var(--ie-muted);
+  font-size: 0.95rem;
+  max-width: 42rem;
+  line-height: 1.55;
+}
+
+.ie-signature {
+  margin-top: 0.35rem;
+  font-style: italic;
+  color: var(--ie-gold);
+  font-size: 0.9rem;
+}
+
+.ie-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.ie-tabs .btn {
+  font-size: 0.85rem;
+}
+
+.ie-lead {
+  color: var(--ie-muted);
+  line-height: 1.65;
+  max-width: 48rem;
+  margin-bottom: 1.25rem;
+}
+
+.ie-school-pill {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid currentColor;
+  vertical-align: middle;
+  margin-left: 0.35rem;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.ie-school-autrichienne {
+  color: var(--ie-autrichienne);
+}
+.ie-school-keynesienne {
+  color: var(--ie-keynesienne);
+}
+.ie-school-monetariste {
+  color: var(--ie-monetariste);
+}
+
+.ie-roadmap-item {
+  display: block !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0.5rem 0 !important;
+}
+
+.ie-roadmap-card {
+  border: 1px dashed rgba(154, 163, 178, 0.35);
+  padding: 0.85rem 1rem;
+  color: var(--ie-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.ie-roadmap-card strong {
+  color: var(--ie-text);
+}
+
+.ie-roadmap-card em {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.ie-back {
+  color: var(--ie-gold);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.ie-back:hover {
+  text-decoration: underline;
+}
+
+.ie-objectives {
+  border-left: 3px solid var(--ie-gold);
+  padding: 0.75rem 1rem;
+  background: rgba(255, 215, 0, 0.04);
+  margin-bottom: 1.25rem;
+}
+.ie-objectives h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+.ie-objectives ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--ie-muted);
+  line-height: 1.55;
+}
+
+.ie-lesson .lesson-step-text {
+  line-height: 1.7;
+  font-size: 1.02rem;
+}
+.ie-lesson .lesson-step-text p {
+  margin: 0 0 0.85rem;
+}
+.ie-bullets {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.2rem;
+  color: var(--ie-muted);
+}
+.ie-checklist {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--ie-panel-2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.inst-box,
+.err-box,
+.example-box,
+.key-box {
+  margin: 0.85rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--ie-panel);
+  font-size: 0.92rem;
+}
+.err-box {
+  border-color: rgba(232, 93, 93, 0.35);
+}
+.key-box {
+  border-color: rgba(255, 215, 0, 0.35);
+}
+.example-box {
+  border-color: rgba(91, 141, 239, 0.35);
+}
+.reading-time {
+  color: var(--ie-muted);
+  font-size: 0.82rem;
+}
+
+.ie-schema {
+  margin: 1rem 0 1.25rem;
+}
+.ie-schema-frame {
+  border: 1px solid var(--ie-line);
+  background: #0d0d14;
+  padding: 0.5rem;
+  overflow: auto;
+}
+.ie-schema-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ie-schema figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--ie-muted);
+}
+
+.ie-section-block {
+  margin: 2rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ie-line);
+}
+.ie-glossary dt {
+  color: var(--ie-gold);
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+.ie-glossary dd {
+  margin: 0.2rem 0 0;
+  color: var(--ie-muted);
+  line-height: 1.5;
+}
+.ie-disclaimer {
+  font-size: 0.82rem;
+  color: var(--ie-muted);
+  margin-top: 0.75rem;
+}
+
+/* Lab */
+.ie-lab-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .ie-lab-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.ie-sim {
+  background: var(--ie-panel);
+  border: 1px solid var(--ie-line);
+  padding: 1rem 1.1rem 1.15rem;
+}
+.ie-sim h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  color: var(--ie-gold);
+}
+.ie-sim .ie-sim-note {
+  font-size: 0.8rem;
+  color: var(--ie-muted);
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+}
+.ie-sim label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--ie-muted);
+  margin: 0.4rem 0;
+}
+.ie-sim input[type="number"],
+.ie-sim input[type="range"] {
+  width: 7rem;
+  background: #0a0a0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ie-text);
+  padding: 0.25rem 0.4rem;
+}
+.ie-sim-out {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.ie-meter {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+.ie-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--ie-gold);
+  width: 0;
+  transition: width 0.25s ease;
+}
+.ie-sim ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--ie-muted);
+  font-size: 0.82rem;
+  max-height: 8rem;
+  overflow: auto;
+}
+
+/* Dictionary */
+.ie-dict-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0 1.25rem;
+}
+.ie-dict-toolbar input {
+  flex: 1;
+  min-width: 220px;
+  background: var(--ie-panel);
+  border: 1px solid var(--ie-line);
+  color: var(--ie-text);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+}
+.ie-dict-list {
+  display: grid;
+  gap: 0.85rem;
+}
+.ie-dict-card {
+  background: var(--ie-panel);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 1rem 1.1rem;
+}
+.ie-dict-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+.ie-dict-simple {
+  color: var(--ie-text);
+  font-weight: 500;
+}
+.ie-dict-card p {
+  color: var(--ie-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0.4rem 0;
+}
+
+.ie-atlas-placeholder,
+.ie-economistes-list {
+  color: var(--ie-muted);
+  line-height: 1.6;
+}

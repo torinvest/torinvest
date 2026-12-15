@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dictionnaire économique — Intelligence Économique | TORINVEST</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-ie.css?v=1" />
+</head>
+<body class="ie-shell forge-ambient" data-forge-wall="bull-quench">
+  <header class="site-header" data-forge-member-header="ie"></header>
+  <div class="container">
+    <p style="margin:0 0 0.65rem"><a class="ie-back" href="/intelligence-economique/index.html">← Parcours</a></p>
+    <span class="ie-badge">Dictionnaire</span>
+    <h1 style="color:var(--ie-gold);margin:0.35rem 0">Dictionnaire économique</h1>
+    <p class="ie-lead">Concepts réellement définis — recherche instantanée. Cible : 150+ fiches (fondation livrée ici ; enrichissement par lots).</p>
+    <div class="ie-dict-toolbar">
+      <input id="ie-dict-search" type="search" placeholder="Rechercher un concept…" autocomplete="off" />
+      <span id="ie-dict-meta" style="color:var(--ie-muted);font-size:0.85rem"></span>
+    </div>
+    <div id="ie-dict-list" class="ie-dict-list"></div>
+  </div>
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      if (typeof initForgeGate === "function") await initForgeGate({ requirePremium: true });
+    });
+  </script>
+  <script src="/js/ie-dictionary.js?v=1"></script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

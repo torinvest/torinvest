@@ -8,7 +8,45 @@ const path = require("path");
 const rules = require("./forge-progress-rules");
 const moduleOrder = require("./course-module-order.json");
 
-const ALLOWED_IDS = moduleOrder.map((m) => m.id);
+/** Trading + formations SPA (crypto / Intelligence Économique) — ids stables. */
+function loadExtraModuleIds() {
+  const extra = [];
+  try {
+    const ie = require("./ie-module-order.json");
+    ie.forEach((m) => {
+      if (m && m.id) extra.push(m.id);
+    });
+  } catch (_) {}
+  const cryptoIds = [
+    "c01-intro-crypto",
+    "c02-bitcoin",
+    "c03-ethereum",
+    "c04-tokens",
+    "c05-cex-dex",
+    "c06-stablecoins",
+    "c07-onchain",
+    "c08-cycles",
+    "c09-wallets",
+    "c10-securite",
+    "c11-defi",
+    "c12-nft-rw",
+    "c13-metriques",
+    "c14-correlations",
+    "c15-volatilite",
+    "c16-price-action",
+    "c17-regulation",
+    "c18-narratifs",
+    "c19-portfolio",
+    "c20-psycho",
+    "c21-infra",
+    "c22-macro",
+    "c23-journal",
+    "c24-capstone",
+  ];
+  return extra.concat(cryptoIds);
+}
+
+const ALLOWED_IDS = moduleOrder.map((m) => m.id).concat(loadExtraModuleIds());
 
 function safeEmailFile(email) {
   return String(email || "guest").replace(/[^a-z0-9@._-]/gi, "_");

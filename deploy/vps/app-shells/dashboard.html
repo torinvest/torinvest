@@ -34,6 +34,7 @@
         <a class="dash-rail-link" href="/course/index.html">Formation</a>
         <a class="dash-rail-link" href="/crypto/index.html">Crypto</a>
         <a class="dash-rail-link" href="/quant-academy/index.html">Quant</a>
+        <a class="dash-rail-link" href="/intelligence-economique/index.html">Intelligence Éco</a>
         <a class="dash-rail-link" href="/fondamental.html">Fondamental</a>
         <a class="dash-rail-link" href="/journal.html">Journal</a>
         <details class="dash-rail-more">
@@ -130,6 +131,18 @@
             50 modules · 10 blocs · Quant Lab &amp; Desk — de l’arithmétique financière au desk quantitatif.
           </p>
           <a class="btn btn-primary" href="/quant-academy/index.html" id="quant-link">Ouvrir Quant Academy</a>
+        </div>
+      </div>
+      <div class="card dash-card" id="ie-access">
+        <div class="dash-card-visual dash-card-visual--icon" aria-hidden="true">
+          <img class="dash-visual-icon" src="/img/torinvest-logo-full.png" alt="" width="160" height="48" loading="lazy" />
+        </div>
+        <div class="dash-card-body">
+          <h3>L'Intelligence Économique</h3>
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="ie-dash-meta">
+            Autrichienne · Keynésienne · Monétariste — ~40 h · 30 modules · Macro Lab.
+          </p>
+          <a class="btn btn-primary" href="/intelligence-economique/index.html" id="ie-link">Ouvrir Intelligence Éco</a>
         </div>
       </div>
       <div class="card dash-card" id="fondamental-access">
@@ -349,6 +362,7 @@
   <script src="/js/progress.js"></script>
   <script src="/js/course-data.js?v=70"></script>
   <script src="/js/crypto-course-data.js?v=1"></script>
+  <script src="/js/ie-course-data.js?v=1"></script>
   <script src="/js/quant-course-data.js?v=1"></script>
   <script src="/js/fondamental-data.js?v=1"></script>
   <script src="/js/forge-unlock.js"></script>
@@ -382,6 +396,12 @@
       quantMeta.textContent =
         getQuantStatsLine() +
         " — mathématiques → stats → intermarket → risque → backtest → desk quant. Accès Premium ou grant.";
+    }
+    const ieMeta = document.getElementById("ie-dash-meta");
+    if (ieMeta && typeof getIeStatsLine === "function") {
+      ieMeta.textContent =
+        getIeStatsLine() +
+        " — Autrichienne · Keynésienne · Monétariste · Macro Lab. Premium La Forge.";
     }
     const dcl = document.getElementById("dash-course-line");
     if (dcl) dcl.textContent = "Module 0 → " + MODULES.length + " · ICT/SMC · macro · pro avancé · mindset";

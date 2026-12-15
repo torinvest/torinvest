@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Module — Intelligence Économique | TORINVEST</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/lesson-pro.css" />
+  <link rel="stylesheet" href="/css/forge-ie.css?v=1" />
+</head>
+<body class="ie-lesson forge-ambient" data-forge-wall="bull-quench">
+  <header class="site-header" data-forge-member-header="ie"></header>
+
+  <div class="container" id="ie-lesson-root" hidden>
+    <p style="margin:0 0 0.65rem">
+      <a class="ie-back" href="/intelligence-economique/index.html">← Parcours Intelligence Économique</a>
+    </p>
+
+    <span class="ie-badge" id="ie-module-part">Partie</span>
+    <h1 id="ie-module-title" style="margin:0.35rem 0;color:var(--ie-gold,#ffd700)">Module</h1>
+    <p id="ie-module-desc" style="color:var(--ie-muted,#9aa3b2);margin:0 0 1rem"></p>
+
+    <div class="ie-objectives">
+      <h3>Objectifs pédagogiques</h3>
+      <div id="ie-objectives"></div>
+    </div>
+
+    <div class="lesson-progress-wrap">
+      <div style="display:flex;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;font-size:0.85rem;color:var(--ie-muted,#9aa3b2);margin-bottom:0.35rem">
+        <span id="step-counter">Section 1</span>
+        <span id="step-reading"></span>
+      </div>
+      <div class="progress-bar"><div id="lesson-progress" style="width:0%"></div></div>
+    </div>
+
+    <div class="lesson-layout">
+      <aside>
+        <div id="step-buttons"></div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" id="step-prev">←</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="step-next">→</button>
+        </div>
+      </aside>
+      <div id="step-text" class="lesson-step-text"></div>
+    </div>
+
+    <div class="ie-section-block">
+      <h2>Exercices pratiques</h2>
+      <div id="practice-root"></div>
+      <button type="button" class="btn btn-secondary" id="practice-check" style="margin-top:0.75rem">Corriger les exercices</button>
+      <div id="practice-result" class="alert" hidden style="margin-top:0.75rem"></div>
+    </div>
+
+    <div class="ie-section-block">
+      <h2>QCM de validation</h2>
+      <p style="color:var(--ie-muted,#9aa3b2);font-size:0.88rem">Seuil 70&nbsp;% avec exercices + lecture des sections.</p>
+      <form id="module-quiz"></form>
+      <button type="submit" form="module-quiz" class="btn btn-primary" style="margin-top:0.75rem">Valider le quiz</button>
+      <div id="quiz-result" class="alert" hidden style="margin-top:0.75rem"></div>
+    </div>
+
+    <div class="ie-section-block" id="ie-review-root" hidden></div>
+    <div class="ie-section-block" id="ie-glossary-root" hidden></div>
+    <div class="ie-section-block" id="ie-sources-root" hidden></div>
+
+    <div id="module-nav"></div>
+  </div>
+
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/progress.js"></script>
+  <script src="/js/lesson-core.js"></script>
+  <script src="/js/ie-course-data.js?v=1"></script>
+  <script src="/js/ie-schemas.js?v=1"></script>
+  <script src="/js/ie-course-index.js?v=1"></script>
+  <script src="/js/ie-lesson.js?v=1"></script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>
