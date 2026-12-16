@@ -11,46 +11,94 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "BOS / MSS stylisés + zones de liquidité proches des swings.",
+      tagline: "Pivots récents, lignes de liquidité limitées, alertes BOS heuristiques.",
       status: "draft",
-      tf: "M15 · H1 · H4",
+      tf: "M15 · H1 · H4 (pas un D1 « oublié »)",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
         { label: "F5 — Price Action", href: "/course/index.html" },
         { label: "Atlas ICT", href: "/ict-atlas.html" },
       ],
       serves:
-        "Visualiser rapidement les swings et les poches de liquidité au-dessus/au-dessous des extrêmes récents — pour appuyer une lecture structure, pas pour entrer au hasard.",
+        "Marquer les derniers swings confirmés et étendre de courtes lignes de liquidité au-dessus/au-dessous — pour lire la structure active, pas un escalier figé depuis 6 mois.",
       notFor:
-        "Ce n’est pas un détecteur de BOS « officiel ICT » ni un signal buy/sell. Les labels sont heuristiques ; la validation reste humaine.",
+        "Pas un BOS ICT officiel, pas un signal buy/sell. Sur D1 avec lookback trop large, tout outil « swing » devient muet pendant un crash : baisse le lookback ou change de TF.",
       how: [
-        "Identifier le dernier swing haut / bas pertinent sur ton TF de biais.",
-        "Noter où la liquidité est susceptible d’être (equal highs/lows, stop pools).",
-        "Attendre une réaction structurelle (MSS / displacement) avant tout plan.",
-        "Utiliser l’outil comme check-list visuelle, pas comme déclencheur.",
+        "TF = celui de ton biais (souvent H1/H4 pour XAU, pas D1 pour le timing).",
+        "Lookback 5–8 sur H1/H4 ; 3–5 sur M15. Trop haut = pivots morts.",
+        "Les triangles marquent les swings ; les pointillés = liquidité proche (durée limitée).",
+        "Label BOS = break heuristique du dernier swing — à valider à la main.",
       ],
       params: [
-        { name: "lookback", def: "20", note: "Fenêtre des swings" },
-        { name: "liqPad", def: "0.05%", note: "Marge autour des extrêmes" },
+        { name: "pivotLen", def: "5", note: "Demi-fenêtre pivot (plus petit = plus réactif)" },
+        { name: "keep", def: "3", note: "Nombre de swings gardés à l’écran" },
+        { name: "extend", def: "40", note: "Bars d’extension max des lignes liq." },
       ],
       pine: `//@version=5
-indicator("TI-01 Structure & liquidité (Torinvest)", overlay=true, max_boxes_count=50)
-lookback = input.int(20, "Lookback swings", minval=5)
-padPct = input.float(0.05, "Pad liquidité %", step=0.01) / 100
-ph = ta.pivothigh(high, lookback, lookback)
-pl = ta.pivotlow(low, lookback, lookback)
-var float lastPh = na
-var float lastPl = na
+// TI-01 — Structure & liquidité (Torinvest) — v2
+// Pivots marqués + lignes de liquidité à durée limitée (plus d'escalier mort).
+indicator("TI-01 Structure & liquidité v2 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=40)
+
+pivotLen = input.int(5, "Pivot length", minval=2, maxval=30)
+keep     = input.int(3, "Swings visibles", minval=1, maxval=8)
+extendBars = input.int(40, "Extension max (bars)", minval=10, maxval=200)
+showBos  = input.bool(true, "Labels BOS heuristiques")
+padAtr   = input.float(0.15, "Pad liquidité (× ATR)", step=0.05)
+
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+atr = ta.atr(14)
+
+var line[] hiLines = array.new_line()
+var line[] loLines = array.new_line()
+var float lastSwingHi = na
+var float lastSwingLo = na
+var int   lastHiBar = na
+var int   lastLoBar = na
+
+f_trim(arr) =>
+    while array.size(arr) > keep
+        line.delete(array.shift(arr))
+
 if not na(ph)
-    lastPh := ph
+    pivBar = bar_index - pivotLen
+    lastSwingHi := ph
+    lastHiBar := pivBar
+    label.new(pivBar, ph, "SH", style=label.style_label_down, color=color.new(#ffd700, 20), textcolor=#111, size=size.tiny)
+    pad = atr * padAtr
+    ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad, color=color.new(#e07a6a, 35), style=line.style_dotted, width=1)
+    array.push(hiLines, ln)
+    f_trim(hiLines)
+
 if not na(pl)
-    lastPl := pl
-plot(lastPh, "Swing High", color=color.new(#ffd700, 30), style=plot.style_stepline)
-plot(lastPl, "Swing Low", color=color.new(#5eead4, 30), style=plot.style_stepline)
-if not na(lastPh)
-    line.new(bar_index-1, lastPh*(1+padPct), bar_index, lastPh*(1+padPct), color=color.new(#e07a6a, 60), width=1)
-if not na(lastPl)
-    line.new(bar_index-1, lastPl*(1-padPct), bar_index, lastPl*(1-padPct), color=color.new(#3dcf8e, 60), width=1)
+    pivBar = bar_index - pivotLen
+    lastSwingLo := pl
+    lastLoBar := pivBar
+    label.new(pivBar, pl, "SL", style=label.style_label_up, color=color.new(#5eead4, 15), textcolor=#111, size=size.tiny)
+    pad = atr * padAtr
+    ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad, color=color.new(#3dcf8e, 35), style=line.style_dotted, width=1)
+    array.push(loLines, ln)
+    f_trim(loLines)
+
+// Expire les lignes hors fenêtre
+f_expire(arr) =>
+    if array.size(arr) > 0
+        for i = array.size(arr) - 1 to 0
+            ln = array.get(arr, i)
+            if bar_index > line.get_x2(ln)
+                line.delete(ln)
+                array.remove(arr, i)
+f_expire(hiLines)
+f_expire(loLines)
+
+bosUp = showBos and not na(lastSwingHi) and ta.crossover(close, lastSwingHi)
+bosDn = showBos and not na(lastSwingLo) and ta.crossunder(close, lastSwingLo)
+plotshape(bosUp, title="BOS↑", style=shape.triangleup, location=location.belowbar, color=#3dcf8e, size=size.tiny)
+plotshape(bosDn, title="BOS↓", style=shape.triangledown, location=location.abovebar, color=#e07a6a, size=size.tiny)
+if bosUp
+    label.new(bar_index, low, "BOS↑", style=label.style_label_up, color=color.new(#3dcf8e, 30), textcolor=#111, size=size.tiny)
+if bosDn
+    label.new(bar_index, high, "BOS↓", style=label.style_label_down, color=color.new(#e07a6a, 30), textcolor=#111, size=size.tiny)
 `,
     },
     {
@@ -100,45 +148,41 @@ bgcolor(inA ? color.new(#9aa3b5, 93) : na, title="Asie")
       num: "TI-03",
       family: "Technique · Dealing range",
       title: "Premium / Discount",
-      tagline: "Équilibre 50 % du range range — zone chère vs bon marché (ICT).",
+      tagline: "Range roulant 50 % — premium / discount qui suit le marché.",
       status: "draft",
-      tf: "H1 · H4 · D1",
+      tf: "H1 · H4 (D1 = contexte seulement)",
       assets: "Tous liquides",
       moduleLinks: [
         { label: "Atlas ICT — PD arrays", href: "/ict-atlas.html" },
         { label: "F5 — Price Action", href: "/course/index.html" },
       ],
       serves:
-        "Situer le prix dans le dealing range (premium / equilibrium / discount) pour filtrer les entrées dans le sens du biais.",
+        "Situer le prix vs equilibrium d’une fenêtre récente (premium / discount) pour filtrer — le range se recalcule, il ne reste pas collé au ATH.",
       notFor:
-        "Acheter systématiquement en discount ou vendre en premium sans biais et sans structure = erreur classique.",
+        "Acheter « parce que discount » sans biais ni structure. Sur un crash D1, baisse len ou passe H1/H4.",
       how: [
-        "Définis le range (swing bas → swing haut) du cycle en cours.",
-        "Equilibrium ≈ 50 % ; au-dessus = premium, en-dessous = discount.",
-        "Cherche les setups longs plutôt en discount si biais haussier (et inverse).",
-        "Recalcule le range après un vrai break de structure.",
+        "Choisis une fenêtre (ex. 40–80 bars sur H1/H4) = dealing range roulant.",
+        "Equilibrium = milieu high/low de la fenêtre ; premium au-dessus, discount en-dessous.",
+        "Longs plutôt en discount si biais haussier (et inverse) — filtre, pas trigger.",
+        "Si le marché trend fort, le range suit : ce n’est plus un range « mort » figé.",
       ],
       params: [
-        { name: "left/right", def: "10 / 10", note: "Pivots du range" },
+        { name: "len", def: "60", note: "Fenêtre du dealing range (bars)" },
       ],
       pine: `//@version=5
-indicator("TI-03 Premium / Discount (Torinvest)", overlay=true)
-lb = input.int(10, "Pivot left")
-rb = input.int(10, "Pivot right")
-ph = ta.pivothigh(high, lb, rb)
-pl = ta.pivotlow(low, lb, rb)
-var float rngHi = na
-var float rngLo = na
-if not na(ph)
-    rngHi := ph
-if not na(pl)
-    rngLo := pl
-eq = (rngHi + rngLo) / 2
-plot(rngHi, "Range High", color=color.new(#e07a6a, 20))
-plot(eq, "Equilibrium", color=color.new(#ffd700, 0), style=plot.style_stepline)
-plot(rngLo, "Range Low", color=color.new(#3dcf8e, 20))
-fill(plot(rngHi), plot(eq), color=color.new(#e07a6a, 92), title="Premium")
-fill(plot(eq), plot(rngLo), color=color.new(#3dcf8e, 92), title="Discount")
+// TI-03 — Premium / Discount v2 (range roulant = suit le marché)
+indicator("TI-03 Premium / Discount v2 (Torinvest)", overlay=true)
+len = input.int(60, "Fenêtre range (bars)", minval=10, maxval=300)
+rngHi = ta.highest(high, len)
+rngLo = ta.lowest(low, len)
+eq = math.avg(rngHi, rngLo)
+pHi = plot(rngHi, "Range High", color=color.new(#e07a6a, 25))
+pEq = plot(eq, "Equilibrium", color=#ffd700, linewidth=2)
+pLo = plot(rngLo, "Range Low", color=color.new(#3dcf8e, 25))
+fill(pHi, pEq, color=color.new(#e07a6a, 92), title="Premium")
+fill(pEq, pLo, color=color.new(#3dcf8e, 92), title="Discount")
+inDiscount = close < eq
+plotshape(inDiscount, title="Discount", style=shape.circle, location=location.belowbar, color=color.new(#3dcf8e, 70), size=size.tiny)
 `,
     },
     {
