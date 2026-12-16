@@ -72,7 +72,7 @@ if not na(ph)
     label.new(pivBar, ph, "SH",
          style=label.style_label_down,
          color=color.new(#ffd700, 20),
-         textcolor=#111,
+         textcolor=#111111,
          size=size.tiny)
     pad = atr * padAtr
     ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad,
@@ -88,7 +88,7 @@ if not na(pl)
     label.new(pivBar, pl, "SL",
          style=label.style_label_up,
          color=color.new(#5eead4, 15),
-         textcolor=#111,
+         textcolor=#111111,
          size=size.tiny)
     pad = atr * padAtr
     ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad,
@@ -109,13 +109,13 @@ if bosUp
     label.new(bar_index, low, "BOS+",
          style=label.style_label_up,
          color=color.new(#3dcf8e, 30),
-         textcolor=#111,
+         textcolor=#111111,
          size=size.tiny)
 if bosDn
     label.new(bar_index, high, "BOS-",
          style=label.style_label_down,
          color=color.new(#e07a6a, 30),
-         textcolor=#111,
+         textcolor=#111111,
          size=size.tiny)
 `,
     },
