@@ -35,52 +35,29 @@
         { name: "extend", def: "40", note: "Bars d’extension max des lignes liq." },
       ],
       pine: `//@version=5
-// TI-01 — Structure & liquidité (Torinvest) — v2
-// Pivots marqués + lignes de liquidité à durée limitée (plus d'escalier mort).
-indicator("TI-01 Structure & liquidité v2 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=40)
+// TI-01 Structure & liquidite v2 (Torinvest)
+// Pivots + lignes liq a duree limitee (plus d escalier mort)
+indicator("TI-01 Structure & liquidite v2 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=40)
 
-pivotLen = input.int(5, "Pivot length", minval=2, maxval=30)
-keep     = input.int(3, "Swings visibles", minval=1, maxval=8)
+pivotLen   = input.int(5, "Pivot length", minval=2, maxval=30)
+keep       = input.int(3, "Swings visibles", minval=1, maxval=8)
 extendBars = input.int(40, "Extension max (bars)", minval=10, maxval=200)
-showBos  = input.bool(true, "Labels BOS heuristiques")
-padAtr   = input.float(0.15, "Pad liquidité (× ATR)", step=0.05)
+showBos    = input.bool(true, "Labels BOS heuristiques")
+padAtr     = input.float(0.15, "Pad liquidite (x ATR)", step=0.05)
 
-ph = ta.pivothigh(high, pivotLen, pivotLen)
-pl = ta.pivotlow(low, pivotLen, pivotLen)
+ph  = ta.pivothigh(high, pivotLen, pivotLen)
+pl  = ta.pivotlow(low, pivotLen, pivotLen)
 atr = ta.atr(14)
 
 var line[] hiLines = array.new_line()
 var line[] loLines = array.new_line()
 var float lastSwingHi = na
 var float lastSwingLo = na
-var int   lastHiBar = na
-var int   lastLoBar = na
 
 f_trim(arr) =>
     while array.size(arr) > keep
         line.delete(array.shift(arr))
 
-if not na(ph)
-    pivBar = bar_index - pivotLen
-    lastSwingHi := ph
-    lastHiBar := pivBar
-    label.new(pivBar, ph, "SH", style=label.style_label_down, color=color.new(#ffd700, 20), textcolor=#111, size=size.tiny)
-    pad = atr * padAtr
-    ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad, color=color.new(#e07a6a, 35), style=line.style_dotted, width=1)
-    array.push(hiLines, ln)
-    f_trim(hiLines)
-
-if not na(pl)
-    pivBar = bar_index - pivotLen
-    lastSwingLo := pl
-    lastLoBar := pivBar
-    label.new(pivBar, pl, "SL", style=label.style_label_up, color=color.new(#5eead4, 15), textcolor=#111, size=size.tiny)
-    pad = atr * padAtr
-    ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad, color=color.new(#3dcf8e, 35), style=line.style_dotted, width=1)
-    array.push(loLines, ln)
-    f_trim(loLines)
-
-// Expire les lignes hors fenêtre
 f_expire(arr) =>
     if array.size(arr) > 0
         for i = array.size(arr) - 1 to 0
@@ -88,17 +65,58 @@ f_expire(arr) =>
             if bar_index > line.get_x2(ln)
                 line.delete(ln)
                 array.remove(arr, i)
+
+if not na(ph)
+    pivBar = bar_index - pivotLen
+    lastSwingHi := ph
+    label.new(pivBar, ph, "SH",
+         style=label.style_label_down,
+         color=color.new(#ffd700, 20),
+         textcolor=#111,
+         size=size.tiny)
+    pad = atr * padAtr
+    ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad,
+         color=color.new(#e07a6a, 35),
+         style=line.style_dotted,
+         width=1)
+    array.push(hiLines, ln)
+    f_trim(hiLines)
+
+if not na(pl)
+    pivBar = bar_index - pivotLen
+    lastSwingLo := pl
+    label.new(pivBar, pl, "SL",
+         style=label.style_label_up,
+         color=color.new(#5eead4, 15),
+         textcolor=#111,
+         size=size.tiny)
+    pad = atr * padAtr
+    ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad,
+         color=color.new(#3dcf8e, 35),
+         style=line.style_dotted,
+         width=1)
+    array.push(loLines, ln)
+    f_trim(loLines)
+
 f_expire(hiLines)
 f_expire(loLines)
 
 bosUp = showBos and not na(lastSwingHi) and ta.crossover(close, lastSwingHi)
 bosDn = showBos and not na(lastSwingLo) and ta.crossunder(close, lastSwingLo)
-plotshape(bosUp, title="BOS↑", style=shape.triangleup, location=location.belowbar, color=#3dcf8e, size=size.tiny)
-plotshape(bosDn, title="BOS↓", style=shape.triangledown, location=location.abovebar, color=#e07a6a, size=size.tiny)
+plotshape(bosUp, title="BOS up", style=shape.triangleup, location=location.belowbar, color=#3dcf8e, size=size.tiny)
+plotshape(bosDn, title="BOS dn", style=shape.triangledown, location=location.abovebar, color=#e07a6a, size=size.tiny)
 if bosUp
-    label.new(bar_index, low, "BOS↑", style=label.style_label_up, color=color.new(#3dcf8e, 30), textcolor=#111, size=size.tiny)
+    label.new(bar_index, low, "BOS+",
+         style=label.style_label_up,
+         color=color.new(#3dcf8e, 30),
+         textcolor=#111,
+         size=size.tiny)
 if bosDn
-    label.new(bar_index, high, "BOS↓", style=label.style_label_down, color=color.new(#e07a6a, 30), textcolor=#111, size=size.tiny)
+    label.new(bar_index, high, "BOS-",
+         style=label.style_label_down,
+         color=color.new(#e07a6a, 30),
+         textcolor=#111,
+         size=size.tiny)
 `,
     },
     {
