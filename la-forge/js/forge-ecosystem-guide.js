@@ -1,5 +1,5 @@
 /**
- * Mode d’emploi écosystème La Forge — étapes par rubrique.
+ * Mode d’emploi écosystème La Forge — étapes par rubrique (dense + animé).
  */
 (function (global) {
   "use strict";
@@ -157,49 +157,84 @@
       .replace(/"/g, "&quot;");
   }
 
+  function renderCard(g, open) {
+    return (
+      '<details class="eco-guide-card" data-accent="' +
+      esc(g.accent) +
+      '"' +
+      (open ? " open" : "") +
+      ">" +
+      "<summary>" +
+      "<strong>" +
+      esc(g.title) +
+      "</strong>" +
+      "<span>" +
+      esc(g.blurb) +
+      "</span>" +
+      "</summary>" +
+      "<ol>" +
+      (g.steps || [])
+        .map(function (s) {
+          return "<li>" + esc(s) + "</li>";
+        })
+        .join("") +
+      "</ol>" +
+      (g.href
+        ? '<p class="eco-guide-cta"><a class="btn btn-secondary btn-sm" href="' +
+          esc(g.href) +
+          '">' +
+          esc(g.cta || "Ouvrir") +
+          "</a></p>"
+        : "") +
+      "</details>"
+    );
+  }
+
   function renderEcosystemGuide(root) {
     if (!root) return;
+    var tunnel = GUIDES[0];
+    var others = GUIDES.slice(1);
     root.innerHTML =
-      '<div class="eco-guide">' +
-      '<header class="eco-guide-head">' +
+      '<div class="eco-guide eco-guide--dense">' +
+      '<details class="eco-guide-shell">' +
+      '<summary class="eco-guide-shell-sum">' +
       '<span class="forge-hero-tag">Mode d’emploi</span>' +
-      "<h2>Comment utiliser l’écosystème La Forge</h2>" +
-      '<p>Chaque rubrique a un job. Suis les étapes — ne consomme pas tout en même temps.</p>' +
-      "</header>" +
+      '<span class="eco-guide-shell-title">Comment utiliser l’écosystème La Forge</span>' +
+      '<span class="eco-guide-shell-hint">Chaque rubrique a un job — déroule pour le tunnel &amp; les fiches</span>' +
+      '<span class="eco-guide-shell-chev" aria-hidden="true"></span>' +
+      "</summary>" +
+      '<div class="eco-guide-body">' +
+      '<div class="eco-tunnel">' +
+      '<div class="eco-tunnel-top">' +
+      "<strong>" +
+      esc(tunnel.title) +
+      "</strong>" +
+      '<a class="btn btn-secondary btn-sm" href="' +
+      esc(tunnel.href) +
+      '">' +
+      esc(tunnel.cta) +
+      "</a></div>" +
+      '<p class="eco-tunnel-blurb">' +
+      esc(tunnel.blurb) +
+      "</p>" +
+      '<ol class="eco-tunnel-steps">' +
+      (tunnel.steps || [])
+        .map(function (s, i) {
+          return (
+            '<li><span class="eco-tunnel-n">' +
+            (i + 1) +
+            "</span><span>" +
+            esc(s) +
+            "</span></li>"
+          );
+        })
+        .join("") +
+      "</ol></div>" +
       '<div class="eco-guide-grid">' +
-      GUIDES.map(function (g, idx) {
-        return (
-          '<details class="eco-guide-card" data-accent="' +
-          esc(g.accent) +
-          '"' +
-          (idx === 0 ? " open" : "") +
-          ">" +
-          "<summary>" +
-          "<strong>" +
-          esc(g.title) +
-          "</strong>" +
-          "<span>" +
-          esc(g.blurb) +
-          "</span>" +
-          "</summary>" +
-          "<ol>" +
-          (g.steps || [])
-            .map(function (s) {
-              return "<li>" + esc(s) + "</li>";
-            })
-            .join("") +
-          "</ol>" +
-          (g.href
-            ? '<p class="eco-guide-cta"><a class="btn btn-secondary btn-sm" href="' +
-              esc(g.href) +
-              '">' +
-              esc(g.cta || "Ouvrir") +
-              "</a></p>"
-            : "") +
-          "</details>"
-        );
+      others.map(function (g) {
+        return renderCard(g, false);
       }).join("") +
-      "</div></div>";
+      "</div></div></details></div>";
   }
 
   global.ForgeEcosystemGuide = {

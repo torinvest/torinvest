@@ -300,22 +300,22 @@
     if (!root) return;
     var rank = getBadgeRank(modulesDone);
     var nextHint = rank.next
-      ? "Prochain rang <strong style=\"color:var(--gold)\">" +
+      ? "Prochain <strong>" +
         escapeHtml(rank.next.label) +
         "</strong> à " +
         rank.next.minDone +
         " modules."
-      : "Rang max atteint — continue le rituel Semaine Forge.";
+      : "Rang max — continue le rituel Semaine Forge.";
     root.innerHTML =
-      '<div class="forge-rank-card">' +
+      '<div class="forge-rank-card forge-rank-card--dense">' +
       '<div class="forge-rank-head">' +
       '<span class="forge-hero-tag">Rangs La Forge</span>' +
-      '<p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.88rem;line-height:1.5">' +
-      "Tu es <strong style=\"color:var(--gold)\">" +
+      '<p class="forge-rank-status">' +
+      "Tu es <strong>" +
       escapeHtml(rank.current.label) +
       "</strong> · " +
       rank.modulesDone +
-      " modules validés. " +
+      " modules. " +
       nextHint +
       "</p></div>" +
       '<div class="forge-rank-row">' +
@@ -344,26 +344,27 @@
     if (!root) return;
     var week = getForgeWeek(email, modulesDone);
     root.innerHTML =
-      '<div class="forge-week-card">' +
+      '<div class="forge-week-card forge-week-card--dense">' +
       '<div class="forge-week-head">' +
+      '<div class="forge-week-head-row">' +
       '<span class="forge-hero-tag">Semaine Forge · ' +
       escapeHtml(week.week) +
       "</span>" +
-      '<h3 style="margin:0.35rem 0 0;color:var(--gold)">Étudier · Pratiquer · Vivre</h3>' +
-      '<p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.88rem">Rituel hebdo — ' +
+      '<span class="forge-week-count">' +
       week.done +
-      " / " +
+      "/" +
       week.total +
-      " cochés" +
-      (week.complete ? " · semaine validée ✓" : "") +
-      "</p></div>" +
+      (week.complete ? " ✓" : "") +
+      "</span></div>" +
+      '<h3 class="forge-week-title">Étudier · Pratiquer · Vivre</h3>' +
+      '<p class="forge-week-sub">Rituel hebdo — coche après chaque action</p></div>' +
       '<div class="forge-week-grid">' +
       week.tasks
         .map(function (t) {
           return (
             '<div class="card forge-week-task' +
             (t.done ? " is-done" : "") +
-            '" style="margin:0">' +
+            '">' +
             '<label class="forge-week-check">' +
             '<input type="checkbox" data-week-task="' +
             escapeHtml(t.id) +
@@ -373,13 +374,13 @@
             "<span>" +
             escapeHtml(t.pillar) +
             "</span></label>" +
-            '<h3 style="margin:0.45rem 0 0.35rem;font-size:1rem">' +
+            '<h3 class="forge-week-task-title">' +
             escapeHtml(t.title) +
             "</h3>" +
-            '<p style="color:var(--muted);font-size:0.88rem;line-height:1.5;margin:0 0 0.75rem">' +
+            '<p class="forge-week-task-body">' +
             escapeHtml(t.body) +
             "</p>" +
-            '<a class="btn btn-secondary" href="' +
+            '<a class="btn btn-secondary btn-sm" href="' +
             escapeHtml(t.href) +
             '"' +
             (t.external ? ' target="_blank" rel="noopener"' : "") +
@@ -477,33 +478,37 @@
     var progress = getProgress(email);
     if (progress.complete) {
       root.innerHTML =
-        '<div class="card" style="border-color:rgba(255,215,0,.35)">' +
-        '<h3 style="margin:0 0 0.35rem;color:var(--gold)">Prochaine étape</h3>' +
-        '<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.92rem;line-height:1.55">' +
-        "Démarrage terminé. Enchaîne la Semaine Forge : étudier, journaliser, live." +
-        "</p>" +
-        '<a class="btn btn-primary" href="/course/index.html">Ouvrir la formation</a>' +
-        ' <a class="btn btn-secondary" href="/start.html">Mode d’emploi</a>' +
-        "</div>";
+        '<div class="card forge-next-card forge-next-card--dense">' +
+        '<div class="forge-next-copy">' +
+        '<span class="forge-hero-tag">Chemin guidé</span>' +
+        "<h3>Démarrage terminé</h3>" +
+        "<p>Enchaîne Semaine Forge : étudier, journaliser, live.</p>" +
+        "</div>" +
+        '<div class="forge-next-actions">' +
+        '<a class="btn btn-primary btn-sm" href="/course/index.html">Formation</a>' +
+        '<a class="btn btn-secondary btn-sm" href="/start.html">Mode d’emploi</a>' +
+        "</div></div>";
       return;
     }
     var next = progress.next;
     root.innerHTML =
-      '<div class="card" style="border-color:rgba(255,215,0,.45);background:rgba(255,215,0,.05)">' +
+      '<div class="card forge-next-card forge-next-card--dense">' +
+      '<div class="forge-next-copy">' +
       '<span class="forge-hero-tag">Chemin guidé</span>' +
-      '<h3 style="margin:0.35rem 0;color:var(--gold)">Ta prochaine étape</h3>' +
-      '<p style="margin:0 0 0.85rem;color:var(--muted);font-size:0.95rem;line-height:1.55">' +
+      "<h3>Ta prochaine étape</h3>" +
+      "<p>" +
       escapeHtml(next ? next.label : "Ouvre Premiers pas") +
-      "</p>" +
+      "</p></div>" +
+      '<div class="forge-next-actions">' +
       (next && next.href
-        ? '<a class="btn btn-primary" id="onboard-next-cta" href="' +
+        ? '<a class="btn btn-primary btn-sm" id="onboard-next-cta" href="' +
           escapeHtml(next.href) +
           '"' +
           (next.external ? ' target="_blank" rel="noopener"' : "") +
           ">Continuer</a>"
-        : '<a class="btn btn-primary" href="/start.html">Premiers pas</a>') +
-      ' <a class="btn btn-secondary" href="/start.html">Mode d’emploi</a>' +
-      "</div>";
+        : '<a class="btn btn-primary btn-sm" href="/start.html">Premiers pas</a>') +
+      '<a class="btn btn-secondary btn-sm" href="/start.html">Mode d’emploi</a>' +
+      "</div></div>";
     var cta = document.getElementById("onboard-next-cta");
     if (cta && next) {
       cta.addEventListener("click", function () {
