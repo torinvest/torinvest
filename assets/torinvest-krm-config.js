@@ -2,12 +2,15 @@
  * TORINVEST — Configuration centralisée KRM Economy
  * -------------------------------------------------
  * Modifier ici UNIQUEMENT :
- * - KRM_SERVICES_TREASURY (pubkey Solana qui reçoit les paiements)
- * - KRM_SERVICES (noms + montants)
+ * - KRM_SERVICES_TREASURY (pubkey qui reçoit les paiements TorPass 50/100)
+ * - KRM_WALLETS (Treasury USDC / Coaching / Reserve — commerce)
+ * - KRM_SERVICES (noms + montants pédagogiques)
  * - RAYDIUM_CONFIG (mint / pool / liens d’achat)
+ * - KRM_COMMERCE (kill-switch, packs, coaching)
  *
  * Aucune private key. Aucune seed. Aucune adresse inventée.
- * Tant que KRM_SERVICES_TREASURY === "", les paiements on-chain sont désactivés.
+ * Tant que KRM_SERVICES_TREASURY === "", les paiements TorPass on-chain sont désactivés.
+ * Tant que KRM_COMMERCE.salesEnabled === false, aucune vente coaching/pack réelle.
  */
 (function (global) {
   "use strict";
@@ -26,11 +29,36 @@
   };
 
   /**
-   * Wallet Treasury (PUBLIC KEY Solana uniquement).
-   * Laisser "" jusqu’à validation du wallet de réception.
-   * Renseigner ici ET dans api/config.local.php → krm_services_treasury
+   * Wallet destinataire des services TorPass 50/100 (PUBLIC KEY uniquement).
+   * Aligné sur le wallet COACHING (prestations), pas la trésorerie USDC.
+   * Renseigner aussi api/config.local.php → krm_services_treasury
    */
   var KRM_SERVICES_TREASURY = "HVh9oAtjQ9fghqB8mLCauJKqFgjJMorwg8216vQQCzNs";
+
+  /**
+   * Wallets opérationnels Mainnet (référence documentation).
+   * Commerce réel piloté côté serveur (kill-switch + network).
+   * La Réserve ne doit jamais être destinataire d’un flux commercial.
+   */
+  var KRM_WALLETS = {
+    treasury: "BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu",
+    coaching: "HVh9oAtjQ9fghqB8mLCauJKqFgjJMorwg8216vQQCzNs",
+    reserve: "52nk3AN5hecfEodtgyRk5NF5bKkmxVubdAvqK1nA54ZK",
+  };
+
+  /**
+   * Commerce coaching / packs — miroir client (la vérité = API + config.local).
+   * salesEnabled false = aucun parcours de vente réelle côté UI.
+   */
+  var KRM_COMMERCE = {
+    salesEnabled: false,
+    network: "devnet",
+    coachingServiceId: "coaching_1h",
+    coachingPriceKrm: 20000,
+    coachingPriceEurCents: 2500,
+    rewardDefaultKrm: 5000,
+    packs: [5000, 10000, 15000, 20000],
+  };
 
   /**
    * Marché officiel KRM (Solana Mainnet) — source unique des adresses.
@@ -82,8 +110,10 @@
   global.TORINVEST_KRM = {
     KRM_MINT: RAYDIUM_CONFIG.krmMint,
     KRM_DECIMALS: KRM_DECIMALS,
-    /** Public key Treasury — modifier ici (jamais de private key). */
+    /** Public key destinataire TorPass 50/100 — modifier ici (jamais de private key). */
     KRM_SERVICES_TREASURY: KRM_SERVICES_TREASURY,
+    KRM_WALLETS: KRM_WALLETS,
+    KRM_COMMERCE: KRM_COMMERCE,
     KRM_SERVICES: KRM_SERVICES,
     RAYDIUM_CONFIG: RAYDIUM_CONFIG,
     KRM_BUY_URL: KRM_BUY_URL,
@@ -93,11 +123,19 @@
     TOKEN_PROGRAM_ID: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
     ASSOCIATED_TOKEN_PROGRAM_ID: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
     EXPLORER_TX_BASE: "https://explorer.solana.com/tx/",
+    SOLSCAN_TX_BASE: "https://solscan.io/tx/",
     amountKrmToRaw: amountKrmToRaw,
     rawToAmountKrm: rawToAmountKrm,
     isTreasuryConfigured: function () {
       var t = global.TORINVEST_KRM.KRM_SERVICES_TREASURY;
       return typeof t === "string" && t.trim() !== "";
+    },
+    isCommerceSalesEnabled: function () {
+      return !!(global.TORINVEST_KRM.KRM_COMMERCE && global.TORINVEST_KRM.KRM_COMMERCE.salesEnabled);
+    },
+    isReserveWallet: function (pubkey) {
+      var r = (KRM_WALLETS && KRM_WALLETS.reserve) || "";
+      return !!pubkey && r !== "" && String(pubkey) === String(r);
     },
     getService: function (serviceId) {
       return KRM_SERVICES[serviceId] || null;
@@ -115,6 +153,11 @@
     },
     getRaydiumSwapUrl: function () {
       return global.TORINVEST_KRM.KRM_BUY_PRIMARY_URL || KRM_POOL_URL;
+    },
+    solscanTxUrl: function (sig, cluster) {
+      var base = global.TORINVEST_KRM.SOLSCAN_TX_BASE || "https://solscan.io/tx/";
+      var q = cluster === "devnet" ? "?cluster=devnet" : "";
+      return base + encodeURIComponent(sig || "") + q;
     },
   };
 })(typeof window !== "undefined" ? window : global);

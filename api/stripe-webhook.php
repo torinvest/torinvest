@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/admin-licence-lib.php';
 require_once __DIR__ . '/stripe-lib.php';
+require_once __DIR__ . '/krm-coaching-lib.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -41,7 +42,43 @@ try {
     }
 
     $event = stripeVerifyWebhookPayload($payload, $sigHeader, $secret);
-    $result = licenceCrmHandleStripeEvent($event);
+    $eventType = (string) ($event['type'] ?? '');
+    $result = null;
+
+    // Coaching 25 € : brancher avant le CRM licences VIP / accompagnement.
+    if ($eventType === 'checkout.session.completed') {
+        $session = is_array($event['data']['object'] ?? null) ? $event['data']['object'] : [];
+        if (krmCoachIsCoachingStripeSession($session)) {
+            $existing = licenceStripeEventFind((string) ($event['id'] ?? ''));
+            if ($existing && (int) ($existing['provision_ok'] ?? 0) === 1) {
+                $result = [
+                    'ok' => true,
+                    'reused' => true,
+                    'deduped' => true,
+                    'module' => 'krm_coaching',
+                ];
+            } else {
+                $result = krmCoachFulfillStripeCheckout($session);
+                $result['module'] = 'krm_coaching';
+                licenceStripeEventLog([
+                    'event_id' => (string) ($event['id'] ?? ''),
+                    'event_type' => $eventType,
+                    'stripe_ref' => (string) ($result['order']['stripe_ref'] ?? ''),
+                    'email' => (string) ($result['order']['member_email'] ?? ''),
+                    'plan_type' => 'coaching_1h',
+                    'created_at' => gmdate('c'),
+                    'provision_ok' => !empty($result['ok']) ? 1 : 0,
+                    'license_code' => (string) ($result['order']['id'] ?? ''),
+                    'error' => empty($result['ok']) ? 'coaching_fulfill_failed' : null,
+                    'payload_json' => null,
+                ]);
+            }
+        }
+    }
+
+    if ($result === null) {
+        $result = licenceCrmHandleStripeEvent($event);
+    }
 
     stripeWebhookRespond([
         'ok' => true,

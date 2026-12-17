@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin — KRM Coaching | TORINVEST</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/forge-logo.png" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121a2b;
+      --line: rgba(232, 184, 74, 0.28);
+      --text: #f3f0e8;
+      --muted: #a8b0bf;
+      --amber: #e8b84a;
+      --ok: #34d399;
+      --ko: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top, #152033, #07090f 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
+    input, select, button, textarea {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.35);
+      background: #0a101c;
+      color: var(--text);
+      padding: 9px 10px;
+    }
+    button {
+      cursor: pointer;
+      background: linear-gradient(90deg, #f97316, #facc15);
+      color: #111;
+      border: none;
+      font-weight: 700;
+    }
+    button.secondary {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--amber);
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .stat { border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 12px; background: rgba(0,0,0,.2); }
+    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 18px; font-weight: 700; margin-top: 4px; color: var(--amber); }
+    .mono { font-family: ui-monospace, monospace; word-break: break-all; font-size: 12px; }
+    .msg { font-size: 13px; margin-top: 10px; white-space: pre-wrap; }
+    .msg.ok { color: var(--ok); }
+    .msg.ko { color: var(--ko); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(148,163,184,.15); vertical-align: top; }
+    a { color: var(--amber); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Admin · KRM Coaching / Fidélisation</h1>
+    <p class="sub">Aucune clé privée. Sorties KRM = signature manuelle Phantom. Kill-switch ventes piloté par <span class="mono">krm_commerce_sales_enabled</span>.</p>
+
+    <div class="panel">
+      <div class="row">
+        <div>
+          <label>PIN CRM</label>
+          <input type="password" id="pin" autocomplete="current-password" />
+        </div>
+        <button type="button" id="btnLoad">Charger le tableau de bord</button>
+        <a class="secondary" href="/admin-krm-services.html" style="padding:9px 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--amber)">Services TorPass 50/100</a>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;color:var(--amber)">Soldes & totaux (ledger)</h2>
+      <div class="grid" id="stats"></div>
+      <p class="sub" id="walletLine" style="margin-top:12px"></p>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;color:var(--amber)">Campagne promo</h2>
+      <div class="row">
+        <div><label>Reward KRM</label><input id="promoReward" type="number" value="5000" /></div>
+        <div><label>Début (ISO)</label><input id="promoStart" type="text" placeholder="2026-01-01T00:00:00Z" /></div>
+        <div><label>Fin (ISO, optionnel)</label><input id="promoEnd" type="text" /></div>
+        <div><label>Budget max KRM</label><input id="promoBudget" type="number" value="500000" /></div>
+        <div><label>Active</label><select id="promoActive"><option value="0">Non</option><option value="1">Oui</option></select></div>
+        <button type="button" id="btnPromo">Enregistrer</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;color:var(--amber)">Transactions à signer (Phantom)</h2>
+      <div id="disbursements" class="sub">—</div>
+      <div class="row" style="margin-top:10px">
+        <div style="flex:1"><label>Disbursement ID</label><input id="disId" class="mono" style="width:100%" /></div>
+        <div style="flex:1"><label>Signature Solana</label><input id="disSig" class="mono" style="width:100%" /></div>
+        <button type="button" id="btnConfirmDis">Confirmer on-chain</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;color:var(--amber)">Recyclage manuel Coaching → Treasury</h2>
+      <div class="row">
+        <input id="recycleNote" placeholder="Note comptable" style="flex:1" />
+        <button type="button" class="secondary" id="btnRecycle">Enregistrer intention</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;color:var(--amber)">Commandes récentes</h2>
+      <div style="overflow:auto"><table><thead><tr><th>ID</th><th>Email</th><th>Méthode</th><th>Statut</th><th>Résa</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:15px;color:var(--amber)">Ledger</h2>
+      <div style="overflow:auto"><table><thead><tr><th>Quand</th><th>Kind</th><th>Raw</th><th>Tx</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var API = "/api/krm-coaching.php";
+      function pin() { return document.getElementById("pin").value.trim(); }
+      function msg(text, ok) {
+        var el = document.getElementById("msg");
+        el.textContent = text || "";
+        el.className = "msg " + (ok ? "ok" : text ? "ko" : "");
+      }
+      function post(payload) {
+        payload.pin = pin();
+        return fetch(API, {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        }).then(function (r) { return r.json(); });
+      }
+      function rawToUi(raw, decimals) {
+        decimals = decimals || 6;
+        var s = String(raw || "0");
+        if (s.length <= decimals) return "0." + s.padStart(decimals, "0");
+        return s.slice(0, -decimals) + "." + s.slice(-decimals);
+      }
+      function render(dash) {
+        var t = dash.totals || {};
+        var stats = [
+          ["USDC encaissés", rawToUi(t.usdcInRaw) + " USDC"],
+          ["KRM distribués (ventes)", rawToUi(t.krmDistributedSaleRaw) + " KRM"],
+          ["KRM reçus prestations", rawToUi(t.krmReceivedCoachingRaw) + " KRM"],
+          ["KRM rewards", rawToUi(t.krmRewardedRaw) + " KRM"],
+          ["Stripe (centimes €)", String(t.stripeEurCents || 0)],
+          ["Réservations validées", String(dash.reservationsUnlocked || 0)],
+          ["Ventes", (dash.salesEnabled ? "ON" : "OFF") + " / " + (dash.network || "?")],
+        ];
+        document.getElementById("stats").innerHTML = stats.map(function (s) {
+          return '<div class="stat"><div class="k">' + s[0] + '</div><div class="v">' + s[1] + '</div></div>';
+        }).join("");
+        var w = dash.wallets || {};
+        document.getElementById("walletLine").innerHTML =
+          "Treasury: <span class='mono'>" + (w.treasury || "—") + "</span><br>" +
+          "Coaching: <span class='mono'>" + (w.coaching || "—") + "</span><br>" +
+          "Reserve (non commerciale): <span class='mono'>" + (w.reserve || "—") + "</span>";
+
+        var promo = dash.promo || {};
+        document.getElementById("promoReward").value = promo.reward_krm || 5000;
+        document.getElementById("promoStart").value = promo.starts_at || "";
+        document.getElementById("promoEnd").value = promo.ends_at || "";
+        document.getElementById("promoBudget").value = promo.budget_krm_max || 0;
+        document.getElementById("promoActive").value = String(promo.active || 0);
+
+        var pending = dash.pendingDisbursements || [];
+        document.getElementById("disbursements").innerHTML = pending.length
+          ? pending.map(function (d) {
+              return "<div class='mono'>" + d.id + " · " + d.kind + " · " + d.amount_krm +
+                " KRM → " + d.to_wallet + " (from " + d.from_wallet + ")</div>";
+            }).join("")
+          : "Aucune transaction en attente.";
+
+        document.getElementById("ordersBody").innerHTML = (dash.recentOrders || []).map(function (o) {
+          return "<tr><td class='mono'>" + o.id + "</td><td>" + o.member_email + "</td><td>" +
+            o.pay_method + "</td><td>" + o.status + "</td><td>" + o.reservation_unlocked + "</td></tr>";
+        }).join("");
+
+        document.getElementById("ledgerBody").innerHTML = (dash.recentLedger || []).map(function (l) {
+          var tx = l.tx_sig
+            ? '<a target="_blank" rel="noopener" href="https://solscan.io/tx/' + encodeURIComponent(l.tx_sig) +
+              (dash.network === "devnet" ? "?cluster=devnet" : "") + '">tx</a>'
+            : "—";
+          return "<tr><td>" + l.created_at + "</td><td>" + l.kind + "</td><td class='mono'>" +
+            l.amount_raw + "</td><td>" + tx + "</td></tr>";
+        }).join("");
+      }
+
+      document.getElementById("btnLoad").addEventListener("click", function () {
+        post({ action: "admin_dashboard" }).then(function (data) {
+          if (!data.ok) { msg(data.error || "Erreur", false); return; }
+          msg("OK", true);
+          render(data.dashboard);
+        }).catch(function (e) { msg(String(e), false); });
+      });
+
+      document.getElementById("btnPromo").addEventListener("click", function () {
+        post({
+          action: "admin_update_promo",
+          reward_krm: Number(document.getElementById("promoReward").value),
+          starts_at: document.getElementById("promoStart").value,
+          ends_at: document.getElementById("promoEnd").value || null,
+          budget_krm_max: Number(document.getElementById("promoBudget").value),
+          active: document.getElementById("promoActive").value === "1",
+        }).then(function (data) {
+          msg(data.ok ? "Promo enregistrée" : (data.error || "Erreur"), !!data.ok);
+          if (data.ok) document.getElementById("btnLoad").click();
+        });
+      });
+
+      document.getElementById("btnConfirmDis").addEventListener("click", function () {
+        post({
+          action: "admin_confirm_disbursement",
+          disbursementId: document.getElementById("disId").value.trim(),
+          signature: document.getElementById("disSig").value.trim(),
+        }).then(function (data) {
+          msg(data.ok ? "Disbursement confirmé" : (data.error || "Erreur"), !!data.ok);
+          if (data.ok) document.getElementById("btnLoad").click();
+        });
+      });
+
+      document.getElementById("btnRecycle").addEventListener("click", function () {
+        post({
+          action: "admin_recycle_note",
+          note: document.getElementById("recycleNote").value.trim(),
+        }).then(function (data) {
+          msg(data.ok ? "Intention recyclage notée" : (data.error || "Erreur"), !!data.ok);
+          if (data.ok) document.getElementById("btnLoad").click();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
