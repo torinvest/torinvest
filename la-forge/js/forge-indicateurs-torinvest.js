@@ -11,7 +11,7 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "Pivots récents, lignes de liquidité limitées, alertes BOS heuristiques.",
+      tagline: "Pivots + liquidité limitée ; BOS seulement si break du swing de structure.",
       status: "draft",
       tf: "M15 · H1 · H4 (pas un D1 « oublié »)",
       assets: "XAUUSD · indices · majors",
@@ -22,12 +22,12 @@
       serves:
         "Marquer les derniers swings confirmés et étendre de courtes lignes de liquidité au-dessus/au-dessous — pour lire la structure active, pas un escalier figé depuis 6 mois.",
       notFor:
-        "Pas un BOS ICT officiel, pas un signal buy/sell. Sur D1 avec lookback trop large, tout outil « swing » devient muet pendant un crash : baisse le lookback ou change de TF.",
+        "Pas un BOS ICT certifié. Ancienne v2 marquait tout croisement de swing = faux BOS (ex. re-test mid-dump).",
       how: [
-        "TF = celui de ton biais (souvent H1/H4 pour XAU, pas D1 pour le timing).",
-        "Lookback 5–8 sur H1/H4 ; 3–5 sur M15. Trop haut = pivots morts.",
-        "Les triangles marquent les swings ; les pointillés = liquidité proche (durée limitée).",
-        "Label BOS = break heuristique du dernier swing — à valider à la main.",
+        "TF = H1/H4 pour XAU (timing), pas D1.",
+        "SH/SL = pivots confirmés. Pointillés = liquidité proche (expirent).",
+        "BOS- = close sous le dernier higher-low (structure haussière cassée).",
+        "BOS+ = close au-dessus du dernier lower-high (structure baissière cassée).",
       ],
       params: [
         { name: "pivotLen", def: "5", note: "Demi-fenêtre pivot (plus petit = plus réactif)" },
@@ -35,24 +35,29 @@
         { name: "extend", def: "40", note: "Bars d’extension max des lignes liq." },
       ],
       pine: `//@version=5
-// TI-01 Structure & liquidite v2 (Torinvest)
-// Pivots + lignes liq a duree limitee (plus d escalier mort)
-indicator("TI-01 Structure & liquidite v2 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=40)
+// TI-01 Structure & liquidite v3 (Torinvest)
+// SH/SL + liq limitee. BOS = break du swing de structure (HL/LH), pas tout croisement.
+indicator("TI-01 Structure & liquidite v3 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=50)
 
 pivotLen   = input.int(5, "Pivot length", minval=2, maxval=30)
 keep       = input.int(3, "Swings visibles", minval=1, maxval=8)
 extendBars = input.int(40, "Extension max (bars)", minval=10, maxval=200)
-showBos    = input.bool(true, "Labels BOS heuristiques")
+showBos    = input.bool(true, "Labels BOS (structure)")
 padAtr     = input.float(0.15, "Pad liquidite (x ATR)", step=0.05)
+bosBufAtr  = input.float(0.05, "Buffer BOS (x ATR)", step=0.01, minval=0.0)
 
 ph  = ta.pivothigh(high, pivotLen, pivotLen)
 pl  = ta.pivotlow(low, pivotLen, pivotLen)
 atr = ta.atr(14)
+buf = atr * bosBufAtr
 
 var line[] hiLines = array.new_line()
 var line[] loLines = array.new_line()
-var float lastSwingHi = na
-var float lastSwingLo = na
+var float lastSH = na
+var float lastSL = na
+// Niveau a casser pour un vrai BOS (arme apres LH ou HL)
+var float armBosUp = na
+var float armBosDn = na
 
 f_trim(arr) =>
     while array.size(arr) > keep
@@ -68,7 +73,13 @@ f_expire(arr) =>
 
 if not na(ph)
     pivBar = bar_index - pivotLen
-    lastSwingHi := ph
+    // Compare au SH precedent (avant update)
+    if not na(lastSH)
+        if ph < lastSH
+            armBosUp := ph
+        else if ph > lastSH
+            armBosUp := na
+    lastSH := ph
     label.new(pivBar, ph, "SH",
          style=label.style_label_down,
          color=color.new(#ffd700, 20),
@@ -84,7 +95,12 @@ if not na(ph)
 
 if not na(pl)
     pivBar = bar_index - pivotLen
-    lastSwingLo := pl
+    if not na(lastSL)
+        if pl > lastSL
+            armBosDn := pl
+        else if pl < lastSL
+            armBosDn := na
+    lastSL := pl
     label.new(pivBar, pl, "SL",
          style=label.style_label_up,
          color=color.new(#5eead4, 15),
@@ -101,22 +117,30 @@ if not na(pl)
 f_expire(hiLines)
 f_expire(loLines)
 
-bosUp = showBos and not na(lastSwingHi) and ta.crossover(close, lastSwingHi)
-bosDn = showBos and not na(lastSwingLo) and ta.crossunder(close, lastSwingLo)
-plotshape(bosUp, title="BOS up", style=shape.triangleup, location=location.belowbar, color=#3dcf8e, size=size.tiny)
-plotshape(bosDn, title="BOS dn", style=shape.triangledown, location=location.abovebar, color=#e07a6a, size=size.tiny)
+// BOS one-shot : close au-dela du niveau arme (LH/HL), pas n importe quel swing
+bosUp = showBos and not na(armBosUp) and close[1] <= armBosUp + buf and close > armBosUp + buf
+bosDn = showBos and not na(armBosDn) and close[1] >= armBosDn - buf and close < armBosDn - buf
+
 if bosUp
     label.new(bar_index, low, "BOS+",
          style=label.style_label_up,
-         color=color.new(#3dcf8e, 30),
+         color=color.new(#3dcf8e, 25),
          textcolor=#111111,
-         size=size.tiny)
+         size=size.small)
+    armBosUp := na
+    armBosDn := lastSL
+
 if bosDn
     label.new(bar_index, high, "BOS-",
          style=label.style_label_down,
-         color=color.new(#e07a6a, 30),
+         color=color.new(#e07a6a, 25),
          textcolor=#111111,
-         size=size.tiny)
+         size=size.small)
+    armBosDn := na
+    armBosUp := lastSH
+
+plot(armBosUp, "Arm BOS+", color=color.new(#3dcf8e, 70), style=plot.style_linebr, linewidth=1)
+plot(armBosDn, "Arm BOS-", color=color.new(#e07a6a, 70), style=plot.style_linebr, linewidth=1)
 `,
     },
     {
