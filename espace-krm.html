@@ -137,7 +137,16 @@
 
     <div class="panel">
       <h2>Réserver un coaching</h2>
-      <p class="sub" style="margin-top:0">1 h = 25 € (Stripe, sans reward) ou 20 000 KRM (reward promo si active).</p>
+      <p class="sub" style="margin-top:0">
+        1 h = 25 € (Stripe) ou <strong>20 000 KRM</strong> vers le wallet <strong>KRM COACHING</strong>
+        pour finaliser la prise de rendez-vous.
+      </p>
+      <div class="k">Wallet KRM COACHING (destinataire 20 000 KRM)</div>
+      <div class="v mono" id="coachingPk">—</div>
+      <div class="actions">
+        <button type="button" class="secondary" id="btnCopyCoaching">Copier l’adresse</button>
+        <a class="btn secondary" href="/payment-success.html?plan=coaching">Mode d’emploi</a>
+      </div>
       <div class="actions">
         <button type="button" id="btnStripe" disabled>Payer 25 € (Stripe)</button>
         <button type="button" id="btnKrmPay" disabled>Payer 20 000 KRM</button>
@@ -147,7 +156,17 @@
 
     <div class="panel">
       <h2>Acheter des KRM (USDC → Trésorerie)</h2>
-      <label class="k" for="packSelect">Pack</label>
+      <p class="sub" style="margin-top:0">
+        Envoie des <strong>USDC</strong> (Solana) vers le wallet <strong>KRM TRÉSORERIE</strong>.
+        Exemple : pack 20 000 KRM = <strong>20 USDC</strong>.
+      </p>
+      <div class="k">Wallet KRM TRÉSORERIE (destinataire USDC)</div>
+      <div class="v mono" id="treasuryPk">—</div>
+      <div class="actions">
+        <button type="button" class="secondary" id="btnCopyTreasury">Copier l’adresse</button>
+        <a class="btn secondary" id="linkTreasuryGuide" href="/payment-success.html?plan=pack">Mode d’emploi</a>
+      </div>
+      <label class="k" for="packSelect" style="display:block;margin-top:12px">Pack</label>
       <select id="packSelect">
         <option value="5000">5 000 KRM = 5 USDC</option>
         <option value="10000">10 000 KRM = 10 USDC</option>
@@ -155,7 +174,7 @@
         <option value="20000" selected>20 000 KRM = 20 USDC</option>
       </select>
       <div class="actions">
-        <button type="button" id="btnPack" disabled>Créer ordre d’achat</button>
+        <button type="button" id="btnPack" disabled>Payer en USDC (Phantom)</button>
       </div>
       <div class="msg" id="packMsg"></div>
     </div>
@@ -182,6 +201,34 @@
       function setMsg(el, text, ok) {
         el.textContent = text || "";
         el.className = "msg " + (ok ? "ok" : text ? "ko" : "");
+      }
+
+      function copyText(text, btn) {
+        var label = btn.textContent;
+        var done = function () {
+          btn.textContent = "Copié ✓";
+          setTimeout(function () {
+            btn.textContent = label;
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            window.prompt("Copie l’adresse :", text);
+          });
+        } else {
+          window.prompt("Copie l’adresse :", text);
+        }
+      }
+
+      function fillWallets() {
+        var W =
+          (window.TORINVEST_KRM && window.TORINVEST_KRM.KRM_WALLETS) ||
+          (cfg && cfg.wallets) ||
+          {};
+        var treasury = W.treasury || (cfg && cfg.wallets && cfg.wallets.treasury) || "";
+        var coaching = W.coaching || (cfg && cfg.wallets && cfg.wallets.coaching) || "";
+        if (treasury) document.getElementById("treasuryPk").textContent = treasury;
+        if (coaching) document.getElementById("coachingPk").textContent = coaching;
       }
 
       function refreshSalesUi() {
@@ -273,6 +320,15 @@
 
       document.getElementById("btnRefreshBal").addEventListener("click", refreshBalance);
 
+      document.getElementById("btnCopyTreasury").addEventListener("click", function () {
+        var addr = document.getElementById("treasuryPk").textContent.trim();
+        if (addr && addr !== "—") copyText(addr, this);
+      });
+      document.getElementById("btnCopyCoaching").addEventListener("click", function () {
+        var addr = document.getElementById("coachingPk").textContent.trim();
+        if (addr && addr !== "—") copyText(addr, this);
+      });
+
       document.getElementById("btnStripe").addEventListener("click", function () {
         setMsg(document.getElementById("payMsg"), "Création ordre Stripe…", true);
         C.createStripeOrder().then(function (data) {
@@ -346,11 +402,13 @@
 
       C.loadConfig().then(function (c) {
         cfg = c;
+        fillWallets();
         refreshSalesUi();
         return C.loadCatalog();
       }).then(renderCatalog).catch(function () {
         document.getElementById("catalogBox").textContent = "Catalogue indisponible (API).";
       });
+      fillWallets();
 
       C.myHistory().then(renderHistory).catch(function () {});
     })();

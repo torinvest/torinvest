@@ -14,7 +14,11 @@ Configure ces URLs dans **Stripe → Payment Links → Modifier** (redirection a
 |---------|-------------------|
 | **Robot Access 79€** | `https://www.torinvest-trading.com/payment-success.html?plan=vip` |
 | **Accompagnement 349€/an** | `https://www.torinvest-trading.com/payment-success.html?plan=accompagnement` |
-| **Coaching 1 h 25€** | `https://www.torinvest-trading.com/espace-krm.html` |
+| **Coaching 1 h 25€** | `https://www.torinvest-trading.com/payment-success.html?plan=coaching` |
+| **Guide pack USDC → KRM** | `https://www.torinvest-trading.com/payment-success.html?plan=pack` |
+
+Sur `?plan=coaching` : wallet **KRM COACHING** + mode d’emploi (envoyer 20 000 KRM).  
+Sur `?plan=pack` : wallet **KRM TRÉSORERIE** + mode d’emploi (envoyer USDC).
 
 ## Metadata recommandée
 
