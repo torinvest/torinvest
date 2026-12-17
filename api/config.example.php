@@ -115,8 +115,11 @@ return [
     'discord_torpass_hmac_secret' => '',
 
     // --- Stripe webhook (paiement confirmé → licence) ---
-    // Dashboard Stripe → Developers → Webhooks → signing secret (whsec_…)
+    // Dashboard Stripe → Développeurs → Webhooks → secret de signature (whsec_…)
+    // Live (endpoint production)
     'stripe_webhook_secret' => '',
+    // Test Mode (endpoint « torinvest-radar-test » ou équivalent) — obligatoire pour les Payment Links test
+    'stripe_webhook_secret_test' => '',
 
     // Slugs Payment Links (buy.stripe.com/XXXX) — repli si metadata absente
     'stripe_payment_link_vip_slugs' => ['eVq14nclt5XV3ka0zFd7q02'],

@@ -21,12 +21,19 @@ echo "==> API dir: $API_DIR"
 sudo mkdir -p "$API_DIR/data/krm-coaching"
 sudo chown -R www-data:www-data "$API_DIR/data/krm-coaching" || true
 
-for f in krm-coaching.php krm-coaching-lib.php stripe-webhook.php; do
+for f in krm-coaching.php krm-coaching-lib.php stripe-webhook.php stripe-lib.php; do
   echo "→ $f"
   curl -fsSL -o "/tmp/$f" "$BASE/$f"
   sudo mv "/tmp/$f" "$API_DIR/$f"
   sudo chown www-data:www-data "$API_DIR/$f"
 done
+
+echo
+echo "IMPORTANT — si webhook Test = signature_stripe_incorrecte :"
+echo "  Ajoute dans $API_DIR/config.local.php :"
+echo "  'stripe_webhook_secret_test' => 'whsec_…'  (secret de l’endpoint Test Stripe)"
+echo "  Puis : Stripe → Webhooks → Renvoyer l’événement checkout.session.completed"
+echo
 
 # Rafraîchir aussi le script pull-api.sh local si le dépôt est présent
 if [[ -d /var/www/torinvest/deploy/vps ]]; then

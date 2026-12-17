@@ -36,12 +36,12 @@ $payload = file_get_contents('php://input') ?: '';
 $sigHeader = trim((string) ($_SERVER['HTTP_STRIPE_SIGNATURE'] ?? ''));
 
 try {
-    $secret = stripeWebhookSecret();
-    if ($secret === '') {
+    if (stripeWebhookSecrets() === []) {
         throw new RuntimeException('stripe_webhook_secret manquant');
     }
 
-    $event = stripeVerifyWebhookPayload($payload, $sigHeader, $secret);
+    // Live + Test (whsec différents) — signature_stripe_incorrecte si seul le secret Live est en config
+    $event = stripeVerifyWebhookPayloadAny($payload, $sigHeader);
     $eventType = (string) ($event['type'] ?? '');
     $result = null;
 
