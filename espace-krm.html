@@ -184,14 +184,21 @@
 
       function refreshSalesUi() {
         var on = cfg && cfg.salesEnabled;
-        document.getElementById("btnStripe").disabled = !on || !wallet;
+        var stripeOk = cfg && (cfg.salesEnabled || cfg.stripeTestAllowed !== false);
+        // Stripe Test : pas besoin de wallet Phantom
+        document.getElementById("btnStripe").disabled = !stripeOk;
         document.getElementById("btnKrmPay").disabled = !on || !wallet;
         document.getElementById("btnPack").disabled = !on || !wallet;
         document.getElementById("netLabel").textContent =
-          (cfg ? cfg.network : "?") + " · ventes " + (on ? "ON" : "OFF");
+          (cfg ? cfg.network : "?") +
+          " · on-chain " + (on ? "ON" : "OFF") +
+          " · stripe test " + (stripeOk ? "OK" : "OFF");
         if (on) {
           document.getElementById("salesBanner").innerHTML =
             "<strong>Ventes activées</strong> sur le réseau " + cfg.network + ".";
+        } else if (stripeOk) {
+          document.getElementById("salesBanner").innerHTML =
+            "<strong>Mode test.</strong> On-chain OFF — Stripe Test 25 € autorisé (sans reward KRM).";
         }
       }
 
@@ -265,11 +272,15 @@
       document.getElementById("btnStripe").addEventListener("click", function () {
         setMsg(document.getElementById("payMsg"), "Création ordre Stripe…", true);
         C.createStripeOrder().then(function (data) {
+          var url = data.checkoutUrl || data.stripePaymentLinkUrl || "";
           setMsg(
             document.getElementById("payMsg"),
-            "Ordre " + data.order.id + " créé. Metadata Stripe : torinvest_plan=coaching_1h. Brancher le Payment Link Test (25 €).",
+            "Ordre " + data.order.id + " créé — ouverture Stripe Test 25 € (sans reward KRM)…",
             true
           );
+          if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+          }
           return C.myHistory();
         }).then(renderHistory).catch(function (e) {
           setMsg(document.getElementById("payMsg"), (e.data && e.data.error) || e.message, false);

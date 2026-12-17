@@ -72,7 +72,11 @@
 
   function createStripeOrder(serviceId) {
     return loadConfig().then(function (cfg) {
-      assertSalesEnabled(cfg);
+      // Stripe Test autorisé même si ventes on-chain OFF
+      var stripeOk = cfg && (cfg.salesEnabled === true || cfg.stripeTestAllowed !== false);
+      if (!stripeOk) {
+        throw new Error("SALES_DISABLED");
+      }
       return apiPost({ action: "create_stripe_order", serviceId: serviceId || "coaching_1h" });
     });
   }

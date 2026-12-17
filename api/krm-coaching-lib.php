@@ -58,6 +58,53 @@ function krmCoachAssertCommerceAllowed(): void
     }
 }
 
+/**
+ * Stripe Test Mode (Payment Link coaching) peut rester ouvert
+ * même si le kill-switch on-chain / Mainnet est OFF.
+ */
+function krmCoachStripeTestAllowed(): bool
+{
+    $cfg = krmCoachConfig();
+    if (array_key_exists('krm_commerce_stripe_test_allowed', $cfg)) {
+        return !empty($cfg['krm_commerce_stripe_test_allowed']);
+    }
+    return true;
+}
+
+function krmCoachAssertStripeAllowed(): void
+{
+    if (krmCoachSalesEnabled() || krmCoachStripeTestAllowed()) {
+        return;
+    }
+    throw new RuntimeException('SALES_DISABLED');
+}
+
+function krmCoachStripePaymentLinkUrl(): string
+{
+    $cfg = krmCoachConfig();
+    $url = trim((string) ($cfg['stripe_coaching_payment_link_url'] ?? ''));
+    if ($url !== '') {
+        return $url;
+    }
+    // Lien Test Mode fourni (Coaching 1 h · 25 €) — distinct du VIP (…q02)
+    return 'https://buy.stripe.com/test_eVq14nclt5XV3ka0zFd7qB2';
+}
+
+function krmCoachStripePaymentLinkSlugs(): array
+{
+    $cfg = krmCoachConfig();
+    $fromCfg = array_values(array_filter(array_map('trim', (array) ($cfg['stripe_payment_link_coaching_slugs'] ?? []))));
+    $fromUrl = krmCoachStripePaymentLinkUrl();
+    if (preg_match('#buy\\.stripe\\.com/(?:test_)?([A-Za-z0-9]+)#', $fromUrl, $m)) {
+        $fromCfg[] = $m[1];
+    }
+    // Ne jamais inclure le slug VIP live
+    $vip = 'eVq14nclt5XV3ka0zFd7q02';
+    return array_values(array_unique(array_filter($fromCfg, static function ($s) use ($vip) {
+        return $s !== '' && $s !== $vip;
+    })));
+}
+
 function krmCoachMint(): string
 {
     $cfg = krmCoachConfig();
@@ -388,8 +435,21 @@ function krmCoachPublicConfig(): array
             ? 'https://solscan.io/tx/'
             : 'https://solscan.io/tx/',
         'explorerClusterQuery' => krmCoachNetwork() === 'devnet' ? '?cluster=devnet' : '',
+        'stripePaymentLinkUrl' => krmCoachStripePaymentLinkUrl(),
+        'stripeTestAllowed' => krmCoachStripeTestAllowed(),
         'note' => 'Le solde KRM affiché doit toujours provenir du RPC on-chain, jamais d’un solde fictif en base.',
     ];
+}
+
+function krmCoachStripeCheckoutUrl(string $orderId, string $email = ''): string
+{
+    $base = krmCoachStripePaymentLinkUrl();
+    $params = ['client_reference_id' => $orderId];
+    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $params['prefilled_email'] = strtolower(trim($email));
+    }
+    $sep = str_contains($base, '?') ? '&' : '?';
+    return $base . $sep . http_build_query($params);
 }
 
 function krmCoachListServices(bool $activeOnly = true): array
@@ -635,7 +695,7 @@ function krmCoachMarkSignatureUsed(string $signature, string $orderId, string $k
 
 function krmCoachCreateStripeOrder(string $email, string $serviceId = KRM_COACH_SERVICE_ID): array
 {
-    krmCoachAssertCommerceAllowed();
+    krmCoachAssertStripeAllowed();
     $service = krmCoachGetService($serviceId);
     if (!$service || !(int) $service['active'] || !(int) $service['available']) {
         throw new RuntimeException('SERVICE_UNAVAILABLE');
@@ -1264,12 +1324,15 @@ function krmCoachConfirmDisbursement(string $disbursementId, string $signature):
 
 function krmCoachFulfillStripeCheckout(array $session): array
 {
-    krmCoachAssertCommerceAllowed();
+    krmCoachAssertStripeAllowed();
 
     $metadata = is_array($session['metadata'] ?? null) ? $session['metadata'] : [];
     $plan = strtolower(trim((string) ($metadata['torinvest_plan'] ?? '')));
     $orderId = trim((string) ($metadata['krm_order_id'] ?? $metadata['order_id'] ?? ''));
-    if ($plan !== 'coaching_1h' && $orderId === '') {
+    if ($orderId === '') {
+        $orderId = trim((string) ($session['client_reference_id'] ?? ''));
+    }
+    if ($plan !== 'coaching_1h' && $orderId === '' && !krmCoachSessionMatchesCoachingLink($session)) {
         throw new InvalidArgumentException('NOT_COACHING_CHECKOUT');
     }
     if (($session['payment_status'] ?? '') !== 'paid' && empty($session['subscription'])) {
@@ -1286,11 +1349,22 @@ function krmCoachFulfillStripeCheckout(array $session): array
     }
 
     if ($orderId === '') {
-        throw new InvalidArgumentException('ORDER_ID_MISSING');
-    }
-    $order = krmCoachGetOrder($orderId);
-    if (!$order || $order['pay_method'] !== 'stripe') {
-        throw new RuntimeException('ORDER_INVALID');
+        // Payment Link direct sans ordre préalable : créer depuis l'email Stripe
+        $email = strtolower(trim((string) (
+            $session['customer_details']['email']
+            ?? $session['customer_email']
+            ?? ''
+        )));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('ORDER_ID_MISSING');
+        }
+        $order = krmCoachCreateStripeOrder($email, KRM_COACH_SERVICE_ID);
+        $orderId = (string) $order['id'];
+    } else {
+        $order = krmCoachGetOrder($orderId);
+        if (!$order || $order['pay_method'] !== 'stripe') {
+            throw new RuntimeException('ORDER_INVALID');
+        }
     }
 
     $stripeRef = trim((string) ($session['payment_intent'] ?? ''));
@@ -1348,6 +1422,25 @@ function krmCoachFulfillStripeCheckout(array $session): array
     ];
 }
 
+function krmCoachSessionMatchesCoachingLink(array $session): bool
+{
+    $slugs = krmCoachStripePaymentLinkSlugs();
+    if (!$slugs) {
+        return false;
+    }
+    $haystack = json_encode($session, JSON_UNESCAPED_UNICODE) ?: '';
+    foreach ($slugs as $slug) {
+        if ($slug !== '' && str_contains($haystack, $slug)) {
+            // Garde-fou montant : 25 € uniquement
+            $amount = (int) ($session['amount_total'] ?? 0);
+            if ($amount === 0 || $amount === KRM_COACH_PRICE_EUR_CENTS) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 function krmCoachIsCoachingStripeSession(array $session): bool
 {
     $metadata = is_array($session['metadata'] ?? null) ? $session['metadata'] : [];
@@ -1355,7 +1448,14 @@ function krmCoachIsCoachingStripeSession(array $session): bool
     if ($plan === 'coaching_1h') {
         return true;
     }
-    return trim((string) ($metadata['krm_order_id'] ?? $metadata['order_id'] ?? '')) !== '';
+    if (trim((string) ($metadata['krm_order_id'] ?? $metadata['order_id'] ?? '')) !== '') {
+        return true;
+    }
+    $ref = trim((string) ($session['client_reference_id'] ?? ''));
+    if ($ref !== '' && str_starts_with($ref, 'ord_')) {
+        return true;
+    }
+    return krmCoachSessionMatchesCoachingLink($session);
 }
 
 function krmCoachAdminDashboard(): array
