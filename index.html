@@ -2203,12 +2203,22 @@
           "/membres.html?mode=register&next=" + encodeURIComponent(REGISTER_NEXT);
       }
 
-      function openStripe(url) {
-        if (!url) return;
-        window.open(url, "_blank", "noopener,noreferrer");
+      function preferLiveStripe(url) {
+        var u = String(url || "").trim();
+        if (!u) return FALLBACK;
+        return u.replace(
+          /https:\/\/buy\.stripe\.com\/test_5kQ8wP0CL0DB7Aqcind7q03/g,
+          "https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03"
+        );
       }
 
-      // Prefer server config URL when available (Live replaces Test in api/config.php).
+      function openStripe(url) {
+        var live = preferLiveStripe(url);
+        if (!live) return;
+        window.open(live, "_blank", "noopener,noreferrer");
+      }
+
+      // Prefer server config URL when available — ignore Test if Live déjà branché.
       fetch(apiUrl("/api/krm-coaching.php"), {
         method: "POST",
         credentials: "include",
@@ -2225,7 +2235,9 @@
             data.config.stripePaymentLinkUrl
               ? String(data.config.stripePaymentLinkUrl).trim()
               : "";
-          if (url) btn.setAttribute("data-stripe-fallback", url);
+          if (url && url.indexOf("/test_") === -1) {
+            btn.setAttribute("data-stripe-fallback", url);
+          }
         })
         .catch(function () {});
 
