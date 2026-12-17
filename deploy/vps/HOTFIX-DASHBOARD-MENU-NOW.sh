@@ -49,6 +49,10 @@ pull "$RAW/la-forge/js/forge-ecosystem-hours.js" "$APP_DIR/public/js/forge-ecosy
 pull "$RAW/la-forge/js/course-data.js" "$APP_DIR/public/js/course-data.js" || true
 pull "$RAW/la-forge/css/main.css" "$APP_DIR/public/css/main.css"
 pull "$RAW/la-forge/img/torinvest-logo-full.png" "$APP_DIR/public/img/torinvest-logo-full.png" || true
+pull "$RAW/la-forge/img/krm-icon-64.png" "$APP_DIR/public/img/krm-icon-64.png" || true
+pull "$RAW/la-forge/img/krm-icon-128.png" "$APP_DIR/public/img/krm-icon-128.png" || true
+pull "$RAW/la-forge/img/krm-logo-480.png" "$APP_DIR/public/img/krm-logo-480.png" || true
+pull "$RAW/la-forge/img/krm-coin-640.jpg" "$APP_DIR/public/img/krm-coin-640.jpg" || true
 cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true
 
 echo ""

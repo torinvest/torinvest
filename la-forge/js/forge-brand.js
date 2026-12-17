@@ -15,6 +15,16 @@ const FORGE_BRAND = {
     liveBanner: "/la-forge/img/live-trading-banner.png",
     bull: "/la-forge/img/icon-bull.svg?v=1",
     bear: "/la-forge/img/icon-bear.svg?v=1",
+    krmIcon: "/la-forge/img/krm-icon-64.png?v=1",
+    krmLogo: "/la-forge/img/krm-logo-480.png?v=1",
+    krmCoin: "/la-forge/img/krm-coin-640.jpg?v=1",
+  },
+  krm: {
+    mint: "Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA",
+    solscan: "https://solscan.io/token/Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA",
+    torpass: "https://www.torinvest-trading.com/torpass",
+    crypto: "https://www.torinvest-trading.com/crypto",
+    actualites: "https://www.torinvest-trading.com/actualites",
   },
   social: {
     youtube: {
@@ -73,6 +83,9 @@ function applyForgeAppLogos() {
     liveBanner: "/img/live-trading-banner.png",
     bull: "/img/icon-bull.svg?v=1",
     bear: "/img/icon-bear.svg?v=1",
+    krmIcon: "/img/krm-icon-64.png?v=1",
+    krmLogo: "/img/krm-logo-480.png?v=1",
+    krmCoin: "/img/krm-coin-640.jpg?v=1",
   };
 }
 
@@ -319,6 +332,17 @@ function renderForgeFooter() {
     '<nav class="footer-legal-nav" aria-label="Mentions légales">' +
     '<a href="' + forgePublicUrl("/la-forge/legal/mentions-legales.html") + '">Mentions légales</a> · <a href="' + forgePublicUrl("/la-forge/legal/cgu.html") + '">CGU</a> · <a href="' + forgePublicUrl("/la-forge/legal/cgv.html") + '">CGV</a> · <a href="' + forgePublicUrl("/la-forge/legal/confidentialite.html") + '">Confidentialité</a> · <a href="' + forgePublicUrl("/la-forge/legal/cookies.html") + '">Cookies</a> · <a href="' + forgePublicUrl("/la-forge/legal/avertissement-risques.html") + '">Avertissement risques</a>' +
     "</nav>" +
+    '<p class="footer-krm" style="margin:0.65rem 0 0;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;font-size:0.82rem;color:var(--muted)">' +
+    '<img src="' +
+    (FORGE_BRAND.logos.krmIcon || "/la-forge/img/krm-icon-64.png") +
+    '" alt="KRM" width="22" height="22" style="border-radius:5px" loading="lazy" />' +
+    '<span><strong style="color:var(--gold)">KRM</strong> — monnaie utilitaire La Forge · ' +
+    '<a href="' +
+    ((FORGE_BRAND.krm && FORGE_BRAND.krm.crypto) || "https://www.torinvest-trading.com/crypto") +
+    '" style="color:var(--gold)">Présentation</a> · ' +
+    '<a href="' +
+    ((FORGE_BRAND.krm && FORGE_BRAND.krm.torpass) || "https://www.torinvest-trading.com/torpass") +
+    '" style="color:var(--gold)">TorPass</a></span></p>' +
     "<p class=\"footer-copy\">© TORINVEST · " + FORGE_BRAND.site + " · La force d'un esprit libre · Pas de promesses, que des processus.</p>"
   );
 }
