@@ -277,6 +277,11 @@
         setMsg(document.getElementById("payMsg"), "Création ordre Stripe…", true);
         C.createStripeOrder().then(function (data) {
           var url = data.checkoutUrl || data.stripePaymentLinkUrl || "";
+          // Garde-fou : ne jamais ouvrir le Payment Link Test si le Live existe.
+          url = String(url || "").replace(
+            /https:\/\/buy\.stripe\.com\/test_5kQ8wP0CL0DB7Aqcind7q03/g,
+            "https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03"
+          );
           setMsg(
             document.getElementById("payMsg"),
             "Ordre " + data.order.id + " créé — ouverture Stripe 25 € (sans reward KRM)…",

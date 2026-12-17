@@ -81,13 +81,15 @@ function krmCoachAssertStripeAllowed(): void
 
 function krmCoachStripePaymentLinkUrl(): string
 {
+    $live = 'https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03';
+    $test = 'https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03';
     $cfg = krmCoachConfig();
     $url = trim((string) ($cfg['stripe_coaching_payment_link_url'] ?? ''));
-    if ($url !== '') {
-        return $url;
+    // Ne jamais servir le Payment Link Test une fois le Live créé.
+    if ($url === '' || $url === $test || str_contains($url, 'buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03')) {
+        return $live;
     }
-    // Lien Live (Coaching 1 h · 25 €) — distinct du VIP (…q02)
-    return 'https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03';
+    return $url;
 }
 
 function krmCoachStripePaymentLinkSlugs(): array
