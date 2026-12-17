@@ -42,6 +42,7 @@ pull() {
 
 pull "$RAW/deploy/vps/app-shells/dashboard.html" "$APP_DIR/public/dashboard.html"
 pull "$RAW/la-forge/js/forge-brand.js" "$APP_DIR/public/js/forge-brand.js"
+pull "$RAW/la-forge/js/masterclass-data.js" "$APP_DIR/public/js/masterclass-data.js" || true
 pull "$RAW/la-forge/css/main.css" "$APP_DIR/public/css/main.css"
 pull "$RAW/la-forge/img/torinvest-logo-full.png" "$APP_DIR/public/img/torinvest-logo-full.png" || true
 cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true

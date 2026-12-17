@@ -105,9 +105,19 @@ function createMasterclassRouter(options) {
     const email = emailOf(req);
     const admin = isAdminEmail(email) || !!sessionUser(req).isAdmin;
     const access = canAccessContent(req);
+    const index = store.loadIndex() || {};
+    const catalog = publicCatalog(cfg);
+    catalog.chapterCount =
+      Number(index.chapterCount) ||
+      (Array.isArray(index.chapters) ? index.chapters.length : 0) ||
+      null;
+    catalog.totalHours =
+      Number(index.totalHours) ||
+      (index.totalMinutes ? Math.round(Number(index.totalMinutes) / 60) : null);
+    catalog.totalMinutes = Number(index.totalMinutes) || null;
     res.json({
       ok: true,
-      catalog: publicCatalog(cfg),
+      catalog: catalog,
       access: {
         isAdmin: admin,
         canRead: access.ok,

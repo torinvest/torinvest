@@ -274,9 +274,9 @@
         </div>
         <div class="dash-card-body">
           <h3>Masterclass Macro</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Macroéconomie &amp; marchés financiers — formation optionnelle (brouillon).
-            Accès <strong>admin</strong> uniquement pour l’instant.
+          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="masterclass-dash-meta">
+            23 chapitres · ~18 h — macroéconomie &amp; marchés financiers (quiz + examen).
+            Accès <strong>admin</strong> / grant pour l’instant.
           </p>
           <a class="btn btn-primary" href="/masterclass.html" id="masterclass-link">Ouvrir la Masterclass</a>
         </div>
@@ -335,6 +335,7 @@
   <script src="/js/ie-course-data.js?v=1"></script>
   <script src="/js/quant-course-data.js?v=1"></script>
   <script src="/js/fondamental-data.js?v=1"></script>
+  <script src="/js/masterclass-data.js?v=1"></script>
   <script src="/js/forge-unlock.js"></script>
   <script src="/js/forge-onboarding.js?v=3"></script>
   <script src="/js/forge-ecosystem-guide.js?v=1"></script>
@@ -372,6 +373,10 @@
       ieMeta.textContent =
         getIeStatsLine() +
         " — Autrichienne · Keynésienne · Monétariste · Macro Lab. Premium La Forge.";
+    }
+    const mcMeta = document.getElementById("masterclass-dash-meta");
+    if (mcMeta && typeof getMasterclassMetaLabel === "function") {
+      mcMeta.textContent = getMasterclassMetaLabel();
     }
     const dcl = document.getElementById("dash-course-line");
     if (dcl) dcl.textContent = "Module 0 → " + MODULES.length + " · ICT/SMC · macro · pro avancé · mindset";

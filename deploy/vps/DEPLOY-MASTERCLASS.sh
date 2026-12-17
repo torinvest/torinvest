@@ -34,6 +34,7 @@ pull "$RAW/deploy/vps/app-shells/masterclass.html" "$APP_DIR/public/masterclass.
 pull "$RAW/deploy/vps/app-shells/masterclass-chapter.html" "$APP_DIR/public/masterclass-chapter.html"
 pull "$RAW/deploy/vps/app-shells/dashboard.html" "$APP_DIR/public/dashboard.html"
 pull "$RAW/la-forge/js/forge-masterclass.js" "$APP_DIR/public/js/forge-masterclass.js"
+pull "$RAW/la-forge/js/masterclass-data.js" "$APP_DIR/public/js/masterclass-data.js"
 pull "$RAW/la-forge/css/forge-masterclass.css" "$APP_DIR/public/css/forge-masterclass.css"
 pull "$RAW/deploy/vps/formation-server/routes-masterclass.js" "$APP_DIR/server-patches/routes-masterclass.js"
 pull "$RAW/deploy/vps/formation-server/masterclass/config.js" "$APP_DIR/server-patches/masterclass/config.js"
