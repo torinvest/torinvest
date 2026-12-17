@@ -11,131 +11,127 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "Dernier SH/SL — BOS = continuation, CHoCH = break contre le biais. Sans spam HH/HL.",
+      tagline: "Structure externe : BOS / CHoCH rares, étiquettes décalées — pas un labeler SMC pro.",
       status: "draft",
-      tf: "H1 · H4 · D1 (swing length plus large = structure externe)",
+      tf: "H1 · H4 · D1 (pivot 15–25)",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
         { label: "F5 — Price Action", href: "/course/index.html" },
         { label: "Atlas ICT", href: "/ict-atlas.html" },
       ],
       serves:
-        "Lire la structure externe : BOS dans le sens du biais, CHoCH contre. Outil pédagogique, pas un labeler SMC pro.",
+        "Aider à voir les breaks de structure externe (BOS continuation, CHoCH retournement). Broullon pédagogique.",
       notFor:
-        "Ne remplace pas la lecture manuelle. Pas de HH/HL/LH/LL automatiques (volontaire) — trop de faux tags. Sur D1/W1 augmente swing length (10–20).",
+        "Ce n’est PAS un clone LuxAlgo / SMC pro. La lecture manuelle prime. Sur H1 : pivot ≥ 20.",
       how: [
-        "Swing length = taille de structure (10+ sur D1, 5–8 sur H1).",
-        "BOS = close qui casse le dernier swing DANS le sens du biais déjà établi.",
-        "CHoCH = close qui casse le dernier swing CONTRE le biais (premier retournement).",
-        "Labels au niveau cassé. Pivots H/L optionnels (off par défaut).",
+        "Pivot large (20+) = structure externe uniquement.",
+        "BOS = break dans le sens du biais ; CHoCH = premier break contre (puis bloqué jusqu’au prochain BOS).",
+        "Étiquettes texte décalées du prix (pas de pastilles sur les bougies).",
+        "Point coloré = barre du break (close).",
       ],
       params: [
-        { name: "swingLen", def: "10", note: "Structure externe (plus grand = moins de bruit)" },
-        { name: "showPivot", def: "false", note: "Afficher H/L (pas HH/HL)" },
+        { name: "pivotLen", def: "20", note: "Plus grand = moins de bruit" },
+        { name: "minSwing", def: "1.0 × ATR", note: "Taille min entre SH et SL" },
       ],
       pine: `//@version=5
-// TI-01 Structure ICT-lite v5 (Torinvest)
-// Regle simple (SMC/ICT pedagogique) :
-//  - On ne tague PAS chaque pivot en HH/HL/LH/LL (spam)
-//  - Dernier swing high / swing low seulement
-//  - Close > dernier SH : BOS si deja haussier, CHoCH si on etait baissier
-//  - Close < dernier SL : BOS si deja baissier, CHoCH si on etait haussier
-//  - Labels places AU NIVEAU casse (pas au low/high de la bougie)
-indicator("TI-01 Structure ICT v5 (Torinvest)", overlay=true, max_lines_count=20, max_labels_count=40)
+// TI-01 Structure ICT-lite v6 (Torinvest)
+// SMC/ICT pedagogique STRICT :
+//  1) Pivots larges + filtre ATR = structure externe seulement
+//  2) CHoCH une seule fois jusqu au prochain BOS (pas de flip-flop)
+//  3) Etiquettes style_none decalees du prix (lisibles)
+indicator("TI-01 Structure ICT v6 (Torinvest)", overlay=true, max_lines_count=8, max_labels_count=25)
 
-swingLen  = input.int(10, "Swing length (externe)", minval=3, maxval=40)
-showPivot = input.bool(false, "Marquer les pivots (H/L)")
-showLines = input.bool(true, "Lignes du dernier SH / SL")
-showBos   = input.bool(true, "Labels BOS")
-showChoch = input.bool(true, "Labels CHoCH")
+pivotLen  = input.int(20, "Pivot externe", minval=5, maxval=50)
+minSwing  = input.float(1.0, "Swing min (x ATR)", minval=0.3, step=0.1)
+labOff    = input.float(0.6, "Offset etiquettes (x ATR)", minval=0.2, step=0.1)
+showLines = input.bool(true, "Lignes SH / SL actifs")
 
-ph = ta.pivothigh(high, swingLen, swingLen)
-pl = ta.pivotlow(low, swingLen, swingLen)
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+atr = ta.atr(14)
+off = atr * labOff
 
 var float sh = na
 var float sl = na
-var int   shBar = na
-var int   slBar = na
-var bool  shUsed = false
-var bool  slUsed = false
+var bool  shLive = false
+var bool  slLive = false
 var int   trend = 0
-var line  shLine = na
-var line  slLine = na
+var bool  canChoch = true
+var line  lnH = na
+var line  lnL = na
 
-if not na(ph)
-    piv = bar_index - swingLen
+f_ok_h(p) =>
+    na(sl) or math.abs(p - sl) >= atr * minSwing
+
+f_ok_l(p) =>
+    na(sh) or math.abs(p - sh) >= atr * minSwing
+
+if not na(ph) and f_ok_h(ph)
+    piv = bar_index - pivotLen
     sh := ph
-    shBar := piv
-    shUsed := false
-    if showPivot
-        label.new(piv, ph, "H",
-             style=label.style_label_down,
-             color=color.new(#ffd700, 30),
-             textcolor=#111111,
-             size=size.tiny)
+    shLive := true
     if showLines
-        if not na(shLine)
-            line.delete(shLine)
-        shLine := line.new(piv, ph, bar_index + 30, ph,
-             color=color.new(#e07a6a, 45),
+        if not na(lnH)
+            line.delete(lnH)
+        lnH := line.new(piv, ph, bar_index + 8, ph,
+             color=color.new(#787b86, 40),
              style=line.style_dotted,
              width=1)
 
-if not na(pl)
-    piv = bar_index - swingLen
+if not na(pl) and f_ok_l(pl)
+    piv = bar_index - pivotLen
     sl := pl
-    slBar := piv
-    slUsed := false
-    if showPivot
-        label.new(piv, pl, "L",
-             style=label.style_label_up,
-             color=color.new(#5eead4, 25),
-             textcolor=#111111,
-             size=size.tiny)
+    slLive := true
     if showLines
-        if not na(slLine)
-            line.delete(slLine)
-        slLine := line.new(piv, pl, bar_index + 30, pl,
-             color=color.new(#3dcf8e, 45),
+        if not na(lnL)
+            line.delete(lnL)
+        lnL := line.new(piv, pl, bar_index + 8, pl,
+             color=color.new(#787b86, 40),
              style=line.style_dotted,
              width=1)
 
-if showLines and not na(shLine)
-    line.set_x2(shLine, bar_index + 5)
-if showLines and not na(slLine)
-    line.set_x2(slLine, bar_index + 5)
+if showLines and not na(lnH)
+    line.set_x2(lnH, bar_index + 3)
+if showLines and not na(lnL)
+    line.set_x2(lnL, bar_index + 3)
 
-bullBreak = not na(sh) and not shUsed and close[1] <= sh and close > sh
-bearBreak = not na(sl) and not slUsed and close[1] >= sl and close < sl
+upBrk = shLive and not na(sh) and close[1] <= sh and close > sh
+dnBrk = slLive and not na(sl) and close[1] >= sl and close < sl
 
-if bullBreak
-    shUsed := true
-    isChoch = trend == -1
-    txt = isChoch ? "CHoCH" : "BOS"
-    col = isChoch ? color.new(#5eead4, 15) : color.new(#3dcf8e, 20)
-    if (isChoch and showChoch) or (not isChoch and showBos)
-        label.new(bar_index, sh, txt,
-             style=label.style_label_down,
-             color=col,
-             textcolor=#111111,
-             size=size.small)
+if upBrk
+    shLive := false
+    if trend == -1 and canChoch
+        label.new(bar_index, sh + off, "CHoCH",
+             style=label.style_none,
+             textcolor=#089981,
+             size=size.normal)
+        canChoch := false
+    else
+        label.new(bar_index, sh + off, "BOS",
+             style=label.style_none,
+             textcolor=#089981,
+             size=size.normal)
+        canChoch := true
     trend := 1
 
-if bearBreak
-    slUsed := true
-    isChoch = trend == 1
-    txt = isChoch ? "CHoCH" : "BOS"
-    col = isChoch ? color.new(#f0a0a0, 15) : color.new(#e07a6a, 20)
-    if (isChoch and showChoch) or (not isChoch and showBos)
-        label.new(bar_index, sl, txt,
-             style=label.style_label_up,
-             color=col,
-             textcolor=#111111,
-             size=size.small)
+if dnBrk
+    slLive := false
+    if trend == 1 and canChoch
+        label.new(bar_index, sl - off, "CHoCH",
+             style=label.style_none,
+             textcolor=#f23645,
+             size=size.normal)
+        canChoch := false
+    else
+        label.new(bar_index, sl - off, "BOS",
+             style=label.style_none,
+             textcolor=#f23645,
+             size=size.normal)
+        canChoch := true
     trend := -1
 
-plot(showLines ? sh : na, "Last SH", color=color.new(#e07a6a, 70), style=plot.style_linebr)
-plot(showLines ? sl : na, "Last SL", color=color.new(#3dcf8e, 70), style=plot.style_linebr)
+plotshape(upBrk, title="Break up", style=shape.circle, location=location.belowbar, color=#089981, size=size.tiny)
+plotshape(dnBrk, title="Break dn", style=shape.circle, location=location.abovebar, color=#f23645, size=size.tiny)
 `,
     },
     {
