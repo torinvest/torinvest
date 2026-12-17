@@ -1068,7 +1068,7 @@
 
     .plans {
       display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.95fr) minmax(0, 0.75fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.62fr) minmax(0, 0.9fr) minmax(0, 0.72fr);
       gap: 14px;
       align-items: stretch;
     }
@@ -1089,6 +1089,86 @@
         rgba(255,255,255,.04);
       box-shadow: 0 0 0 1px rgba(255,180,0,.08), 0 22px 60px rgba(255,180,0,.08);
       transform: translateY(-2px);
+    }
+
+    @keyframes coaching-pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(255,180,0,.22), 0 10px 28px rgba(255,180,0,.1);
+        transform: translateY(0);
+      }
+      50% {
+        box-shadow: 0 0 0 1px rgba(255,200,40,.55), 0 16px 36px rgba(255,180,0,.22);
+        transform: translateY(-4px);
+      }
+    }
+
+    @keyframes coaching-cta-shine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .plan.plan-coaching {
+      padding: 14px 13px;
+      border-color: rgba(255, 180, 0, 0.5);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 180, 0, 0.2), transparent 58%),
+        rgba(255,255,255,.045);
+      animation: coaching-pulse 2.6s ease-in-out infinite;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan.plan-coaching .plan-badge {
+      margin-bottom: 8px;
+      font-size: 9px;
+      padding: 4px 8px;
+    }
+    .plan.plan-coaching .plan-name { font-size: 17px; margin-bottom: 6px; }
+    .plan.plan-coaching .plan-desc {
+      min-height: 0;
+      font-size: 12px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .plan.plan-coaching .plan-price { margin-bottom: 8px; }
+    .plan.plan-coaching .price-current {
+      font-size: 26px;
+      color: var(--gold);
+      font-weight: 950;
+    }
+    .plan.plan-coaching .plan-list {
+      font-size: 12px;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+    .plan.plan-coaching .btn-coaching-pay {
+      width: 100%;
+      justify-content: center;
+      border: 0;
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: .02em;
+      background-image: linear-gradient(90deg, #d97706, #facc15, #f59e0b, #d97706);
+      background-size: 200% 100%;
+      color: #0b1220;
+      animation: coaching-cta-shine 2.8s linear infinite;
+    }
+    .plan.plan-coaching .btn-coaching-pay:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      animation: none;
+    }
+    .plan-coaching-note {
+      margin: 8px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .plan.plan-coaching,
+      .plan.plan-coaching .btn-coaching-pay { animation: none; }
     }
 
     .plan.is-paused {
@@ -1223,6 +1303,10 @@
         justify-content: flex-start;
         flex-wrap: wrap;
       }
+    }
+
+    @media (max-width: 1180px) {
+      .plans { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr); }
     }
 
     @media (max-width: 1050px) {
@@ -1696,6 +1780,28 @@
             </div>
           </article>
 
+          <article class="plan plan-coaching" data-offer="COACHING">
+            <div class="plan-badge">Nouveau · coaching</div>
+            <h3 class="plan-name">Coaching 1 h</h3>
+            <p class="plan-desc">Session privée — marché, plan d’action, questions.</p>
+            <div class="plan-price">
+              <span class="price-current">25€</span>
+              <span class="price-badge">60 min</span>
+            </div>
+            <ul class="plan-list">
+              <li>Paiement Stripe sécurisé</li>
+              <li>Réservé aux membres</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-pay btn-coaching-pay"
+              id="btnHomeCoachingPay"
+              data-stripe-fallback="https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03">
+              Réserver 25 €
+            </button>
+            <p class="plan-coaching-note">Pas membre ? inscription gratuite puis paiement.</p>
+          </article>
+
           <article class="plan">
             <h3 class="plan-name">Communauté &amp; veille</h3>
             <p class="plan-desc">Reste connecté à la pédagogie TORINVEST sans engagement robot.</p>
@@ -1732,8 +1838,9 @@
           </article>
         </div>
         <p style="margin-top:18px;font-size:13px;color:var(--muted);text-align:center;max-width:720px;margin-left:auto;margin-right:auto">
-          Formation = produit principal · Robot = option technique en pause · KRM = TorPass.
+          Formation = produit principal · Coaching 1 h = 25 € (membres) · Robot = option en pause · KRM = TorPass.
           <a href="/torpass" style="color:var(--gold)">Voir TorPass</a>
+          · <a href="/espace-krm.html" style="color:var(--gold)">Espace KRM</a>
         </p>
       </section>
 
@@ -2071,6 +2178,121 @@
             activeLabel: id === "ROBOT" ? "Payer maintenant" : link.textContent,
           });
         }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var btn = document.getElementById("btnHomeCoachingPay");
+      if (!btn) return;
+
+      var FALLBACK =
+        btn.getAttribute("data-stripe-fallback") ||
+        "https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03";
+      var REGISTER_NEXT = "/espace-krm.html";
+
+      function apiUrl(path) {
+        if (window.TORINVEST_PHP && typeof window.TORINVEST_PHP.url === "function") {
+          return window.TORINVEST_PHP.url(path);
+        }
+        return path;
+      }
+
+      function goRegister() {
+        window.location.href =
+          "/membres.html?mode=register&next=" + encodeURIComponent(REGISTER_NEXT);
+      }
+
+      function openStripe(url) {
+        if (!url) return;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      // Prefer server config URL when available (Live replaces Test in api/config.php).
+      fetch(apiUrl("/api/krm-coaching.php"), {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ action: "config" }),
+      })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (data) {
+          var url =
+            data &&
+            data.config &&
+            data.config.stripePaymentLinkUrl
+              ? String(data.config.stripePaymentLinkUrl).trim()
+              : "";
+          if (url) btn.setAttribute("data-stripe-fallback", url);
+        })
+        .catch(function () {});
+
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        var label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Vérification…";
+
+        function restore() {
+          btn.disabled = false;
+          btn.textContent = label;
+        }
+
+        var mePromise =
+          window.TorinvestMember && typeof window.TorinvestMember.me === "function"
+            ? window.TorinvestMember.me()
+            : Promise.resolve(null);
+
+        mePromise
+          .then(function (data) {
+            if (!(data && data.member && data.member.email)) {
+              goRegister();
+              return null;
+            }
+            btn.textContent = "Ouverture Stripe…";
+            return fetch(apiUrl("/api/krm-coaching.php"), {
+              method: "POST",
+              credentials: "include",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                action: "create_stripe_order",
+                serviceId: "coaching_1h",
+              }),
+            }).then(function (resp) {
+              return resp.json().then(function (payload) {
+                payload._http = resp.status;
+                return payload;
+              });
+            });
+          })
+          .then(function (payload) {
+            if (payload === null) return;
+            if (!payload) {
+              restore();
+              return;
+            }
+            if (payload.ok) {
+              openStripe(
+                payload.checkoutUrl ||
+                  payload.stripePaymentLinkUrl ||
+                  btn.getAttribute("data-stripe-fallback") ||
+                  FALLBACK
+              );
+              restore();
+              return;
+            }
+            if (payload.error === "AUTH_REQUIRED" || payload._http === 401) {
+              goRegister();
+              return;
+            }
+            openStripe(btn.getAttribute("data-stripe-fallback") || FALLBACK);
+            restore();
+          })
+          .catch(function () {
+            goRegister();
+          });
       });
     })();
   </script>
