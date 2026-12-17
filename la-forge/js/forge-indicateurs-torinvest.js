@@ -12,11 +12,13 @@
       family: "Technique · ICT",
       title: "Structure SMC / FVG",
       tagline: "BOS = continuation, CHoCH = changement — machine d’état structure + FVG.",
-      status: "draft",
-      rev: "v8",
+      status: "live",
+      rev: "v9",
+      tvUrl: "https://fr.tradingview.com/script/qufscXSR/",
       tf: "H1 · H4 · D1",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
+        { label: "Ouvrir sur TradingView", href: "https://fr.tradingview.com/script/qufscXSR/" },
         { label: "Atlas ICT — Structure", href: "/ict-atlas.html#structure" },
         { label: "Atlas ICT — FVG", href: "/ict-atlas.html#fvg" },
       ],
@@ -35,14 +37,14 @@
         { name: "bodyBreak", def: "true", note: "Break au close (corps)" },
         { name: "hist", def: "10", note: "Nombre de BOS/CHoCH gardés" },
       ],
-      pine: `//@version=5
-// TI-01 Structure SMC + FVG (Torinvest) v8
+      pine: `//@version=6
+// TI-01 Structure SMC + FVG (Torinvest) v9 — Pine Script v6 (publication TV)
 // Machine d etat SMC classique :
 //   structureDirection 1 = baissier, 2 = haussier
 //   break LOW  + dir==1 -> BOS  | sinon -> CHoCH (passe en 1)
 //   break HIGH + dir==2 -> BOS  | sinon -> CHoCH (passe en 2)
 // Ligne + label au milieu du niveau casse (style_none)
-indicator("TI-01 Structure SMC + FVG v8 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=60, max_boxes_count=40)
+indicator("TI-01 Structure SMC + FVG v9 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=60, max_boxes_count=40)
 
 // --- Structures ---
 useBody = input.bool(true, "Break au corps (close)", group="Structure")
@@ -263,7 +265,7 @@ if showCurr
         { name: "london", def: "08:00–11:00", note: "Killzone Londres (exemple)" },
         { name: "ny", def: "14:30–17:00", note: "Killzone NY (exemple)" },
       ],
-      pine: `//@version=5
+      pine: `//@version=6
 indicator("TI-02 Sessions & killzones (Torinvest)", overlay=true)
 tz = input.string("Europe/Paris", "Fuseau")
 lOpen = input.session("0800-1100", "Killzone Londres")
@@ -303,7 +305,7 @@ bgcolor(inA ? color.new(#9aa3b5, 93) : na, title="Asie")
       params: [
         { name: "len", def: "60", note: "Fenêtre du dealing range (bars)" },
       ],
-      pine: `//@version=5
+      pine: `//@version=6
 // TI-03 — Premium / Discount v2 (range roulant = suit le marché)
 indicator("TI-03 Premium / Discount v2 (Torinvest)", overlay=true)
 len = input.int(60, "Fenêtre range (bars)", minval=10, maxval=300)
@@ -347,12 +349,12 @@ plotshape(inDiscount, title="Discount", style=shape.circle, location=location.be
         { name: "riskSym", def: "à configurer", note: "Ex. indice / equities" },
         { name: "dollarSym", def: "à configurer", note: "Ex. DXY / USD" },
       ],
-      pine: `//@version=5
+      pine: `//@version=6
 indicator("TI-04 Régime macro proxy (Torinvest)", overlay=false)
 riskSym = input.symbol("TVC:SPX", "Proxy risk")
 usdSym = input.symbol("TVC:DXY", "Proxy dollar")
-r = request.security(riskSym, "D", close)
-u = request.security(usdSym, "D", close)
+r = request.security(riskSym, "1D", close)
+u = request.security(usdSym, "1D", close)
 rMom = ta.roc(r, 10)
 uMom = ta.roc(u, 10)
 // Heuristique pédagogique : risk↑ + dollar↓ ≈ risk-on ; inverse ≈ risk-off
@@ -393,7 +395,7 @@ if barstate.islast
       params: [
         { name: "seuil", def: "3 / 4", note: "Seuil discipline personnel" },
       ],
-      pine: `//@version=5
+      pine: `//@version=6
 indicator("TI-05 Confluence checklist (Torinvest)", overlay=false)
 inKz = input.bool(true, "Killzone active ? (manuel)")
 structOk = input.bool(true, "Structure claire ? (manuel)")
@@ -473,6 +475,11 @@ hline(3, "Seuil discipline", color=color.new(#5eead4, 40))
       '<div class="ti-links">' +
       links +
       "</div>" +
+      (ind.tvUrl
+        ? '<p class="ti-tv"><a class="btn btn-primary" href="' +
+          escapeHtml(ind.tvUrl) +
+          '" target="_blank" rel="noopener noreferrer">Ajouter depuis TradingView</a></p>'
+        : "") +
       '<div class="ti-grid">' +
       '<section><h3>À quoi ça sert</h3><p>' +
       escapeHtml(ind.serves) +
@@ -489,7 +496,10 @@ hline(3, "Seuil discipline", color=color.new(#5eead4, 40))
       "</tbody></table>" +
       '<details class="ti-pine"><summary>Code Pine Script' +
       (ind.rev ? " " + escapeHtml(ind.rev) : "") +
-      " (brouillon — coller dans TradingView)</summary>" +
+      (ind.status === "live"
+        ? " (référence — script publié)"
+        : " (brouillon — coller dans TradingView)") +
+      "</summary>" +
       '<pre class="ti-code"><code>' +
       escapeHtml(ind.pine) +
       "</code></pre>" +
