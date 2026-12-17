@@ -120,15 +120,18 @@ try {
             (string) $member['email'],
             trim((string) ($payload['serviceId'] ?? KRM_COACH_SERVICE_ID))
         );
+        $checkoutUrl = krmCoachStripeCheckoutUrl((string) $order['id'], (string) $member['email']);
         krmCoachJson([
             'ok' => true,
             'order' => $order,
+            'checkoutUrl' => $checkoutUrl,
+            'stripePaymentLinkUrl' => krmCoachStripePaymentLinkUrl(),
             'stripeMetadata' => [
                 'torinvest_plan' => 'coaching_1h',
                 'krm_order_id' => $order['id'],
             ],
             'amountEurCents' => (int) $order['amount_eur_cents'],
-            'note' => 'Utiliser Stripe Test Mode tant que sales_enabled=false bloquera la création en prod.',
+            'note' => 'Stripe Test OK même si kill-switch on-chain OFF. Aucun reward KRM.',
         ]);
     }
 
