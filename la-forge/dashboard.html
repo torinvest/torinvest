@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Espace membre — TORINVEST La Forge</title>
   <link rel="icon" href="/la-forge/img/torinvest-logo-full.png" type="image/png" />
-  <link rel="stylesheet" href="/la-forge/css/main.css?v=menudrawer3" />
+  <link rel="stylesheet" href="/la-forge/css/main.css?v=menuclean4" />
   <link rel="stylesheet" href="/la-forge/css/legal.css" />
 </head>
 <body class="forge-ambient" data-forge-wall="bull-quench">
@@ -27,57 +27,14 @@
     <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
     <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~70 h · 37 modules + Fondamental · 11 parties</p>
 
-    <nav class="dash-rail" aria-label="Navigation La Forge">
-      <div class="dash-rail-row">
-        <span class="dash-rail-link is-active" aria-current="page">Dashboard</span>
-        <a class="dash-rail-link" href="/course/index.html">Formation</a>
-        <a class="dash-rail-link" href="/journal.html">Journal</a>
-        <a class="dash-rail-link" href="/calendar.html">Calendrier</a>
-        <details class="dash-rail-more" open>
-          <summary>Rubriques</summary>
-        </details>
-      </div>
-      <div class="dash-rail-panel" id="dash-rail-panel">
-        <div class="dash-rail-col">
-          <span class="dash-rail-col-title">Parcours</span>
-          <p class="dash-rail-col-hint">Formations &amp; démarrage</p>
-          <a href="/start.html">Premiers pas</a>
-          <a href="/course/index.html">Formation ÉLITE</a>
-          <a href="/crypto/index.html">Crypto</a>
-          <a href="/quant-academy/index.html">Quant</a>
-          <a href="/intelligence-economique/index.html">Intelligence Éco</a>
-          <a href="/fondamental.html">Fondamental</a>
-        </div>
-        <div class="dash-rail-col">
-          <span class="dash-rail-col-title">Pratique</span>
-          <p class="dash-rail-col-hint">Agenda, coaching, terrain</p>
-          <a href="/chronos.html">Chronos</a>
-          <a href="/masterclass.html" id="dash-tab-masterclass" hidden>Masterclass</a>
-          <a href="/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
-          <a href="/chart-exercises-admin.html" data-cex-admin-nav hidden>Exercices chart</a>
-          <a href="/la-forge/#live">Lives &amp; replays</a>
-        </div>
-        <div class="dash-rail-col">
-          <span class="dash-rail-col-title">Desk</span>
-          <p class="dash-rail-col-hint">Lecture &amp; décision</p>
-          <a href="/atlas.html">Atlas géopolitique</a>
-          <a href="/ict-atlas.html">Atlas ICT</a>
-          <a href="/styles-atlas.html">Atlas Styles</a>
-          <a href="/psycho-atlas.html">Atlas Psycho</a>
-          <a href="/indicateurs-atlas.html">Atlas Indicateurs</a>
-          <a href="/indicateurs-torinvest.html">Indicateurs Torinvest</a>
-          <a href="/strategies.html">Stratégies</a>
-          <a href="/swing-analyses.html">Analyses swing</a>
-          <a href="/macro-edge.html">Macro Edge</a>
-        </div>
-        <div class="dash-rail-col">
-          <span class="dash-rail-col-title">Ressources</span>
-          <p class="dash-rail-col-hint">Bibliothèque &amp; supports</p>
-          <a href="/books.html">Livres</a>
-          <a href="/resources.html">Ressources live</a>
-        </div>
-      </div>
-    </nav>
+    <p class="dash-nav-hint">
+      Accès rapide en haut : <strong>Menu</strong> (toutes les rubriques) ·
+      <a href="/course/index.html">Formation</a> ·
+      <a href="/calendar.html">Calendrier</a>
+      <a href="/masterclass.html" id="dash-tab-masterclass" hidden> · Masterclass</a>
+      <a href="/coaching-fiches.html" data-cf-admin-nav hidden> · Fiches coaching</a>
+      <a href="/chart-exercises-admin.html" data-cex-admin-nav hidden> · Exercices chart</a>
+    </p>
 
     <p style="color:var(--muted);font-size:0.92rem;margin-bottom:1rem;line-height:1.6;border-left:3px solid rgba(255,215,0,.45);padding-left:0.85rem">
       <strong style="color:var(--gold)">Chemin guidé</strong> — une prochaine étape, puis formation / Crypto / Fondamental / Journal / lives.
@@ -201,19 +158,7 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/la-forge/js/forge-brand.js?v=menudrawer3"></script>
-  <script>
-    (function () {
-      var more = document.querySelector(".dash-rail-more");
-      var panel = document.getElementById("dash-rail-panel");
-      if (!more || !panel) return;
-      function syncPanel() {
-        panel.hidden = !more.open;
-      }
-      syncPanel();
-      more.addEventListener("toggle", syncPanel);
-    })();
-  </script>
+  <script src="/la-forge/js/forge-brand.js?v=menuclean4"></script>
   <script src="/la-forge/js/auth.js"></script>
   <script src="/la-forge/js/forge-gate.js"></script>
   <script src="/la-forge/js/progress.js"></script>

@@ -402,6 +402,17 @@ function wireMemberDrawer(headerEl) {
   var backdrop = headerEl.querySelector(".forge-nav-backdrop");
   if (!toggle || !drawer) return;
 
+  // Hors du header : backdrop-filter sticky crée un containing block
+  // et casse position:fixed (tiroir collé / doublé avec Rubriques).
+  if (backdrop && backdrop.parentElement !== document.body) {
+    document.body.appendChild(backdrop);
+  }
+  if (drawer.parentElement !== document.body) {
+    document.body.appendChild(drawer);
+  }
+
+  var closeBtn = drawer.querySelector(".forge-nav-drawer-close");
+
   function setOpen(open) {
     headerEl.classList.toggle("is-nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -415,6 +426,11 @@ function wireMemberDrawer(headerEl) {
   });
   if (backdrop) {
     backdrop.addEventListener("click", function () {
+      setOpen(false);
+    });
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener("click", function () {
       setOpen(false);
     });
   }
@@ -487,7 +503,10 @@ function initMemberHeader(active) {
       "</div>" +
       '<div class="forge-nav-backdrop" hidden></div>' +
       '<nav id="forge-nav-drawer" class="forge-nav-drawer" hidden aria-label="Menu La Forge">' +
-      '<div class="forge-nav-drawer-head"><strong>Menu La Forge</strong><span>Tous les accès</span></div>' +
+      '<div class="forge-nav-drawer-head">' +
+      "<div><strong>Menu La Forge</strong><span>Tous les accès</span></div>" +
+      '<button type="button" class="forge-nav-drawer-close" aria-label="Fermer le menu">Fermer</button>' +
+      "</div>" +
       '<div class="forge-nav-drawer-grid">' +
       drawerBody +
       "</div></nav>";
