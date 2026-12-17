@@ -11,124 +11,122 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "Structure externe : BOS / CHoCH rares, étiquettes décalées — pas un labeler SMC pro.",
+      tagline: "Vocabulaire Atlas Torinvest : BOS = continuation, MSS = changement (pas CHoCH).",
       status: "draft",
-      tf: "H1 · H4 · D1 (pivot 15–25)",
+      tf: "H1 · H4 · D1 (pivot large = échelle externe)",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
+        { label: "Atlas ICT — Structure", href: "/ict-atlas.html#structure" },
         { label: "F5 — Price Action", href: "/course/index.html" },
-        { label: "Atlas ICT", href: "/ict-atlas.html" },
       ],
       serves:
-        "Aider à voir les breaks de structure externe (BOS continuation, CHoCH retournement). Broullon pédagogique.",
+        "Marquer comme l’Atlas : structure haussière = HH+HL, baissière = LH+LL ; BOS dans le sens ; MSS contre (idéalement avec displacement).",
       notFor:
-        "Ce n’est PAS un clone LuxAlgo / SMC pro. La lecture manuelle prime. Sur H1 : pivot ≥ 20.",
+        "Pas un clone SMC pro. Un MSS M1 peut n’être qu’un pullback H1 — choisis l’échelle. La lecture manuelle prime.",
       how: [
-        "Pivot large (20+) = structure externe uniquement.",
-        "BOS = break dans le sens du biais ; CHoCH = premier break contre (puis bloqué jusqu’au prochain BOS).",
-        "Étiquettes texte décalées du prix (pas de pastilles sur les bougies).",
-        "Point coloré = barre du break (close).",
+        "1) Pivots → séquence HH/HL ou LH/LL (biais établi seulement après 2 pivots cohérents).",
+        "2) BOS = close qui casse le dernier HH (haussier) ou LL (baissier).",
+        "3) MSS = close qui casse le dernier HL (vers baissier) ou LH (vers haussier), avec displacement.",
+        "4) Étiquettes décalées + point sur la barre du break.",
       ],
       params: [
-        { name: "pivotLen", def: "20", note: "Plus grand = moins de bruit" },
-        { name: "minSwing", def: "1.0 × ATR", note: "Taille min entre SH et SL" },
+        { name: "pivotLen", def: "20", note: "Échelle des pivots (externe)" },
+        { name: "dispAtr", def: "0.5", note: "Displacement min pour un MSS (× ATR)" },
       ],
       pine: `//@version=5
-// TI-01 Structure ICT-lite v6 (Torinvest)
-// SMC/ICT pedagogique STRICT :
-//  1) Pivots larges + filtre ATR = structure externe seulement
-//  2) CHoCH une seule fois jusqu au prochain BOS (pas de flip-flop)
-//  3) Etiquettes style_none decalees du prix (lisibles)
-indicator("TI-01 Structure ICT v6 (Torinvest)", overlay=true, max_lines_count=8, max_labels_count=25)
+// TI-01 Structure ICT-lite v7 (Torinvest)
+// Aligne sur Atlas ICT Torinvest :
+//   structure haussiere = HH + HL | baissiere = LH + LL
+//   BOS  = rupture DANS le sens de la structure
+//   MSS  = Market Structure Shift = rupture CONTRE (avec displacement)
+//   (Atlas : CHoCH/MSS varient — ici on utilise MSS comme dans l Atlas)
+indicator("TI-01 Structure ICT v7 (Torinvest)", overlay=true, max_lines_count=8, max_labels_count=30)
 
-pivotLen  = input.int(20, "Pivot externe", minval=5, maxval=50)
-minSwing  = input.float(1.0, "Swing min (x ATR)", minval=0.3, step=0.1)
-labOff    = input.float(0.6, "Offset etiquettes (x ATR)", minval=0.2, step=0.1)
-showLines = input.bool(true, "Lignes SH / SL actifs")
+pivotLen = input.int(20, "Pivot (echelle)", minval=5, maxval=50)
+minSwing = input.float(1.0, "Swing min (x ATR)", minval=0.3, step=0.1)
+dispAtr  = input.float(0.5, "Displacement MSS (x ATR)", minval=0.0, step=0.1)
+labOff   = input.float(0.7, "Offset labels (x ATR)", minval=0.2, step=0.1)
+showLines = input.bool(true, "Lignes niveau actif")
 
 ph = ta.pivothigh(high, pivotLen, pivotLen)
 pl = ta.pivotlow(low, pivotLen, pivotLen)
 atr = ta.atr(14)
 off = atr * labOff
 
-var float sh = na
-var float sl = na
-var bool  shLive = false
-var bool  slLive = false
-var int   trend = 0
-var bool  canChoch = true
+var float lastH = na
+var float lastL = na
+var float prevH = na
+var float prevL = na
+var int   bias = 0
+var bool  hLive = false
+var bool  lLive = false
 var line  lnH = na
 var line  lnL = na
 
-f_ok_h(p) =>
-    na(sl) or math.abs(p - sl) >= atr * minSwing
+f_far_h(p) =>
+    na(lastL) or math.abs(p - lastL) >= atr * minSwing
 
-f_ok_l(p) =>
-    na(sh) or math.abs(p - sh) >= atr * minSwing
+f_far_l(p) =>
+    na(lastH) or math.abs(p - lastH) >= atr * minSwing
 
-if not na(ph) and f_ok_h(ph)
+if not na(ph) and f_far_h(ph)
     piv = bar_index - pivotLen
-    sh := ph
-    shLive := true
+    prevH := lastH
+    lastH := ph
+    hLive := true
+    // HH si > prevH, LH si < prevH — bias haussier seulement si HH apres un HL deja vu
+    if not na(prevH)
+        if ph > prevH and bias != -1
+            bias := 1
+        if ph < prevH and bias != 1
+            bias := -1
     if showLines
         if not na(lnH)
             line.delete(lnH)
-        lnH := line.new(piv, ph, bar_index + 8, ph,
-             color=color.new(#787b86, 40),
-             style=line.style_dotted,
-             width=1)
+        lnH := line.new(piv, ph, bar_index + 8, ph, color=color.new(#787b86, 45), style=line.style_dotted, width=1)
 
-if not na(pl) and f_ok_l(pl)
+if not na(pl) and f_far_l(pl)
     piv = bar_index - pivotLen
-    sl := pl
-    slLive := true
+    prevL := lastL
+    lastL := pl
+    lLive := true
+    if not na(prevL)
+        if pl < prevL and bias != 1
+            bias := -1
+        if pl > prevL and bias != -1
+            bias := 1
     if showLines
         if not na(lnL)
             line.delete(lnL)
-        lnL := line.new(piv, pl, bar_index + 8, pl,
-             color=color.new(#787b86, 40),
-             style=line.style_dotted,
-             width=1)
+        lnL := line.new(piv, pl, bar_index + 8, pl, color=color.new(#787b86, 45), style=line.style_dotted, width=1)
 
 if showLines and not na(lnH)
     line.set_x2(lnH, bar_index + 3)
 if showLines and not na(lnL)
     line.set_x2(lnL, bar_index + 3)
 
-upBrk = shLive and not na(sh) and close[1] <= sh and close > sh
-dnBrk = slLive and not na(sl) and close[1] >= sl and close < sl
+upBrk = hLive and not na(lastH) and close[1] <= lastH and close > lastH
+dnBrk = lLive and not na(lastL) and close[1] >= lastL and close < lastL
+dispUp = (close - open) >= atr * dispAtr or (close - close[1]) >= atr * dispAtr
+dispDn = (open - close) >= atr * dispAtr or (close[1] - close) >= atr * dispAtr
 
 if upBrk
-    shLive := false
-    if trend == -1 and canChoch
-        label.new(bar_index, sh + off, "CHoCH",
-             style=label.style_none,
-             textcolor=#089981,
-             size=size.normal)
-        canChoch := false
-    else
-        label.new(bar_index, sh + off, "BOS",
-             style=label.style_none,
-             textcolor=#089981,
-             size=size.normal)
-        canChoch := true
-    trend := 1
+    hLive := false
+    if bias == 1 or bias == 0
+        label.new(bar_index, lastH + off, "BOS", style=label.style_none, textcolor=#089981, size=size.normal)
+        bias := 1
+    else if bias == -1 and dispUp
+        label.new(bar_index, lastH + off, "MSS", style=label.style_none, textcolor=#089981, size=size.normal)
+        bias := 1
 
 if dnBrk
-    slLive := false
-    if trend == 1 and canChoch
-        label.new(bar_index, sl - off, "CHoCH",
-             style=label.style_none,
-             textcolor=#f23645,
-             size=size.normal)
-        canChoch := false
-    else
-        label.new(bar_index, sl - off, "BOS",
-             style=label.style_none,
-             textcolor=#f23645,
-             size=size.normal)
-        canChoch := true
-    trend := -1
+    lLive := false
+    if bias == -1 or bias == 0
+        label.new(bar_index, lastL - off, "BOS", style=label.style_none, textcolor=#f23645, size=size.normal)
+        bias := -1
+    else if bias == 1 and dispDn
+        label.new(bar_index, lastL - off, "MSS", style=label.style_none, textcolor=#f23645, size=size.normal)
+        bias := -1
 
 plotshape(upBrk, title="Break up", style=shape.circle, location=location.belowbar, color=#089981, size=size.tiny)
 plotshape(dnBrk, title="Break dn", style=shape.circle, location=location.abovebar, color=#f23645, size=size.tiny)
