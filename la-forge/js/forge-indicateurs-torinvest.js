@@ -11,188 +11,131 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "HH/HL/LH/LL — BOS continuation ; CHoCH = HL/LH après un BOS.",
+      tagline: "Dernier SH/SL — BOS = continuation, CHoCH = break contre le biais. Sans spam HH/HL.",
       status: "draft",
-      tf: "H1 · H4 (W1 = pivot + filtre ATR plus larges)",
+      tf: "H1 · H4 · D1 (swing length plus large = structure externe)",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
         { label: "F5 — Price Action", href: "/course/index.html" },
         { label: "Atlas ICT", href: "/ict-atlas.html" },
       ],
       serves:
-        "Marquer les swings significatifs et les vrais breaks de structure : BOS dans le sens du biais, CHoCH contre le biais — pas tout croisement de pivot.",
+        "Lire la structure externe : BOS dans le sens du biais, CHoCH contre. Outil pédagogique, pas un labeler SMC pro.",
       notFor:
-        "Pas un BOS ICT officiel. Sur W1/D1, augmente pivotLen et swingMinAtr sinon tu labels du bruit de range.",
+        "Ne remplace pas la lecture manuelle. Pas de HH/HL/LH/LL automatiques (volontaire) — trop de faux tags. Sur D1/W1 augmente swing length (10–20).",
       how: [
-        "Bias haussier = HH + HL. Bias baissier = LH + LL.",
-        "BOS = close qui casse un HH (haussier) ou un LL (baissier).",
-        "CHoCH = close qui casse un HL (haussier) ou un LH (baissier) — seulement après ≥1 BOS.",
-        "Pas de CHoCH sur micro-SL. Sur W1 : pivot 8–12, swingMin 1.5–2.",
+        "Swing length = taille de structure (10+ sur D1, 5–8 sur H1).",
+        "BOS = close qui casse le dernier swing DANS le sens du biais déjà établi.",
+        "CHoCH = close qui casse le dernier swing CONTRE le biais (premier retournement).",
+        "Labels au niveau cassé. Pivots H/L optionnels (off par défaut).",
       ],
       params: [
-        { name: "pivotLen", def: "5 (H1/H4) · 8–12 (W1)", note: "Demi-fenêtre pivot" },
-        { name: "swingMinAtr", def: "1.0", note: "Taille min du swing (× ATR)" },
-        { name: "keep", def: "4", note: "Swings / lignes gardés" },
+        { name: "swingLen", def: "10", note: "Structure externe (plus grand = moins de bruit)" },
+        { name: "showPivot", def: "false", note: "Afficher H/L (pas HH/HL)" },
       ],
       pine: `//@version=5
-// TI-01 Structure & liquidite v4.1 (Torinvest)
-// BOS = continuation | CHoCH = break HL/LH apres >=1 BOS (pas les micro-SL)
-indicator("TI-01 Structure v4.1 (Torinvest)", overlay=true, max_lines_count=80, max_labels_count=80)
+// TI-01 Structure ICT-lite v5 (Torinvest)
+// Regle simple (SMC/ICT pedagogique) :
+//  - On ne tague PAS chaque pivot en HH/HL/LH/LL (spam)
+//  - Dernier swing high / swing low seulement
+//  - Close > dernier SH : BOS si deja haussier, CHoCH si on etait baissier
+//  - Close < dernier SL : BOS si deja baissier, CHoCH si on etait haussier
+//  - Labels places AU NIVEAU casse (pas au low/high de la bougie)
+indicator("TI-01 Structure ICT v5 (Torinvest)", overlay=true, max_lines_count=20, max_labels_count=40)
 
-pivotLen    = input.int(5, "Pivot length", minval=2, maxval=30)
-swingMinAtr = input.float(1.0, "Swing min (x ATR)", minval=0.2, step=0.1)
-keep        = input.int(4, "Swings visibles", minval=1, maxval=10)
-extendBars  = input.int(50, "Extension liq (bars)", minval=10, maxval=300)
-showBos     = input.bool(true, "Labels BOS (continuation)")
-showChoch   = input.bool(true, "Labels CHoCH (retournement)")
-padAtr      = input.float(0.15, "Pad liquidite (x ATR)", step=0.05)
+swingLen  = input.int(10, "Swing length (externe)", minval=3, maxval=40)
+showPivot = input.bool(false, "Marquer les pivots (H/L)")
+showLines = input.bool(true, "Lignes du dernier SH / SL")
+showBos   = input.bool(true, "Labels BOS")
+showChoch = input.bool(true, "Labels CHoCH")
 
-ph  = ta.pivothigh(high, pivotLen, pivotLen)
-pl  = ta.pivotlow(low, pivotLen, pivotLen)
-atr = ta.atr(14)
-minDist = atr * swingMinAtr
+ph = ta.pivothigh(high, swingLen, swingLen)
+pl = ta.pivotlow(low, swingLen, swingLen)
 
-var line[] hiLines = array.new_line()
-var line[] loLines = array.new_line()
-var float lastSH = na
-var float lastSL = na
-var int   bias = 0
-var bool  hadBos = false
-var float lvlBosUp = na
-var float lvlBosDn = na
-var float lvlChochUp = na
-var float lvlChochDn = na
+var float sh = na
+var float sl = na
+var int   shBar = na
+var int   slBar = na
+var bool  shUsed = false
+var bool  slUsed = false
+var int   trend = 0
+var line  shLine = na
+var line  slLine = na
 
-f_trim(arr) =>
-    while array.size(arr) > keep
-        line.delete(array.shift(arr))
+if not na(ph)
+    piv = bar_index - swingLen
+    sh := ph
+    shBar := piv
+    shUsed := false
+    if showPivot
+        label.new(piv, ph, "H",
+             style=label.style_label_down,
+             color=color.new(#ffd700, 30),
+             textcolor=#111111,
+             size=size.tiny)
+    if showLines
+        if not na(shLine)
+            line.delete(shLine)
+        shLine := line.new(piv, ph, bar_index + 30, ph,
+             color=color.new(#e07a6a, 45),
+             style=line.style_dotted,
+             width=1)
 
-f_expire(arr) =>
-    if array.size(arr) > 0
-        for i = array.size(arr) - 1 to 0
-            ln = array.get(arr, i)
-            if bar_index > line.get_x2(ln)
-                line.delete(ln)
-                array.remove(arr, i)
+if not na(pl)
+    piv = bar_index - swingLen
+    sl := pl
+    slBar := piv
+    slUsed := false
+    if showPivot
+        label.new(piv, pl, "L",
+             style=label.style_label_up,
+             color=color.new(#5eead4, 25),
+             textcolor=#111111,
+             size=size.tiny)
+    if showLines
+        if not na(slLine)
+            line.delete(slLine)
+        slLine := line.new(piv, pl, bar_index + 30, pl,
+             color=color.new(#3dcf8e, 45),
+             style=line.style_dotted,
+             width=1)
 
-f_sig_hi(price) =>
-    na(lastSL) or math.abs(price - lastSL) >= minDist
+if showLines and not na(shLine)
+    line.set_x2(shLine, bar_index + 5)
+if showLines and not na(slLine)
+    line.set_x2(slLine, bar_index + 5)
 
-f_sig_lo(price) =>
-    na(lastSH) or math.abs(price - lastSH) >= minDist
+bullBreak = not na(sh) and not shUsed and close[1] <= sh and close > sh
+bearBreak = not na(sl) and not slUsed and close[1] >= sl and close < sl
 
-if not na(ph) and f_sig_hi(ph)
-    pivBar = bar_index - pivotLen
-    isHH = na(lastSH) or ph > lastSH
-    isLH = not na(lastSH) and ph < lastSH
-    if isHH and bias != -1
-        bias := 1
-    if isLH and bias != 1
-        bias := -1
-    if bias == 1 and isHH
-        lvlBosUp := ph
-    if bias == -1 and isLH
-        lvlChochUp := ph
-    tag = isHH ? "HH" : "LH"
-    lastSH := ph
-    label.new(pivBar, ph, tag,
-         style=label.style_label_down,
-         color=color.new(#ffd700, 20),
-         textcolor=#111111,
-         size=size.tiny)
-    pad = atr * padAtr
-    ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad,
-         color=color.new(#e07a6a, 40),
-         style=line.style_dotted,
-         width=1)
-    array.push(hiLines, ln)
-    f_trim(hiLines)
+if bullBreak
+    shUsed := true
+    isChoch = trend == -1
+    txt = isChoch ? "CHoCH" : "BOS"
+    col = isChoch ? color.new(#5eead4, 15) : color.new(#3dcf8e, 20)
+    if (isChoch and showChoch) or (not isChoch and showBos)
+        label.new(bar_index, sh, txt,
+             style=label.style_label_down,
+             color=col,
+             textcolor=#111111,
+             size=size.small)
+    trend := 1
 
-if not na(pl) and f_sig_lo(pl)
-    pivBar = bar_index - pivotLen
-    isLL = na(lastSL) or pl < lastSL
-    isHL = not na(lastSL) and pl > lastSL
-    if isLL and bias != 1
-        bias := -1
-    if isHL and bias != -1
-        bias := 1
-    if bias == -1 and isLL
-        lvlBosDn := pl
-    if bias == 1 and isHL
-        lvlChochDn := pl
-    tag = isLL ? "LL" : "HL"
-    lastSL := pl
-    label.new(pivBar, pl, tag,
-         style=label.style_label_up,
-         color=color.new(#5eead4, 15),
-         textcolor=#111111,
-         size=size.tiny)
-    pad = atr * padAtr
-    ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad,
-         color=color.new(#3dcf8e, 40),
-         style=line.style_dotted,
-         width=1)
-    array.push(loLines, ln)
-    f_trim(loLines)
+if bearBreak
+    slUsed := true
+    isChoch = trend == 1
+    txt = isChoch ? "CHoCH" : "BOS"
+    col = isChoch ? color.new(#f0a0a0, 15) : color.new(#e07a6a, 20)
+    if (isChoch and showChoch) or (not isChoch and showBos)
+        label.new(bar_index, sl, txt,
+             style=label.style_label_up,
+             color=col,
+             textcolor=#111111,
+             size=size.small)
+    trend := -1
 
-f_expire(hiLines)
-f_expire(loLines)
-
-brkBosUp = showBos and bias == 1 and not na(lvlBosUp) and close[1] <= lvlBosUp and close > lvlBosUp
-brkBosDn = showBos and bias == -1 and not na(lvlBosDn) and close[1] >= lvlBosDn and close < lvlBosDn
-brkChochUp = showChoch and bias == -1 and hadBos and not na(lvlChochUp) and close[1] <= lvlChochUp and close > lvlChochUp
-brkChochDn = showChoch and bias == 1 and hadBos and not na(lvlChochDn) and close[1] >= lvlChochDn and close < lvlChochDn
-
-if brkBosUp
-    label.new(bar_index, low, "BOS",
-         style=label.style_label_up,
-         color=color.new(#3dcf8e, 20),
-         textcolor=#111111,
-         size=size.small)
-    lvlBosUp := na
-    bias := 1
-    hadBos := true
-
-if brkBosDn
-    label.new(bar_index, high, "BOS",
-         style=label.style_label_down,
-         color=color.new(#e07a6a, 20),
-         textcolor=#111111,
-         size=size.small)
-    lvlBosDn := na
-    bias := -1
-    hadBos := true
-
-if brkChochUp
-    label.new(bar_index, low, "CHoCH",
-         style=label.style_label_up,
-         color=color.new(#5eead4, 10),
-         textcolor=#111111,
-         size=size.small)
-    lvlChochUp := na
-    lvlBosDn := na
-    bias := 1
-    hadBos := false
-    lvlBosUp := lastSH
-    lvlChochDn := lastSL
-
-if brkChochDn
-    label.new(bar_index, high, "CHoCH",
-         style=label.style_label_down,
-         color=color.new(#f0a0a0, 10),
-         textcolor=#111111,
-         size=size.small)
-    lvlChochDn := na
-    lvlBosUp := na
-    bias := -1
-    hadBos := false
-    lvlBosDn := lastSL
-    lvlChochUp := lastSH
-
-plot(bias == 1 ? lvlBosUp : na, "BOS up lvl", color=color.new(#3dcf8e, 55), style=plot.style_linebr)
-plot(bias == -1 ? lvlBosDn : na, "BOS dn lvl", color=color.new(#e07a6a, 55), style=plot.style_linebr)
-plot(bias == -1 and hadBos ? lvlChochUp : na, "CHoCH up lvl", color=color.new(#5eead4, 65), style=plot.style_linebr)
-plot(bias == 1 and hadBos ? lvlChochDn : na, "CHoCH dn lvl", color=color.new(#f0a0a0, 65), style=plot.style_linebr)
+plot(showLines ? sh : na, "Last SH", color=color.new(#e07a6a, 70), style=plot.style_linebr)
+plot(showLines ? sl : na, "Last SL", color=color.new(#3dcf8e, 70), style=plot.style_linebr)
 `,
     },
     {
