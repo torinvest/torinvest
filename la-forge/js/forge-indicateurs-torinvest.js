@@ -11,53 +11,58 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "Pivots + liquidité limitée ; BOS seulement si break du swing de structure.",
+      tagline: "SH/SL filtrés ATR — BOS = continuation, CHoCH = retournement.",
       status: "draft",
-      tf: "M15 · H1 · H4 (pas un D1 « oublié »)",
+      tf: "H1 · H4 (W1 = pivot + filtre ATR plus larges)",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
         { label: "F5 — Price Action", href: "/course/index.html" },
         { label: "Atlas ICT", href: "/ict-atlas.html" },
       ],
       serves:
-        "Marquer les derniers swings confirmés et étendre de courtes lignes de liquidité au-dessus/au-dessous — pour lire la structure active, pas un escalier figé depuis 6 mois.",
+        "Marquer les swings significatifs et les vrais breaks de structure : BOS dans le sens du biais, CHoCH contre le biais — pas tout croisement de pivot.",
       notFor:
-        "Pas un BOS ICT certifié. Ancienne v2 marquait tout croisement de swing = faux BOS (ex. re-test mid-dump).",
+        "Pas un BOS ICT officiel. Sur W1/D1, augmente pivotLen et swingMinAtr sinon tu labels du bruit de range.",
       how: [
-        "TF = H1/H4 pour XAU (timing), pas D1.",
-        "SH/SL = pivots confirmés. Pointillés = liquidité proche (expirent).",
-        "BOS- = close sous le dernier higher-low (structure haussière cassée).",
-        "BOS+ = close au-dessus du dernier lower-high (structure baissière cassée).",
+        "Bias haussier = HH + HL. Bias baissier = LH + LL.",
+        "BOS = close qui casse le dernier SH (haussier) ou SL (baissier) DANS le sens du bias.",
+        "CHoCH = premier close contre le bias (casse le HL en haussier, ou le LH en baissier).",
+        "Filtre ATR : ignore les micro-swings. Sur W1 commence pivot 8–12, swingMin 1.5–2.",
       ],
       params: [
-        { name: "pivotLen", def: "5", note: "Demi-fenêtre pivot (plus petit = plus réactif)" },
-        { name: "keep", def: "3", note: "Nombre de swings gardés à l’écran" },
-        { name: "extend", def: "40", note: "Bars d’extension max des lignes liq." },
+        { name: "pivotLen", def: "5 (H1/H4) · 8–12 (W1)", note: "Demi-fenêtre pivot" },
+        { name: "swingMinAtr", def: "1.0", note: "Taille min du swing (× ATR)" },
+        { name: "keep", def: "4", note: "Swings / lignes gardés" },
       ],
       pine: `//@version=5
-// TI-01 Structure & liquidite v3 (Torinvest)
-// SH/SL + liq limitee. BOS = break du swing de structure (HL/LH), pas tout croisement.
-indicator("TI-01 Structure & liquidite v3 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=50)
+// TI-01 Structure & liquidite v4 (Torinvest)
+// BOS = continuation du bias | CHoCH = premier break contre le bias
+// Swings filtres par ATR (plus de micro-BOS de range)
+indicator("TI-01 Structure v4 (Torinvest)", overlay=true, max_lines_count=80, max_labels_count=80)
 
-pivotLen   = input.int(5, "Pivot length", minval=2, maxval=30)
-keep       = input.int(3, "Swings visibles", minval=1, maxval=8)
-extendBars = input.int(40, "Extension max (bars)", minval=10, maxval=200)
-showBos    = input.bool(true, "Labels BOS (structure)")
-padAtr     = input.float(0.15, "Pad liquidite (x ATR)", step=0.05)
-bosBufAtr  = input.float(0.05, "Buffer BOS (x ATR)", step=0.01, minval=0.0)
+pivotLen    = input.int(5, "Pivot length", minval=2, maxval=30)
+swingMinAtr = input.float(1.0, "Swing min (x ATR)", minval=0.2, step=0.1)
+keep        = input.int(4, "Swings visibles", minval=1, maxval=10)
+extendBars  = input.int(50, "Extension liq (bars)", minval=10, maxval=300)
+showBos     = input.bool(true, "Labels BOS (continuation)")
+showChoch   = input.bool(true, "Labels CHoCH (retournement)")
+padAtr      = input.float(0.15, "Pad liquidite (x ATR)", step=0.05)
 
 ph  = ta.pivothigh(high, pivotLen, pivotLen)
 pl  = ta.pivotlow(low, pivotLen, pivotLen)
 atr = ta.atr(14)
-buf = atr * bosBufAtr
+minDist = atr * swingMinAtr
 
 var line[] hiLines = array.new_line()
 var line[] loLines = array.new_line()
 var float lastSH = na
 var float lastSL = na
-// Niveau a casser pour un vrai BOS (arme apres LH ou HL)
-var float armBosUp = na
-var float armBosDn = na
+var int   bias = 0
+// Niveaux a casser
+var float lvlBosUp = na
+var float lvlBosDn = na
+var float lvlChochUp = na
+var float lvlChochDn = na
 
 f_trim(arr) =>
     while array.size(arr) > keep
@@ -71,14 +76,25 @@ f_expire(arr) =>
                 line.delete(ln)
                 array.remove(arr, i)
 
-if not na(ph)
+f_sig_hi(price) =>
+    na(lastSL) or math.abs(price - lastSL) >= minDist
+
+f_sig_lo(price) =>
+    na(lastSH) or math.abs(price - lastSH) >= minDist
+
+if not na(ph) and f_sig_hi(ph)
     pivBar = bar_index - pivotLen
-    // Compare au SH precedent (avant update)
-    if not na(lastSH)
-        if ph < lastSH
-            armBosUp := ph
-        else if ph > lastSH
-            armBosUp := na
+    isHH = na(lastSH) or ph > lastSH
+    isLH = not na(lastSH) and ph < lastSH
+    if isHH and bias != -1
+        bias := 1
+    if isLH and bias != 1
+        bias := -1
+    // BOS up = casser un HH (pas un LH). CHoCH up = casser un SH en bias baissier/neutre
+    if bias == 1 and isHH
+        lvlBosUp := ph
+    if bias != 1
+        lvlChochUp := ph
     lastSH := ph
     label.new(pivBar, ph, "SH",
          style=label.style_label_down,
@@ -87,19 +103,25 @@ if not na(ph)
          size=size.tiny)
     pad = atr * padAtr
     ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad,
-         color=color.new(#e07a6a, 35),
+         color=color.new(#e07a6a, 40),
          style=line.style_dotted,
          width=1)
     array.push(hiLines, ln)
     f_trim(hiLines)
 
-if not na(pl)
+if not na(pl) and f_sig_lo(pl)
     pivBar = bar_index - pivotLen
-    if not na(lastSL)
-        if pl > lastSL
-            armBosDn := pl
-        else if pl < lastSL
-            armBosDn := na
+    isLL = na(lastSL) or pl < lastSL
+    isHL = not na(lastSL) and pl > lastSL
+    if isLL and bias != 1
+        bias := -1
+    if isHL and bias != -1
+        bias := 1
+    // BOS dn = casser un LL. CHoCH dn = casser un SL en bias haussier/neutre
+    if bias == -1 and isLL
+        lvlBosDn := pl
+    if bias != -1
+        lvlChochDn := pl
     lastSL := pl
     label.new(pivBar, pl, "SL",
          style=label.style_label_up,
@@ -108,7 +130,7 @@ if not na(pl)
          size=size.tiny)
     pad = atr * padAtr
     ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad,
-         color=color.new(#3dcf8e, 35),
+         color=color.new(#3dcf8e, 40),
          style=line.style_dotted,
          width=1)
     array.push(loLines, ln)
@@ -117,30 +139,56 @@ if not na(pl)
 f_expire(hiLines)
 f_expire(loLines)
 
-// BOS one-shot : close au-dela du niveau arme (LH/HL), pas n importe quel swing
-bosUp = showBos and not na(armBosUp) and close[1] <= armBosUp + buf and close > armBosUp + buf
-bosDn = showBos and not na(armBosDn) and close[1] >= armBosDn - buf and close < armBosDn - buf
+// Breaks au close uniquement
+brkBosUp = showBos and bias == 1 and not na(lvlBosUp) and close[1] <= lvlBosUp and close > lvlBosUp
+brkBosDn = showBos and bias == -1 and not na(lvlBosDn) and close[1] >= lvlBosDn and close < lvlBosDn
+brkChochUp = showChoch and bias != 1 and not na(lvlChochUp) and close[1] <= lvlChochUp and close > lvlChochUp
+brkChochDn = showChoch and bias != -1 and not na(lvlChochDn) and close[1] >= lvlChochDn and close < lvlChochDn
 
-if bosUp
-    label.new(bar_index, low, "BOS+",
+if brkBosUp
+    label.new(bar_index, low, "BOS",
          style=label.style_label_up,
-         color=color.new(#3dcf8e, 25),
+         color=color.new(#3dcf8e, 20),
          textcolor=#111111,
          size=size.small)
-    armBosUp := na
-    armBosDn := lastSL
+    lvlBosUp := na
+    bias := 1
 
-if bosDn
-    label.new(bar_index, high, "BOS-",
+if brkBosDn
+    label.new(bar_index, high, "BOS",
          style=label.style_label_down,
-         color=color.new(#e07a6a, 25),
+         color=color.new(#e07a6a, 20),
          textcolor=#111111,
          size=size.small)
-    armBosDn := na
-    armBosUp := lastSH
+    lvlBosDn := na
+    bias := -1
 
-plot(armBosUp, "Arm BOS+", color=color.new(#3dcf8e, 70), style=plot.style_linebr, linewidth=1)
-plot(armBosDn, "Arm BOS-", color=color.new(#e07a6a, 70), style=plot.style_linebr, linewidth=1)
+if brkChochUp
+    label.new(bar_index, low, "CHoCH",
+         style=label.style_label_up,
+         color=color.new(#5eead4, 10),
+         textcolor=#111111,
+         size=size.small)
+    lvlChochUp := na
+    lvlChochDn := lastSL
+    bias := 1
+    lvlBosUp := lastSH
+
+if brkChochDn
+    label.new(bar_index, high, "CHoCH",
+         style=label.style_label_down,
+         color=color.new(#f0a0a0, 10),
+         textcolor=#111111,
+         size=size.small)
+    lvlChochDn := na
+    lvlChochUp := lastSH
+    bias := -1
+    lvlBosDn := lastSL
+
+plot(bias == 1 ? lvlBosUp : na, "BOS up lvl", color=color.new(#3dcf8e, 55), style=plot.style_linebr)
+plot(bias == -1 ? lvlBosDn : na, "BOS dn lvl", color=color.new(#e07a6a, 55), style=plot.style_linebr)
+plot(bias != 1 ? lvlChochUp : na, "CHoCH up lvl", color=color.new(#5eead4, 65), style=plot.style_linebr)
+plot(bias != -1 ? lvlChochDn : na, "CHoCH dn lvl", color=color.new(#f0a0a0, 65), style=plot.style_linebr)
 `,
     },
     {
