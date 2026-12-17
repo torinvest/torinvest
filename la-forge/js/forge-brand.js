@@ -459,7 +459,8 @@ function initMemberHeader(active) {
         memberNavLink(base + "/crypto/index.html", "crypto", "Crypto", "teal", active) +
         memberNavLink(base + "/quant-academy/index.html", "quant", "Quant Academy", "gold", active) +
         memberNavLink(base + "/intelligence-economique/index.html", "ie", "Intelligence Éco", "gold", active) +
-        memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental", "aqua", active)
+        memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental", "aqua", active) +
+        memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass", "gold", active)
     ) +
     memberNavCol(
       "Pratique",
@@ -467,7 +468,6 @@ function initMemberHeader(active) {
       memberNavLink(base + "/calendar.html", "calendar", "Calendrier", "blue", active) +
         memberNavLink(base + "/journal.html", "journal", "Journal", "mint", active) +
         memberNavLink(base + "/chronos.html", "chronos", "Chronos", "gold", active) +
-        memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass", "gold", active) +
         memberNavLink(forgePublicUrl("/la-forge/#live"), "live", "Lives & replays", "bear", active)
     ) +
     memberNavCol(
