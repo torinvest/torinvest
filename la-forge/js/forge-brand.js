@@ -399,6 +399,7 @@ function initMemberHeader(active) {
     memberNavLink(base + "/styles-atlas.html", "styles-atlas", "Styles", "rose", active) +
     memberNavLink(base + "/psycho-atlas.html", "psycho-atlas", "Psycho", "violet", active) +
     memberNavLink(base + "/indicateurs-atlas.html", "indicateurs-atlas", "Indicateurs", "lime", active) +
+    memberNavLink(base + "/indicateurs-torinvest.html", "indicateurs-torinvest", "Ind. Torinvest", "gold", active) +
     memberNavLink(base + "/strategies.html", "strategies", "Stratégies", "orange", active) +
     memberNavLink(base + "/swing-analyses.html", "swing-analyses", "Analyses", "sky", active) +
     memberNavLink(base + "/macro-edge.html", "macro-edge", "Macro Edge", "bull", active) +

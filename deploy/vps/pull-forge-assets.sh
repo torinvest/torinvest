@@ -68,6 +68,7 @@ JS_FILES=(
   forge-styles-atlas.js
   forge-psycho-atlas.js
   forge-indicateurs-atlas.js
+  forge-indicateurs-torinvest.js
   forge-strategies.js
   forge-swing-analyses.js
   forge-macro-edge.js
@@ -93,6 +94,7 @@ CSS_FILES=(
   forge-styles-atlas.css
   forge-psycho-atlas.css
   forge-indicateurs-atlas.css
+  forge-indicateurs-torinvest.css
   forge-strategies.css
   forge-swing-analyses.css
   forge-journal-native.css
