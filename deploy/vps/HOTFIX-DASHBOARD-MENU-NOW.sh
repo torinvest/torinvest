@@ -52,7 +52,7 @@ cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo
 echo ""
 echo "==> Vérification locale"
 FAIL=0
-grep -q 'dashcompact1\|menuclean7\|menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'dashcompact2\|menuclean7\|menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
 grep -q 'dash-compact\|dash-page' "$APP_DIR/public/dashboard.html" && echo "  OK dash compact" || { echo "  FAIL dash compact"; FAIL=1; }
 grep -q '300 h\|forge-ecosystem-hours' "$APP_DIR/public/dashboard.html" && echo "  OK ~300 h" || { echo "  FAIL ~300 h"; FAIL=1; }
 grep -q 'dash-compact .dash-grid\|body.dash-compact' "$APP_DIR/public/css/main.css" && echo "  OK compact css" || { echo "  FAIL compact css"; FAIL=1; }
