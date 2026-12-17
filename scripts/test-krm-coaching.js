@@ -72,6 +72,9 @@ test("client API helpers exposés", function () {
   assert.equal(typeof C.connectPhantom, "function");
   assert.equal(typeof C.createStripeOrder, "function");
   assert.equal(typeof C.createPackOrder, "function");
+  assert.equal(typeof C.buyPackWithPhantom, "function");
+  assert.equal(typeof C.payCoachingWithPhantom, "function");
+  assert.equal(typeof C.executeSplTransfer, "function");
   assert.equal(typeof C.fetchOnChainKrmBalance, "function");
   assert.ok(C.solscanUrl("abc", "devnet").indexOf("solscan.io/tx/abc") !== -1);
 });
@@ -167,14 +170,15 @@ test("PHP lib syntax + economic constants", function () {
   assert.ok((php.stdout || "").indexOf("OK") !== -1);
 });
 
-test("PHP create order blocked by kill-switch", function () {
+test("PHP on-chain order blocked by kill-switch", function () {
   var php = spawnSync(
     "php",
     [
       "-r",
       [
         "require '" + path.join(root, "api/krm-coaching-lib.php") + "';",
-        "try { krmCoachCreateStripeOrder('test@example.com'); echo 'FAIL'; }",
+        // Stripe Test peut rester autorisé ; le kill-switch bloque les ventes on-chain
+        "try { krmCoachCreatePackOrder('test@example.com', 20000, 'Wallet111111111111111111111111111111111111111'); echo 'FAIL'; }",
         "catch (Throwable $e) { echo $e->getMessage() === 'SALES_DISABLED' ? 'OK' : $e->getMessage(); }",
       ].join(""),
     ],
