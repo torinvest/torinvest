@@ -10,113 +10,228 @@
       id: "ti-structure-liq",
       num: "TI-01",
       family: "Technique · ICT",
-      title: "Structure & liquidité (ICT-lite)",
-      tagline: "Pivots récents, lignes de liquidité limitées, alertes BOS heuristiques.",
+      title: "Structure SMC / FVG",
+      tagline: "BOS = continuation, CHoCH = changement — machine d’état structure + FVG.",
       status: "draft",
-      tf: "M15 · H1 · H4 (pas un D1 « oublié »)",
+      tf: "H1 · H4 · D1",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
-        { label: "F5 — Price Action", href: "/course/index.html" },
-        { label: "Atlas ICT", href: "/ict-atlas.html" },
+        { label: "Atlas ICT — Structure", href: "/ict-atlas.html#structure" },
+        { label: "Atlas ICT — FVG", href: "/ict-atlas.html#fvg" },
       ],
       serves:
-        "Marquer les derniers swings confirmés et étendre de courtes lignes de liquidité au-dessus/au-dessous — pour lire la structure active, pas un escalier figé depuis 6 mois.",
+        "Marquer la structure comme en SMC : direction 1=baissier / 2=haussier ; BOS si même sens, CHoCH si retournement ; FVG 3 bougies.",
       notFor:
-        "Pas un BOS ICT officiel, pas un signal buy/sell. Sur D1 avec lookback trop large, tout outil « swing » devient muet pendant un crash : baisse le lookback ou change de TF.",
+        "Brouillon pédagogique inspiré des structures SMC classiques (état BOS/CHoCH). Pas un signal. Break au close (corps) par défaut.",
       how: [
-        "TF = celui de ton biais (souvent H1/H4 pour XAU, pas D1 pour le timing).",
-        "Lookback 5–8 sur H1/H4 ; 3–5 sur M15. Trop haut = pivots morts.",
-        "Les triangles marquent les swings ; les pointillés = liquidité proche (durée limitée).",
-        "Label BOS = break heuristique du dernier swing — à valider à la main.",
+        "Direction 2 = haussier, 1 = baissier. Break du high en 2 = BOS ; sinon CHoCH (et inverse sur le low).",
+        "Ligne + label au milieu du segment, sur le niveau cassé (pas collé à la bougie).",
+        "Lookback 10 = pivots internes de la structure courante.",
+        "FVG optionnel : déséquilibre 3 bougies, gris si mitigé.",
       ],
       params: [
-        { name: "pivotLen", def: "5", note: "Demi-fenêtre pivot (plus petit = plus réactif)" },
-        { name: "keep", def: "3", note: "Nombre de swings gardés à l’écran" },
-        { name: "extend", def: "40", note: "Bars d’extension max des lignes liq." },
+        { name: "lookback", def: "10", note: "Fenêtre des pivots de structure" },
+        { name: "bodyBreak", def: "true", note: "Break au close (corps)" },
+        { name: "hist", def: "10", note: "Nombre de BOS/CHoCH gardés" },
       ],
       pine: `//@version=5
-// TI-01 Structure & liquidite v2 (Torinvest)
-// Pivots + lignes liq a duree limitee (plus d escalier mort)
-indicator("TI-01 Structure & liquidite v2 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=40)
+// TI-01 Structure SMC + FVG (Torinvest) v8
+// Machine d etat SMC classique :
+//   structureDirection 1 = baissier, 2 = haussier
+//   break LOW  + dir==1 -> BOS  | sinon -> CHoCH (passe en 1)
+//   break HIGH + dir==2 -> BOS  | sinon -> CHoCH (passe en 2)
+// Ligne + label au milieu du niveau casse (style_none)
+indicator("TI-01 Structure SMC + FVG v8 (Torinvest)", overlay=true, max_lines_count=60, max_labels_count=60, max_boxes_count=40)
 
-pivotLen   = input.int(5, "Pivot length", minval=2, maxval=30)
-keep       = input.int(3, "Swings visibles", minval=1, maxval=8)
-extendBars = input.int(40, "Extension max (bars)", minval=10, maxval=200)
-showBos    = input.bool(true, "Labels BOS heuristiques")
-padAtr     = input.float(0.15, "Pad liquidite (x ATR)", step=0.05)
+// --- Structures ---
+useBody = input.bool(true, "Break au corps (close)", group="Structure")
+showCurr = input.bool(true, "Structure courante", group="Structure")
+lookback = input.int(10, "Lookback structure", minval=5, maxval=50, group="Structure")
+histNbr = input.int(10, "Historique breaks", minval=1, maxval=40, group="Structure")
+bullBosCol = input.color(color.silver, "BOS haussier", group="Structure")
+bearBosCol = input.color(color.silver, "BOS baissier", group="Structure")
+bullChochCol = input.color(color.yellow, "CHoCH haussier", group="Structure")
+bearChochCol = input.color(color.yellow, "CHoCH baissier", group="Structure")
+currCol = input.color(color.blue, "Structure courante", group="Structure")
 
-ph  = ta.pivothigh(high, pivotLen, pivotLen)
-pl  = ta.pivotlow(low, pivotLen, pivotLen)
-atr = ta.atr(14)
+// --- FVG ---
+showFvg = input.bool(true, "Afficher FVG", group="FVG")
+bullFvgCol = input.color(color.new(color.green, 50), "FVG haussier", group="FVG")
+bearFvgCol = input.color(color.new(color.red, 50), "FVG baissier", group="FVG")
+mitFvgCol = input.color(color.new(color.gray, 50), "FVG mitigé", group="FVG")
+fvgHist = input.int(5, "Nb FVG", minval=1, maxval=30, group="FVG")
+reduceMit = input.bool(false, "Reduire FVG mitigé", group="FVG")
 
-var line[] hiLines = array.new_line()
-var line[] loLines = array.new_line()
-var float lastSwingHi = na
-var float lastSwingLo = na
+f_del(ln, lb) =>
+    line.delete(ln)
+    if not na(lb)
+        label.delete(lb)
 
-f_trim(arr) =>
-    while array.size(arr) > keep
-        line.delete(array.shift(arr))
+get_structure_highest_bar(lb) =>
+    var int idx = 0
+    maxBar = bar_index > lb ? ta.highestbars(high, lb) : ta.highestbars(high, bar_index + 1)
+    for i = 0 to lb - 1
+        if high[i + 1] > high[i + 2] and high[i] <= high[i + 1] and ((i + 1) * -1) >= maxBar
+            idx := (i + 1) * -1
+    idx == 0 ? maxBar : idx
 
-f_expire(arr) =>
-    if array.size(arr) > 0
-        for i = array.size(arr) - 1 to 0
-            ln = array.get(arr, i)
-            if bar_index > line.get_x2(ln)
-                line.delete(ln)
-                array.remove(arr, i)
+get_structure_lowest_bar(lb) =>
+    var int idx = 0
+    minBar = bar_index > lb ? ta.lowestbars(low, lb) : ta.lowestbars(low, bar_index + 1)
+    for i = 0 to lb - 1
+        if low[i + 1] < low[i + 2] and low[i] >= low[i + 1] and ((i + 1) * -1) >= minBar
+            idx := (i + 1) * -1
+    idx == 0 ? minBar : idx
 
-if not na(ph)
-    pivBar = bar_index - pivotLen
-    lastSwingHi := ph
-    label.new(pivBar, ph, "SH",
-         style=label.style_label_down,
-         color=color.new(#ffd700, 20),
-         textcolor=#111111,
-         size=size.tiny)
-    pad = atr * padAtr
-    ln = line.new(pivBar, ph + pad, pivBar + extendBars, ph + pad,
-         color=color.new(#e07a6a, 35),
-         style=line.style_dotted,
-         width=1)
-    array.push(hiLines, ln)
-    f_trim(hiLines)
+var array<line> structLines = array.new_line()
+var array<label> structLabels = array.new_label()
+var array<box> fvgBoxes = array.new_box()
+var array<bool> fvgTypes = array.new_bool()
+var array<label> fvgLabels = array.new_label()
+var array<bool> fvgMit = array.new_bool()
 
-if not na(pl)
-    pivBar = bar_index - pivotLen
-    lastSwingLo := pl
-    label.new(pivBar, pl, "SL",
-         style=label.style_label_up,
-         color=color.new(#5eead4, 15),
-         textcolor=#111111,
-         size=size.tiny)
-    pad = atr * padAtr
-    ln = line.new(pivBar, pl - pad, pivBar + extendBars, pl - pad,
-         color=color.new(#3dcf8e, 35),
-         style=line.style_dotted,
-         width=1)
-    array.push(loLines, ln)
-    f_trim(loLines)
+var float structureHigh = 0.0
+var float structureLow = 0.0
+var int structureHighStartIndex = 0
+var int structureLowStartIndex = 0
+var int structureDirection = 0
+var line structureHighLine = na
+var line structureLowLine = na
 
-f_expire(hiLines)
-f_expire(loLines)
+if bar_index == 0
+    structureHighStartIndex := bar_index
+    structureLowStartIndex := bar_index
+    structureHigh := high
+    structureLow := low
 
-bosUp = showBos and not na(lastSwingHi) and ta.crossover(close, lastSwingHi)
-bosDn = showBos and not na(lastSwingLo) and ta.crossunder(close, lastSwingLo)
-plotshape(bosUp, title="BOS up", style=shape.triangleup, location=location.belowbar, color=#3dcf8e, size=size.tiny)
-plotshape(bosDn, title="BOS dn", style=shape.triangledown, location=location.abovebar, color=#e07a6a, size=size.tiny)
-if bosUp
-    label.new(bar_index, low, "BOS+",
-         style=label.style_label_up,
-         color=color.new(#3dcf8e, 30),
-         textcolor=#111111,
-         size=size.tiny)
-if bosDn
-    label.new(bar_index, high, "BOS-",
-         style=label.style_label_down,
-         color=color.new(#e07a6a, 30),
-         textcolor=#111111,
-         size=size.tiny)
+// --- FVG ---
+isBullFVG = high[3] < low[1]
+isBearFVG = low[3] > high[1]
+
+if showFvg and isBullFVG
+    bx = box.new(bar_index - 2, low[1], bar_index[1], high[3], border_color=color.new(color.green, 100), bgcolor=bullFvgCol)
+    lb = label.new(int(math.round((bx.get_left() + bx.get_right()) / 2)), bx.get_top() - (bx.get_top() - bx.get_bottom()) / 2, "FVG", style=label.style_none, textcolor=color.white)
+    array.push(fvgBoxes, bx)
+    array.push(fvgTypes, true)
+    array.push(fvgMit, false)
+    array.push(fvgLabels, lb)
+    if array.size(fvgBoxes) > fvgHist
+        box.delete(array.shift(fvgBoxes))
+        array.shift(fvgTypes)
+        array.shift(fvgMit)
+        label.delete(array.shift(fvgLabels))
+
+if showFvg and isBearFVG
+    bx = box.new(bar_index - 2, low[3], bar_index[1], high[1], border_color=color.new(color.red, 100), bgcolor=bearFvgCol)
+    lb = label.new(int(math.round((bx.get_left() + bx.get_right()) / 2)), bx.get_top() - (bx.get_top() - bx.get_bottom()) / 2, "FVG", style=label.style_none, textcolor=color.white)
+    array.push(fvgBoxes, bx)
+    array.push(fvgTypes, false)
+    array.push(fvgMit, false)
+    array.push(fvgLabels, lb)
+    if array.size(fvgBoxes) > fvgHist
+        box.delete(array.shift(fvgBoxes))
+        array.shift(fvgTypes)
+        array.shift(fvgMit)
+        label.delete(array.shift(fvgLabels))
+
+if showFvg and array.size(fvgBoxes) > 0
+    for i = array.size(fvgBoxes) - 1 to 0
+        value = array.get(fvgBoxes, i)
+        if array.get(fvgTypes, i)
+            if low <= box.get_bottom(value)
+                box.delete(value)
+                label.delete(array.get(fvgLabels, i))
+                array.remove(fvgBoxes, i)
+                array.remove(fvgTypes, i)
+                array.remove(fvgMit, i)
+                array.remove(fvgLabels, i)
+            else
+                if low < box.get_top(value)
+                    box.set_bgcolor(value, mitFvgCol)
+                    array.set(fvgMit, i, true)
+                    if reduceMit
+                        box.set_top(value, low)
+                box.set_right(value, bar_index)
+                label.set_x(array.get(fvgLabels, i), int(math.round((box.get_left(value) + box.get_right(value)) / 2)))
+                label.set_y(array.get(fvgLabels, i), box.get_top(value) - (box.get_top(value) - box.get_bottom(value)) / 2)
+        else
+            if high >= box.get_top(value)
+                box.delete(value)
+                label.delete(array.get(fvgLabels, i))
+                array.remove(fvgBoxes, i)
+                array.remove(fvgTypes, i)
+                array.remove(fvgMit, i)
+                array.remove(fvgLabels, i)
+            else
+                if high > box.get_bottom(value)
+                    box.set_bgcolor(value, mitFvgCol)
+                    array.set(fvgMit, i, true)
+                    if reduceMit
+                        box.set_bottom(value, high)
+                box.set_right(value, bar_index)
+                label.set_x(array.get(fvgLabels, i), int(math.round((box.get_left(value) + box.get_right(value)) / 2)))
+                label.set_y(array.get(fvgLabels, i), box.get_top(value) - (box.get_top(value) - box.get_bottom(value)) / 2)
+
+// --- Structure breaks ---
+structureMaxBar = bar_index + get_structure_highest_bar(lookback)
+structureMinBar = bar_index + get_structure_lowest_bar(lookback)
+lowBreakPx = useBody ? close : low
+highBreakPx = useBody ? close : high
+
+isLowBroken = (lowBreakPx < structureLow and lowBreakPx[1] >= structureLow and lowBreakPx[2] >= structureLow and lowBreakPx[3] >= structureLow and bar_index[1] > structureLowStartIndex and bar_index[2] > structureLowStartIndex and bar_index[3] > structureLowStartIndex) or (structureDirection == 2 and lowBreakPx < structureLow)
+isHighBroken = (highBreakPx > structureHigh and highBreakPx[1] <= structureHigh and highBreakPx[2] <= structureHigh and highBreakPx[3] <= structureHigh and bar_index[1] > structureHighStartIndex and bar_index[2] > structureHighStartIndex and bar_index[3] > structureHighStartIndex) or (structureDirection == 1 and highBreakPx > structureHigh)
+
+f_trim_hist() =>
+    if array.size(structLines) >= histNbr
+        f_del(array.get(structLines, 0), array.get(structLabels, 0))
+        array.remove(structLabels, 0)
+        array.remove(structLines, 0)
+
+if isLowBroken
+    f_trim_hist()
+    if structureDirection == 1
+        array.push(structLines, line.new(structureLowStartIndex, structureLow, bar_index, structureLow, color=bearBosCol, width=1))
+        array.push(structLabels, label.new(int(math.round((bar_index + structureLowStartIndex) / 2)), structureLow, "BOS", style=label.style_none, textcolor=bearBosCol))
+    else
+        array.push(structLines, line.new(structureLowStartIndex, structureLow, bar_index, structureLow, color=bearChochCol, width=1))
+        array.push(structLabels, label.new(int(math.round((bar_index + structureLowStartIndex) / 2)), structureLow, "CHoCH", style=label.style_none, textcolor=bearChochCol))
+    structureDirection := 1
+    structureHighStartIndex := structureMaxBar
+    structureLowStartIndex := bar_index
+    structureHigh := high[bar_index - structureHighStartIndex]
+    structureLow := low
+
+else if isHighBroken
+    f_trim_hist()
+    if structureDirection == 2
+        array.push(structLines, line.new(structureHighStartIndex, structureHigh, bar_index, structureHigh, color=bullBosCol, width=1))
+        array.push(structLabels, label.new(int(math.round((bar_index + structureHighStartIndex) / 2)), structureHigh, "BOS", style=label.style_none, textcolor=bullBosCol))
+    else
+        array.push(structLines, line.new(structureHighStartIndex, structureHigh, bar_index, structureHigh, color=bullChochCol, width=1))
+        array.push(structLabels, label.new(int(math.round((bar_index + structureHighStartIndex) / 2)), structureHigh, "CHoCH", style=label.style_none, textcolor=bullChochCol))
+    structureDirection := 2
+    structureHighStartIndex := bar_index
+    structureLowStartIndex := structureMinBar
+    structureHigh := high
+    structureLow := low[bar_index - structureLowStartIndex]
+
+else
+    if high > structureHigh and (structureDirection == 0 or structureDirection == 2)
+        if not useBody or (bar_index[1] > structureHighStartIndex and bar_index[2] > structureHighStartIndex and bar_index[3] > structureHighStartIndex)
+            structureHigh := high
+            structureHighStartIndex := bar_index
+    else if low < structureLow and (structureDirection == 0 or structureDirection == 1)
+        if not useBody or (bar_index[1] > structureLowStartIndex and bar_index[2] > structureLowStartIndex and bar_index[3] > structureLowStartIndex)
+            structureLow := low
+            structureLowStartIndex := bar_index
+
+if showCurr
+    if not na(structureHighLine)
+        line.delete(structureHighLine)
+    if not na(structureLowLine)
+        line.delete(structureLowLine)
+    structureHighLine := line.new(structureHighStartIndex, structureHigh, bar_index, structureHigh, color=currCol, width=1)
+    structureLowLine := line.new(structureLowStartIndex, structureLow, bar_index, structureLow, color=currCol, width=1)
 `,
     },
     {
