@@ -941,8 +941,8 @@
       document.querySelectorAll("[data-cf-admin-nav]").forEach(function (el) {
         el.hidden = false;
       });
-      var nav = document.querySelector(".header-nav");
-      if (nav && !nav.querySelector('[data-cf-nav="1"]')) {
+      var nav = document.querySelector(".header-member-bar") || document.querySelector(".header-nav");
+      if (nav && !document.querySelector('[data-cf-nav="1"]')) {
         var a = document.createElement("a");
         a.href = "https://app.torinvest-trading.com/coaching-fiches.html";
         a.textContent = "Fiches coaching";

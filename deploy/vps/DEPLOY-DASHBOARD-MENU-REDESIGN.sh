@@ -18,9 +18,9 @@ curl -fsSL "$RAW/la-forge/img/torinvest-logo-full.png" -o "$APP_DIR/public/img/t
 cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true
 
 grep -q 'Rubriques' "$APP_DIR/public/dashboard.html" || { echo "FAIL: Rubriques absent"; exit 2; }
-grep -q 'forge-nav-group\|memberNavGroup' "$APP_DIR/public/js/forge-brand.js" || { echo "FAIL: forge-brand"; exit 2; }
-grep -q 'forge-nav-flyout' "$APP_DIR/public/css/main.css" || { echo "FAIL: main.css"; exit 2; }
+grep -q 'forge-nav-drawer\|wireMemberDrawer' "$APP_DIR/public/js/forge-brand.js" || { echo "FAIL: forge-brand"; exit 2; }
+grep -q 'forge-nav-drawer\|header-member-bar' "$APP_DIR/public/css/main.css" || { echo "FAIL: main.css"; exit 2; }
 
-echo "OK — vérifié (Rubriques + forge-nav-group)"
+echo "OK — vérifié (Rubriques + drawer Menu)"
 echo "→ Ctrl+Shift+R https://app.torinvest-trading.com/dashboard.html"
 echo "======== DONE ========"

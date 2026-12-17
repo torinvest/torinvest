@@ -157,130 +157,217 @@ img[src*="torinvest-logo-full"] {
 }
 .header-nav a { margin-left: 0; font-size: 0.88rem; white-space: nowrap; }
 
-/* Menu membre — primaire + groupes (plus de file de 25 liens) */
+/* Menu membre — barre compacte sticky + tiroir (plus de scroll horizontal) */
 .site-header--member {
   position: sticky;
   top: 0;
-  z-index: 40;
-  backdrop-filter: blur(10px);
-  background: rgba(10, 10, 16, 0.92);
-}
-.header-nav--forge {
-  gap: 0.15rem 0.2rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
   flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: visible;
-  scrollbar-width: thin;
-  padding: 0.1rem 0 0.2rem;
-  -webkit-overflow-scrolling: touch;
+  padding: 0.45rem 1rem;
+  min-height: 56px;
+  backdrop-filter: blur(12px);
+  background: rgba(8, 8, 14, 0.94);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.14);
 }
-.header-nav--forge > a,
-.header-nav--forge .forge-nav-group > summary {
-  position: relative;
+.site-header--member .header-brand--compact {
+  max-width: min(200px, 42vw);
+  flex: 0 1 auto;
+}
+.site-header--member .header-brand--compact .forge-logo-lockup {
+  height: 40px;
+  max-width: min(200px, 42vw);
+}
+.header-member-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.header-member-bar > a,
+.forge-nav-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.48rem 0.7rem;
-  border-radius: 8px;
-  color: rgba(232, 232, 239, 0.78);
+  gap: 0.4rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
-  font-size: 0.82rem;
-  font-weight: 650;
+  color: rgba(232, 232, 239, 0.82);
+  font-size: 0.84rem;
+  font-weight: 700;
   letter-spacing: 0.02em;
   text-decoration: none !important;
-  cursor: pointer;
-  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
   white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
-.header-nav--forge > a:hover,
-.header-nav--forge > a:focus-visible,
-.header-nav--forge .forge-nav-group > summary:hover,
-.header-nav--forge .forge-nav-group > summary:focus-visible {
+.header-member-bar > a:hover,
+.header-member-bar > a:focus-visible,
+.forge-nav-toggle:hover,
+.forge-nav-toggle:focus-visible {
   color: #fff4d0;
-  background: rgba(255, 215, 0, 0.07);
-  border-color: rgba(255, 215, 0, 0.16);
+  background: rgba(255, 215, 0, 0.08);
+  border-color: rgba(255, 215, 0, 0.18);
 }
-.header-nav--forge > a.active {
+.header-member-bar > a.active {
   color: #0a0a0f;
   background: linear-gradient(135deg, #ffd700, #e8b84a);
   border-color: transparent;
-  font-weight: 800;
 }
-.header-nav--forge .forge-nav-group {
-  position: relative;
-  flex: 0 0 auto;
+.forge-nav-toggle {
+  border-color: rgba(255, 215, 0, 0.28);
+  background: rgba(255, 215, 0, 0.08);
+  color: #ffe9a3;
 }
-.header-nav--forge .forge-nav-group > summary {
-  list-style: none;
+.site-header--member.is-nav-open .forge-nav-toggle {
+  color: #0a0a0f;
+  background: linear-gradient(135deg, #ffd700, #e8b84a);
+  border-color: transparent;
 }
-.header-nav--forge .forge-nav-group > summary::-webkit-details-marker {
-  display: none;
+.forge-nav-toggle-bars {
+  width: 1rem;
+  height: 0.75rem;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.header-nav--forge .forge-nav-group > summary::after {
+.forge-nav-toggle-bars::before,
+.forge-nav-toggle-bars::after,
+.forge-nav-toggle-bars {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.forge-nav-toggle-bars::before,
+.forge-nav-toggle-bars::after {
   content: "";
-  width: 0.35rem;
-  height: 0.35rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-1px);
-  opacity: 0.7;
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 1px;
 }
-.header-nav--forge .forge-nav-group[open] > summary,
-.header-nav--forge .forge-nav-group.has-active > summary {
-  color: #fff4d0;
-  background: rgba(255, 215, 0, 0.1);
-  border-color: rgba(255, 215, 0, 0.22);
+.forge-nav-toggle-bars {
+  box-shadow: none;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
 }
-.header-nav--forge .forge-nav-group[open] > summary::after {
-  transform: rotate(225deg) translateY(-1px);
+.forge-nav-logout {
+  color: rgba(232, 232, 239, 0.55) !important;
 }
-.forge-nav-flyout {
-  position: absolute;
-  top: calc(100% + 0.35rem);
+.forge-nav-logout:hover,
+.forge-nav-logout:focus-visible {
+  color: #ffb4b4 !important;
+  background: rgba(220, 60, 60, 0.1) !important;
+  border-color: rgba(220, 60, 60, 0.25) !important;
+}
+.forge-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0, 0, 0, 0.55);
+}
+.forge-nav-drawer {
+  position: fixed;
+  top: 56px;
   left: 0;
-  min-width: 13.5rem;
-  max-width: min(18rem, 86vw);
-  padding: 0.45rem;
+  right: 0;
+  z-index: 70;
+  max-height: calc(100vh - 56px);
+  overflow: auto;
+  padding: 1rem 1.15rem 1.35rem;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+  background:
+    radial-gradient(ellipse at top, rgba(255, 215, 0, 0.07), transparent 42%),
+    linear-gradient(180deg, rgba(16, 16, 24, 0.98), rgba(8, 8, 12, 0.98));
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+.forge-nav-drawer-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.forge-nav-drawer-head strong {
+  color: var(--gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.forge-nav-drawer-head span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.forge-nav-drawer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.forge-drawer-col {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  border: 1px solid rgba(255, 215, 0, 0.2);
+  gap: 0.18rem;
+  padding: 0.65rem 0.7rem 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(18, 18, 26, 0.98), rgba(8, 8, 12, 0.98));
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-  z-index: 50;
+  background: rgba(255, 255, 255, 0.025);
+  min-width: 0;
 }
-.forge-nav-flyout a {
+.forge-drawer-col-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.78);
+}
+.forge-drawer-col-hint {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  color: rgba(154, 163, 181, 0.9);
+  line-height: 1.35;
+}
+.forge-drawer-col a {
   display: block;
-  padding: 0.55rem 0.7rem;
+  padding: 0.42rem 0.5rem;
   border-radius: 8px;
-  color: rgba(232, 232, 239, 0.88);
-  font-size: 0.84rem;
+  border: 1px solid transparent;
+  color: rgba(232, 232, 239, 0.9);
+  font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none !important;
-  border: 1px solid transparent;
 }
-.forge-nav-flyout a:hover,
-.forge-nav-flyout a:focus-visible {
+.forge-drawer-col a:hover,
+.forge-drawer-col a:focus-visible {
   color: #fff4d0;
   background: rgba(255, 215, 0, 0.08);
-  border-color: rgba(255, 215, 0, 0.14);
+  border-color: rgba(255, 215, 0, 0.16);
 }
-.forge-nav-flyout a.active {
+.forge-drawer-col a.active {
   color: var(--gold);
   background: rgba(255, 215, 0, 0.12);
   border-color: rgba(255, 215, 0, 0.22);
 }
-.header-nav--forge .forge-nav-logout {
-  margin-left: 0.25rem;
-  color: rgba(232, 232, 239, 0.55) !important;
+body.forge-nav-lock {
+  overflow: hidden;
 }
-.header-nav--forge .forge-nav-logout:hover,
-.header-nav--forge .forge-nav-logout:focus-visible {
-  color: #ffb4b4 !important;
-  background: rgba(220, 60, 60, 0.1) !important;
-  border-color: rgba(220, 60, 60, 0.25) !important;
+@media (max-width: 980px) {
+  .forge-nav-drawer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .header-member-bar > a[data-nav="journal"] {
+    display: none;
+  }
+  .forge-nav-drawer-grid {
+    grid-template-columns: 1fr;
+  }
+  .site-header--member .header-brand--compact {
+    max-width: min(150px, 38vw);
+  }
 }
 
 /* Desk rail dashboard — onglets + carte rubriques */
@@ -458,10 +545,10 @@ img[src*="torinvest-logo-full"] {
 .dash-tab.is-active { color: var(--gold); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
-  .header-nav--forge > a,
-  .header-nav--forge .forge-nav-group > summary,
+  .header-member-bar > a,
+  .forge-nav-toggle,
   .dash-rail-link,
-  .forge-nav-flyout a,
+  .forge-drawer-col a,
   .dash-rail-col a {
     transition: none !important;
   }
