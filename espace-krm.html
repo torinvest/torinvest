@@ -166,11 +166,13 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
   <script src="/assets/torinvest-php.js"></script>
   <script src="/assets/torinvest-member-auth.js?v=1"></script>
-  <script src="/assets/torinvest-krm-config.js"></script>
-  <script src="/assets/torinvest-solana-rpc.js"></script>
-  <script src="/assets/torinvest-krm-coaching.js"></script>
+  <script src="/assets/torinvest-krm-config.js?v=6"></script>
+  <script src="/assets/torinvest-solana-rpc.js?v=6"></script>
+  <script src="/assets/torinvest-krm-pay.js?v=6"></script>
+  <script src="/assets/torinvest-krm-coaching.js?v=6"></script>
   <script>
     (function () {
       var C = window.TorinvestKrmCoaching;
@@ -198,7 +200,9 @@
             "<strong>Ventes activées</strong> sur le réseau " + cfg.network + ".";
         } else if (stripeOk) {
           document.getElementById("salesBanner").innerHTML =
-            "<strong>Mode test.</strong> On-chain OFF — Stripe Test 25 € autorisé (sans reward KRM).";
+            "<strong>Prêt.</strong> Stripe Test 25 € OK (sans reward). " +
+            "Parcours KRM (packs + 20k) installé — kill-switch on-chain encore <strong>OFF</strong> jusqu’au 1er acheteur. " +
+            "Wallets Mainnet déjà référencés côté serveur ; activation = <code>krm_commerce_sales_enabled</code> + network.";
         }
       }
 
@@ -288,34 +292,51 @@
       });
 
       document.getElementById("btnKrmPay").addEventListener("click", function () {
-        setMsg(document.getElementById("payMsg"), "Création ordre KRM…", true);
-        C.createCoachingKrmOrder(wallet).then(function (data) {
-          setMsg(
-            document.getElementById("payMsg"),
-            "Ordre " + data.order.id + " — envoyer " + data.order.amount_krm +
-              " KRM vers " + data.payTo + " puis confirmer la signature via l’API confirm_coaching_pay.",
-            true
-          );
-          return C.myHistory();
-        }).then(renderHistory).catch(function (e) {
-          setMsg(document.getElementById("payMsg"), (e.data && e.data.error) || e.message, false);
-        });
+        if (!wallet) {
+          setMsg(document.getElementById("payMsg"), "Connecte Phantom d’abord.", false);
+          return;
+        }
+        setMsg(document.getElementById("payMsg"), "Phantom : paiement 20 000 KRM…", true);
+        C.payCoachingWithPhantom(wallet)
+          .then(function (data) {
+            var extra = data.reward
+              ? " · reward " + data.reward.amount_krm + " KRM en attente de signature trésorerie"
+              : " · pas de reward (promo off ou Stripe)";
+            setMsg(
+              document.getElementById("payMsg"),
+              "OK — ordre " + (data.order && data.order.id) + " · résa débloquée" + extra,
+              true
+            );
+            refreshBalance();
+            return C.myHistory();
+          })
+          .then(renderHistory)
+          .catch(function (e) {
+            setMsg(document.getElementById("payMsg"), (e.data && e.data.error) || e.message, false);
+          });
       });
 
       document.getElementById("btnPack").addEventListener("click", function () {
+        if (!wallet) {
+          setMsg(document.getElementById("packMsg"), "Connecte Phantom d’abord.", false);
+          return;
+        }
         var pack = Number(document.getElementById("packSelect").value);
-        setMsg(document.getElementById("packMsg"), "Création pack…", true);
-        C.createPackOrder(pack, wallet).then(function (data) {
-          setMsg(
-            document.getElementById("packMsg"),
-            "Ordre " + data.order.id + " — envoyer " + pack +
-              " USDC vers Treasury " + data.payTo + ". Après verify, Karim signe le disbursement KRM dans Phantom.",
-            true
-          );
-          return C.myHistory();
-        }).then(renderHistory).catch(function (e) {
-          setMsg(document.getElementById("packMsg"), (e.data && e.data.error) || e.message, false);
-        });
+        setMsg(document.getElementById("packMsg"), "Phantom : envoi USDC vers Treasury…", true);
+        C.buyPackWithPhantom(pack, wallet)
+          .then(function (data) {
+            setMsg(
+              document.getElementById("packMsg"),
+              "USDC OK — ordre " + (data.order && data.order.id) +
+                ". Karim doit signer le disbursement KRM dans Phantom (Admin → transactions à signer).",
+              true
+            );
+            return C.myHistory();
+          })
+          .then(renderHistory)
+          .catch(function (e) {
+            setMsg(document.getElementById("packMsg"), (e.data && e.data.error) || e.message, false);
+          });
       });
 
       C.loadConfig().then(function (c) {

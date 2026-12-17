@@ -72,6 +72,9 @@ test("client API helpers exposés", function () {
   assert.equal(typeof C.connectPhantom, "function");
   assert.equal(typeof C.createStripeOrder, "function");
   assert.equal(typeof C.createPackOrder, "function");
+  assert.equal(typeof C.buyPackWithPhantom, "function");
+  assert.equal(typeof C.payCoachingWithPhantom, "function");
+  assert.equal(typeof C.executeSplTransfer, "function");
   assert.equal(typeof C.fetchOnChainKrmBalance, "function");
   assert.ok(C.solscanUrl("abc", "devnet").indexOf("solscan.io/tx/abc") !== -1);
 });
