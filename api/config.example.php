@@ -192,7 +192,8 @@ return [
     // Activation 1er acheteur KRM (quand prêt) :
     //  1) stripe_webhook_secret_test déjà OK pour les tests €
     //  2) Créer Payment Link Live 25 € + metadata torinvest_plan=coaching_1h
-    //     → stripe_coaching_payment_link_url
+    //     → coller l’URL buy.stripe.com/… dans stripe_coaching_payment_link_url
+    //       (remplace le lien Test ; le bloc Accueil + /espace-krm l’utilisent)
     //  3) Vérifier wallets Mainnet Treasury/Coaching ci-dessous
     //  4) krm_commerce_network => 'mainnet'
     //  5) krm_commerce_sales_enabled => true  (kill-switch ON)
@@ -227,7 +228,11 @@ return [
     // Réserve stratégique : JAMAIS destinataire commercial
     'krm_wallet_reserve' => '52nk3AN5hecfEodtgyRk5NF5bKkmxVubdAvqK1nA54ZK',
 
-    // Stripe Test — coaching 25 € (Payment Link / Price IDs test)
+    // Stripe coaching 25 € — Payment Link
+    // AUJOURD’HUI = Test. Quand tu crées le vrai lien Live :
+    //   Stripe Dashboard → Payment Links → 25,00 € → metadata torinvest_plan=coaching_1h
+    //   → remplace stripe_coaching_payment_link_url + slug ci-dessous
+    //   → sur Live, renseigner aussi stripe_webhook_secret (pas seulement _test)
     // Autoriser Stripe Test même si krm_commerce_sales_enabled=false (défaut true)
     'krm_commerce_stripe_test_allowed' => true,
     'stripe_coaching_payment_link_url' => 'https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03',
