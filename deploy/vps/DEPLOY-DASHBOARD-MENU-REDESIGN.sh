@@ -17,4 +17,5 @@ curl -fsSL "$RAW/la-forge/img/torinvest-logo-full.png" -o "$APP_DIR/public/img/t
 cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true
 
 echo "→ Ctrl+Shift+R https://app.torinvest-trading.com/dashboard.html"
+echo "  (header groupé Parcours/Desk/Outils + rubriques dashboard ouvertes)"
 echo "======== DONE ========"

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Espace membre — TORINVEST La Forge</title>
   <link rel="icon" href="/img/torinvest-logo-full.png" type="image/png" />
-  <link rel="stylesheet" href="/css/main.css?v=menuredesign1" />
+  <link rel="stylesheet" href="/css/main.css?v=menuerago2" />
   <link rel="stylesheet" href="/css/legal.css" />
 </head>
-<body>
+<body class="forge-ambient" data-forge-wall="bull-quench">
   <header class="site-header" data-forge-member-header="dashboard"></header>
 
   <div class="container">
@@ -37,26 +37,33 @@
         <a class="dash-rail-link" href="/intelligence-economique/index.html">Intelligence Éco</a>
         <a class="dash-rail-link" href="/fondamental.html">Fondamental</a>
         <a class="dash-rail-link" href="/journal.html">Journal</a>
-        <details class="dash-rail-more">
-          <summary>Plus</summary>
+        <details class="dash-rail-more" open>
+          <summary>Rubriques</summary>
         </details>
       </div>
-      <div class="dash-rail-panel" id="dash-rail-panel" hidden>
+      <div class="dash-rail-panel" id="dash-rail-panel">
         <div class="dash-rail-col">
           <span class="dash-rail-col-title">Pratique</span>
+          <p class="dash-rail-col-hint">Agenda, coaching, terrain</p>
           <a href="/calendar.html">Calendrier</a>
           <a href="/chronos.html">Chronos</a>
           <a href="/masterclass.html" id="dash-tab-masterclass" hidden>Masterclass</a>
           <a href="/coaching-fiches.html" data-cf-admin-nav hidden>Fiches coaching</a>
           <a href="/chart-exercises-admin.html" data-cex-admin-nav hidden>Exercices chart</a>
+          <a href="https://www.torinvest-trading.com/la-forge/#live">Lives &amp; replays</a>
         </div>
         <div class="dash-rail-col">
-          <span class="dash-rail-col-title">Desk</span>
-          <a href="/atlas.html">Atlas</a>
+          <span class="dash-rail-col-title">Référentiels</span>
+          <p class="dash-rail-col-hint">Atlases &amp; lecture</p>
+          <a href="/atlas.html">Atlas géopolitique</a>
           <a href="/ict-atlas.html">Atlas ICT</a>
           <a href="/styles-atlas.html">Atlas Styles</a>
           <a href="/psycho-atlas.html">Atlas Psycho</a>
           <a href="/indicateurs-atlas.html">Atlas Indicateurs</a>
+        </div>
+        <div class="dash-rail-col">
+          <span class="dash-rail-col-title">Desk</span>
+          <p class="dash-rail-col-hint">Outils de décision</p>
           <a href="/indicateurs-torinvest.html">Indicateurs Torinvest</a>
           <a href="/strategies.html">Stratégies</a>
           <a href="/swing-analyses.html">Analyses swing</a>
@@ -64,8 +71,9 @@
         </div>
         <div class="dash-rail-col">
           <span class="dash-rail-col-title">Ressources</span>
+          <p class="dash-rail-col-hint">Bibliothèque &amp; supports</p>
           <a href="/books.html">Livres</a>
-          <a href="/resources.html">Ressources</a>
+          <a href="/resources.html">Ressources live</a>
         </div>
       </div>
     </nav>
@@ -360,15 +368,17 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/js/forge-brand.js?v=menuredesign1"></script>
+  <script src="/js/forge-brand.js?v=menuerago2"></script>
   <script>
     (function () {
       var more = document.querySelector(".dash-rail-more");
       var panel = document.getElementById("dash-rail-panel");
       if (!more || !panel) return;
-      more.addEventListener("toggle", function () {
+      function syncPanel() {
         panel.hidden = !more.open;
-      });
+      }
+      syncPanel();
+      more.addEventListener("toggle", syncPanel);
     })();
   </script>
   <script src="/js/auth.js?v=dashfix1"></script>
