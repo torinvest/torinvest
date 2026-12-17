@@ -6,6 +6,7 @@
 |---------|----------------|
 | **Robot Access 79€/mois** | `https://buy.stripe.com/eVq14nclt5XV3ka0zFd7q02` |
 | **Accompagnement 349€/an** | `https://buy.stripe.com/aFabJ10CLeurf2S827d7q01` |
+| **Coaching 1 h 25€** | `https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03` |
 
 Configure ces URLs dans **Stripe → Payment Links → Modifier** (redirection après paiement).
 
@@ -13,12 +14,13 @@ Configure ces URLs dans **Stripe → Payment Links → Modifier** (redirection a
 |---------|-------------------|
 | **Robot Access 79€** | `https://www.torinvest-trading.com/payment-success.html?plan=vip` |
 | **Accompagnement 349€/an** | `https://www.torinvest-trading.com/payment-success.html?plan=accompagnement` |
+| **Coaching 1 h 25€** | `https://www.torinvest-trading.com/espace-krm.html` |
 
 ## Metadata recommandée
 
-| Clé | VIP | Accompagnement |
-|-----|-----|----------------|
-| `torinvest_plan` | `vip` | `accompagnement` |
+| Clé | VIP | Accompagnement | Coaching |
+|-----|-----|----------------|----------|
+| `torinvest_plan` | `vip` | `accompagnement` | `coaching_1h` |
 
 ## Webhooks radar
 

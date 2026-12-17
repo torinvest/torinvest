@@ -139,7 +139,7 @@
       <h2>Réserver un coaching</h2>
       <p class="sub" style="margin-top:0">1 h = 25 € (Stripe, sans reward) ou 20 000 KRM (reward promo si active).</p>
       <div class="actions">
-        <button type="button" id="btnStripe" disabled>Payer 25 € (Stripe Test)</button>
+        <button type="button" id="btnStripe" disabled>Payer 25 € (Stripe)</button>
         <button type="button" id="btnKrmPay" disabled>Payer 20 000 KRM</button>
       </div>
       <div class="msg" id="payMsg"></div>
@@ -187,7 +187,7 @@
       function refreshSalesUi() {
         var on = cfg && cfg.salesEnabled;
         var stripeOk = cfg && (cfg.salesEnabled || cfg.stripeTestAllowed !== false);
-        // Stripe Test : pas besoin de wallet Phantom
+        // Stripe fiat : pas besoin de wallet Phantom
         document.getElementById("btnStripe").disabled = !stripeOk;
         document.getElementById("btnKrmPay").disabled = !on || !wallet;
         document.getElementById("btnPack").disabled = !on || !wallet;
@@ -200,7 +200,7 @@
             "<strong>Ventes activées</strong> sur le réseau " + cfg.network + ".";
         } else if (stripeOk) {
           document.getElementById("salesBanner").innerHTML =
-            "<strong>Prêt.</strong> Stripe Test 25 € OK (sans reward). " +
+            "<strong>Prêt.</strong> Stripe Live 25 € OK (sans reward). " +
             "Parcours KRM (packs + 20k) installé — kill-switch on-chain encore <strong>OFF</strong> jusqu’au 1er acheteur. " +
             "Wallets Mainnet déjà référencés côté serveur ; activation = <code>krm_commerce_sales_enabled</code> + network.";
         }
@@ -279,7 +279,7 @@
           var url = data.checkoutUrl || data.stripePaymentLinkUrl || "";
           setMsg(
             document.getElementById("payMsg"),
-            "Ordre " + data.order.id + " créé — ouverture Stripe Test 25 € (sans reward KRM)…",
+            "Ordre " + data.order.id + " créé — ouverture Stripe 25 € (sans reward KRM)…",
             true
           );
           if (url) {

@@ -228,15 +228,13 @@ return [
     // Réserve stratégique : JAMAIS destinataire commercial
     'krm_wallet_reserve' => '52nk3AN5hecfEodtgyRk5NF5bKkmxVubdAvqK1nA54ZK',
 
-    // Stripe coaching 25 € — Payment Link
-    // AUJOURD’HUI = Test. Quand tu crées le vrai lien Live :
-    //   Stripe Dashboard → Payment Links → 25,00 € → metadata torinvest_plan=coaching_1h
-    //   → remplace stripe_coaching_payment_link_url + slug ci-dessous
-    //   → sur Live, renseigner aussi stripe_webhook_secret (pas seulement _test)
+    // Stripe coaching 25 € — Payment Link Live
+    // Metadata sur le lien : torinvest_plan=coaching_1h
+    // Webhook Live : stripe_webhook_secret (en plus de stripe_webhook_secret_test si tu testes encore)
     // Autoriser Stripe Test même si krm_commerce_sales_enabled=false (défaut true)
     'krm_commerce_stripe_test_allowed' => true,
-    'stripe_coaching_payment_link_url' => 'https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03',
-    // Distinct du VIP (…q02). Metadata recommandée sur le lien : torinvest_plan=coaching_1h
+    'stripe_coaching_payment_link_url' => 'https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03',
+    // Distinct du VIP (…q02). Slug Live (= même ID que l’ancien Test sans préfixe test_).
     'stripe_payment_link_coaching_slugs' => ['5kQ8wP0CL0DB7Aqcind7q03'],
     'stripe_payment_link_coaching_ids' => [],
     'stripe_price_coaching_ids' => [],
