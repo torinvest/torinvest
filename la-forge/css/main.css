@@ -267,7 +267,7 @@ img[src*="torinvest-logo-full"] {
 .forge-nav-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 10040;
   background: rgba(0, 0, 0, 0.58);
 }
 .forge-nav-drawer {
@@ -275,7 +275,7 @@ img[src*="torinvest-logo-full"] {
   top: 64px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 90;
+  z-index: 10050;
   width: min(1080px, calc(100vw - 1.5rem));
   max-height: calc(100vh - 80px);
   overflow: auto;
@@ -375,6 +375,7 @@ img[src*="torinvest-logo-full"] {
   background: rgba(255, 215, 0, 0.12);
   border-color: rgba(255, 215, 0, 0.22);
 }
+html.forge-nav-lock,
 body.forge-nav-lock {
   overflow: hidden;
 }
@@ -1316,6 +1317,22 @@ body.forge-ambient::before {
 body.forge-ambient > * {
   position: relative;
   z-index: 1;
+}
+
+/* Le sélecteur ci-dessus écrase position/z-index : restaurer le tiroir Menu */
+body.forge-ambient > .forge-nav-backdrop,
+body.forge-ambient > .forge-nav-drawer {
+  position: fixed;
+}
+body.forge-ambient > .forge-nav-backdrop {
+  z-index: 10040;
+}
+body.forge-ambient > .forge-nav-drawer {
+  z-index: 10050;
+}
+.forge-nav-backdrop:not([hidden]),
+.forge-nav-drawer:not([hidden]) {
+  display: block;
 }
 
 @media (max-width: 800px) {

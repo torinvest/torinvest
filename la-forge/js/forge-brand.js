@@ -417,7 +417,12 @@ function wireMemberDrawer(headerEl) {
     headerEl.classList.toggle("is-nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
     drawer.hidden = !open;
-    if (backdrop) backdrop.hidden = !open;
+    drawer.classList.toggle("is-open", open);
+    if (backdrop) {
+      backdrop.hidden = !open;
+      backdrop.classList.toggle("is-open", open);
+    }
+    document.documentElement.classList.toggle("forge-nav-lock", open);
     document.body.classList.toggle("forge-nav-lock", open);
   }
 
