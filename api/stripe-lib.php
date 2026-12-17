@@ -10,6 +10,25 @@ function stripeWebhookSecret(): string
     return trim((string) (licenceCrmConfig()['stripe_webhook_secret'] ?? ''));
 }
 
+/**
+ * Secrets Live + Test. Le endpoint Stripe Test (whsec_…) est différent du Live.
+ */
+function stripeWebhookSecrets(): array
+{
+    require_once __DIR__ . '/admin-licence-lib.php';
+    $cfg = licenceCrmConfig();
+    $secrets = [];
+    foreach ([
+        trim((string) ($cfg['stripe_webhook_secret'] ?? '')),
+        trim((string) ($cfg['stripe_webhook_secret_test'] ?? '')),
+    ] as $s) {
+        if ($s !== '' && !in_array($s, $secrets, true)) {
+            $secrets[] = $s;
+        }
+    }
+    return $secrets;
+}
+
 function stripeVerifyWebhookPayload(string $payload, string $sigHeader, string $secret, int $toleranceSeconds = 300): array
 {
     if ($secret === '') {
@@ -60,4 +79,28 @@ function stripeVerifyWebhookPayload(string $payload, string $sigHeader, string $
     }
 
     return $event;
+}
+
+/**
+ * Tente Live puis Test. Évite de casser le VIP live pendant les essais Test Mode.
+ */
+function stripeVerifyWebhookPayloadAny(string $payload, string $sigHeader, int $toleranceSeconds = 300): array
+{
+    $secrets = stripeWebhookSecrets();
+    if ($secrets === []) {
+        throw new RuntimeException('stripe_webhook_secret manquant');
+    }
+
+    $last = null;
+    foreach ($secrets as $secret) {
+        try {
+            return stripeVerifyWebhookPayload($payload, $sigHeader, $secret, $toleranceSeconds);
+        } catch (InvalidArgumentException $e) {
+            $last = $e;
+            if ($e->getMessage() !== 'signature_stripe_incorrecte') {
+                throw $e;
+            }
+        }
+    }
+    throw $last ?? new InvalidArgumentException('signature_stripe_incorrecte');
 }
