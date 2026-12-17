@@ -12,7 +12,7 @@
     :root{--gold:#ffb400;--gold2:#ffd36a;--red:#ff4b5c;--green:#15d16b;--text:#f6f0df;--muted:#9a9aad;--line:rgba(255,180,0,.24)}
     *{box-sizing:border-box;margin:0;padding:0}
     body{min-height:100vh;font-family:system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 14% 5%,rgba(255,180,0,.18),transparent 31%),linear-gradient(135deg,#020201,#090704 55%,#020201);display:grid;place-items:center;padding:20px}
-    .card{width:min(720px,100%);border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,15,10,.92),rgba(3,3,2,.96));border-radius:28px;padding:34px;box-shadow:0 22px 60px rgba(0,0,0,.62)}
+    .card{width:min(760px,100%);border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,15,10,.92),rgba(3,3,2,.96));border-radius:28px;padding:34px;box-shadow:0 22px 60px rgba(0,0,0,.62)}
     .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(21,209,107,.25);color:#b9ffd8;background:rgba(21,209,107,.08);border-radius:999px;padding:7px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px}
     .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
     h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin-bottom:12px}
@@ -21,23 +21,30 @@
     .steps{display:grid;gap:10px;margin:22px 0}
     .step{border:1px solid rgba(255,180,0,.16);background:rgba(0,0,0,.22);border-radius:16px;padding:14px;color:var(--muted);font-size:14px}
     .step b{color:var(--gold2)}
+    .wallet-box{margin:18px 0 8px;border:1px solid rgba(255,180,0,.28);background:rgba(255,180,0,.06);border-radius:18px;padding:16px}
+    .wallet-box .label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);font-weight:800;margin-bottom:8px}
+    .wallet-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .wallet-addr{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;color:var(--text);flex:1;min-width:200px}
     .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;border:0;cursor:pointer;font-family:inherit}
     .btn-primary{background:linear-gradient(135deg,var(--gold),var(--red));color:#1a1200}
     .btn-ghost{border:1px solid rgba(255,255,255,.12);color:var(--text);background:rgba(255,255,255,.04)}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+    .copied{color:var(--green)!important}
     .back-home-btn{position:fixed;bottom:22px;right:22px;padding:8px 14px;font-size:12px;font-weight:700;text-decoration:none;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#f5f5f7}
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="pill"><span class="dot"></span> Paiement Stripe enregistré</div>
-    <h1><span class="grad">Merci !</span> Ton accès est en route.</h1>
+    <div class="pill" id="pill"><span class="dot"></span> Paiement Stripe enregistré</div>
+    <h1 id="title"><span class="grad">Merci !</span> Ton accès est en route.</h1>
     <p id="intro">Tu recevras ta clé de licence par email sous quelques minutes (vérifie aussi les spams). Utilise le même email que sur Stripe.</p>
     <div class="steps" id="steps">
       <div class="step"><b>1.</b> Ouvre ta boîte mail — sujet « TORINVEST — Votre clé de licence ».</div>
       <div class="step"><b>2.</b> Complète ton profil (Discord, niveau, MT5 si besoin).</div>
       <div class="step"><b>3.</b> Connecte-toi à ton espace TORINVEST avec ta licence.</div>
     </div>
+    <div id="walletPanel" hidden></div>
     <div class="actions">
       <a class="btn btn-primary" id="ctaProfile" href="/activation.html">Compléter mon profil</a>
       <a class="btn btn-ghost" id="ctaAccess" href="/ai-access.html">Accéder à mon espace</a>
@@ -45,6 +52,7 @@
     </div>
   </main>
   <a href="/" class="back-home-btn">← Accueil</a>
+  <script src="/assets/torinvest-krm-config.js?v=7"></script>
   <script>
     (function () {
       var params = new URLSearchParams(location.search);
@@ -55,6 +63,53 @@
         plan === "coaching_1h" ||
         plan === "coach" ||
         plan === "25";
+      var isPack =
+        plan === "pack" ||
+        plan === "krm" ||
+        plan === "usdc" ||
+        plan === "treasury";
+
+      var W =
+        (window.TORINVEST_KRM && window.TORINVEST_KRM.KRM_WALLETS) ||
+        window.KRM_WALLETS ||
+        {};
+      var COACHING = W.coaching || "HVh9oAtjQ9fghqB8mLCauJKqFgjJMorwg8216vQQCzNs";
+      var TREASURY = W.treasury || "BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu";
+
+      function walletHtml(label, addr, amountHint) {
+        return (
+          '<div class="wallet-box">' +
+          '<div class="label">' + label + "</div>" +
+          '<div class="wallet-row">' +
+          '<div class="wallet-addr" id="walletAddr">' + addr + "</div>" +
+          '<button type="button" class="btn btn-ghost" id="btnCopyWallet">Copier</button>' +
+          "</div>" +
+          (amountHint ? '<p class="hint">' + amountHint + "</p>" : "") +
+          "</div>"
+        );
+      }
+
+      function wireCopy(addr) {
+        var btn = document.getElementById("btnCopyWallet");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+          var done = function () {
+            btn.textContent = "Copié ✓";
+            btn.classList.add("copied");
+            setTimeout(function () {
+              btn.textContent = "Copier";
+              btn.classList.remove("copied");
+            }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).then(done).catch(function () {
+              window.prompt("Copie l’adresse :", addr);
+            });
+          } else {
+            window.prompt("Copie l’adresse :", addr);
+          }
+        });
+      }
 
       document.getElementById("ctaProfile").href = isAccomp
         ? "/activation-accompagnement.html"
@@ -64,16 +119,55 @@
         : "/ai-access.html";
 
       if (isCoaching) {
+        document.getElementById("pill").innerHTML =
+          '<span class="dot"></span> Coaching 1 h — finaliser en KRM';
+        document.getElementById("title").innerHTML =
+          '<span class="grad">Merci !</span> Envoie tes KRM pour finaliser.';
         document.getElementById("intro").textContent =
-          "Ton coaching 1 h (25 €) est confirmé. Ce n’est pas un paiement KRM : aucune connexion Phantom n’est nécessaire. On te recontacte pour fixer le créneau (même email que Stripe).";
+          "Ce n’est pas une licence. Pour valider la prise de rendez-vous coaching, envoie 20 000 KRM depuis ton wallet Phantom vers le wallet KRM COACHING ci-dessous.";
         document.getElementById("steps").innerHTML =
-          '<div class="step"><b>1.</b> Garde l’email de confirmation Stripe (preuve de paiement).</div>' +
-          '<div class="step"><b>2.</b> Tu seras contacté pour choisir la date / l’heure de la session (Discord ou email).</div>' +
-          '<div class="step"><b>3.</b> Le jour J : session privée 60 min — lecture marché &amp; plan d’action.</div>';
-        document.getElementById("ctaProfile").href = "/espace-membre.html";
-        document.getElementById("ctaProfile").textContent = "Mon espace membre";
-        document.getElementById("ctaAccess").href = "/membres.html?mode=login";
-        document.getElementById("ctaAccess").textContent = "Se connecter";
+          '<div class="step"><b>1.</b> Ouvre <strong>Phantom</strong> (réseau Solana) avec le wallet qui détient tes KRM.</div>' +
+          '<div class="step"><b>2.</b> Envoie <strong>exactement 20 000 KRM</strong> vers l’adresse KRM COACHING (copie ci-dessous).</div>' +
+          '<div class="step"><b>3.</b> Vérifie le token (mint KRM TORINVEST) — ne pas envoyer de SOL / USDC à la place.</div>' +
+          '<div class="step"><b>4.</b> Une fois la tx confirmée, la réservation peut être finalisée. Parcours guidé aussi sur Espace KRM.</div>';
+        var panel = document.getElementById("walletPanel");
+        panel.hidden = false;
+        panel.innerHTML = walletHtml(
+          "Wallet KRM COACHING (destinataire)",
+          COACHING,
+          "Montant : 20 000 KRM · Solana · ne jamais envoyer vers la Réserve."
+        );
+        wireCopy(COACHING);
+        document.getElementById("ctaProfile").href = "/espace-krm.html";
+        document.getElementById("ctaProfile").textContent = "Parcours guidé (Espace KRM)";
+        document.getElementById("ctaAccess").href = "/espace-membre.html";
+        document.getElementById("ctaAccess").textContent = "Mon espace membre";
+        return;
+      }
+
+      if (isPack) {
+        document.getElementById("pill").innerHTML =
+          '<span class="dot"></span> Achat KRM — USDC → Trésorerie';
+        document.getElementById("title").innerHTML =
+          '<span class="grad">Pack KRM</span> — paie en USDC';
+        document.getElementById("intro").textContent =
+          "Pour recevoir 20 000 KRM, envoie 20 USDC (SPL) vers le wallet KRM TRÉSORERIE. Après confirmation on-chain, le disbursement KRM est signé côté TORINVEST.";
+        document.getElementById("steps").innerHTML =
+          '<div class="step"><b>1.</b> Ouvre Phantom · Solana · token USDC.</div>' +
+          '<div class="step"><b>2.</b> Envoie <strong>20 USDC</strong> (ou le montant du pack choisi) vers KRM TRÉSORERIE.</div>' +
+          '<div class="step"><b>3.</b> Garde le hash de transaction. Le parcours guidé est aussi dans Espace KRM.</div>';
+        var panelPack = document.getElementById("walletPanel");
+        panelPack.hidden = false;
+        panelPack.innerHTML = walletHtml(
+          "Wallet KRM TRÉSORERIE (destinataire USDC)",
+          TREASURY,
+          "Exemple pack : 20 000 KRM = 20 USDC · mint USDC Solana officiel."
+        );
+        wireCopy(TREASURY);
+        document.getElementById("ctaProfile").href = "/espace-krm.html";
+        document.getElementById("ctaProfile").textContent = "Payer via Espace KRM";
+        document.getElementById("ctaAccess").href = "/espace-membre.html";
+        document.getElementById("ctaAccess").textContent = "Mon espace membre";
         return;
       }
 
