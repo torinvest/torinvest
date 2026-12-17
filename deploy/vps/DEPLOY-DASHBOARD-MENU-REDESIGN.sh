@@ -17,7 +17,8 @@ curl -fsSL "$RAW/la-forge/css/main.css" -o "$APP_DIR/public/css/main.css"
 curl -fsSL "$RAW/la-forge/img/torinvest-logo-full.png" -o "$APP_DIR/public/img/torinvest-logo-full.png"
 cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true
 
-grep -q 'menuclean4\|dash-nav-hint' "$APP_DIR/public/dashboard.html" || { echo "FAIL: dashboard hint"; exit 2; }
+grep -q 'menuclean5\|menuclean4\|dash-nav-hint' "$APP_DIR/public/dashboard.html" || { echo "FAIL: dashboard hint"; exit 2; }
+grep -q 'forge-ambient > .forge-nav-drawer' "$APP_DIR/public/css/main.css" || { echo "FAIL: ambient drawer override"; exit 2; }
 ! grep -q 'dash-rail\|Rubriques' "$APP_DIR/public/dashboard.html" || { echo "FAIL: encore Rubriques"; exit 2; }
 grep -q 'appendChild(drawer)\|forge-nav-drawer-close' "$APP_DIR/public/js/forge-brand.js" || { echo "FAIL: forge-brand"; exit 2; }
 grep -q 'forge-nav-drawer\|dash-nav-hint' "$APP_DIR/public/css/main.css" || { echo "FAIL: main.css"; exit 2; }
