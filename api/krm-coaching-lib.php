@@ -86,8 +86,8 @@ function krmCoachStripePaymentLinkUrl(): string
     if ($url !== '') {
         return $url;
     }
-    // Lien Test Mode (Coaching 1 h · 25 €) — distinct du VIP (…q02)
-    return 'https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03';
+    // Lien Live (Coaching 1 h · 25 €) — distinct du VIP (…q02)
+    return 'https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03';
 }
 
 function krmCoachStripePaymentLinkSlugs(): array
