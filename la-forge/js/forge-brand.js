@@ -382,42 +382,122 @@ function memberNavLink(href, id, label, accent, active) {
   );
 }
 
+function memberNavGroup(groupId, label, childIds, itemsHtml, active) {
+  var isActive = childIds.indexOf(active) >= 0;
+  return (
+    '<details class="forge-nav-group' +
+    (isActive ? " has-active" : "") +
+    '" data-nav-group="' +
+    groupId +
+    '">' +
+    "<summary>" +
+    label +
+    "</summary>" +
+    '<div class="forge-nav-flyout" role="group" aria-label="' +
+    label +
+    '">' +
+    itemsHtml +
+    "</div></details>"
+  );
+}
+
+function wireMemberNavGroups(root) {
+  if (!root || root.dataset.navGroupsWired === "1") return;
+  root.dataset.navGroupsWired = "1";
+  var groups = root.querySelectorAll(".forge-nav-group");
+  groups.forEach(function (g) {
+    g.addEventListener("toggle", function () {
+      if (!g.open) return;
+      groups.forEach(function (other) {
+        if (other !== g) other.open = false;
+      });
+    });
+  });
+  document.addEventListener("click", function (ev) {
+    if (root.contains(ev.target)) return;
+    groups.forEach(function (g) {
+      g.open = false;
+    });
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    groups.forEach(function (g) {
+      g.open = false;
+    });
+  });
+}
+
 function initMemberHeader(active) {
   const base = "https://app.torinvest-trading.com";
+  const formations = memberNavGroup(
+    "formations",
+    "Parcours",
+    ["start", "course", "crypto", "quant", "ie", "fondamental"],
+    memberNavLink(base + "/start.html", "start", "Premiers pas", "amber", active) +
+      memberNavLink(base + "/course/index.html", "course", "Formation ÉLITE", "ember", active) +
+      memberNavLink(base + "/crypto/index.html", "crypto", "Crypto", "teal", active) +
+      memberNavLink(base + "/quant-academy/index.html", "quant", "Quant Academy", "gold", active) +
+      memberNavLink(base + "/intelligence-economique/index.html", "ie", "Intelligence Éco", "gold", active) +
+      memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental", "aqua", active),
+    active
+  );
+  const desk = memberNavGroup(
+    "desk",
+    "Desk",
+    [
+      "atlas",
+      "ict-atlas",
+      "styles-atlas",
+      "psycho-atlas",
+      "indicateurs-atlas",
+      "indicateurs-torinvest",
+      "strategies",
+      "swing-analyses",
+      "macro-edge",
+      "chronos",
+      "masterclass",
+    ],
+    memberNavLink(base + "/atlas.html", "atlas", "Atlas géopolitique", "steel", active) +
+      memberNavLink(base + "/ict-atlas.html", "ict-atlas", "Atlas ICT", "cyan", active) +
+      memberNavLink(base + "/styles-atlas.html", "styles-atlas", "Atlas Styles", "rose", active) +
+      memberNavLink(base + "/psycho-atlas.html", "psycho-atlas", "Atlas Psycho", "violet", active) +
+      memberNavLink(base + "/indicateurs-atlas.html", "indicateurs-atlas", "Atlas Indicateurs", "lime", active) +
+      memberNavLink(base + "/indicateurs-torinvest.html", "indicateurs-torinvest", "Indicateurs Torinvest", "gold", active) +
+      memberNavLink(base + "/strategies.html", "strategies", "Stratégies", "orange", active) +
+      memberNavLink(base + "/swing-analyses.html", "swing-analyses", "Analyses swing", "sky", active) +
+      memberNavLink(base + "/macro-edge.html", "macro-edge", "Macro Edge", "bull", active) +
+      memberNavLink(base + "/chronos.html", "chronos", "Chronos", "gold", active) +
+      memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass", "gold", active),
+    active
+  );
+  const tools = memberNavGroup(
+    "tools",
+    "Outils",
+    ["books", "resources", "coaching-fiches", "live"],
+    memberNavLink(base + "/books.html", "books", "Livres", "sand", active) +
+      memberNavLink(base + "/resources.html", "resources", "Ressources live", "teal", active) +
+      memberNavLink(base + "/coaching-fiches.html", "coaching-fiches", "Fiches coaching", "gold", active) +
+      memberNavLink(forgePublicUrl("/la-forge/#live"), "live", "Lives & replays", "bear", active),
+    active
+  );
   const nav =
     forgeBackHomeNavHtml() +
     memberNavLink(base + "/dashboard.html", "dashboard", "Dashboard", "gold", active) +
-    memberNavLink(base + "/start.html", "start", "Premiers pas", "amber", active) +
-    memberNavLink(base + "/course/index.html", "course", "Formation", "ember", active) +
-    memberNavLink(base + "/crypto/index.html", "crypto", "Crypto", "teal", active) +
-    memberNavLink(base + "/quant-academy/index.html", "quant", "Quant", "gold", active) +
-    memberNavLink(base + "/intelligence-economique/index.html", "ie", "Intelligence Éco", "gold", active) +
-    memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental", "aqua", active) +
+    formations +
     memberNavLink(base + "/journal.html", "journal", "Journal", "mint", active) +
-    memberNavLink(base + "/atlas.html", "atlas", "Atlas", "steel", active) +
-    memberNavLink(base + "/ict-atlas.html", "ict-atlas", "Atlas ICT", "cyan", active) +
-    memberNavLink(base + "/styles-atlas.html", "styles-atlas", "Styles", "rose", active) +
-    memberNavLink(base + "/psycho-atlas.html", "psycho-atlas", "Psycho", "violet", active) +
-    memberNavLink(base + "/indicateurs-atlas.html", "indicateurs-atlas", "Indicateurs", "lime", active) +
-    memberNavLink(base + "/indicateurs-torinvest.html", "indicateurs-torinvest", "Ind. Torinvest", "gold", active) +
-    memberNavLink(base + "/strategies.html", "strategies", "Stratégies", "orange", active) +
-    memberNavLink(base + "/swing-analyses.html", "swing-analyses", "Analyses", "sky", active) +
-    memberNavLink(base + "/macro-edge.html", "macro-edge", "Macro Edge", "bull", active) +
-    memberNavLink(base + "/chronos.html", "chronos", "Chronos", "gold", active) +
-    memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass", "gold", active) +
-    memberNavLink(base + "/books.html", "books", "Livres", "sand", active) +
-    memberNavLink(base + "/resources.html", "resources", "Ressources", "teal", active) +
     memberNavLink(base + "/calendar.html", "calendar", "Calendrier", "blue", active) +
-    memberNavLink(forgePublicUrl("/la-forge/#live"), "live", "Live", "bear", active) +
-    '<a href="#" id="logout-btn" data-nav="logout" data-accent="muted">Déconnexion</a>';
+    desk +
+    tools +
+    '<a href="#" id="logout-btn" data-nav="logout" data-accent="muted" class="forge-nav-logout">Déconnexion</a>';
   document.querySelectorAll("[data-forge-member-header]").forEach((el) => {
-    el.className = "site-header";
+    el.className = "site-header site-header--member";
     el.innerHTML =
       '<div class="header-brand">' +
       forgeLogoHtml("header") +
-      '</div><nav class="header-nav header-nav--forge">' +
+      '</div><nav class="header-nav header-nav--forge" aria-label="Navigation membre">' +
       nav +
       "</nav>";
+    wireMemberNavGroups(el.querySelector(".header-nav--forge"));
   });
 }
 
