@@ -12,11 +12,13 @@
       family: "Technique · ICT",
       title: "Structure SMC / FVG",
       tagline: "BOS = continuation, CHoCH = changement — machine d’état structure + FVG.",
-      status: "draft",
+      status: "live",
       rev: "v9",
+      tvUrl: "https://fr.tradingview.com/script/qufscXSR/",
       tf: "H1 · H4 · D1",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
+        { label: "Ouvrir sur TradingView", href: "https://fr.tradingview.com/script/qufscXSR/" },
         { label: "Atlas ICT — Structure", href: "/ict-atlas.html#structure" },
         { label: "Atlas ICT — FVG", href: "/ict-atlas.html#fvg" },
       ],
@@ -473,6 +475,11 @@ hline(3, "Seuil discipline", color=color.new(#5eead4, 40))
       '<div class="ti-links">' +
       links +
       "</div>" +
+      (ind.tvUrl
+        ? '<p class="ti-tv"><a class="btn btn-primary" href="' +
+          escapeHtml(ind.tvUrl) +
+          '" target="_blank" rel="noopener noreferrer">Ajouter depuis TradingView</a></p>'
+        : "") +
       '<div class="ti-grid">' +
       '<section><h3>À quoi ça sert</h3><p>' +
       escapeHtml(ind.serves) +
@@ -489,7 +496,10 @@ hline(3, "Seuil discipline", color=color.new(#5eead4, 40))
       "</tbody></table>" +
       '<details class="ti-pine"><summary>Code Pine Script' +
       (ind.rev ? " " + escapeHtml(ind.rev) : "") +
-      " (brouillon — coller dans TradingView)</summary>" +
+      (ind.status === "live"
+        ? " (référence — script publié)"
+        : " (brouillon — coller dans TradingView)") +
+      "</summary>" +
       '<pre class="ti-code"><code>' +
       escapeHtml(ind.pine) +
       "</code></pre>" +
