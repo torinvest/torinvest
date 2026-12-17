@@ -49,7 +49,8 @@ cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo
 echo ""
 echo "==> Vérification locale"
 FAIL=0
-grep -q 'menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'Parcours' "$APP_DIR/public/js/forge-brand.js" && grep -q 'masterclass.html' "$APP_DIR/public/js/forge-brand.js" && echo "  OK Masterclass menu" || { echo "  FAIL Masterclass"; FAIL=1; }
 grep -q 'forge-ambient > .forge-nav-drawer' "$APP_DIR/public/css/main.css" && echo "  OK ambient drawer override" || { echo "  FAIL ambient override"; FAIL=1; }
 grep -q 'dash-nav-hint\|Menu</strong>' "$APP_DIR/public/dashboard.html" && echo "  OK hint Menu" || { echo "  FAIL hint"; FAIL=1; }
 ! grep -q 'dash-rail\|Rubriques' "$APP_DIR/public/dashboard.html" && echo "  OK sans Rubriques" || { echo "  FAIL encore Rubriques/dash-rail"; FAIL=1; }
