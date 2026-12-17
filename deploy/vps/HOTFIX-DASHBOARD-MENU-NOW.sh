@@ -43,6 +43,8 @@ pull() {
 pull "$RAW/deploy/vps/app-shells/dashboard.html" "$APP_DIR/public/dashboard.html"
 pull "$RAW/la-forge/js/forge-brand.js" "$APP_DIR/public/js/forge-brand.js"
 pull "$RAW/la-forge/js/masterclass-data.js" "$APP_DIR/public/js/masterclass-data.js" || true
+pull "$RAW/la-forge/js/forge-ecosystem-hours.js" "$APP_DIR/public/js/forge-ecosystem-hours.js" || true
+pull "$RAW/la-forge/js/course-data.js" "$APP_DIR/public/js/course-data.js" || true
 pull "$RAW/la-forge/css/main.css" "$APP_DIR/public/css/main.css"
 pull "$RAW/la-forge/img/torinvest-logo-full.png" "$APP_DIR/public/img/torinvest-logo-full.png" || true
 cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true
@@ -50,7 +52,9 @@ cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo
 echo ""
 echo "==> Vérification locale"
 FAIL=0
-grep -q 'menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'menuclean7\|menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q '300 h\|forge-ecosystem-hours' "$APP_DIR/public/dashboard.html" && echo "  OK ~300 h" || { echo "  FAIL ~300 h"; FAIL=1; }
+grep -q 'FORGE_ECOSYSTEM_HOURS' "$APP_DIR/public/js/forge-ecosystem-hours.js" 2>/dev/null && echo "  OK ecosystem hours js" || { echo "  FAIL ecosystem hours js"; FAIL=1; }
 grep -q 'Parcours' "$APP_DIR/public/js/forge-brand.js" && grep -q 'masterclass.html' "$APP_DIR/public/js/forge-brand.js" && echo "  OK Masterclass menu" || { echo "  FAIL Masterclass"; FAIL=1; }
 grep -q 'forge-ambient > .forge-nav-drawer' "$APP_DIR/public/css/main.css" && echo "  OK ambient drawer override" || { echo "  FAIL ambient override"; FAIL=1; }
 grep -q 'dash-nav-hint\|Menu</strong>' "$APP_DIR/public/dashboard.html" && echo "  OK hint Menu" || { echo "  FAIL hint"; FAIL=1; }

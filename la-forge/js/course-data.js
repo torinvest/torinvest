@@ -1,5 +1,6 @@
 /**
- * La Forge ICT-SMC-PRICE ACTION — ÉLITE + Fondamental (~70 h au total)
+ * La Forge ICT-SMC-PRICE ACTION — ÉLITE (~57 h) + Fondamental (~13 h) = package ~70 h.
+ * Total écosystème (~300 h) : voir forge-ecosystem-hours.js.
  * torinvest-trading.com — La force d'un esprit libre
  */
 const FORGE_TITLE = "La Forge ICT-SMC-PRICE ACTION — ÉLITE";
@@ -152,15 +153,22 @@ function getForgePackageHoursLabel() {
   return "~" + FORGE_TOTAL_HOURS + " h";
 }
 
+/** ÉLITE seul (sans Fondamental) — pour les cartes rubrique. */
+function getForgeEliteHoursLabel() {
+  return "~" + FORGE_MODULE_HOURS + " h";
+}
+
 function getForgePackageMetaLabel() {
   return (
     "~" +
-    FORGE_TOTAL_HOURS +
+    FORGE_MODULE_HOURS +
     " h · " +
     MODULES.length +
-    " modules + Fondamental · " +
+    " modules · " +
     COURSE_PARTS.length +
-    " parties"
+    " parties (+ Fondamental ~" +
+    FORGE_FONDA_HOURS +
+    " h)"
   );
 }
 
@@ -170,6 +178,7 @@ window.FORGE_TITLE = FORGE_TITLE;
 window.FORGE_SLOGAN = FORGE_SLOGAN;
 window.FORGE_TOTAL_HOURS = FORGE_TOTAL_HOURS;
 window.getForgePackageHoursLabel = getForgePackageHoursLabel;
+window.getForgeEliteHoursLabel = getForgeEliteHoursLabel;
 window.getForgePackageMetaLabel = getForgePackageMetaLabel;
 window.FORGE_SITE = FORGE_SITE;
 window.COURSE_PARTS = COURSE_PARTS;

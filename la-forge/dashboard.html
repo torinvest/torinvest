@@ -25,7 +25,7 @@
       </div>
     </div>
     <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
-    <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~70 h · 37 modules + Fondamental · 11 parties</p>
+    <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~300 h de formations · ÉLITE, Crypto, Quant, IE, Fondamental, Masterclass · d’autres programmes à venir</p>
 
     <p class="dash-nav-hint">
       Accès rapide en haut : <strong>Menu</strong> (toutes les rubriques) ·
@@ -63,9 +63,9 @@
           <img src="/la-forge/img/forge-anvil.png" alt="" width="160" height="112" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Parcours ÉLITE</h3>
+          <h3>Parcours ÉLITE · ~57 h</h3>
           <ul style="color:var(--muted);font-size:0.9rem;padding-left:1.2rem;margin:0.75rem 0;line-height:1.7">
-            <li id="dash-course-line">Module 0 → 37 · ICT/SMC · macro · pro avancé · mindset</li>
+            <li id="dash-course-line">~57 h · Module 0 → 37 · ICT/SMC · macro · pro avancé · mindset</li>
             <li>Exercices chart · replays · quiz par module</li>
             <li>Calendrier personnel · export JSON</li>
           </ul>
@@ -80,7 +80,7 @@
           <img class="dash-visual-icon" src="/la-forge/img/dash-crypto.svg" alt="" width="160" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Formation Crypto</h3>
+          <h3>Formation Crypto · ~36 h</h3>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="crypto-dash-meta">
             24 modules · ~36 h — bases, marchés, DeFi, analyse, macro et process.
             Même logique que la Formation trading (lots de 3 + quiz).
@@ -105,7 +105,7 @@
           <img class="dash-visual-icon" src="/la-forge/img/dash-fonda.svg" alt="" width="160" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Fondamental</h3>
+          <h3>Fondamental · ~13 h</h3>
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
             Application macro & fondamentaux — <strong id="fonda-dash-meta">61 cours · ~13 h</strong>.
             Accès <strong>Premium La Forge</strong> ou
@@ -148,7 +148,7 @@
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem">Complétez la formation par le terrain — sessions live chart.</p>
           <div id="dash-live-pills" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
           <p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)">
-            Durée : <strong style="color:var(--gold)" id="dash-hours">~70 h</strong>
+            Volume total : <strong style="color:var(--gold)" id="dash-hours">~300 h</strong> <span>de formations · d’autres programmes à venir</span>
           </p>
           <p id="plan-text" style="color:var(--muted);margin-top:0.5rem">Chargement…</p>
         </div>
@@ -158,13 +158,14 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/la-forge/js/forge-brand.js?v=menuclean6"></script>
+  <script src="/la-forge/js/forge-brand.js?v=menuclean7"></script>
   <script src="/la-forge/js/auth.js"></script>
   <script src="/la-forge/js/forge-gate.js"></script>
   <script src="/la-forge/js/progress.js"></script>
-  <script src="/la-forge/js/course-data.js?v=70"></script>
+  <script src="/la-forge/js/course-data.js?v=71"></script>
   <script src="/la-forge/js/crypto-course-data.js?v=1"></script>
   <script src="/la-forge/js/fondamental-data.js?v=1"></script>
+  <script src="/la-forge/js/forge-ecosystem-hours.js?v=1"></script>
   <script src="/la-forge/js/forge-unlock.js"></script>
   <script src="/la-forge/js/forge-onboarding.js?v=3"></script>
   <script src="/la-forge/js/forge-ecosystem-guide.js?v=1"></script>
@@ -176,13 +177,13 @@
   <script>
     const MODULE_IDS = getAllModuleIds();
     document.getElementById("dash-hours").textContent =
-      typeof getForgePackageHoursLabel === "function"
-        ? getForgePackageHoursLabel()
-        : "~" + FORGE_TOTAL_HOURS + " h";
+      typeof getForgeEcosystemHoursLabel === "function"
+        ? getForgeEcosystemHoursLabel()
+        : "~300 h";
     document.getElementById("dash-meta").textContent =
-      typeof getForgePackageMetaLabel === "function"
-        ? getForgePackageMetaLabel()
-        : FORGE_TOTAL_HOURS + " h · " + MODULES.length + " modules · " + COURSE_PARTS.length + " parties";
+      typeof getForgeEcosystemMetaLabel === "function"
+        ? getForgeEcosystemMetaLabel()
+        : "~300 h de formations · d’autres programmes à venir";
     const fondaMeta = document.getElementById("fonda-dash-meta");
     if (fondaMeta && typeof getFondaMetaLabel === "function") {
       fondaMeta.textContent = getFondaMetaLabel();
@@ -194,7 +195,11 @@
         " — bases, marchés, DeFi, analyse, macro et process. Même logique que la Formation trading (lots de 3 + quiz).";
     }
     const dcl = document.getElementById("dash-course-line");
-    if (dcl) dcl.textContent = "Module 0 → " + MODULES.length + " · ICT/SMC · macro · pro avancé · mindset";
+    if (dcl) {
+      dcl.textContent =
+        (typeof getForgeEliteHoursLabel === "function" ? getForgeEliteHoursLabel() : "~57 h") +
+        " · Module 0 → " + MODULES.length + " · ICT/SMC · macro · pro avancé · mindset";
+    }
     const pills = document.getElementById("dash-live-pills");
     Object.keys(FORGE_BRAND.social).forEach((k) => {
       const s = FORGE_BRAND.social[k];
