@@ -633,7 +633,12 @@
             renderCoaching(data.dashboard || {});
           })
           .catch(function (e) {
-            setMsg(coachMsg, (e && e.message) || "Erreur coaching", false);
+            setMsg(
+              coachMsg,
+              ((e && e.message) || "Erreur coaching") +
+                " — API absente sur radar ? Déploie : bash deploy/vps/DEPLOY-KRM-COACHING-API.sh sur le VPS.",
+              false
+            );
           });
       }
 

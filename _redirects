@@ -82,6 +82,7 @@
 # Proxy RPC TorPass (POST same-origin www → radar, pas de CORS navigateur)
 /api/solana-rpc.php           https://radar.torinvest-trading.com/api/solana-rpc.php                200!
 /api/krm-service-payment.php  https://radar.torinvest-trading.com/api/krm-service-payment.php     200!
+/api/krm-coaching.php         https://radar.torinvest-trading.com/api/krm-coaching.php            200!
 /api/license-provision.php    https://radar.torinvest-trading.com/api/license-provision.php    200!
 /api/access-config.php        https://radar.torinvest-trading.com/api/access-config.php        200!
 /api/torpass-client.php       https://radar.torinvest-trading.com/api/torpass-client.php       200!
