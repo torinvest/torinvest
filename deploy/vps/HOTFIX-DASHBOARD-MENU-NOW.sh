@@ -47,10 +47,10 @@ cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo
 echo ""
 echo "==> Vérification locale"
 FAIL=0
-grep -q 'menuerago2' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust menuerago2" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'menudrawer3\|menuerago2' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
 grep -q 'Rubriques' "$APP_DIR/public/dashboard.html" && echo "  OK Rubriques" || { echo "  FAIL Rubriques"; FAIL=1; }
-grep -q 'memberNavGroup\|forge-nav-group' "$APP_DIR/public/js/forge-brand.js" && echo "  OK forge-nav-group" || { echo "  FAIL forge-brand"; FAIL=1; }
-grep -q 'forge-nav-flyout\|dash-rail-col-hint' "$APP_DIR/public/css/main.css" && echo "  OK main.css menus" || { echo "  FAIL main.css"; FAIL=1; }
+grep -q 'forge-nav-drawer\|wireMemberDrawer' "$APP_DIR/public/js/forge-brand.js" && echo "  OK forge-nav-drawer" || { echo "  FAIL forge-brand"; FAIL=1; }
+grep -q 'forge-nav-drawer\|header-member-bar' "$APP_DIR/public/css/main.css" && echo "  OK main.css drawer" || { echo "  FAIL main.css"; FAIL=1; }
 
 if [[ "$FAIL" -ne 0 ]]; then
   echo "ÉCHEC vérif — restauration backup"
@@ -70,5 +70,5 @@ echo ""
 echo "OK — fichiers à jour dans $APP_DIR/public"
 echo "→ Ctrl+Shift+R (ou fenêtre privée) :"
 echo "  https://app.torinvest-trading.com/dashboard.html"
-echo "Tu dois voir : Rubriques (ouvert) + menus Parcours / Desk / Outils en haut"
+echo "Tu dois voir : barre haute compacte (Dashboard · Journal · Menu) + Rubriques"
 echo "======== DONE ========"
