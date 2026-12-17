@@ -101,19 +101,50 @@
       transform: translateY(-1px);
     }
     body { padding-top: 56px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .tab {
+      font: inherit;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--amber);
+      font-weight: 650;
+    }
+    .tab.active {
+      color: #111;
+      background: linear-gradient(90deg, #f97316, #facc15);
+      border-color: transparent;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .stat { border: 1px solid rgba(148,163,184,.2); border-radius: 12px; padding: 12px; background: rgba(0,0,0,.2); }
+    .stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .stat .v { font-size: 16px; font-weight: 700; margin-top: 4px; color: var(--amber); }
+    table.admin { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.admin th, table.admin td {
+      text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(148,163,184,.15); vertical-align: top;
+    }
   </style>
 </head>
 <body>
   <a href="/" class="back-home-btn" aria-label="Retour accueil site TORINVEST">← Accueil site</a>
   <div class="wrap">
-    <h1>SUIVI KRM — SERVICES &amp; ACHATS</h1>
+    <h1>Admin KRM</h1>
     <p class="sub">
-      Admin TORINVEST · deux listes :
-      <strong>1)</strong> demandes de services payées (treasury) ·
-      <strong>2)</strong> achats / réceptions KRM on-chain (Jupiter/DEX via Helius).<br />
+      Onglet unique TORINVEST ·
+      <strong>Services TorPass</strong> (50/100 KRM) ·
+      <strong>Coaching / fidélisation</strong> (25 € ou 20k KRM, packs, rewards).<br />
       PIN = <code>licence_crm_pin</code> (sinon <code>dev_access_pin</code>) dans <code>api/config.local.php</code>
-      · pas le mot de passe SSH
+      · aucune clé privée · kill-switch ventes coaching OFF par défaut
     </p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" type="button" data-tab="services" id="tabServices">Services TorPass</button>
+      <button class="tab" type="button" data-tab="coaching" id="tabCoaching">Coaching / Fidélisation</button>
+    </div>
 
     <div class="panel" id="loginPanel">
       <label>PIN admin</label>
@@ -124,22 +155,73 @@
       <p class="msg" id="loginMsg">Vérification de l’API…</p>
     </div>
 
-    <div class="panel" id="listPanel" hidden>
-      <div class="row">
-        <button id="refreshBtn" class="secondary" type="button">Rafraîchir</button>
-        <button id="logoutBtn" class="secondary" type="button">Oublier le PIN (session)</button>
+    <div id="tab-services" class="tab-panel active">
+      <div class="panel" id="listPanel" hidden>
+        <div class="row">
+          <button id="refreshBtn" class="secondary" type="button">Rafraîchir</button>
+          <button id="logoutBtn" class="secondary" type="button">Oublier le PIN (session)</button>
+        </div>
+
+        <h2 style="font-size:16px;margin:18px 0 6px;color:var(--amber)">Achats / réceptions KRM (on-chain)</h2>
+        <p class="meta" style="margin:0 0 8px">
+          Swaps et transferts entrants ≥ 1 KRM. Les paiements vers la treasury (services) sont exclus.
+        </p>
+        <div id="purchases"></div>
+        <p class="msg" id="purchasesMsg"></p>
+
+        <h2 style="font-size:16px;margin:22px 0 6px;color:var(--amber)">Demandes de services (post-paiement)</h2>
+        <div id="requests"></div>
+        <p class="msg" id="listMsg"></p>
       </div>
+    </div>
 
-      <h2 style="font-size:16px;margin:18px 0 6px;color:var(--amber)">Achats / réceptions KRM (on-chain)</h2>
-      <p class="meta" style="margin:0 0 8px">
-        Swaps et transferts entrants ≥ 1 KRM. Les paiements vers la treasury (services) sont exclus.
-      </p>
-      <div id="purchases"></div>
-      <p class="msg" id="purchasesMsg"></p>
+    <div id="tab-coaching" class="tab-panel">
+      <div class="panel" id="coachPanel" hidden>
+        <div class="row">
+          <button id="coachRefreshBtn" class="secondary" type="button">Rafraîchir coaching</button>
+        </div>
+        <p class="msg" id="coachMsg"></p>
 
-      <h2 style="font-size:16px;margin:22px 0 6px;color:var(--amber)">Demandes de services (post-paiement)</h2>
-      <div id="requests"></div>
-      <p class="msg" id="listMsg"></p>
+        <h2 style="font-size:16px;margin:14px 0 8px;color:var(--amber)">Soldes &amp; totaux (ledger)</h2>
+        <div class="grid-stats" id="coachStats"></div>
+        <p class="meta" id="coachWallets" style="margin-top:10px"></p>
+
+        <h2 style="font-size:16px;margin:18px 0 8px;color:var(--amber)">Campagne promo</h2>
+        <div class="row">
+          <div><label>Reward KRM</label><input id="promoReward" type="number" value="5000" /></div>
+          <div><label>Début (ISO)</label><input id="promoStart" type="text" placeholder="2026-01-01T00:00:00Z" /></div>
+          <div><label>Fin (ISO)</label><input id="promoEnd" type="text" /></div>
+          <div><label>Budget max</label><input id="promoBudget" type="number" value="500000" /></div>
+          <div><label>Active</label><select id="promoActive"><option value="0">Non</option><option value="1">Oui</option></select></div>
+          <button type="button" id="btnPromo">Enregistrer promo</button>
+        </div>
+
+        <h2 style="font-size:16px;margin:18px 0 8px;color:var(--amber)">Transactions à signer (Phantom)</h2>
+        <div id="disbursements" class="meta">—</div>
+        <div class="row" style="margin-top:10px">
+          <div style="flex:1"><label>Disbursement ID</label><input id="disId" class="mono" style="width:100%" /></div>
+          <div style="flex:1"><label>Signature Solana</label><input id="disSig" class="mono" style="width:100%" /></div>
+          <button type="button" id="btnConfirmDis">Confirmer on-chain</button>
+        </div>
+
+        <h2 style="font-size:16px;margin:18px 0 8px;color:var(--amber)">Recyclage Coaching → Treasury</h2>
+        <div class="row">
+          <input id="recycleNote" placeholder="Note comptable" style="flex:1" />
+          <button type="button" class="secondary" id="btnRecycle">Noter intention</button>
+        </div>
+
+        <h2 style="font-size:16px;margin:18px 0 8px;color:var(--amber)">Commandes récentes</h2>
+        <div style="overflow:auto">
+          <table class="admin"><thead><tr><th>ID</th><th>Email</th><th>Méthode</th><th>Statut</th><th>Résa</th></tr></thead>
+          <tbody id="ordersBody"></tbody></table>
+        </div>
+
+        <h2 style="font-size:16px;margin:18px 0 8px;color:var(--amber)">Ledger</h2>
+        <div style="overflow:auto">
+          <table class="admin"><thead><tr><th>Quand</th><th>Kind</th><th>Raw</th><th>Tx</th></tr></thead>
+          <tbody id="ledgerBody"></tbody></table>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -155,10 +237,13 @@
       var listMsg = document.getElementById("listMsg");
       var purchasesMsg = document.getElementById("purchasesMsg");
       var listPanel = document.getElementById("listPanel");
+      var coachPanel = document.getElementById("coachPanel");
+      var coachMsg = document.getElementById("coachMsg");
       var requestsEl = document.getElementById("requests");
       var purchasesEl = document.getElementById("purchases");
       var pin = sessionStorage.getItem("torinvest_krm_admin_pin") || "";
       var apiReady = false;
+      var COACH_API = "/api/krm-coaching.php";
 
       function truncate(s) {
         if (!s || s.length < 12) return s || "—";
@@ -334,9 +419,11 @@
             apiReady = true;
             sessionStorage.setItem("torinvest_krm_admin_pin", pin);
             listPanel.hidden = false;
+            coachPanel.hidden = false;
             setMsg(loginMsg, "Connecté", true);
             setMsg(listMsg, (data.requests || []).length + " demande(s) service", true);
             render(data.requests || []);
+            loadCoaching();
 
             if (buys && buys.ok) {
               setMsg(
@@ -354,6 +441,7 @@
           .catch(function (e) {
             setMsg(loginMsg, (e && e.message) || "Erreur inattendue", false);
             listPanel.hidden = true;
+            coachPanel.hidden = true;
           })
           .finally(function () {
             loginBtn.disabled = false;
@@ -406,8 +494,205 @@
         pin = "";
         pinInput.value = "";
         listPanel.hidden = true;
+        coachPanel.hidden = true;
         setMsg(loginMsg, "PIN oublié (session)", true);
       });
+
+      function coachPost(payload) {
+        payload.pin = pin;
+        return fetch(COACH_API, {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        }).then(function (r) {
+          return r.json();
+        });
+      }
+
+      function rawToUi(raw, decimals) {
+        decimals = decimals || 6;
+        var s = String(raw || "0");
+        if (s.length <= decimals) return "0." + ("000000" + s).slice(-decimals);
+        return s.slice(0, -decimals) + "." + s.slice(-decimals);
+      }
+
+      function renderCoaching(dash) {
+        var t = dash.totals || {};
+        var stats = [
+          ["USDC encaissés", rawToUi(t.usdcInRaw) + " USDC"],
+          ["KRM distribués", rawToUi(t.krmDistributedSaleRaw) + " KRM"],
+          ["KRM prestations", rawToUi(t.krmReceivedCoachingRaw) + " KRM"],
+          ["KRM rewards", rawToUi(t.krmRewardedRaw) + " KRM"],
+          ["Stripe (c€)", String(t.stripeEurCents || 0)],
+          ["Réservations", String(dash.reservationsUnlocked || 0)],
+          ["Ventes", (dash.salesEnabled ? "ON" : "OFF") + " / " + (dash.network || "?")],
+        ];
+        document.getElementById("coachStats").innerHTML = stats
+          .map(function (s) {
+            return (
+              '<div class="stat"><div class="k">' +
+              s[0] +
+              '</div><div class="v">' +
+              s[1] +
+              "</div></div>"
+            );
+          })
+          .join("");
+        var w = dash.wallets || {};
+        document.getElementById("coachWallets").innerHTML =
+          "Treasury: <span class='mono'>" +
+          (w.treasury || "—") +
+          "</span><br>Coaching: <span class='mono'>" +
+          (w.coaching || "—") +
+          "</span><br>Reserve: <span class='mono'>" +
+          (w.reserve || "—") +
+          "</span>";
+
+        var promo = dash.promo || {};
+        document.getElementById("promoReward").value = promo.reward_krm || 5000;
+        document.getElementById("promoStart").value = promo.starts_at || "";
+        document.getElementById("promoEnd").value = promo.ends_at || "";
+        document.getElementById("promoBudget").value = promo.budget_krm_max || 0;
+        document.getElementById("promoActive").value = String(promo.active || 0);
+
+        var pending = dash.pendingDisbursements || [];
+        document.getElementById("disbursements").innerHTML = pending.length
+          ? pending
+              .map(function (d) {
+                return (
+                  "<div class='mono'>" +
+                  d.id +
+                  " · " +
+                  d.kind +
+                  " · " +
+                  d.amount_krm +
+                  " KRM → " +
+                  d.to_wallet +
+                  "</div>"
+                );
+              })
+              .join("")
+          : "Aucune transaction en attente.";
+
+        document.getElementById("ordersBody").innerHTML = (dash.recentOrders || [])
+          .map(function (o) {
+            return (
+              "<tr><td class='mono'>" +
+              o.id +
+              "</td><td>" +
+              o.member_email +
+              "</td><td>" +
+              o.pay_method +
+              "</td><td>" +
+              o.status +
+              "</td><td>" +
+              o.reservation_unlocked +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        document.getElementById("ledgerBody").innerHTML = (dash.recentLedger || [])
+          .map(function (l) {
+            var tx = l.tx_sig
+              ? '<a target="_blank" rel="noopener" href="https://solscan.io/tx/' +
+                encodeURIComponent(l.tx_sig) +
+                (dash.network === "devnet" ? "?cluster=devnet" : "") +
+                '">tx</a>'
+              : "—";
+            return (
+              "<tr><td>" +
+              l.created_at +
+              "</td><td>" +
+              l.kind +
+              "</td><td class='mono'>" +
+              l.amount_raw +
+              "</td><td>" +
+              tx +
+              "</td></tr>"
+            );
+          })
+          .join("");
+      }
+
+      function loadCoaching() {
+        if (!pin) return;
+        setMsg(coachMsg, "Chargement coaching…", true);
+        coachPost({ action: "admin_dashboard" })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              setMsg(
+                coachMsg,
+                (data && data.error) || "Coaching API indisponible (déploiement VPS ?)",
+                false
+              );
+              return;
+            }
+            setMsg(coachMsg, "OK", true);
+            renderCoaching(data.dashboard || {});
+          })
+          .catch(function (e) {
+            setMsg(coachMsg, (e && e.message) || "Erreur coaching", false);
+          });
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".tab").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tab") === name);
+        });
+        document.querySelectorAll(".tab-panel").forEach(function (p) {
+          p.classList.toggle("active", p.id === "tab-" + name);
+        });
+        if (name === "coaching" && pin && !coachPanel.hidden) loadCoaching();
+        try {
+          history.replaceState(null, "", name === "coaching" ? "#coaching" : "#services");
+        } catch (e) {}
+      }
+
+      document.querySelectorAll(".tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.getElementById("coachRefreshBtn").addEventListener("click", loadCoaching);
+      document.getElementById("btnPromo").addEventListener("click", function () {
+        coachPost({
+          action: "admin_update_promo",
+          reward_krm: Number(document.getElementById("promoReward").value),
+          starts_at: document.getElementById("promoStart").value,
+          ends_at: document.getElementById("promoEnd").value || null,
+          budget_krm_max: Number(document.getElementById("promoBudget").value),
+          active: document.getElementById("promoActive").value === "1",
+        }).then(function (data) {
+          setMsg(coachMsg, data.ok ? "Promo enregistrée" : data.error || "Erreur", !!data.ok);
+          if (data.ok) loadCoaching();
+        });
+      });
+      document.getElementById("btnConfirmDis").addEventListener("click", function () {
+        coachPost({
+          action: "admin_confirm_disbursement",
+          disbursementId: document.getElementById("disId").value.trim(),
+          signature: document.getElementById("disSig").value.trim(),
+        }).then(function (data) {
+          setMsg(coachMsg, data.ok ? "Disbursement confirmé" : data.error || "Erreur", !!data.ok);
+          if (data.ok) loadCoaching();
+        });
+      });
+      document.getElementById("btnRecycle").addEventListener("click", function () {
+        coachPost({
+          action: "admin_recycle_note",
+          note: document.getElementById("recycleNote").value.trim(),
+        }).then(function (data) {
+          setMsg(coachMsg, data.ok ? "Intention notée" : data.error || "Erreur", !!data.ok);
+          if (data.ok) loadCoaching();
+        });
+      });
+
+      if ((location.hash || "").toLowerCase() === "#coaching") {
+        switchTab("coaching");
+      }
 
       probeApi().then(function (ok) {
         if (pin) {
