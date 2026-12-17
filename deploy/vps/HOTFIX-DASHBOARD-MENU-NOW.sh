@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Force le menu header + rubriques dashboard depuis GitHub (main).
+# Force le menu header unique (drawer) — plus de panneau Rubriques doublé.
 # Sur le VPS UNIQUEMENT :
 #   curl -fsSL "https://raw.githubusercontent.com/torinvest/torinvest/main/deploy/vps/HOTFIX-DASHBOARD-MENU-NOW.sh" -o /tmp/menu-hotfix.sh && bash /tmp/menu-hotfix.sh
+# Ou depuis cette branche :
+#   REF=cursor/dashboard-nav-simplify-691a bash /tmp/menu-hotfix.sh
 set -euo pipefail
 
 APP_DIR="${APP_DIR:-$HOME/torinvest-formation}"
-REF="${1:-main}"
+REF="${1:-${TORINVEST_DEPLOY_REF:-main}}"
 RAW="https://raw.githubusercontent.com/torinvest/torinvest/${REF}"
 STAMP="$(date +%s)"
 
@@ -47,10 +49,11 @@ cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo
 echo ""
 echo "==> Vérification locale"
 FAIL=0
-grep -q 'menudrawer3\|menuerago2' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
-grep -q 'Rubriques' "$APP_DIR/public/dashboard.html" && echo "  OK Rubriques" || { echo "  FAIL Rubriques"; FAIL=1; }
-grep -q 'forge-nav-drawer\|wireMemberDrawer' "$APP_DIR/public/js/forge-brand.js" && echo "  OK forge-nav-drawer" || { echo "  FAIL forge-brand"; FAIL=1; }
-grep -q 'forge-nav-drawer\|header-member-bar' "$APP_DIR/public/css/main.css" && echo "  OK main.css drawer" || { echo "  FAIL main.css"; FAIL=1; }
+grep -q 'menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'dash-nav-hint\|Menu</strong>' "$APP_DIR/public/dashboard.html" && echo "  OK hint Menu" || { echo "  FAIL hint"; FAIL=1; }
+! grep -q 'dash-rail\|Rubriques' "$APP_DIR/public/dashboard.html" && echo "  OK sans Rubriques" || { echo "  FAIL encore Rubriques/dash-rail"; FAIL=1; }
+grep -q 'appendChild(drawer)\|forge-nav-drawer-close' "$APP_DIR/public/js/forge-brand.js" && echo "  OK drawer body" || { echo "  FAIL forge-brand"; FAIL=1; }
+grep -q 'forge-nav-drawer\|dash-nav-hint' "$APP_DIR/public/css/main.css" && echo "  OK main.css" || { echo "  FAIL main.css"; FAIL=1; }
 
 if [[ "$FAIL" -ne 0 ]]; then
   echo "ÉCHEC vérif — restauration backup"
@@ -60,7 +63,6 @@ if [[ "$FAIL" -ne 0 ]]; then
   exit 2
 fi
 
-# Touch + optional pm2 (souvent inutile pour static, mais force parfois le cache CDN local)
 touch "$APP_DIR/public/dashboard.html" "$APP_DIR/public/js/forge-brand.js" "$APP_DIR/public/css/main.css"
 if command -v pm2 >/dev/null 2>&1; then
   pm2 reload all --update-env 2>/dev/null || pm2 restart all 2>/dev/null || true
@@ -70,5 +72,5 @@ echo ""
 echo "OK — fichiers à jour dans $APP_DIR/public"
 echo "→ Ctrl+Shift+R (ou fenêtre privée) :"
 echo "  https://app.torinvest-trading.com/dashboard.html"
-echo "Tu dois voir : barre haute compacte (Dashboard · Journal · Menu) + Rubriques"
+echo "Tu dois voir : barre haute (Dashboard · Journal · Menu) — un seul panneau au clic Menu"
 echo "======== DONE ========"

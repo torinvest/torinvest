@@ -267,39 +267,64 @@ img[src*="torinvest-logo-full"] {
 .forge-nav-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 55;
-  background: rgba(0, 0, 0, 0.55);
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.58);
 }
 .forge-nav-drawer {
   position: fixed;
-  top: 56px;
-  left: 0;
-  right: 0;
-  z-index: 70;
-  max-height: calc(100vh - 56px);
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  width: min(1080px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 80px);
   overflow: auto;
-  padding: 1rem 1.15rem 1.35rem;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+  padding: 1rem 1.15rem 1.25rem;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 16px;
   background:
-    radial-gradient(ellipse at top, rgba(255, 215, 0, 0.07), transparent 42%),
-    linear-gradient(180deg, rgba(16, 16, 24, 0.98), rgba(8, 8, 12, 0.98));
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    radial-gradient(ellipse at top, rgba(255, 215, 0, 0.08), transparent 42%),
+    linear-gradient(180deg, rgba(18, 18, 26, 0.99), rgba(8, 8, 12, 0.99));
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
 }
 .forge-nav-drawer-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   margin-bottom: 0.85rem;
 }
 .forge-nav-drawer-head strong {
+  display: block;
   color: var(--gold);
   font-size: 0.95rem;
   letter-spacing: 0.04em;
 }
 .forge-nav-drawer-head span {
+  display: block;
   color: var(--muted);
   font-size: 0.78rem;
+  margin-top: 0.12rem;
+}
+.forge-nav-drawer-close {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid rgba(255, 215, 0, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 215, 0, 0.08);
+  color: #ffe9a3;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem;
+  cursor: pointer;
+}
+.forge-nav-drawer-close:hover,
+.forge-nav-drawer-close:focus-visible {
+  color: #0a0a0f;
+  background: linear-gradient(135deg, #ffd700, #e8b84a);
+  border-color: transparent;
 }
 .forge-nav-drawer-grid {
   display: grid;
@@ -370,168 +395,27 @@ body.forge-nav-lock {
   }
 }
 
-/* Desk rail dashboard — onglets + carte rubriques */
-.dash-rail {
-  margin-bottom: 1.35rem;
-  border: 1px solid rgba(255, 215, 0, 0.18);
-  border-radius: 16px;
-  background:
-    linear-gradient(165deg, rgba(28, 28, 40, 0.96), rgba(10, 10, 16, 0.94));
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.32);
-  overflow: hidden;
+/* Accès rapide sous le hero (remplace l’ancien double panneau Rubriques) */
+.dash-nav-hint {
+  margin: 0 0 1.15rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid rgba(255, 215, 0, 0.45);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
-.dash-rail-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0;
-  border-bottom: 1px solid rgba(255, 215, 0, 0.1);
-}
-.dash-rail-link {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.9rem 1.05rem;
-  color: rgba(232, 232, 239, 0.78);
-  font-size: 0.88rem;
-  font-weight: 650;
-  letter-spacing: 0.02em;
-  text-decoration: none !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  background: transparent;
-  transition: color 0.18s ease, background 0.18s ease;
-}
-.dash-rail-link:hover,
-.dash-rail-link:focus-visible {
-  color: #fff4d0;
-  background: rgba(255, 215, 0, 0.06);
-}
-.dash-rail-link.is-active {
-  color: #0a0a0f;
-  background: linear-gradient(135deg, #ffd700, #e8b84a);
-  font-weight: 800;
-}
-.dash-rail-link.is-active::after {
-  content: none;
-}
-.dash-rail-more {
-  position: relative;
-  margin-left: auto;
-  border-right: none;
-}
-.dash-rail-more > summary {
-  list-style: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.9rem 1.2rem;
-  color: #ffe9a3;
-  font-size: 0.82rem;
-  font-weight: 750;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  background: rgba(255, 215, 0, 0.07);
-  border-left: 1px solid rgba(255, 215, 0, 0.16);
-}
-.dash-rail-more > summary::-webkit-details-marker { display: none; }
-.dash-rail-more > summary::after {
-  content: "";
-  width: 0.38rem;
-  height: 0.38rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg) translateY(-1px);
-  opacity: 0.85;
-}
-.dash-rail-more[open] > summary {
-  background: rgba(255, 215, 0, 0.14);
-  color: #fff4d0;
-}
-.dash-rail-more[open] > summary::after {
-  transform: rotate(225deg) translateY(-1px);
-}
-.dash-rail-panel {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem 1rem;
-  padding: 1.05rem 1.15rem 1.2rem;
-  background:
-    radial-gradient(ellipse at top left, rgba(255, 215, 0, 0.06), transparent 45%),
-    rgba(0, 0, 0, 0.32);
-}
-.dash-rail-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-  padding: 0.55rem 0.65rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
-}
-.dash-rail-col-title {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 215, 0, 0.78);
-  margin: 0 0 0.15rem;
-}
-.dash-rail-col-hint {
-  font-size: 0.72rem;
-  color: rgba(154, 163, 181, 0.9);
-  line-height: 1.35;
-  margin: 0 0 0.45rem;
-}
-.dash-rail-col a,
-.dash-rail-col span.is-active {
-  color: rgba(232, 232, 239, 0.88);
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-decoration: none !important;
-  padding: 0.42rem 0.5rem;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-}
-.dash-rail-col a:hover,
-.dash-rail-col a:focus-visible {
-  color: #fff4d0;
-  background: rgba(255, 215, 0, 0.08);
-  border-color: rgba(255, 215, 0, 0.16);
-}
-.dash-rail-col span.is-active {
+.dash-nav-hint a {
   color: var(--gold);
-  background: rgba(255, 215, 0, 0.1);
-  border-color: rgba(255, 215, 0, 0.2);
+  text-decoration: none !important;
+  font-weight: 650;
 }
-@media (max-width: 980px) {
-  .dash-rail-panel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.dash-nav-hint a:hover,
+.dash-nav-hint a:focus-visible {
+  color: #fff4d0;
+  text-decoration: underline !important;
 }
-@media (max-width: 720px) {
-  .dash-rail-row {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-  .dash-rail-more {
-    margin-left: 0;
-    position: sticky;
-    right: 0;
-  }
-  .dash-rail-panel {
-    grid-template-columns: 1fr;
-  }
-  .forge-nav-flyout {
-    position: fixed;
-    left: 0.75rem;
-    right: 0.75rem;
-    top: auto;
-    max-width: none;
-    min-width: 0;
-  }
+.dash-nav-hint strong {
+  color: #ffe9a3;
 }
 
 /* Compat anciennes classes dash-tabs (si présentes ailleurs) */
@@ -547,9 +431,7 @@ body.forge-nav-lock {
 @media (prefers-reduced-motion: reduce) {
   .header-member-bar > a,
   .forge-nav-toggle,
-  .dash-rail-link,
-  .forge-drawer-col a,
-  .dash-rail-col a {
+  .forge-drawer-col a {
     transition: none !important;
   }
 }
