@@ -5,72 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Espace membre — TORINVEST La Forge</title>
   <link rel="icon" href="/img/torinvest-logo-full.png" type="image/png" />
-  <link rel="stylesheet" href="/css/main.css?v=menuclean5" />
+  <link rel="stylesheet" href="/css/main.css?v=dashcompact1" />
   <link rel="stylesheet" href="/css/legal.css" />
 </head>
-<body class="forge-ambient" data-forge-wall="bull-quench">
+<body class="forge-ambient dash-compact" data-forge-wall="bull-quench">
   <header class="site-header" data-forge-member-header="dashboard"></header>
 
-  <div class="container">
+  <div class="container dash-page">
     <div id="locked-alert" class="alert alert-warn" hidden>
       Accès formation réservé aux abonnés Premium. <a href="https://www.torinvest-trading.com/la-forge/pricing.html">Voir les offres</a>
     </div>
 
-    <div style="display:flex;align-items:center;gap:1.25rem;margin-bottom:1.15rem;flex-wrap:wrap">
+    <div class="dash-hero">
       <div data-forge-hero-logo aria-hidden="true"></div>
       <div>
         <span class="forge-hero-tag">torinvest-trading.com</span>
-        <h1 style="margin:0.15rem 0">La Forge — ÉLITE</h1>
-        <p class="forge-slogan" style="margin:0">La force d'un esprit libre</p>
+        <h1>La Forge — ÉLITE</h1>
+        <p class="forge-slogan">La force d'un esprit libre</p>
       </div>
     </div>
-    <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
-    <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~300 h de formations · ÉLITE, Crypto, Quant, IE, Fondamental, Masterclass · d’autres programmes à venir</p>
+    <div data-forge-market-legend class="dash-legend"></div>
+    <p id="dash-meta" class="dash-meta">~300 h de formations · ÉLITE, Crypto, Quant, IE, Fondamental, Masterclass · d’autres programmes à venir</p>
 
     <p class="dash-nav-hint">
-      Accès rapide en haut : <strong>Menu</strong> (toutes les rubriques) ·
+      <strong>Menu</strong> ·
       <a href="/course/index.html">Formation</a> ·
       <a href="/calendar.html">Calendrier</a>
       <a href="/masterclass.html" id="dash-tab-masterclass" hidden> · Masterclass</a>
       <a href="/coaching-fiches.html" data-cf-admin-nav hidden> · Fiches coaching</a>
       <a href="/chart-exercises-admin.html" data-cex-admin-nav hidden> · Exercices chart</a>
+      · <a href="/start.html">Premiers pas</a>
     </p>
 
-    <p style="color:var(--muted);font-size:0.92rem;margin-bottom:1rem;line-height:1.6;border-left:3px solid rgba(255,215,0,.45);padding-left:0.85rem">
-      <strong style="color:var(--gold)">Chemin guidé</strong> — une prochaine étape, puis formation / Crypto / Fondamental / Journal / lives.
-      Nouveau ? Commence par <a href="/start.html" style="color:var(--gold)">Premiers pas</a>
-      (mode d’emploi complet de l’écosystème).
-    </p>
-    <div id="ecosystem-guide-root" style="margin-bottom:1.25rem"></div>
+    <div id="ecosystem-guide-root" class="dash-block"></div>
 
-    <div id="dash-next-step" style="margin-bottom:1.25rem"></div>
-    <div id="dash-ranks" style="margin-bottom:1.25rem"></div>
-    <div id="dash-week" style="margin-bottom:1.5rem"></div>
+    <div class="dash-stack">
+      <div id="dash-next-step"></div>
+      <div id="dash-ranks"></div>
+      <div id="dash-week"></div>
+    </div>
 
     <div class="overall-progress">
       <h3>Progression formation</h3>
       <div class="progress-bar"><div id="dash-progress-bar" style="width:0%"></div></div>
-      <p id="dash-progress-text" style="color:var(--muted);font-size:0.9rem;margin-top:0.5rem">Chargement…</p>
-      <p id="unlock-banner" class="alert" hidden style="margin-top:0.75rem;font-size:0.88rem;border-color:rgba(255,180,0,.35)"></p>
-      <p style="margin-top:0.35rem;font-size:0.82rem;color:var(--muted)">
+      <p id="dash-progress-text" class="dash-progress-text">Chargement…</p>
+      <p id="unlock-banner" class="alert" hidden style="margin-top:0.55rem;font-size:0.82rem;border-color:rgba(255,180,0,.35)"></p>
+      <p class="dash-sync-line">
         <span id="progress-sync-badge" class="cal-sync-badge idle">—</span>
       </p>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-2 dash-grid">
       <div class="card dash-card forge-feature-card" id="course-access">
         <div class="dash-card-visual dash-card-visual--anvil" aria-hidden="true">
           <img src="/img/forge-anvil.png" alt="" width="160" height="112" loading="lazy" />
         </div>
         <div class="dash-card-body">
           <h3>Parcours ÉLITE · ~57 h</h3>
-          <ul style="color:var(--muted);font-size:0.9rem;padding-left:1.2rem;margin:0.75rem 0;line-height:1.7">
-            <li id="dash-course-line">~57 h · Module 0 → 37 · ICT/SMC · macro · pro avancé · mindset</li>
-            <li>Exercices chart · replays · quiz par module</li>
-            <li>Calendrier personnel · export JSON</li>
-          </ul>
-          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:auto">
-            <a class="btn btn-primary" href="/course/index.html" id="course-link">Ouvrir la formation</a>
+          <p class="dash-card-meta" id="dash-course-line">Module 0 → 37 · ICT/SMC · macro · quiz</p>
+          <div class="dash-card-actions">
+            <a class="btn btn-primary" href="/course/index.html" id="course-link">Ouvrir</a>
             <a class="btn btn-secondary" href="/calendar.html" id="calendar-link">Calendrier</a>
           </div>
         </div>
@@ -80,12 +74,9 @@
           <img class="dash-visual-icon" src="/img/dash-crypto.svg" alt="" width="160" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Formation Crypto · ~36 h</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="crypto-dash-meta">
-            24 modules · ~36 h — bases, marchés, DeFi, analyse, macro et process.
-            Même logique que la Formation trading (lots de 3 + quiz).
-          </p>
-          <a class="btn btn-primary" href="/crypto/index.html" id="crypto-link">Ouvrir Crypto</a>
+          <h3>Crypto · ~36 h</h3>
+          <p class="dash-card-meta" id="crypto-dash-meta">24 modules · bases, DeFi, macro</p>
+          <a class="btn btn-primary" href="/crypto/index.html" id="crypto-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="quant-access">
@@ -93,11 +84,9 @@
           <img class="dash-visual-icon" src="/img/forge-anvil.png" alt="" width="96" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Quantitative Finance Academy · ~134 h</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="quant-dash-meta">
-            50 modules · 10 blocs · ~134 h · Quant Lab &amp; Desk — de l’arithmétique financière au desk quantitatif.
-          </p>
-          <a class="btn btn-primary" href="/quant-academy/index.html" id="quant-link">Ouvrir Quant Academy</a>
+          <h3>Quant Academy · ~134 h</h3>
+          <p class="dash-card-meta" id="quant-dash-meta">50 modules · 10 blocs · Quant Lab</p>
+          <a class="btn btn-primary" href="/quant-academy/index.html" id="quant-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="ie-access">
@@ -105,11 +94,9 @@
           <img class="dash-visual-icon" src="/img/torinvest-logo-full.png" alt="" width="160" height="48" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>L'Intelligence Économique · ~40 h</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="ie-dash-meta">
-            Autrichienne · Keynésienne · Monétariste — ~40 h · 30 modules · Macro Lab.
-          </p>
-          <a class="btn btn-primary" href="/intelligence-economique/index.html" id="ie-link">Ouvrir Intelligence Éco</a>
+          <h3>Intelligence Éco · ~40 h</h3>
+          <p class="dash-card-meta" id="ie-dash-meta">30 modules · Macro Lab</p>
+          <a class="btn btn-primary" href="/intelligence-economique/index.html" id="ie-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="fondamental-access">
@@ -118,12 +105,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Fondamental · ~13 h</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Application macro &amp; fondamentaux — <strong id="fonda-dash-meta">61 cours · ~13 h</strong>.
-            Accès <strong>Premium La Forge</strong> ou
-            <strong>TorPass ACADEMY</strong> (Phantom + ≥ 250 KRM).
-          </p>
-          <a class="btn btn-primary" href="/fondamental.html" id="fondamental-link">Ouvrir Fondamental</a>
+          <p class="dash-card-meta"><strong id="fonda-dash-meta">61 cours · ~13 h</strong> · Premium / TorPass</p>
+          <a class="btn btn-primary" href="/fondamental.html" id="fondamental-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="journal-access">
@@ -132,10 +115,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Trading Journal</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Journal Forge — clic pour lire, bouton pour éditer.
-          </p>
-          <a class="btn btn-primary" href="/journal.html" id="journal-link">Ouvrir le Journal</a>
+          <p class="dash-card-meta">Lire / éditer vos trades</p>
+          <a class="btn btn-primary" href="/journal.html" id="journal-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="atlas-access">
@@ -143,12 +124,9 @@
           <img class="dash-visual-icon" src="/img/dash-atlas.svg" alt="" width="160" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>USA War Atlas</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Atlas géopolitique sourcé — interventions, territoires, timeline.
-            Accès <strong>Premium La Forge</strong>.
-          </p>
-          <a class="btn btn-primary" href="/atlas.html" id="atlas-link">Ouvrir Atlas</a>
+          <h3>Atlas géopolitique</h3>
+          <p class="dash-card-meta">Interventions · territoires · timeline</p>
+          <a class="btn btn-primary" href="/atlas.html" id="atlas-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="ict-atlas-access">
@@ -157,11 +135,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Atlas ICT</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            12 fiches pédagogiques (liquidité, FVG, order blocks…) avec schémas annotés.
-            Ressource complémentaire — <strong>ne valide pas</strong> les modules.
-          </p>
-          <a class="btn btn-primary" href="/ict-atlas.html" id="ict-atlas-link">Ouvrir Atlas ICT</a>
+          <p class="dash-card-meta">12 fiches · liquidité, FVG, OB</p>
+          <a class="btn btn-primary" href="/ict-atlas.html" id="ict-atlas-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="styles-atlas-access">
@@ -170,11 +145,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Atlas Styles</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Chartisme, harmoniques, volume profile, footprint, carnet d’ordres… schémas animés.
-            Culture de marché — <strong>ne valide pas</strong> les modules.
-          </p>
-          <a class="btn btn-primary" href="/styles-atlas.html" id="styles-atlas-link">Ouvrir Atlas Styles</a>
+          <p class="dash-card-meta">Chartisme · volume · footprint</p>
+          <a class="btn btn-primary" href="/styles-atlas.html" id="styles-atlas-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="psycho-atlas-access">
@@ -182,12 +154,9 @@
           <img class="dash-visual-icon" src="/img/psycho-atlas-icon.svg" alt="" width="96" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Atlas Psychologie</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Mindset, biais comportementaux, psychologie de marché, FOMO/tilt, journal mental.
-            Système complet — <strong>ne valide pas</strong> les modules.
-          </p>
-          <a class="btn btn-primary" href="/psycho-atlas.html" id="psycho-atlas-link">Ouvrir Atlas Psycho</a>
+          <h3>Atlas Psycho</h3>
+          <p class="dash-card-meta">Mindset · biais · FOMO / tilt</p>
+          <a class="btn btn-primary" href="/psycho-atlas.html" id="psycho-atlas-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="indicateurs-atlas-access">
@@ -196,11 +165,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Atlas Indicateurs</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            RSI, EMA, MACD, Fib, VWAP, Bollinger, Delta, Volume Profile…
-            Cas d’étude + quiz — <strong>ne valide pas</strong> les modules.
-          </p>
-          <a class="btn btn-primary" href="/indicateurs-atlas.html" id="indicateurs-atlas-link">Ouvrir Atlas Indicateurs</a>
+          <p class="dash-card-meta">RSI · EMA · MACD · VWAP · Fib</p>
+          <a class="btn btn-primary" href="/indicateurs-atlas.html" id="indicateurs-atlas-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="indicateurs-torinvest-access">
@@ -209,11 +175,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Indicateurs Torinvest</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Scripts TradingView maison — structure, sessions, premium/discount, régime macro, checklist.
-            Alignés formation · <strong>pas des signaux</strong>.
-          </p>
-          <a class="btn btn-primary" href="/indicateurs-torinvest.html" id="indicateurs-torinvest-link">Ouvrir Ind. Torinvest</a>
+          <p class="dash-card-meta">Scripts TV · structure · sessions</p>
+          <a class="btn btn-primary" href="/indicateurs-torinvest.html" id="indicateurs-torinvest-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="strategies-access">
@@ -222,11 +185,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Stratégies</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Modèles opérationnels TORINVEST — LP Reversal (Breaker → LP → Sweep → MSS).
-            Checklist interactive — <strong>ne valide pas</strong> les modules.
-          </p>
-          <a class="btn btn-primary" href="/strategies.html" id="strategies-link">Ouvrir Stratégies</a>
+          <p class="dash-card-meta">LP Reversal · checklists</p>
+          <a class="btn btn-primary" href="/strategies.html" id="strategies-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="swing-analyses-access">
@@ -234,12 +194,9 @@
           <img class="dash-visual-icon" src="/img/dash-resources.svg" alt="" width="160" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Analyses &amp; scénarios swing</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Analyses pro avec niveaux, projections, scénarios et screens.
-            Export PDF — <strong>Premium</strong>.
-          </p>
-          <a class="btn btn-primary" href="/swing-analyses.html" id="swing-analyses-link">Ouvrir les analyses</a>
+          <h3>Analyses swing</h3>
+          <p class="dash-card-meta">Niveaux · scénarios · PDF</p>
+          <a class="btn btn-primary" href="/swing-analyses.html" id="swing-analyses-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="macro-edge-access">
@@ -247,12 +204,9 @@
           <img class="dash-visual-icon" src="/img/dash-atlas.svg" alt="" width="160" height="96" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Macro Edge — SMT Monitor</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Gold Desk : drivers macro, corrélations, SMT, décomposition des taux.
-            Outil pédagogique — <strong>Premium</strong>.
-          </p>
-          <a class="btn btn-primary" href="/macro-edge.html" id="macro-edge-link">Ouvrir Macro Edge</a>
+          <h3>Macro Edge</h3>
+          <p class="dash-card-meta">SMT · drivers · corrélations</p>
+          <a class="btn btn-primary" href="/macro-edge.html" id="macro-edge-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="chronos-access">
@@ -261,11 +215,8 @@
         </div>
         <div class="dash-card-body">
           <h3>CHRONOS</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            La mécanique de l’histoire financière — engrenages, causalités, rétrospective 2026.
-            Signature Torinvest — <strong>Premium</strong>.
-          </p>
-          <a class="btn btn-primary" href="/chronos.html" id="chronos-link">Ouvrir CHRONOS</a>
+          <p class="dash-card-meta">Histoire financière · 2026</p>
+          <a class="btn btn-primary" href="/chronos.html" id="chronos-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="masterclass-access" hidden>
@@ -273,12 +224,9 @@
           <img src="/img/forge-anvil.png" alt="" width="160" height="112" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Masterclass Macro · ~18 h</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55" id="masterclass-dash-meta">
-            23 chapitres · ~18 h — macroéconomie &amp; marchés financiers (quiz + examen).
-            Accès <strong>admin</strong> / grant pour l’instant.
-          </p>
-          <a class="btn btn-primary" href="/masterclass.html" id="masterclass-link">Ouvrir la Masterclass</a>
+          <h3>Masterclass · ~18 h</h3>
+          <p class="dash-card-meta" id="masterclass-dash-meta">23 chapitres · quiz + examen</p>
+          <a class="btn btn-primary" href="/masterclass.html" id="masterclass-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="books-access">
@@ -287,11 +235,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Livres</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Bibliothèque PDF complète (disque serveur) — ouverture réservée
-            <strong>Premium</strong>.
-          </p>
-          <a class="btn btn-primary" href="/books.html" id="books-link">Ouvrir les livres</a>
+          <p class="dash-card-meta">Bibliothèque PDF · Premium</p>
+          <a class="btn btn-primary" href="/books.html" id="books-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card" id="resources-access">
@@ -300,11 +245,8 @@
         </div>
         <div class="dash-card-body">
           <h3>Ressources lives</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem;line-height:1.55">
-            Slides et PDF déposés après chaque live / module —
-            téléchargement <strong>Premium</strong>.
-          </p>
-          <a class="btn btn-primary" href="/resources.html" id="resources-link">Télécharger les slides</a>
+          <p class="dash-card-meta">Slides &amp; PDF · Premium</p>
+          <a class="btn btn-primary" href="/resources.html" id="resources-link">Ouvrir</a>
         </div>
       </div>
       <div class="card dash-card">
@@ -312,14 +254,13 @@
           <img src="/img/live-trading-banner.png" alt="" width="400" height="112" loading="lazy" />
         </div>
         <div class="dash-card-body">
-          <h3>Live & communauté</h3>
-          <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem">Complétez la formation par le terrain — sessions live chart.</p>
-          <div id="dash-live-pills" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
-          <p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)">
-            Volume total : <strong style="color:var(--gold)" id="dash-hours">~300 h</strong>
-            <span id="dash-hours-note"> de formations · d’autres programmes à venir</span>
+          <h3>Live &amp; communauté</h3>
+          <p class="dash-card-meta">Sessions live chart</p>
+          <div id="dash-live-pills" class="dash-live-pills"></div>
+          <p class="dash-card-meta dash-hours-line">
+            Volume : <strong id="dash-hours">~300 h</strong><span id="dash-hours-note"> · programmes à venir</span>
           </p>
-          <p id="plan-text" style="color:var(--muted);margin-top:0.5rem">Chargement…</p>
+          <p id="plan-text" class="dash-card-meta">Chargement…</p>
         </div>
       </div>
     </div>
@@ -355,12 +296,8 @@
         ? getForgeEcosystemMetaLabel()
         : "~300 h de formations · d’autres programmes à venir";
     const dcl0 = document.getElementById("dash-course-line");
-    if (dcl0 && typeof getForgeEliteHoursLabel === "function") {
-      dcl0.textContent =
-        getForgeEliteHoursLabel() +
-        " · Module 0 → " +
-        MODULES.length +
-        " · ICT/SMC · macro · pro avancé · mindset";
+    if (dcl0) {
+      dcl0.textContent = "Module 0 → " + MODULES.length + " · ICT/SMC · macro · quiz";
     }
     const fondaMeta = document.getElementById("fonda-dash-meta");
     if (fondaMeta && typeof getFondaMetaLabel === "function") {
@@ -368,35 +305,24 @@
     }
     const cryptoMeta = document.getElementById("crypto-dash-meta");
     if (cryptoMeta && typeof getCryptoStatsLine === "function") {
-      cryptoMeta.textContent =
-        getCryptoStatsLine() +
-        " — bases, marchés, DeFi, analyse, macro et process. Même logique que la Formation trading (lots de 3 + quiz).";
+      cryptoMeta.textContent = getCryptoStatsLine();
     }
     const quantMeta = document.getElementById("quant-dash-meta");
     if (quantMeta && typeof getQuantStatsLine === "function") {
-      quantMeta.textContent =
-        getQuantStatsLine() +
-        " — mathématiques → stats → intermarket → risque → backtest → desk quant. Accès Premium ou grant.";
+      quantMeta.textContent = getQuantStatsLine();
     }
     const ieMeta = document.getElementById("ie-dash-meta");
     if (ieMeta && typeof getIeStatsLine === "function") {
-      ieMeta.textContent =
-        getIeStatsLine() +
-        " — Autrichienne · Keynésienne · Monétariste · Macro Lab. Premium La Forge.";
+      ieMeta.textContent = getIeStatsLine();
     }
     const mcMeta = document.getElementById("masterclass-dash-meta");
-    if (mcMeta && typeof getMasterclassMetaLabel === "function") {
-      mcMeta.textContent = getMasterclassMetaLabel();
+    if (mcMeta && typeof getMasterclassStatsLine === "function") {
+      mcMeta.textContent = getMasterclassStatsLine();
     }
     const dcl = document.getElementById("dash-course-line");
     if (dcl) {
       dcl.textContent =
-        (typeof getForgeEliteHoursLabel === "function"
-          ? getForgeEliteHoursLabel()
-          : "~57 h") +
-        " · Module 0 → " +
-        MODULES.length +
-        " · ICT/SMC · macro · pro avancé · mindset";
+        "Module 0 → " + MODULES.length + " · ICT/SMC · macro · quiz";
     }
     const pills = document.getElementById("dash-live-pills");
     Object.keys(FORGE_BRAND.social).forEach((k) => {

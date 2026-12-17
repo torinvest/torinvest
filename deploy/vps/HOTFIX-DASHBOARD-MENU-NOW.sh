@@ -52,8 +52,10 @@ cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo
 echo ""
 echo "==> Vérification locale"
 FAIL=0
-grep -q 'menuclean7\|menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'dashcompact1\|menuclean7\|menuclean6\|menuclean5\|menuclean4' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'dash-compact\|dash-page' "$APP_DIR/public/dashboard.html" && echo "  OK dash compact" || { echo "  FAIL dash compact"; FAIL=1; }
 grep -q '300 h\|forge-ecosystem-hours' "$APP_DIR/public/dashboard.html" && echo "  OK ~300 h" || { echo "  FAIL ~300 h"; FAIL=1; }
+grep -q 'dash-compact .dash-grid\|body.dash-compact' "$APP_DIR/public/css/main.css" && echo "  OK compact css" || { echo "  FAIL compact css"; FAIL=1; }
 grep -q 'FORGE_ECOSYSTEM_HOURS' "$APP_DIR/public/js/forge-ecosystem-hours.js" 2>/dev/null && echo "  OK ecosystem hours js" || { echo "  FAIL ecosystem hours js"; FAIL=1; }
 grep -q 'Parcours' "$APP_DIR/public/js/forge-brand.js" && grep -q 'masterclass.html' "$APP_DIR/public/js/forge-brand.js" && echo "  OK Masterclass menu" || { echo "  FAIL Masterclass"; FAIL=1; }
 grep -q 'forge-ambient > .forge-nav-drawer' "$APP_DIR/public/css/main.css" && echo "  OK ambient drawer override" || { echo "  FAIL ambient override"; FAIL=1; }
