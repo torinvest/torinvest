@@ -216,10 +216,10 @@ return [
     // Stripe Test — coaching 25 € (Payment Link / Price IDs test)
     // Autoriser Stripe Test même si krm_commerce_sales_enabled=false (défaut true)
     'krm_commerce_stripe_test_allowed' => true,
-    'stripe_coaching_payment_link_url' => 'https://buy.stripe.com/test_eVq14nclt5XV3ka0zFd7qB2',
+    'stripe_coaching_payment_link_url' => 'https://buy.stripe.com/test_5kQ8wP0CL0DB7Aqcind7q03',
     // Distinct du VIP (…q02). Metadata recommandée sur le lien : torinvest_plan=coaching_1h
-    'stripe_payment_link_coaching_slugs' => ['eVq14nclt5XV3ka0zFd7qB2'],
-    'stripe_payment_link_coaching_ids' => ['plink_1UnhNRGg84cUBNtzjwDpUeuw'],
+    'stripe_payment_link_coaching_slugs' => ['5kQ8wP0CL0DB7Aqcind7q03'],
+    'stripe_payment_link_coaching_ids' => [],
     'stripe_price_coaching_ids' => [],
     'stripe_coaching_amounts' => [2500],
 ];
