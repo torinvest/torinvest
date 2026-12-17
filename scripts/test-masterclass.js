@@ -52,6 +52,8 @@ test("config défaut = draft / admin_only / sales off", function () {
   assert.strictEqual(c.price_amount, null);
   assert.strictEqual(c.payment_url, null);
   assert.strictEqual(c.chapterCount, 23);
+  assert.strictEqual(c.totalHours, 18);
+  assert.strictEqual(c.totalMinutes, 1080);
 });
 
 test("publicCatalog masque prix tant que ventes off", function () {
@@ -116,14 +118,20 @@ test("store grants + chapters + progress", function () {
   assert.ok(prog.updatedAt);
 });
 
-test("index seed = 23 chapitres", function () {
+test("index seed = 23 chapitres · ~18 h", function () {
   var idx = JSON.parse(
     fs.readFileSync(path.join(root, "deploy/vps/masterclass-seed/index.json"), "utf8")
   );
   assert.strictEqual(idx.chapterCount, 23);
   assert.strictEqual(idx.chapters.length, 23);
+  assert.strictEqual(idx.totalHours, 18);
+  assert.strictEqual(idx.totalMinutes, 1080);
   assert.strictEqual(idx.chapters[0].number, 1);
   assert.strictEqual(idx.chapters[22].number, 23);
+  var mins = idx.chapters.reduce(function (s, ch) {
+    return s + (Number(ch.minutes) || 0);
+  }, 0);
+  assert.strictEqual(mins, 1080);
 });
 
 test("routes assessment + strip answers", function () {

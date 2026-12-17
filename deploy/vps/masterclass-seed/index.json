@@ -13,7 +13,9 @@
       "tablesCount": 1,
       "wordCount": 1976,
       "quizCount": 4,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 36,
+      "hours": 0.6
     },
     {
       "id": "ch02",
@@ -25,7 +27,9 @@
       "tablesCount": 1,
       "wordCount": 1880,
       "quizCount": 4,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 37,
+      "hours": 0.62
     },
     {
       "id": "ch03",
@@ -37,7 +41,9 @@
       "tablesCount": 0,
       "wordCount": 2083,
       "quizCount": 4,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 42,
+      "hours": 0.7
     },
     {
       "id": "ch04",
@@ -49,7 +55,9 @@
       "tablesCount": 1,
       "wordCount": 1763,
       "quizCount": 4,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 40,
+      "hours": 0.67
     },
     {
       "id": "ch05",
@@ -61,7 +69,9 @@
       "tablesCount": 0,
       "wordCount": 1288,
       "quizCount": 4,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 31,
+      "hours": 0.52
     },
     {
       "id": "ch06",
@@ -73,7 +83,9 @@
       "tablesCount": 2,
       "wordCount": 1532,
       "quizCount": 4,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 36,
+      "hours": 0.6
     },
     {
       "id": "ch07",
@@ -85,7 +97,9 @@
       "tablesCount": 5,
       "wordCount": 2060,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 38,
+      "hours": 0.63
     },
     {
       "id": "ch08",
@@ -97,7 +111,9 @@
       "tablesCount": 5,
       "wordCount": 2679,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 41,
+      "hours": 0.68
     },
     {
       "id": "ch09",
@@ -109,7 +125,9 @@
       "tablesCount": 3,
       "wordCount": 2095,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 36,
+      "hours": 0.6
     },
     {
       "id": "ch10",
@@ -121,7 +139,9 @@
       "tablesCount": 4,
       "wordCount": 2778,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 44,
+      "hours": 0.73
     },
     {
       "id": "ch11",
@@ -133,7 +153,9 @@
       "tablesCount": 3,
       "wordCount": 2763,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 42,
+      "hours": 0.7
     },
     {
       "id": "ch12",
@@ -145,7 +167,9 @@
       "tablesCount": 7,
       "wordCount": 3204,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 48,
+      "hours": 0.8
     },
     {
       "id": "ch13",
@@ -157,7 +181,9 @@
       "tablesCount": 6,
       "wordCount": 3532,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 51,
+      "hours": 0.85
     },
     {
       "id": "ch14",
@@ -169,7 +195,9 @@
       "tablesCount": 3,
       "wordCount": 3528,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 50,
+      "hours": 0.83
     },
     {
       "id": "ch15",
@@ -181,7 +209,9 @@
       "tablesCount": 4,
       "wordCount": 3937,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 55,
+      "hours": 0.92
     },
     {
       "id": "ch16",
@@ -193,7 +223,9 @@
       "tablesCount": 5,
       "wordCount": 4502,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 60,
+      "hours": 1
     },
     {
       "id": "ch17",
@@ -205,7 +237,9 @@
       "tablesCount": 5,
       "wordCount": 4756,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 62,
+      "hours": 1.03
     },
     {
       "id": "ch18",
@@ -217,7 +251,9 @@
       "tablesCount": 6,
       "wordCount": 3724,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 52,
+      "hours": 0.87
     },
     {
       "id": "ch19",
@@ -229,7 +265,9 @@
       "tablesCount": 7,
       "wordCount": 3477,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 52,
+      "hours": 0.87
     },
     {
       "id": "ch20",
@@ -241,7 +279,9 @@
       "tablesCount": 6,
       "wordCount": 4720,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 63,
+      "hours": 1.05
     },
     {
       "id": "ch21",
@@ -253,7 +293,9 @@
       "tablesCount": 4,
       "wordCount": 4068,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 58,
+      "hours": 0.97
     },
     {
       "id": "ch22",
@@ -265,7 +307,9 @@
       "tablesCount": 5,
       "wordCount": 4025,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 58,
+      "hours": 0.97
     },
     {
       "id": "ch23",
@@ -277,7 +321,12 @@
       "tablesCount": 5,
       "wordCount": 3040,
       "quizCount": 5,
-      "examCount": 5
+      "examCount": 5,
+      "minutes": 48,
+      "hours": 0.8
     }
-  ]
+  ],
+  "totalHours": 18,
+  "totalMinutes": 1080,
+  "wordCount": 69410
 }

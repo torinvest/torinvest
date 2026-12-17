@@ -26,6 +26,8 @@ const DEFAULT_CONFIG = {
     payment_url: null,
   },
   chapterCount: 23,
+  totalHours: 18,
+  totalMinutes: 1080,
   disclaimer:
     "Formation pédagogique TORINVEST — La Forge. Contenu réservé aux accès autorisés. Ne constitue pas un conseil en investissement.",
   updatedAt: null,
@@ -85,6 +87,8 @@ function publicCatalog(config) {
         salesOn && c.coaching && c.coaching.enabled ? c.coaching.payment_url : null,
     },
     chapterCount: c.chapterCount,
+    totalHours: c.totalHours,
+    totalMinutes: c.totalMinutes,
     disclaimer: c.disclaimer,
   };
 }

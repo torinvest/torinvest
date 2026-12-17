@@ -2,6 +2,8 @@
 
 Formation **optionnelle** TORINVEST — La Forge. Indépendante du parcours ÉLITE 37 modules.
 
+**Durée estimée : ~18 h** (23 chapitres · lecture + quiz + examens — `totalHours` dans `masterclass-seed/index.json`).
+
 ## État initial (sécurité)
 
 | Champ | Valeur |

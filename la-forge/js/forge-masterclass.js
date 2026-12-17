@@ -536,8 +536,14 @@
         esc((cat.catalog && cat.catalog.title) || "Masterclass") +
         "</h1>" +
         '<p class="mc-sub">' +
-        chapters.length +
-        " chapitres · panneaux côte à côte · schémas animés · quiz + examen</p>" +
+        (typeof getMasterclassStatsLine === "function"
+          ? getMasterclassStatsLine()
+          : chapters.length +
+            " chapitres" +
+            (data.index && data.index.totalHours
+              ? " · ~" + data.index.totalHours + " h"
+              : "")) +
+        " · panneaux côte à côte · schémas animés · quiz + examen</p>" +
         '<p class="mc-philosophy">« Le fondamental explique pourquoi ; la technique décide quand. »</p></div>' +
         list;
 
