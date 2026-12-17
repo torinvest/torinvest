@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espace KRM — TORINVEST La Forge</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/forge-logo.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(16, 24, 38, 0.92);
+      --line: rgba(232, 184, 74, 0.28);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #e8b84a;
+      --ok: #34d399;
+      --ko: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(232, 184, 74, 0.14), transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, rgba(249, 115, 22, 0.12), transparent 50%),
+        var(--bg);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 18px 64px; }
+    .top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 20px; }
+    a { color: var(--amber); }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 14px; line-height: 1.5; }
+    .banner {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      background: rgba(8, 12, 20, 0.7);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .banner strong { color: var(--amber); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--panel);
+      margin-bottom: 14px;
+    }
+    .panel h2 { margin: 0 0 8px; font-size: 15px; color: var(--amber); }
+    .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .v { font-weight: 650; font-size: 14px; margin-top: 4px; word-break: break-all; }
+    .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+    button, .btn {
+      font: inherit;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: linear-gradient(90deg, #f97316, #facc15);
+      color: #111;
+      font-weight: 700;
+      padding: 9px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button.secondary, .btn.secondary {
+      background: transparent;
+      color: var(--amber);
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .msg { font-size: 13px; margin-top: 10px; white-space: pre-wrap; }
+    .msg.ok { color: var(--ok); }
+    .msg.ko { color: var(--ko); }
+    ul.list { margin: 8px 0 0; padding: 0; list-style: none; }
+    ul.list li {
+      border-top: 1px solid rgba(148,163,184,0.15);
+      padding: 8px 0;
+      font-size: 13px;
+    }
+    select, input {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.35);
+      background: #0a101c;
+      color: var(--text);
+      padding: 8px 10px;
+      width: 100%;
+      max-width: 280px;
+    }
+  </style>
+</head>
+<body data-member-required="1">
+  <div class="wrap">
+    <div class="top">
+      <a href="/espace-membre.html" style="color:inherit;text-decoration:none;font-weight:700;letter-spacing:.06em;font-size:13px;">← Espace membre</a>
+      <a class="btn secondary" href="/torpass">TorPass</a>
+    </div>
+    <h1>KRM · Coaching</h1>
+    <p class="sub">Connexion Phantom, solde on-chain réel, achats et réservations. Aucune clé privée n’est demandée ni stockée.</p>
+
+    <div class="banner" id="salesBanner">
+      <strong>Mode test.</strong> Les ventes réelles sont désactivées tant que la validation technique et réglementaire n’est pas faite (kill-switch).
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="k">Wallet Phantom</div>
+        <div class="v mono" id="walletPk">Non connecté</div>
+        <div class="actions">
+          <button type="button" id="btnConnect">Connecter Phantom</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="k">Solde KRM (blockchain)</div>
+        <div class="v" id="balUi">—</div>
+        <div class="k" style="margin-top:8px">Source</div>
+        <div class="v mono" id="balSrc">RPC on-chain uniquement</div>
+        <div class="actions">
+          <button type="button" class="secondary" id="btnRefreshBal">Rafraîchir</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="k">Réseau / ventes</div>
+        <div class="v" id="netLabel">—</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Catalogue</h2>
+      <div id="catalogBox" class="sub">Chargement…</div>
+    </div>
+
+    <div class="panel">
+      <h2>Réserver un coaching</h2>
+      <p class="sub" style="margin-top:0">1 h = 25 € (Stripe, sans reward) ou 20 000 KRM (reward promo si active).</p>
+      <div class="actions">
+        <button type="button" id="btnStripe" disabled>Payer 25 € (Stripe Test)</button>
+        <button type="button" id="btnKrmPay" disabled>Payer 20 000 KRM</button>
+      </div>
+      <div class="msg" id="payMsg"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Acheter des KRM (USDC → Trésorerie)</h2>
+      <label class="k" for="packSelect">Pack</label>
+      <select id="packSelect">
+        <option value="5000">5 000 KRM = 5 USDC</option>
+        <option value="10000">10 000 KRM = 10 USDC</option>
+        <option value="15000">15 000 KRM = 15 USDC</option>
+        <option value="20000" selected>20 000 KRM = 20 USDC</option>
+      </select>
+      <div class="actions">
+        <button type="button" id="btnPack" disabled>Créer ordre d’achat</button>
+      </div>
+      <div class="msg" id="packMsg"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Historique</h2>
+      <ul class="list" id="histList"><li>Aucun mouvement.</li></ul>
+    </div>
+  </div>
+
+  <script src="/assets/torinvest-php.js"></script>
+  <script src="/assets/torinvest-member-auth.js?v=1"></script>
+  <script src="/assets/torinvest-krm-config.js"></script>
+  <script src="/assets/torinvest-solana-rpc.js"></script>
+  <script src="/assets/torinvest-krm-coaching.js"></script>
+  <script>
+    (function () {
+      var C = window.TorinvestKrmCoaching;
+      var wallet = "";
+      var cfg = null;
+
+      function setMsg(el, text, ok) {
+        el.textContent = text || "";
+        el.className = "msg " + (ok ? "ok" : text ? "ko" : "");
+      }
+
+      function refreshSalesUi() {
+        var on = cfg && cfg.salesEnabled;
+        document.getElementById("btnStripe").disabled = !on || !wallet;
+        document.getElementById("btnKrmPay").disabled = !on || !wallet;
+        document.getElementById("btnPack").disabled = !on || !wallet;
+        document.getElementById("netLabel").textContent =
+          (cfg ? cfg.network : "?") + " · ventes " + (on ? "ON" : "OFF");
+        if (on) {
+          document.getElementById("salesBanner").innerHTML =
+            "<strong>Ventes activées</strong> sur le réseau " + cfg.network + ".";
+        }
+      }
+
+      function renderCatalog(data) {
+        var services = (data && data.services) || [];
+        if (!services.length) {
+          document.getElementById("catalogBox").textContent = "Aucun service actif.";
+          return;
+        }
+        document.getElementById("catalogBox").innerHTML = services.map(function (s) {
+          var eur = s.amount_eur_cents != null ? (Number(s.amount_eur_cents) / 100).toFixed(2) + " €" : "—";
+          return "<div><strong>" + (s.name || s.id) + "</strong> — " +
+            s.amount_krm + " KRM / " + eur +
+            " · " + (s.duration_minutes || 60) + " min" +
+            (Number(s.reward_eligible) ? " · reward éligible" : "") +
+            "</div>";
+        }).join("");
+      }
+
+      function renderHistory(data) {
+        var orders = (data && data.orders) || [];
+        var rewards = (data && data.rewards) || [];
+        var ents = (data && data.entitlements) || [];
+        var lines = [];
+        orders.forEach(function (o) {
+          var tx = o.coaching_pay_tx || o.usdc_tx || o.stripe_ref || o.krm_sale_tx || "";
+          var link = tx && !String(tx).startsWith("pi_") && !String(tx).startsWith("cs_")
+            ? ' · <a target="_blank" rel="noopener" href="' + C.solscanUrl(tx, cfg && cfg.network) + '">Solscan</a>'
+            : "";
+          lines.push("<li><span class='mono'>" + o.id + "</span> · " + o.pay_method + " · " + o.status + link + "</li>");
+        });
+        rewards.forEach(function (r) {
+          lines.push("<li>Reward " + r.amount_krm + " KRM · " + r.status +
+            (r.tx_sig ? ' · <a target="_blank" rel="noopener" href="' + C.solscanUrl(r.tx_sig, cfg && cfg.network) + '">Solscan</a>' : "") +
+            "</li>");
+        });
+        ents.forEach(function (e) {
+          lines.push("<li>Réservation " + e.status + " · " + e.hours + " h · " + e.service_id + "</li>");
+        });
+        document.getElementById("histList").innerHTML = lines.length
+          ? lines.join("")
+          : "<li>Aucun mouvement.</li>";
+      }
+
+      function refreshBalance() {
+        if (!wallet) return;
+        C.fetchOnChainKrmBalance(wallet).then(function (b) {
+          document.getElementById("balUi").textContent =
+            b.balanceUi != null ? String(b.balanceUi) + " KRM" : "Indisponible";
+          document.getElementById("balSrc").textContent = b.source === "rpc"
+            ? "RPC on-chain"
+            : (b.note || "RPC indisponible");
+        }).catch(function () {
+          document.getElementById("balUi").textContent = "Erreur RPC";
+        });
+      }
+
+      document.getElementById("btnConnect").addEventListener("click", function () {
+        C.connectPhantom().then(function (pk) {
+          wallet = pk;
+          document.getElementById("walletPk").textContent = pk;
+          refreshSalesUi();
+          refreshBalance();
+        }).catch(function (e) {
+          setMsg(document.getElementById("payMsg"), e.message || String(e), false);
+        });
+      });
+
+      document.getElementById("btnRefreshBal").addEventListener("click", refreshBalance);
+
+      document.getElementById("btnStripe").addEventListener("click", function () {
+        setMsg(document.getElementById("payMsg"), "Création ordre Stripe…", true);
+        C.createStripeOrder().then(function (data) {
+          setMsg(
+            document.getElementById("payMsg"),
+            "Ordre " + data.order.id + " créé. Metadata Stripe : torinvest_plan=coaching_1h. Brancher le Payment Link Test (25 €).",
+            true
+          );
+          return C.myHistory();
+        }).then(renderHistory).catch(function (e) {
+          setMsg(document.getElementById("payMsg"), (e.data && e.data.error) || e.message, false);
+        });
+      });
+
+      document.getElementById("btnKrmPay").addEventListener("click", function () {
+        setMsg(document.getElementById("payMsg"), "Création ordre KRM…", true);
+        C.createCoachingKrmOrder(wallet).then(function (data) {
+          setMsg(
+            document.getElementById("payMsg"),
+            "Ordre " + data.order.id + " — envoyer " + data.order.amount_krm +
+              " KRM vers " + data.payTo + " puis confirmer la signature via l’API confirm_coaching_pay.",
+            true
+          );
+          return C.myHistory();
+        }).then(renderHistory).catch(function (e) {
+          setMsg(document.getElementById("payMsg"), (e.data && e.data.error) || e.message, false);
+        });
+      });
+
+      document.getElementById("btnPack").addEventListener("click", function () {
+        var pack = Number(document.getElementById("packSelect").value);
+        setMsg(document.getElementById("packMsg"), "Création pack…", true);
+        C.createPackOrder(pack, wallet).then(function (data) {
+          setMsg(
+            document.getElementById("packMsg"),
+            "Ordre " + data.order.id + " — envoyer " + pack +
+              " USDC vers Treasury " + data.payTo + ". Après verify, Karim signe le disbursement KRM dans Phantom.",
+            true
+          );
+          return C.myHistory();
+        }).then(renderHistory).catch(function (e) {
+          setMsg(document.getElementById("packMsg"), (e.data && e.data.error) || e.message, false);
+        });
+      });
+
+      C.loadConfig().then(function (c) {
+        cfg = c;
+        refreshSalesUi();
+        return C.loadCatalog();
+      }).then(renderCatalog).catch(function () {
+        document.getElementById("catalogBox").textContent = "Catalogue indisponible (API).";
+      });
+
+      C.myHistory().then(renderHistory).catch(function () {});
+    })();
+  </script>
+</body>
+</html>

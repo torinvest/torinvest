@@ -176,9 +176,46 @@ return [
     'atlas_access_session_ttl' => 43200,
     'atlas_app_dir' => '/var/lib/torinvest/appliatlas',
 
-    // --- KRM Services Treasury (paiements on-chain TorPass) ---
+    // --- KRM Services Treasury (paiements on-chain TorPass 50/100) ---
     // PUBLIC KEY Solana uniquement (jamais de private key).
     // Laisser vide pour désactiver les paiements côté serveur.
     // Doit correspondre à KRM_SERVICES_TREASURY dans assets/torinvest-krm-config.js
+    // Historique : souvent aligné sur le wallet COACHING (prestations), pas la trésorerie USDC.
     'krm_services_treasury' => '',
+
+    // --- Module KRM / Coaching / Fidélisation (commerce) ---
+    // INTERDICTION : aucune private key / seed Phantom ici ni ailleurs.
+    // Kill-switch : false = aucune vente réelle (défaut obligatoire avant validation).
+    'krm_commerce_sales_enabled' => false,
+    // 'devnet' | 'mainnet' — rester en devnet jusqu’à validation technique + réglementaire.
+    'krm_commerce_network' => 'devnet',
+    // RPC optionnel (sinon Helius mainnet/devnet selon network)
+    'krm_commerce_rpc_url' => '',
+
+    // Mints Devnet (tokens de test — à renseigner avant essais on-chain)
+    'krm_commerce_mint_devnet' => '',
+    'krm_commerce_usdc_mint_devnet' => '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU',
+
+    // Mints Mainnet (référence — actifs seulement si sales_enabled + network=mainnet)
+    'krm_commerce_mint_mainnet' => 'Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA',
+    'krm_commerce_usdc_mint_mainnet' => 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+
+    // Wallets Devnet de test (ne pas réutiliser les pubkeys Mainnet pour les essais)
+    'krm_wallet_treasury_devnet' => '',
+    'krm_wallet_coaching_devnet' => '',
+    'krm_wallet_reserve_devnet' => '',
+
+    // Wallets Mainnet de référence (commerce uniquement si sales_enabled)
+    // Treasury : reçoit USDC des achats KRM
+    'krm_wallet_treasury' => 'BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu',
+    // Coaching : reçoit les KRM des prestations
+    'krm_wallet_coaching' => 'HVh9oAtjQ9fghqB8mLCauJKqFgjJMorwg8216vQQCzNs',
+    // Réserve stratégique : JAMAIS destinataire commercial
+    'krm_wallet_reserve' => '52nk3AN5hecfEodtgyRk5NF5bKkmxVubdAvqK1nA54ZK',
+
+    // Stripe Test — coaching 25 € (Payment Link / Price IDs test)
+    'stripe_payment_link_coaching_slugs' => [],
+    'stripe_payment_link_coaching_ids' => [],
+    'stripe_price_coaching_ids' => [],
+    'stripe_coaching_amounts' => [2500],
 ];
