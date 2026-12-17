@@ -26,6 +26,8 @@ FILES=(
   solana-rpc.php
   krm-service-payment.php
   krm-service-payment-lib.php
+  krm-coaching.php
+  krm-coaching-lib.php
   torpass-client.php
   torpass-client-lib.php
   member-auth.php
