@@ -1,5 +1,5 @@
 /**
- * Indicateurs Torinvest — hub pédagogique + brouillons Pine Script v5.
+ * Indicateurs Torinvest — hub pédagogique + brouillons Pine Script.
  * Confirmation / lecture, jamais un système de signaux.
  */
 (function () {
@@ -13,6 +13,7 @@
       title: "Structure SMC / FVG",
       tagline: "BOS = continuation, CHoCH = changement — machine d’état structure + FVG.",
       status: "draft",
+      rev: "v8",
       tf: "H1 · H4 · D1",
       assets: "XAUUSD · indices · majors",
       moduleLinks: [
@@ -486,7 +487,9 @@ hline(3, "Seuil discipline", color=color.new(#5eead4, 40))
       '<table class="ti-params"><thead><tr><th>Param</th><th>Défaut</th><th>Note</th></tr></thead><tbody>' +
       params +
       "</tbody></table>" +
-      '<details class="ti-pine"><summary>Code Pine Script v5 (brouillon — coller dans TradingView)</summary>' +
+      '<details class="ti-pine"><summary>Code Pine Script' +
+      (ind.rev ? " " + escapeHtml(ind.rev) : "") +
+      " (brouillon — coller dans TradingView)</summary>" +
       '<pre class="ti-code"><code>' +
       escapeHtml(ind.pine) +
       "</code></pre>" +
