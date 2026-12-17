@@ -11,7 +11,7 @@
       num: "TI-01",
       family: "Technique · ICT",
       title: "Structure & liquidité (ICT-lite)",
-      tagline: "SH/SL filtrés ATR — BOS = continuation, CHoCH = retournement.",
+      tagline: "HH/HL/LH/LL — BOS continuation ; CHoCH = HL/LH après un BOS.",
       status: "draft",
       tf: "H1 · H4 (W1 = pivot + filtre ATR plus larges)",
       assets: "XAUUSD · indices · majors",
@@ -25,9 +25,9 @@
         "Pas un BOS ICT officiel. Sur W1/D1, augmente pivotLen et swingMinAtr sinon tu labels du bruit de range.",
       how: [
         "Bias haussier = HH + HL. Bias baissier = LH + LL.",
-        "BOS = close qui casse le dernier SH (haussier) ou SL (baissier) DANS le sens du bias.",
-        "CHoCH = premier close contre le bias (casse le HL en haussier, ou le LH en baissier).",
-        "Filtre ATR : ignore les micro-swings. Sur W1 commence pivot 8–12, swingMin 1.5–2.",
+        "BOS = close qui casse un HH (haussier) ou un LL (baissier).",
+        "CHoCH = close qui casse un HL (haussier) ou un LH (baissier) — seulement après ≥1 BOS.",
+        "Pas de CHoCH sur micro-SL. Sur W1 : pivot 8–12, swingMin 1.5–2.",
       ],
       params: [
         { name: "pivotLen", def: "5 (H1/H4) · 8–12 (W1)", note: "Demi-fenêtre pivot" },
@@ -35,10 +35,9 @@
         { name: "keep", def: "4", note: "Swings / lignes gardés" },
       ],
       pine: `//@version=5
-// TI-01 Structure & liquidite v4 (Torinvest)
-// BOS = continuation du bias | CHoCH = premier break contre le bias
-// Swings filtres par ATR (plus de micro-BOS de range)
-indicator("TI-01 Structure v4 (Torinvest)", overlay=true, max_lines_count=80, max_labels_count=80)
+// TI-01 Structure & liquidite v4.1 (Torinvest)
+// BOS = continuation | CHoCH = break HL/LH apres >=1 BOS (pas les micro-SL)
+indicator("TI-01 Structure v4.1 (Torinvest)", overlay=true, max_lines_count=80, max_labels_count=80)
 
 pivotLen    = input.int(5, "Pivot length", minval=2, maxval=30)
 swingMinAtr = input.float(1.0, "Swing min (x ATR)", minval=0.2, step=0.1)
@@ -58,7 +57,7 @@ var line[] loLines = array.new_line()
 var float lastSH = na
 var float lastSL = na
 var int   bias = 0
-// Niveaux a casser
+var bool  hadBos = false
 var float lvlBosUp = na
 var float lvlBosDn = na
 var float lvlChochUp = na
@@ -90,13 +89,13 @@ if not na(ph) and f_sig_hi(ph)
         bias := 1
     if isLH and bias != 1
         bias := -1
-    // BOS up = casser un HH (pas un LH). CHoCH up = casser un SH en bias baissier/neutre
     if bias == 1 and isHH
         lvlBosUp := ph
-    if bias != 1
+    if bias == -1 and isLH
         lvlChochUp := ph
+    tag = isHH ? "HH" : "LH"
     lastSH := ph
-    label.new(pivBar, ph, "SH",
+    label.new(pivBar, ph, tag,
          style=label.style_label_down,
          color=color.new(#ffd700, 20),
          textcolor=#111111,
@@ -117,13 +116,13 @@ if not na(pl) and f_sig_lo(pl)
         bias := -1
     if isHL and bias != -1
         bias := 1
-    // BOS dn = casser un LL. CHoCH dn = casser un SL en bias haussier/neutre
     if bias == -1 and isLL
         lvlBosDn := pl
-    if bias != -1
+    if bias == 1 and isHL
         lvlChochDn := pl
+    tag = isLL ? "LL" : "HL"
     lastSL := pl
-    label.new(pivBar, pl, "SL",
+    label.new(pivBar, pl, tag,
          style=label.style_label_up,
          color=color.new(#5eead4, 15),
          textcolor=#111111,
@@ -139,11 +138,10 @@ if not na(pl) and f_sig_lo(pl)
 f_expire(hiLines)
 f_expire(loLines)
 
-// Breaks au close uniquement
 brkBosUp = showBos and bias == 1 and not na(lvlBosUp) and close[1] <= lvlBosUp and close > lvlBosUp
 brkBosDn = showBos and bias == -1 and not na(lvlBosDn) and close[1] >= lvlBosDn and close < lvlBosDn
-brkChochUp = showChoch and bias != 1 and not na(lvlChochUp) and close[1] <= lvlChochUp and close > lvlChochUp
-brkChochDn = showChoch and bias != -1 and not na(lvlChochDn) and close[1] >= lvlChochDn and close < lvlChochDn
+brkChochUp = showChoch and bias == -1 and hadBos and not na(lvlChochUp) and close[1] <= lvlChochUp and close > lvlChochUp
+brkChochDn = showChoch and bias == 1 and hadBos and not na(lvlChochDn) and close[1] >= lvlChochDn and close < lvlChochDn
 
 if brkBosUp
     label.new(bar_index, low, "BOS",
@@ -153,6 +151,7 @@ if brkBosUp
          size=size.small)
     lvlBosUp := na
     bias := 1
+    hadBos := true
 
 if brkBosDn
     label.new(bar_index, high, "BOS",
@@ -162,6 +161,7 @@ if brkBosDn
          size=size.small)
     lvlBosDn := na
     bias := -1
+    hadBos := true
 
 if brkChochUp
     label.new(bar_index, low, "CHoCH",
@@ -170,9 +170,11 @@ if brkChochUp
          textcolor=#111111,
          size=size.small)
     lvlChochUp := na
-    lvlChochDn := lastSL
+    lvlBosDn := na
     bias := 1
+    hadBos := false
     lvlBosUp := lastSH
+    lvlChochDn := lastSL
 
 if brkChochDn
     label.new(bar_index, high, "CHoCH",
@@ -181,14 +183,16 @@ if brkChochDn
          textcolor=#111111,
          size=size.small)
     lvlChochDn := na
-    lvlChochUp := lastSH
+    lvlBosUp := na
     bias := -1
+    hadBos := false
     lvlBosDn := lastSL
+    lvlChochUp := lastSH
 
 plot(bias == 1 ? lvlBosUp : na, "BOS up lvl", color=color.new(#3dcf8e, 55), style=plot.style_linebr)
 plot(bias == -1 ? lvlBosDn : na, "BOS dn lvl", color=color.new(#e07a6a, 55), style=plot.style_linebr)
-plot(bias != 1 ? lvlChochUp : na, "CHoCH up lvl", color=color.new(#5eead4, 65), style=plot.style_linebr)
-plot(bias != -1 ? lvlChochDn : na, "CHoCH dn lvl", color=color.new(#f0a0a0, 65), style=plot.style_linebr)
+plot(bias == -1 and hadBos ? lvlChochUp : na, "CHoCH up lvl", color=color.new(#5eead4, 65), style=plot.style_linebr)
+plot(bias == 1 and hadBos ? lvlChochDn : na, "CHoCH dn lvl", color=color.new(#f0a0a0, 65), style=plot.style_linebr)
 `,
     },
     {
