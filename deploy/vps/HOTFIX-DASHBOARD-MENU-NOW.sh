@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Force le menu header + rubriques dashboard depuis GitHub (main).
+# Sur le VPS UNIQUEMENT :
+#   curl -fsSL "https://raw.githubusercontent.com/torinvest/torinvest/main/deploy/vps/HOTFIX-DASHBOARD-MENU-NOW.sh" -o /tmp/menu-hotfix.sh && bash /tmp/menu-hotfix.sh
+set -euo pipefail
+
+APP_DIR="${APP_DIR:-$HOME/torinvest-formation}"
+REF="${1:-main}"
+RAW="https://raw.githubusercontent.com/torinvest/torinvest/${REF}"
+STAMP="$(date +%s)"
+
+echo "======== HOTFIX DASHBOARD MENU NOW ========"
+echo "APP_DIR=$APP_DIR"
+echo "REF=$REF"
+echo "pwd=$(pwd)"
+echo "user=$(whoami)"
+
+if [[ ! -d "$APP_DIR/public" ]]; then
+  echo "ERREUR: $APP_DIR/public introuvable"
+  echo "Cherche l'app :"
+  ls -la "$HOME" 2>/dev/null || true
+  find "$HOME" -maxdepth 3 -type d -name public 2>/dev/null | head -20 || true
+  exit 1
+fi
+
+mkdir -p "$APP_DIR/public/js" "$APP_DIR/public/css" "$APP_DIR/public/img"
+BAK="$APP_DIR/public/.bak-menu-$STAMP"
+mkdir -p "$BAK"
+cp -a "$APP_DIR/public/dashboard.html" "$BAK/" 2>/dev/null || true
+cp -a "$APP_DIR/public/js/forge-brand.js" "$BAK/" 2>/dev/null || true
+cp -a "$APP_DIR/public/css/main.css" "$BAK/" 2>/dev/null || true
+echo "Backup → $BAK"
+
+pull() {
+  local url="$1"
+  local dest="$2"
+  echo "← $(basename "$dest")"
+  curl -fsSL "$url" -o "$dest"
+}
+
+pull "$RAW/deploy/vps/app-shells/dashboard.html" "$APP_DIR/public/dashboard.html"
+pull "$RAW/la-forge/js/forge-brand.js" "$APP_DIR/public/js/forge-brand.js"
+pull "$RAW/la-forge/css/main.css" "$APP_DIR/public/css/main.css"
+pull "$RAW/la-forge/img/torinvest-logo-full.png" "$APP_DIR/public/img/torinvest-logo-full.png" || true
+cp "$APP_DIR/public/img/torinvest-logo-full.png" "$APP_DIR/public/img/forge-logo.png" 2>/dev/null || true
+
+echo ""
+echo "==> Vérification locale"
+FAIL=0
+grep -q 'menuerago2' "$APP_DIR/public/dashboard.html" && echo "  OK cachebust menuerago2" || { echo "  FAIL cachebust"; FAIL=1; }
+grep -q 'Rubriques' "$APP_DIR/public/dashboard.html" && echo "  OK Rubriques" || { echo "  FAIL Rubriques"; FAIL=1; }
+grep -q 'memberNavGroup\|forge-nav-group' "$APP_DIR/public/js/forge-brand.js" && echo "  OK forge-nav-group" || { echo "  FAIL forge-brand"; FAIL=1; }
+grep -q 'forge-nav-flyout\|dash-rail-col-hint' "$APP_DIR/public/css/main.css" && echo "  OK main.css menus" || { echo "  FAIL main.css"; FAIL=1; }
+
+if [[ "$FAIL" -ne 0 ]]; then
+  echo "ÉCHEC vérif — restauration backup"
+  cp -a "$BAK/dashboard.html" "$APP_DIR/public/dashboard.html" 2>/dev/null || true
+  cp -a "$BAK/forge-brand.js" "$APP_DIR/public/js/forge-brand.js" 2>/dev/null || true
+  cp -a "$BAK/main.css" "$APP_DIR/public/css/main.css" 2>/dev/null || true
+  exit 2
+fi
+
+# Touch + optional pm2 (souvent inutile pour static, mais force parfois le cache CDN local)
+touch "$APP_DIR/public/dashboard.html" "$APP_DIR/public/js/forge-brand.js" "$APP_DIR/public/css/main.css"
+if command -v pm2 >/dev/null 2>&1; then
+  pm2 reload all --update-env 2>/dev/null || pm2 restart all 2>/dev/null || true
+fi
+
+echo ""
+echo "OK — fichiers à jour dans $APP_DIR/public"
+echo "→ Ctrl+Shift+R (ou fenêtre privée) :"
+echo "  https://app.torinvest-trading.com/dashboard.html"
+echo "Tu dois voir : Rubriques (ouvert) + menus Parcours / Desk / Outils en haut"
+echo "======== DONE ========"
