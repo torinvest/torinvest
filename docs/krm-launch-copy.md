@@ -1,6 +1,16 @@
 # KRM — textes de lancement (Discord / Telegram / X)
 
-À coller quand tu ouvres les places. Adapter la date / le lien d’inscription.
+## Modèle (après offres 1 & 2)
+
+| Paiement | Tarif 1 h coaching |
+|----------|-------------------|
+| **Fiat** (carte / virement) | **25 €** |
+| **KRM** | **20 000 KRM** (~20 € au prix de référence) |
+
+Phase actuelle :
+1. Offres 1 & 2 (lancement, places limitées)
+2. Achats KRM **direct treasury** → une part réinvestie en **LP Raydium**
+3. Ensuite : marché secondaire (Raydium) en complément
 
 Mint officiel : `Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA`  
 Pages : https://www.torinvest-trading.com/crypto · https://www.torinvest-trading.com/actualites · https://www.torinvest-trading.com/torpass
@@ -12,17 +22,18 @@ Pages : https://www.torinvest-trading.com/crypto · https://www.torinvest-tradin
 ```
 🪙 KRM · La Forge
 
-On recentre l’économie crypto TORINVEST sur **un seul token utilitaire : KRM** (Solana).
+Un seul token utilitaire : **KRM** (Solana).
 
 • TorPass = accès selon ton solde (hold)
-• Prochainement = coaching 1 h optionnel payé en KRM
-• Objectif = utilité pédagogique + liquidité saine — pas un casino
+• Coaching 1 h optionnel bientôt
+  → phase lancement (places limitées)
+  → puis **25 € fiat** ou **20 000 KRM** (~20 €)
 
-📌 Présentation + identité visuelle :
-https://www.torinvest-trading.com/crypto
+Achats KRM : d’abord **direct treasury** (on réinjecte une part en liquidité Raydium).
+Marché secondaire ensuite.
 
-📰 Actu :
-https://www.torinvest-trading.com/actualites
+📌 https://www.torinvest-trading.com/crypto
+📰 https://www.torinvest-trading.com/actualites
 
 Aucune promesse de prix. Contenu éducatif uniquement.
 ```
@@ -34,22 +45,24 @@ Aucune promesse de prix. Contenu éducatif uniquement.
 ```
 🔥 OFFRE LANCEMENT KRM — 10 places
 
-1 h de coaching à **10 €** (payé en KRM)
-→ **100 %** de cette offre reverse en **liquidité** du pool Raydium
-→ pour fluidifier les achats suivants
+1 h de coaching à **10 €** (en KRM)
+→ **100 %** de cette offre reverse en **liquidité** (pool Raydium)
+→ pour fluidifier la suite
 
 Places : **10**
-Ensuite : Offre 2 (5 places · 10 € · 50 % LP) puis tarif normal **25 € / h**
+Ensuite : Offre 2 (5 places · 10 € · 50 % LP)
+Puis tarif normal :
+• **25 € / h** en fiat
+• ou **20 000 KRM** (~20 €)
 
 Comment ça marche :
-1. Réserve ta place (réponds / ticket — précise ton pseudo)
-2. On te confirme le créneau
-3. Paiement en KRM (mint officiel uniquement)
-4. Session 1 h coaching
+1. Réserve ta place (réponds / ticket — pseudo)
+2. On confirme le créneau
+3. Paiement KRM → treasury (mint officiel uniquement)
+4. Session 1 h
 
 Mint : `Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA`
-TorPass : https://www.torinvest-trading.com/torpass
-Crypto : https://www.torinvest-trading.com/crypto
+https://www.torinvest-trading.com/crypto
 
 ⚠️ Vérifie toujours le mint. Pas de DM “admin” pour un autre contrat.
 Pas de conseil financier / pas de promesse de rendement.
@@ -65,10 +78,28 @@ Pas de conseil financier / pas de promesse de rendement.
 1 h de coaching à **10 €** en KRM
 → **50 %** liquidité pool · **50 %** coaching
 
-Après ces 5 places → tarif normal **25 € / h** en KRM
+Après ces 5 places → tarif normal :
+**25 € / h fiat** · ou **20 000 KRM** (~20 €)
 
-Même process : réserve → créneau → paiement mint officiel → session.
+Même process : réserve → créneau → paiement treasury (mint officiel) → session.
 
+https://www.torinvest-trading.com/crypto
+```
+
+---
+
+## Discord — tarif normal (après offres)
+
+```
+✅ Coaching 1 h — tarif normal
+
+• **25 €** en fiat (carte / virement)
+• ou **20 000 KRM** (~20 € au prix de référence) — avantage KRM
+
+KRM : achat treasury pour l’instant · Raydium en complément ensuite.
+TorPass inchangé (hold 100 / 250 / 500).
+
+https://www.torinvest-trading.com/torpass
 https://www.torinvest-trading.com/crypto
 ```
 
@@ -79,16 +110,14 @@ https://www.torinvest-trading.com/crypto
 ```
 🪙 KRM (TORINVEST / La Forge)
 
-Token utilitaire Solana — TorPass + bientôt coaching 1 h en KRM.
+TorPass + coaching 1 h bientôt.
 
-Offres de lancement (places limitées) bientôt :
-• 10× 1 h à 10 € → 100 % liquidité
-• 5× 1 h à 10 € → 50 % LP
-Puis 25 € / h.
+Lancement (places limitées) → puis :
+25 € fiat  ·  ou  20 000 KRM (~20 €)
+
+Achats KRM → treasury (LP Raydium derrière) · marché secondaire ensuite.
 
 👉 https://www.torinvest-trading.com/crypto
-📰 https://www.torinvest-trading.com/actualites
-
 Pas de promesse de prix. Éducatif uniquement.
 ```
 
@@ -98,12 +127,13 @@ Pas de promesse de prix. Éducatif uniquement.
 
 ```
 🔥 10 places coaching KRM — 10 € / h
-100 % de l’offre → liquidité Raydium
+100 % de l’offre → liquidité
 
-Réponds ici pour réserver (pseudo + dispo).
+Réponds pour réserver (pseudo + dispo).
 Mint officiel uniquement (voir /crypto).
 
-Suite : 5 places à 10 € (50 % LP) puis 25 € / h.
+Suite : 5 places à 10 € (50 % LP)
+puis 25 € fiat ou 20 000 KRM.
 ```
 
 ---
@@ -111,10 +141,10 @@ Suite : 5 places à 10 € (50 % LP) puis 25 € / h.
 ## X / LinkedIn (court)
 
 ```
-KRM — monnaie utilitaire de La Forge (Solana).
+KRM — monnaie utilitaire La Forge (Solana).
 
 TorPass dès maintenant.
-Coaching 1 h optionnel bientôt : offres de lancement limitées pour consolider la liquidité, puis 25 €/h.
+Coaching 1 h : offres de lancement limitées, puis 25 € fiat ou 20 000 KRM (~20 €).
 
 → torinvest-trading.com/crypto
 
@@ -127,9 +157,10 @@ Coaching 1 h optionnel bientôt : offres de lancement limitées pour consolider 
 
 ```
 📌 KRM — règles rapides
-1. Un seul mint officiel (voir page Crypto / TorPass)
-2. Hold = TorPass · Spend = services (coaching)
-3. Jamais de rendement promis
-4. Jamais de lien / contrat reçu en MP
-5. Questions → salon prévu / ticket
+1. Un seul mint officiel (page Crypto / TorPass)
+2. Hold = TorPass · Spend = coaching (20k KRM ≈ 20 € après lancement)
+3. Fiat alternatif = 25 € / h
+4. Jamais de rendement promis
+5. Jamais de lien / contrat reçu en MP
+6. Questions → salon prévu / ticket
 ```
