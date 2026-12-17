@@ -50,12 +50,33 @@
       var params = new URLSearchParams(location.search);
       var plan = (params.get("plan") || "vip").toLowerCase();
       var isAccomp = plan === "accompagnement" || plan === "formation" || plan === "349";
+      var isCoaching =
+        plan === "coaching" ||
+        plan === "coaching_1h" ||
+        plan === "coach" ||
+        plan === "25";
+
       document.getElementById("ctaProfile").href = isAccomp
         ? "/activation-accompagnement.html"
         : "/activation.html";
       document.getElementById("ctaAccess").href = isAccomp
         ? "/accompagnement-access.html"
         : "/ai-access.html";
+
+      if (isCoaching) {
+        document.getElementById("intro").textContent =
+          "Ton coaching 1 h (25 €) est confirmé. Ce n’est pas un paiement KRM : aucune connexion Phantom n’est nécessaire. On te recontacte pour fixer le créneau (même email que Stripe).";
+        document.getElementById("steps").innerHTML =
+          '<div class="step"><b>1.</b> Garde l’email de confirmation Stripe (preuve de paiement).</div>' +
+          '<div class="step"><b>2.</b> Tu seras contacté pour choisir la date / l’heure de la session (Discord ou email).</div>' +
+          '<div class="step"><b>3.</b> Le jour J : session privée 60 min — lecture marché &amp; plan d’action.</div>';
+        document.getElementById("ctaProfile").href = "/espace-membre.html";
+        document.getElementById("ctaProfile").textContent = "Mon espace membre";
+        document.getElementById("ctaAccess").href = "/membres.html?mode=login";
+        document.getElementById("ctaAccess").textContent = "Se connecter";
+        return;
+      }
+
       if (isAccomp) {
         document.getElementById("intro").textContent =
           "Ton accompagnement 349€/an est confirmé. Tu recevras tes identifiants La Forge par email (même adresse que Stripe).";
