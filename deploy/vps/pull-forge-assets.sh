@@ -67,6 +67,7 @@ JS_FILES=(
   forex-atlas-countries.js
   forex-atlas-content.js
   forge-forex-atlas.js
+  vendor/globe.gl.min.js
   forge-ict-atlas.js
   forge-styles-atlas.js
   forge-psycho-atlas.js
@@ -138,6 +139,9 @@ IMG_FILES=(
   icon-bull.svg
   icon-bear.svg
   forex-atlas-icon.svg
+  globe/earth-blue-marble.jpg
+  globe/earth-topology.png
+  globe/night-sky.png
   ict-atlas-icon.svg
   styles-atlas-icon.svg
   psycho-atlas-icon.svg
@@ -166,6 +170,7 @@ pull_file() {
   local url="$RAW_BASE/$subdir/$name"
   local dest="$APP_DIR/public/$subdir/$name"
   echo "  $subdir/$name"
+  mkdir -p "$(dirname "$dest")"
   if curl -fsSL "$url" -o "$dest"; then
     return 0
   fi
@@ -185,6 +190,7 @@ done
 mkdir -p "$APP_DIR/public/img" "$APP_DIR/public/la-forge/img"
 for f in "${IMG_FILES[@]}"; do
   echo "  img/$f"
+  mkdir -p "$(dirname "$APP_DIR/public/img/$f")" "$(dirname "$APP_DIR/public/la-forge/img/$f")"
   if curl -fsSL "$RAW_BASE/img/$f" -o "$APP_DIR/public/img/$f"; then
     cp "$APP_DIR/public/img/$f" "$APP_DIR/public/la-forge/img/$f"
   else

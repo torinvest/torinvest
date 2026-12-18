@@ -25,7 +25,7 @@ for a in apps:
 [[ -n "${PM2_CWD}" && -d "${PM2_CWD}" ]] && APP_DIR="$PM2_CWD"
 
 echo "APP=$APP_DIR"
-mkdir -p "$APP_DIR/public/js" "$APP_DIR/public/css" "$APP_DIR/public/img" "$APP_DIR/public/course" "$APP_DIR/server-patches"
+mkdir -p "$APP_DIR/public/js/vendor" "$APP_DIR/public/css" "$APP_DIR/public/img/globe" "$APP_DIR/public/course" "$APP_DIR/server-patches"
 
 pull() {
   local src="$1" dest="$2"
@@ -41,8 +41,13 @@ pull la-forge/js/forex-atlas-countries.js "$APP_DIR/public/js/forex-atlas-countr
 pull la-forge/js/forex-atlas-content.js "$APP_DIR/public/js/forex-atlas-content.js"
 pull la-forge/js/forge-forex-atlas.js "$APP_DIR/public/js/forge-forex-atlas.js"
 pull la-forge/js/forge-brand.js "$APP_DIR/public/js/forge-brand.js"
+pull la-forge/js/vendor/globe.gl.min.js "$APP_DIR/public/js/vendor/globe.gl.min.js"
 pull la-forge/css/forge-forex-atlas.css "$APP_DIR/public/css/forge-forex-atlas.css"
 pull la-forge/img/forex-atlas-icon.svg "$APP_DIR/public/img/forex-atlas-icon.svg"
+mkdir -p "$APP_DIR/public/img/globe"
+pull la-forge/img/globe/earth-blue-marble.jpg "$APP_DIR/public/img/globe/earth-blue-marble.jpg"
+pull la-forge/img/globe/earth-topology.png "$APP_DIR/public/img/globe/earth-topology.png"
+pull la-forge/img/globe/night-sky.png "$APP_DIR/public/img/globe/night-sky.png"
 
 echo "==> Middleware Premium"
 if curl -fsSL "${RAW}/deploy/vps/formation-server/middleware-require-subscribed.js?${TS}" \
