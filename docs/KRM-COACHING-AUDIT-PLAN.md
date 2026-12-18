@@ -92,7 +92,7 @@ Intégration prévue : après paiement validé → crédit `reservation_entitlem
 
 #### B — Achat KRM (USDC → Treasury → KRM client)
 
-1. Packs : 5k/5, 10k/10, 15k/15, 20k/20 USDC (1:1).
+1. Packs : 5k KRM / 5 USDC, 10k / 10, 15k / 15, 20k / 20 (taux **1 000 KRM = 1 USDC**, pas 1:1 token).
 2. Client envoie USDC → wallet **Treasury** (memo / référence `order_id` dans les métadonnées serveur, pas forcément on-chain memo obligatoire si matching signature + montant + payeur).
 3. Serveur vérifie USDC on-chain → `USDC_CONFIRMED`.
 4. Crée `pending_disbursement` type `SALE_KRM` (montant KRM exact) depuis Treasury → wallet client.
