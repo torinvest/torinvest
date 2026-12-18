@@ -21,7 +21,7 @@ Planète 3D des économies : modules pédagogiques, cas d’étude, exercices, c
 | USA | Modules + cas + exercices + corrélations (modèle) |
 | Autres | Stub structure + exercice fiche pays |
 | Actu | Frankfurter (taux) + Wikipedia summary + GDELT expérimental |
-| Globe | globe.gl + three.js (CDN) |
+| Globe | globe.gl self-hosted (`/js/vendor/`) — CSP `script-src 'self'` bloque unpkg |
 
 ## Fichiers
 

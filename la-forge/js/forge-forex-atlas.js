@@ -1,6 +1,6 @@
 /**
  * Atlas du Trader Forex — globe 3D + panneau économie (modules / cas / exercices / actu).
- * Dépendances CDN : three + globe.gl (chargés dans le shell HTML).
+ * Dépendance : globe.gl self-hosted (/js/vendor/) — CSP bloque les CDN externes.
  */
 (function (global) {
   "use strict";
@@ -68,9 +68,10 @@
 
   function buildGlobe() {
     var el = document.getElementById("fxa-globe");
-    if (!el || typeof Globe !== "function") {
+    if (!el) return;
+    if (typeof Globe !== "function") {
       el.innerHTML =
-        '<p class="fxa-empty" style="padding:2rem">Globe 3D indisponible (CDN). Utilise la liste des économies à droite.</p>';
+        '<p class="fxa-empty" style="padding:2rem">Globe 3D indisponible (script <code>/js/vendor/globe.gl.min.js</code> manquant). Utilise la liste des économies à droite.</p>';
       return;
     }
 
@@ -86,9 +87,9 @@
     });
 
     var globe = Globe()
-      .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg")
-      .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
-      .backgroundImageUrl("https://unpkg.com/three-globe/example/img/night-sky.png")
+      .globeImageUrl("/img/globe/earth-blue-marble.jpg")
+      .bumpImageUrl("/img/globe/earth-topology.png")
+      .backgroundImageUrl("/img/globe/night-sky.png")
       .showAtmosphere(true)
       .atmosphereColor("#6ec9b8")
       .atmosphereAltitude(0.12)
@@ -608,7 +609,7 @@
       });
     }
 
-    // Globe après paint (CDN three/globe déjà chargés)
+    // Globe après paint (globe.gl vendor déjà chargé)
     requestAnimationFrame(function () {
       try {
         buildGlobe();
