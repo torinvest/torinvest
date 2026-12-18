@@ -11,3 +11,19 @@
 
 /img/*
   Cache-Control: public, max-age=2592000, immutable
+
+/admin-krm-services.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/admin-krm-coaching.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/admin-licence/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/admin-licence
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
