@@ -189,20 +189,19 @@ return [
     // --- Module KRM / Coaching / Fidélisation (commerce) ---
     // INTERDICTION : aucune private key / seed Phantom ici ni ailleurs.
     //
-    // Activation 1er acheteur KRM (quand prêt) :
-    //  1) stripe_webhook_secret_test déjà OK pour les tests €
-    //  2) Créer Payment Link Live 25 € + metadata torinvest_plan=coaching_1h
-    //     → coller l’URL buy.stripe.com/… dans stripe_coaching_payment_link_url
-    //       (remplace le lien Test ; le bloc Accueil + /espace-krm l’utilisent)
-    //  3) Vérifier wallets Mainnet Treasury/Coaching ci-dessous
-    //  4) krm_commerce_network => 'mainnet'
-    //  5) krm_commerce_sales_enabled => true  (kill-switch ON)
-    //  6) assets/torinvest-krm-config.js → KRM_COMMERCE.salesEnabled = true
-    //  7) Relancer DEPLOY-KRM-COACHING-API.sh
+    // Activation mainnet (script VPS) :
+    //   CONFIRM=YES bash deploy/vps/HOTFIX-KRM-MAINNET-ON.sh
+    // Checklist :
+    //  1) helius_api_key valide (mainnet)
+    //  2) Stripe Live 25 € déjà branché (ci-dessous)
+    //  3) wallets Treasury / Coaching / Reserve ci-dessous
+    //  4) network=mainnet + sales_enabled=true
+    //  5) assets/torinvest-krm-config.js → salesEnabled/network mainnet
+    //  6) test pack USDC réel + déboursement KRM admin
     //
-    // Kill-switch : false = aucune vente on-chain réelle (défaut).
+    // Défaut repo = OFF (safe). La prod active via config.local + hotfix.
     'krm_commerce_sales_enabled' => false,
-    // 'devnet' | 'mainnet' — mainnet seulement après validation + 1er acheteur prêt.
+    // 'devnet' | 'mainnet'
     'krm_commerce_network' => 'devnet',
     // RPC optionnel (sinon Helius mainnet/devnet selon network)
     'krm_commerce_rpc_url' => '',
