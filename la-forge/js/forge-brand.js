@@ -491,6 +491,7 @@ function initMemberHeader(active) {
       "Agenda & terrain",
       memberNavLink(base + "/calendar.html", "calendar", "Calendrier", "blue", active) +
         memberNavLink(base + "/journal.html", "journal", "Journal", "mint", active) +
+        memberNavLink(base + "/live-exercises.html", "live-exercises", "Exercices lives", "ember", active) +
         memberNavLink(base + "/chronos.html", "chronos", "Chronos", "gold", active) +
         memberNavLink(forgePublicUrl("/la-forge/#live"), "live", "Lives & replays", "bear", active)
     ) +

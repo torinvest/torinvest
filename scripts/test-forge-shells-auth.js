@@ -35,6 +35,7 @@ test("premium shells", function () {
   assert.strictEqual(t.isPremiumShell("/quant-academy/index.html"), true);
   assert.strictEqual(t.isPremiumShell("/intelligence-economique/module.html"), true);
   assert.strictEqual(t.isPremiumShell("/journal.html"), true);
+  assert.strictEqual(t.isPremiumShell("/live-exercises.html"), true);
 });
 
 test("premium curriculum assets", function () {

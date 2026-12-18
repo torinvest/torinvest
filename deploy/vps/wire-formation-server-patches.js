@@ -70,6 +70,9 @@ function hasSwingAnalyses() {
 function hasChartExercises() {
   return /createChartExercisesRouter|routes-chart-exercises/.test(content);
 }
+function hasLiveExercises() {
+  return /createLiveExercisesRouter|routes-live-exercises/.test(content);
+}
 function hasJournalTrades() {
   return /createJournalTradesRouter|routes-journal-trades/.test(content);
 }
@@ -108,6 +111,7 @@ function managedBlock(dataDirExpr) {
     "const createModuleQaRouter = require(\"./server-patches/routes-module-qa\");",
     "const createSwingAnalysesRouter = require(\"./server-patches/routes-swing-analyses\");",
     "const createChartExercisesRouter = require(\"./server-patches/routes-chart-exercises\");",
+    "const createLiveExercisesRouter = require(\"./server-patches/routes-live-exercises\");",
     "const createJournalTradesRouter = require(\"./server-patches/routes-journal-trades\");",
     "const createMacroEdgeRouter = require(\"./server-patches/routes-macro-edge\");",
     "const createMasterclassRouter = require(\"./server-patches/routes-masterclass\");",
@@ -161,6 +165,12 @@ function managedBlock(dataDirExpr) {
     ");",
     "app.use(",
     "  createChartExercisesRouter({",
+    "    dataDir: " + dataDirExpr + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+    "app.use(",
+    "  createLiveExercisesRouter({",
     "    dataDir: " + dataDirExpr + ",",
     "    requireAuth,",
     "  })",
@@ -349,6 +359,7 @@ ensureCoachingFichesMounted();
 ensureModuleQaMounted();
 ensureSwingAnalysesMounted();
 ensureChartExercisesMounted();
+ensureLiveExercisesMounted();
 ensureJournalTradesMounted();
 ensureMacroEdgeMounted();
 ensureMasterclassMounted();
@@ -687,6 +698,50 @@ function ensureChartExercisesMounted() {
   ].join("\n");
   content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
   console.log("Chart exercises router ajouté.");
+}
+
+function ensureLiveExercisesMounted() {
+  if (!/createChartExercisesRouter|createSwingAnalysesRouter|createCalendarRouter/.test(content)) {
+    return;
+  }
+  if (hasLiveExercises()) {
+    console.log("OK — live-exercises déjà monté.");
+    return;
+  }
+  if (!/createLiveExercisesRouter/.test(content)) {
+    const replaced = content.replace(
+      /(const createChartExercisesRouter = require\(["']\.\/server-patches\/routes-chart-exercises["']\);)/,
+      '$1\nconst createLiveExercisesRouter = require("./server-patches/routes-live-exercises");'
+    );
+    if (replaced !== content) {
+      content = replaced;
+    } else {
+      content = content.replace(
+        /(const createSwingAnalysesRouter = require\([^)]+\);)/,
+        '$1\nconst createLiveExercisesRouter = require("./server-patches/routes-live-exercises");'
+      );
+    }
+  }
+  const cexUseRe = /app\.use\(\s*createChartExercisesRouter\(\{[\s\S]*?\}\)\s*\);/m;
+  const swaUseRe = /app\.use\(\s*createSwingAnalysesRouter\(\{[\s\S]*?\}\)\s*\);/m;
+  const anchorMatch = content.match(cexUseRe) || content.match(swaUseRe);
+  if (!anchorMatch) {
+    console.warn("WARN — point d'insertion live-exercises introuvable.");
+    return;
+  }
+  const dataDirExpr =
+    (anchorMatch[0].match(/dataDir:\s*([\s\S]*?),\s*requireAuth/) || [])[1] ||
+    'path.join(__dirname, "data")';
+  const use = [
+    "app.use(",
+    "  createLiveExercisesRouter({",
+    "    dataDir: " + dataDirExpr.trim() + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+  ].join("\n");
+  content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
+  console.log("Live exercises router ajouté.");
 }
 
 function ensureSwingAnalysesMounted() {
