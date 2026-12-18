@@ -103,6 +103,17 @@
     <h1>KRM · Coaching</h1>
     <p class="sub">Connexion Phantom, solde on-chain réel, achats et réservations. Aucune clé privée n’est demandée ni stockée.</p>
 
+    <div class="banner" id="flowBanner">
+      <strong>Parcours KRM (boucle) :</strong>
+      1) Tu paies <strong>20 USDC</strong> → wallet <strong>TRÉSORERIE</strong>
+      (<code>BibPz3…</code>) →
+      2) la Trésorerie t’envoie <strong>20 000 KRM</strong> →
+      3) tu envoies <strong>20 000 KRM</strong> → wallet <strong>COACHING</strong>
+      (<code>HVh9o…</code>) →
+      4) le Coaching renvoie les <strong>20 000 KRM</strong> à la Trésorerie.
+      <br /><span style="opacity:.9">Stripe 25 € = parcours fiat séparé (pas d’USDC / pas d’envoi KRM).</span>
+    </div>
+
     <div class="banner" id="salesBanner">
       <strong>Mode test.</strong> Les ventes réelles sont désactivées tant que la validation technique et réglementaire n’est pas faite (kill-switch).
     </div>
@@ -138,14 +149,15 @@
     <div class="panel">
       <h2>Réserver un coaching</h2>
       <p class="sub" style="margin-top:0">
-        1 h = 25 € (Stripe) ou <strong>20 000 KRM</strong> vers le wallet <strong>KRM COACHING</strong>
-        pour finaliser la prise de rendez-vous.
+        <strong>Fiat :</strong> 25 € Stripe (sans KRM).<br />
+        <strong>KRM :</strong> une fois les 20 000 KRM reçus de la Trésorerie, envoie-les au wallet
+        <strong>KRM COACHING</strong> — ensuite le Coaching renvoie ces KRM à la Trésorerie.
       </p>
-      <div class="k">Wallet KRM COACHING (destinataire 20 000 KRM)</div>
+      <div class="k">Wallet KRM COACHING (reçoit 20 000 KRM du client)</div>
       <div class="v mono" id="coachingPk">—</div>
       <div class="actions">
         <button type="button" class="secondary" id="btnCopyCoaching">Copier l’adresse</button>
-        <a class="btn secondary" href="/payment-success.html?plan=coaching">Mode d’emploi</a>
+        <a class="btn secondary" href="/payment-success.html?plan=coaching_krm">Mode d’emploi KRM</a>
       </div>
       <div class="actions">
         <button type="button" id="btnStripe" disabled>Payer 25 € (Stripe)</button>
@@ -155,16 +167,18 @@
     </div>
 
     <div class="panel">
-      <h2>Acheter des KRM (USDC → Trésorerie)</h2>
+      <h2>Acheter des KRM (USDC → Trésorerie → KRM vers toi)</h2>
       <p class="sub" style="margin-top:0">
-        Envoie des <strong>USDC</strong> (Solana) vers le wallet <strong>KRM TRÉSORERIE</strong>.
-        Exemple : pack 20 000 KRM = <strong>20 USDC</strong>.
+        Tu envoies <strong>20 USDC</strong> vers <strong>KRM TRÉSORERIE</strong>
+        (<code>BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu</code>.
+        Ensuite la Trésorerie t’envoie <strong>20 000 KRM</strong> sur ton Phantom.
+        <em>Ne jamais envoyer d’USDC au wallet Coaching.</em>
       </p>
-      <div class="k">Wallet KRM TRÉSORERIE (destinataire USDC)</div>
+      <div class="k">Wallet KRM TRÉSORERIE (reçoit USDC · envoie KRM)</div>
       <div class="v mono" id="treasuryPk">—</div>
       <div class="actions">
         <button type="button" class="secondary" id="btnCopyTreasury">Copier l’adresse</button>
-        <a class="btn secondary" id="linkTreasuryGuide" href="/payment-success.html?plan=pack">Mode d’emploi</a>
+        <a class="btn secondary" id="linkTreasuryGuide" href="/payment-success.html?plan=pack">Mode d’emploi USDC</a>
       </div>
       <label class="k" for="packSelect" style="display:block;margin-top:12px">Pack</label>
       <select id="packSelect">
@@ -188,7 +202,7 @@
   <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
   <script src="/assets/torinvest-php.js"></script>
   <script src="/assets/torinvest-member-auth.js?v=1"></script>
-  <script src="/assets/torinvest-krm-config.js?v=6"></script>
+  <script src="/assets/torinvest-krm-config.js?v=7"></script>
   <script src="/assets/torinvest-solana-rpc.js?v=6"></script>
   <script src="/assets/torinvest-krm-pay.js?v=6"></script>
   <script src="/assets/torinvest-krm-coaching.js?v=6"></script>

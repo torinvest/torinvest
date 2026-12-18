@@ -14,11 +14,17 @@ Configure ces URLs dans **Stripe → Payment Links → Modifier** (redirection a
 |---------|-------------------|
 | **Robot Access 79€** | `https://www.torinvest-trading.com/payment-success.html?plan=vip` |
 | **Accompagnement 349€/an** | `https://www.torinvest-trading.com/payment-success.html?plan=accompagnement` |
-| **Coaching 1 h 25€** | `https://www.torinvest-trading.com/payment-success.html?plan=coaching` |
-| **Guide pack USDC → KRM** | `https://www.torinvest-trading.com/payment-success.html?plan=pack` |
+| **Coaching 1 h 25€ (Stripe fiat)** | `https://www.torinvest-trading.com/payment-success.html?plan=coaching` |
+| **Guide pack USDC → Trésorerie → KRM** | `https://www.torinvest-trading.com/payment-success.html?plan=pack` |
+| **Guide envoi KRM → Coaching** | `https://www.torinvest-trading.com/payment-success.html?plan=coaching_krm` |
 
-Sur `?plan=coaching` : wallet **KRM COACHING** + mode d’emploi (envoyer 20 000 KRM).  
-Sur `?plan=pack` : wallet **KRM TRÉSORERIE** + mode d’emploi (envoyer USDC).
+Boucle KRM :
+1. Client → **20 USDC** → wallet **TRÉSORERIE** `BibPz3…`
+2. Trésorerie → **20 000 KRM** → client
+3. Client → **20 000 KRM** → wallet **COACHING** `HVh9o…`
+4. Coaching → **20 000 KRM** → Trésorerie
+
+`?plan=coaching` (Stripe) = fiat uniquement, **pas** d’envoi KRM.
 
 ## Metadata recommandée
 
