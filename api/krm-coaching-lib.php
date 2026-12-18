@@ -25,8 +25,13 @@ const KRM_COACH_PRICE_KRM = 20000;
 const KRM_COACH_PRICE_EUR_CENTS = 2500;
 const KRM_COACH_REWARD_DEFAULT = 5000;
 
-/** Packs recharge KRM (UI) → USDC 1:1. */
+/**
+ * Packs recharge KRM (UI).
+ * Taux commercial : 1 000 KRM = 1 USDC (ex. 20 000 KRM = 20 USDC).
+ * Ne jamais traiter le montant KRM comme un montant USDC 1:1.
+ */
 const KRM_COACH_PACKS = [5000, 10000, 15000, 20000];
+const KRM_COACH_KRM_PER_USDC = 1000;
 
 function krmCoachConfig(): array
 {
@@ -200,6 +205,24 @@ function krmCoachAmountToRaw(int $amountUi, int $decimals = KRM_COACH_DECIMALS):
         return bcmul((string) $amountUi, $base, 0);
     }
     return (string) ($amountUi * (10 ** $decimals));
+}
+
+/**
+ * Montant USDC (unités UI) pour un pack KRM.
+ * 20 000 KRM → 20 USDC (pas 20 000).
+ */
+function krmCoachPackUsdcAmount(int $packKrm): int
+{
+    if ($packKrm <= 0 || $packKrm % KRM_COACH_KRM_PER_USDC !== 0) {
+        throw new InvalidArgumentException('PACK_USDC_RATIO');
+    }
+    return intdiv($packKrm, KRM_COACH_KRM_PER_USDC);
+}
+
+/** Raw SPL USDC attendu pour un pack (6 décimales). */
+function krmCoachPackUsdcRaw(int $packKrm): string
+{
+    return krmCoachAmountToRaw(krmCoachPackUsdcAmount($packKrm), KRM_COACH_USDC_DECIMALS);
 }
 
 function krmCoachDataDir(): string
@@ -420,10 +443,11 @@ function krmCoachPublicConfig(): array
             'reserve' => KRM_COACH_WALLET_RESERVE_MAINNET,
         ],
         'packs' => array_map(static function (int $k) {
+            $usdc = krmCoachPackUsdcAmount($k);
             return [
                 'krm' => $k,
-                'usdc' => $k,
-                'usdcRaw' => krmCoachAmountToRaw($k, KRM_COACH_USDC_DECIMALS),
+                'usdc' => $usdc,
+                'usdcRaw' => krmCoachPackUsdcRaw($k),
                 'krmRaw' => krmCoachAmountToRaw($k, KRM_COACH_DECIMALS),
             ];
         }, KRM_COACH_PACKS),
@@ -748,7 +772,8 @@ function krmCoachCreatePackOrder(string $email, int $packKrm, string $clientWall
     }
     $now = gmdate('c');
     $id = krmCoachNewId('ord_');
-    $usdcRaw = krmCoachAmountToRaw($packKrm, KRM_COACH_USDC_DECIMALS);
+    // 1 000 KRM = 1 USDC → 20 000 KRM pack = 20 USDC (raw 20000000), jamais 20 000 USDC.
+    $usdcRaw = krmCoachPackUsdcRaw($packKrm);
     krmCoachPdo()->prepare(
         'INSERT INTO orders
          (id, member_email, service_id, pay_method, pack_krm, status, amount_krm, amount_eur_cents,
