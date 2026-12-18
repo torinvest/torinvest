@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Sessions forge + dashboard :
+ * Sessions forge + gate dashboard :
  *
  * 1) requireAuth accepte req.session.user (évite boucle login↔dashboard)
- * 2) Retire l'ancien middleware TORINVEST_DASHBOARD_PUBLIC (servait le shell
- *    AVANT session → 200 anonyme). Le gate AUTH_ONLY de
- *    middleware-require-subscribed.js gère /dashboard.html (+ /dashboard).
- * 3) Retire requireAuth des routes app.get(/dashboard.html, requireAuth, ...)
+ * 2) Retire TORINVEST_DASHBOARD_PUBLIC (servait le shell AVANT session)
+ * 3) Restaure requireAuth sur les routes app.get(/dashboard…) si retiré
+ * 4) Injecte un middleware AUTH (après session) : anon → 302 login
  *
  * Usage : node patch-require-auth-forge.js /home/ubuntu/torinvest-formation
  */
@@ -32,6 +31,7 @@ const MARK_MW_B = "/* TORINVEST_DASHBOARD_PUBLIC_BEGIN */";
 const MARK_MW_E = "/* TORINVEST_DASHBOARD_PUBLIC_END */";
 const MARK_AUTH_B = "/* TORINVEST_DASHBOARD_AUTH_BEGIN */";
 const MARK_AUTH_E = "/* TORINVEST_DASHBOARD_AUTH_END */";
+const SHIM_END = "/* TORINVEST_FORGE_SESSION_SHIM_END */";
 
 function stripMarked(src, begin, end) {
   return src.replace(
@@ -50,10 +50,10 @@ text = stripMarked(text, MARK_BEGIN, MARK_END);
 text = stripMarked(text, MARK_MW_B, MARK_MW_E);
 text = stripMarked(text, MARK_AUTH_B, MARK_AUTH_E);
 
-// Retirer requireAuth des handlers dashboard explicites
+// Restaurer requireAuth si un ancien patch l'avait retiré
 text = text.replace(
-  /app\.get\(\s*(\[[^\]]*\/dashboard\.html[^\]]*\]|['"]\/dashboard\.html['"]|['"]\/dashboard['"])\s*,\s*requireAuth\s*,/g,
-  "app.get($1, /* requireAuth removed TORINVEST */"
+  /app\.get\(\s*(\[[^\]]*\/dashboard\.html[^\]]*\]|['"]\/dashboard\.html['"]|['"]\/dashboard['"])\s*,\s*\/\*\s*requireAuth removed TORINVEST\s*\*\//g,
+  "app.get($1, requireAuth,"
 );
 
 const forgeGuard = [
@@ -107,19 +107,83 @@ if (/TORINVEST_DASHBOARD_PUBLIC_BEGIN|forgeDashPublicFirst/.test(text)) {
   process.exit(1);
 }
 
-console.log(
-  "OK — pas de middleware dashboard public (AUTH_ONLY middleware-require-subscribed)"
-);
+const authGate = [
+  MARK_AUTH_B,
+  "(function () {",
+  "  app.use(function forgeDashAuthGate(req, res, next) {",
+  '    const p = String(req.path || req.url || "").split("?")[0];',
+  '    if (p !== "/dashboard.html" && p !== "/dashboard") return next();',
+  "    const user = (req.session && req.session.user) || req.user || null;",
+  "    if (user && user.email) return next();",
+  '    const nextUrl = encodeURIComponent(req.originalUrl || p || "/dashboard.html");',
+  '    return res.redirect("/login.html?next=" + nextUrl);',
+  "  });",
+  "})();",
+  MARK_AUTH_E,
+  "",
+].join("\n");
+
+function findAuthGateInsert(src) {
+  const shim = src.indexOf(SHIM_END);
+  if (shim >= 0) {
+    let end = shim + SHIM_END.length;
+    while (end < src.length && /[\s;]/.test(src[end])) end++;
+    return { at: end, why: "after-session-shim" };
+  }
+
+  // Fallback : après cookie-parser / json (session souvent juste après)
+  function endOfCall(s, openIdx) {
+    let depth = 0;
+    let started = false;
+    for (let i = openIdx; i < s.length; i++) {
+      if (s[i] === "(") {
+        depth++;
+        started = true;
+      } else if (s[i] === ")") {
+        depth--;
+        if (started && depth === 0) {
+          let e = i + 1;
+          while (e < s.length && /[\s;]/.test(s[e])) e++;
+          return e;
+        }
+      }
+    }
+    return -1;
+  }
+  const patterns = [
+    /app\.use\s*\(\s*(?:cookieParser|cookie-parser)\s*\(/,
+    /app\.use\s*\(\s*express\.json\s*\(/,
+    /app\.use\s*\(\s*express\.urlencoded\s*\(/,
+  ];
+  let best = -1;
+  for (const re of patterns) {
+    const m = re.exec(src);
+    if (!m) continue;
+    const open = src.indexOf("(", m.index);
+    const end = endOfCall(src, open);
+    if (end > best) best = end;
+  }
+  if (best > 0) return { at: best, why: "after-cookie/json" };
+  return null;
+}
+
+const insert = findAuthGateInsert(text);
+if (!insert) {
+  console.error("ERREUR: point d'insertion AUTH gate introuvable");
+  process.exit(1);
+}
+text = text.slice(0, insert.at) + "\n" + authGate + text.slice(insert.at);
+console.log("OK AUTH gate dashboard @", insert.why, insert.at);
 
 const dashOnDisk = path.join(APP_DIR, "public", "dashboard.html");
 if (!fs.existsSync(dashOnDisk)) {
-  console.warn("WARN: manque", dashOnDisk, "— le FIX script doit le télécharger avant restart");
+  console.warn("WARN: manque", dashOnDisk);
 } else {
   console.log("OK fichier présent:", dashOnDisk);
 }
 
 if (text === original) {
-  console.log("Aucun changement (déjà à jour ou marqueurs absents)");
+  console.log("Aucun changement");
   process.exit(0);
 }
 
@@ -127,4 +191,4 @@ const backup = serverPath + ".bak.forgeauth." + Date.now();
 fs.writeFileSync(backup, original);
 fs.writeFileSync(serverPath, text);
 console.log("Sauvegarde:", backup);
-console.log("OK patch requireAuth forge (dashboard plus public)");
+console.log("OK patch dashboard AUTH (anon → 302 login)");

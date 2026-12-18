@@ -52,9 +52,17 @@ if curl -fsSL "$RAW/deploy/vps/app-shells/login.html?${TS}" -o "$APP_DIR/public/
 fi
 
 echo "==> 6) Marqueurs server.js"
-grep -n 'TORINVEST_DASHBOARD_PUBLIC_BEGIN\|TORINVEST_FORGE_SESSION_SHIM_BEGIN\|TORINVEST_FORGE_REQUIRE_AUTH_BEGIN' "$APP_DIR/server.js" | head -20 || true
+grep -n 'TORINVEST_DASHBOARD_AUTH_BEGIN\|TORINVEST_DASHBOARD_PUBLIC_BEGIN\|TORINVEST_FORGE_SESSION_SHIM_BEGIN\|TORINVEST_FORGE_REQUIRE_AUTH_BEGIN' "$APP_DIR/server.js" | head -20 || true
 if grep -q 'TORINVEST_DASHBOARD_PUBLIC_BEGIN\|forgeDashPublicFirst' "$APP_DIR/server.js"; then
   echo "ERREUR: dashboard public encore présent"
+  exit 1
+fi
+if ! grep -q 'TORINVEST_DASHBOARD_AUTH_BEGIN\|forgeDashAuthGate' "$APP_DIR/server.js"; then
+  echo "ERREUR: AUTH gate dashboard absent"
+  exit 1
+fi
+if grep -q 'requireAuth removed TORINVEST' "$APP_DIR/server.js"; then
+  echo "ERREUR: requireAuth encore retiré sur dashboard"
   exit 1
 fi
 
