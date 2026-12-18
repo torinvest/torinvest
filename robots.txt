@@ -3,7 +3,6 @@ Allow: /
 
 # Pages privées / archives
 Disallow: /indexOLD.html
-Disallow: /index1.html
 Disallow: /index3.html
 Disallow: /indexx.html
 Disallow: /AITORINVEST2.html
