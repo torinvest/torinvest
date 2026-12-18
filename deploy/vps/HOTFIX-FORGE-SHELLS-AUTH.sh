@@ -29,6 +29,15 @@ cp "$TMP" "$PATCH"
 rm -f "$TMP"
 echo "OK middleware · $(wc -l <"$PATCH") lignes"
 
+# P1-A : l'ancien middleware TORINVEST_DASHBOARD_PUBLIC court-circuite AUTH_ONLY
+SERVER="${APP_DIR}/server.js"
+if [[ -f "$SERVER" ]] && grep -q 'TORINVEST_DASHBOARD_PUBLIC_BEGIN\|forgeDashPublicFirst' "$SERVER"; then
+  echo "==> retire TORINVEST_DASHBOARD_PUBLIC (sinon dashboard reste 200)"
+  curl -fsSL "${RAW}/deploy/vps/patch-require-auth-forge.js?$(date +%s)" -o /tmp/patch-require-auth-forge.js
+  node /tmp/patch-require-auth-forge.js "$APP_DIR"
+  node --check "$SERVER"
+fi
+
 if command -v pm2 >/dev/null 2>&1; then
   pm2 restart la-forge --update-env || pm2 restart torinvest-formation --update-env || true
   echo "Attente boot la-forge…"
@@ -38,6 +47,7 @@ fi
 echo "Smoke (sans session) :"
 for path in \
   "/dashboard.html" \
+  "/dashboard" \
   "/books.html" \
   "/crypto/index.html" \
   "/js/crypto-course-data.js" \
@@ -48,5 +58,5 @@ for path in \
     "https://app.torinvest-trading.com${path}" || echo ERR)
   echo "  GET $path → $code"
 done
-echo "Attendu : login 200 · shells HTML 302 · curricula JS 401"
+echo "Attendu : login 200 · shells HTML (dont dashboard) 302 · curricula JS 401"
 echo "OK — déployé ($(date -Is))."

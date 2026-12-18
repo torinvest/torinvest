@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Rétablit l'accès /dashboard.html pour les sessions forge.
+ * Sessions forge + dashboard :
  *
- * 1) requireAuth accepte req.session.user
- * 2) Middleware PRIORITAIRE qui sert dashboard.html et ne fait JAMAIS next()
- *    (évite 302 si le fichier existe ; erreur claire s'il manque)
+ * 1) requireAuth accepte req.session.user (évite boucle login↔dashboard)
+ * 2) Retire l'ancien middleware TORINVEST_DASHBOARD_PUBLIC (servait le shell
+ *    AVANT session → 200 anonyme). Le gate AUTH_ONLY de
+ *    middleware-require-subscribed.js gère /dashboard.html (+ /dashboard).
  * 3) Retire requireAuth des routes app.get(/dashboard.html, requireAuth, ...)
  *
  * Usage : node patch-require-auth-forge.js /home/ubuntu/torinvest-formation
@@ -29,6 +30,8 @@ const MARK_BEGIN = "/* TORINVEST_FORGE_REQUIRE_AUTH_BEGIN */";
 const MARK_END = "/* TORINVEST_FORGE_REQUIRE_AUTH_END */";
 const MARK_MW_B = "/* TORINVEST_DASHBOARD_PUBLIC_BEGIN */";
 const MARK_MW_E = "/* TORINVEST_DASHBOARD_PUBLIC_END */";
+const MARK_AUTH_B = "/* TORINVEST_DASHBOARD_AUTH_BEGIN */";
+const MARK_AUTH_E = "/* TORINVEST_DASHBOARD_AUTH_END */";
 
 function stripMarked(src, begin, end) {
   return src.replace(
@@ -45,6 +48,7 @@ function stripMarked(src, begin, end) {
 
 text = stripMarked(text, MARK_BEGIN, MARK_END);
 text = stripMarked(text, MARK_MW_B, MARK_MW_E);
+text = stripMarked(text, MARK_AUTH_B, MARK_AUTH_E);
 
 // Retirer requireAuth des handlers dashboard explicites
 text = text.replace(
@@ -95,92 +99,17 @@ if (braces.length) {
   }
   console.log("OK forge guard injecté dans", braces.length, "requireAuth");
 } else {
-  console.warn("WARN: définition requireAuth introuvable — filet public dashboard seulement");
+  console.warn("WARN: définition requireAuth introuvable");
 }
 
-const mw = [
-  MARK_MW_B,
-  "(function () {",
-  '  const __path = require("path");',
-  '  const __fs = require("fs");',
-  "  function resolveDashFile() {",
-  "    const candidates = [",
-  '      __path.join(__dirname, "public", "dashboard.html"),',
-  '      __path.join(__dirname, "public", "la-forge", "dashboard.html"),',
-  '      __path.join(process.cwd(), "public", "dashboard.html"),',
-  "    ];",
-  "    for (const f of candidates) {",
-  "      if (__fs.existsSync(f)) return f;",
-  "    }",
-  "    return null;",
-  "  }",
-  "  function sendDash(req, res) {",
-  "    const dashFile = resolveDashFile();",
-  "    if (!dashFile) {",
-  '      console.error("[forge-dash] dashboard.html introuvable sous public/");',
-  '      return res.status(500).type("text").send("dashboard.html missing on server");',
-  "    }",
-  "    return res.sendFile(dashFile, function (err) {",
-  "      if (err && !res.headersSent) {",
-  '        console.error("[forge-dash] sendFile", err && err.message);',
-  "        res.status(500).type('text').send('dashboard send failed');",
-  "      }",
-  "    });",
-  "  }",
-  "  // Premier middleware : ne JAMAIS next() pour dashboard (coupe tout requireAuth après)",
-  "  app.use(function forgeDashPublicFirst(req, res, next) {",
-  '    const p = String(req.path || req.url || "").split("?")[0];',
-  '    if (p !== "/dashboard.html" && p !== "/dashboard") return next();',
-  "    return sendDash(req, res);",
-  "  });",
-  "})();",
-  MARK_MW_E,
-  "",
-].join("\n");
-
-function findEarlyInsert(s) {
-  const appDecl = /(?:const|let|var)\s+app\s*=\s*express\s*\(\s*\)\s*;?/.exec(s);
-  if (appDecl) return appDecl.index + appDecl[0].length;
-
-  const patterns = [
-    /app\.use\s*\(\s*(?:cookieParser|cookie-parser)\s*\(/,
-    /app\.use\s*\(\s*express\.json\s*\(/,
-  ];
-  function endOfCall(str, openIdx) {
-    let depth = 0;
-    let started = false;
-    for (let i = openIdx; i < str.length; i++) {
-      if (str[i] === "(") {
-        depth++;
-        started = true;
-      } else if (str[i] === ")") {
-        depth--;
-        if (started && depth === 0) {
-          let end = i + 1;
-          while (end < str.length && /[\s;]/.test(str[end])) end++;
-          return end;
-        }
-      }
-    }
-    return -1;
-  }
-  for (const re of patterns) {
-    const m = re.exec(s);
-    if (!m) continue;
-    const open = s.indexOf("(", m.index);
-    const end = endOfCall(s, open);
-    if (end > 0) return end;
-  }
-  return -1;
-}
-
-const insertAt = findEarlyInsert(text);
-if (insertAt < 0) {
-  console.error("ERREUR: point d'insertion dashboard public introuvable");
+if (/TORINVEST_DASHBOARD_PUBLIC_BEGIN|forgeDashPublicFirst/.test(text)) {
+  console.error("ERREUR: middleware dashboard public encore présent après strip");
   process.exit(1);
 }
-text = text.slice(0, insertAt) + "\n" + mw + text.slice(insertAt);
-console.log("OK middleware dashboard PRIORITAIRE (no next) @", insertAt);
+
+console.log(
+  "OK — pas de middleware dashboard public (AUTH_ONLY middleware-require-subscribed)"
+);
 
 const dashOnDisk = path.join(APP_DIR, "public", "dashboard.html");
 if (!fs.existsSync(dashOnDisk)) {
@@ -190,7 +119,7 @@ if (!fs.existsSync(dashOnDisk)) {
 }
 
 if (text === original) {
-  console.log("Aucun changement");
+  console.log("Aucun changement (déjà à jour ou marqueurs absents)");
   process.exit(0);
 }
 
@@ -198,4 +127,4 @@ const backup = serverPath + ".bak.forgeauth." + Date.now();
 fs.writeFileSync(backup, original);
 fs.writeFileSync(serverPath, text);
 console.log("Sauvegarde:", backup);
-console.log("OK dashboard access patch appliqué");
+console.log("OK patch requireAuth forge (dashboard plus public)");

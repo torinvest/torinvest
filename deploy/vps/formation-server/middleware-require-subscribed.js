@@ -17,6 +17,7 @@ const ALLOWED_IDS = moduleOrder.map((m) => m.id);
 /** Login requis, abonnement non exigé (hub / onboarding). */
 const AUTH_ONLY_EXACT = new Set([
   "/dashboard.html",
+  "/dashboard",
   "/start.html",
   "/calendar.html",
   "/calendar-day.html",
