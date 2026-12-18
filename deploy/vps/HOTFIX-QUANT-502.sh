@@ -77,9 +77,9 @@ text = re.sub(
     "\n",
     text,
 )
-# Retirer requires quant (on les réinjectera proprement après pull)
+# Retirer requires quant (destructuré ou non — on réinjectera proprement)
 text = re.sub(
-    r"\n?const createQuantAcademyRouter\s*=\s*require\([\"']\.\/server-patches\/routes-quant-academy[\"']\);?\n?",
+    r"\n?const (?:\{\s*)?createQuantAcademyRouter(?:\s*\})?\s*=\s*require\([\"']\.\/server-patches\/routes-quant-academy[\"']\);?\n?",
     "\n",
     text,
 )
