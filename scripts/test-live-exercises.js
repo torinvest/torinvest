@@ -44,6 +44,7 @@ test("admin create + student upload routes", function () {
   assert.ok(src.includes('router.post("/api/live-exercises"'));
   assert.ok(src.includes("/mine/files"));
   assert.ok(src.includes("/submissions"));
+  assert.ok(src.includes('"/api/live-exercises-health"'));
 });
 
 test("shell + middleware gated", function () {

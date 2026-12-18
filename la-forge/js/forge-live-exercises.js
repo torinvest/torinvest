@@ -28,11 +28,24 @@
         : { Accept: "application/json" },
       body: opts.body ? JSON.stringify(opts.body) : undefined,
     }).then(function (res) {
-      return res.json().catch(function () {
-        return {};
-      }).then(function (data) {
+      var ctype = String(res.headers.get("content-type") || "");
+      return res.text().then(function (raw) {
+        var data = {};
+        if (raw) {
+          try {
+            data = JSON.parse(raw);
+          } catch (_) {
+            data = {};
+          }
+        }
         if (!res.ok) {
-          var err = new Error(data.error || "Erreur " + res.status);
+          var msg = data.error || data.message;
+          if (!msg && res.status === 404 && ctype.indexOf("json") === -1) {
+            msg =
+              "API Exercices lives absente (404). Relance le hotfix VPS puis Ctrl+Shift+R.";
+          }
+          if (!msg) msg = "Erreur " + res.status;
+          var err = new Error(msg);
           err.status = res.status;
           err.data = data;
           throw err;

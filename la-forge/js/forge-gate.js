@@ -84,7 +84,7 @@ async function initForgeGate(options) {
     return null;
   }
 
-  if (requirePremium && me && !me.subscribed) {
+  if (requirePremium && me && !me.subscribed && !me.isAdmin) {
     window.location.replace(forgeDashboardUrl() + "?locked=1");
     return null;
   }

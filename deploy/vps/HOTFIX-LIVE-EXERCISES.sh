@@ -40,8 +40,17 @@ pull deploy/vps/formation-server/routes-live-exercises.js "$APP_DIR/server-patch
 pull deploy/vps/app-shells/live-exercises.html "$APP_DIR/public/live-exercises.html"
 pull deploy/vps/app-shells/dashboard.html "$APP_DIR/public/dashboard.html"
 pull la-forge/js/forge-live-exercises.js "$APP_DIR/public/js/forge-live-exercises.js"
+pull la-forge/js/forge-gate.js "$APP_DIR/public/js/forge-gate.js"
 pull la-forge/js/forge-brand.js "$APP_DIR/public/js/forge-brand.js"
 pull la-forge/css/forge-live-exercises.css "$APP_DIR/public/css/forge-live-exercises.css"
+
+# Verify routes file exports a callable factory (évite crash type Quant)
+node -e "
+  const m = require('$APP_DIR/server-patches/routes-live-exercises.js');
+  const fn = typeof m === 'function' ? m : m && m.createLiveExercisesRouter;
+  if (typeof fn !== 'function') { console.error('FAIL export routes-live-exercises'); process.exit(1); }
+  console.log('  OK export createLiveExercisesRouter');
+"
 
 if curl -fsSL "${RAW}/deploy/vps/formation-server/middleware-require-subscribed.js?${TS}" \
   -o /tmp/mw-lex.js; then
@@ -74,26 +83,40 @@ const useBlock = [
   ");",
 ].join("\n");
 
-if (/createChartExercisesRouter = require/.test(src)) {
-  src = src.replace(
-    /(const createChartExercisesRouter = require\(["']\.\/server-patches\/routes-chart-exercises["']\);)/,
-    "$1\n" + requireLine
-  );
-} else if (/createSwingAnalysesRouter = require/.test(src)) {
-  src = src.replace(
-    /(const createSwingAnalysesRouter = require\(["']\.\/server-patches\/routes-swing-analyses["']\);)/,
-    "$1\n" + requireLine
-  );
-} else {
-  console.error("FAIL: require chart/swing introuvable");
+const reqAnchors = [
+  /(const createChartExercisesRouter = require\(["']\.\/server-patches\/routes-chart-exercises["']\);)/,
+  /(const createSwingAnalysesRouter = require\(["']\.\/server-patches\/routes-swing-analyses["']\);)/,
+  /(const createProgressRouter = require\(["']\.\/server-patches\/routes-progress["']\);)/,
+  /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
+];
+let reqOk = /createLiveExercisesRouter\s*=\s*require/.test(src);
+if (!reqOk) {
+  for (const re of reqAnchors) {
+    if (re.test(src)) {
+      src = src.replace(re, "$1\n" + requireLine);
+      reqOk = true;
+      break;
+    }
+  }
+}
+if (!reqOk) {
+  console.error("FAIL: ancre require introuvable (chart/swing/progress/masterclass)");
   process.exit(1);
 }
 
-const cexUse = src.match(/app\.use\(\s*createChartExercisesRouter\(\{[\s\S]*?\}\)\s*\);/m);
-const swaUse = src.match(/app\.use\(\s*createSwingAnalysesRouter\(\{[\s\S]*?\}\)\s*\);/m);
-const anchor = cexUse || swaUse;
+const useAnchors = [
+  /app\.use\(\s*createChartExercisesRouter\(\{[\s\S]*?\}\)\s*\);/m,
+  /app\.use\(\s*createSwingAnalysesRouter\(\{[\s\S]*?\}\)\s*\);/m,
+  /app\.use\(\s*createProgressRouter\(\{[\s\S]*?\}\)\s*\);/m,
+  /app\.use\(\s*createMasterclassRouter\(\{[\s\S]*?\}\)\s*\);/m,
+];
+let anchor = null;
+for (const re of useAnchors) {
+  anchor = src.match(re);
+  if (anchor) break;
+}
 if (!anchor) {
-  console.error("FAIL: app.use chart/swing introuvable");
+  console.error("FAIL: app.use ancre introuvable");
   process.exit(1);
 }
 if (!/createLiveExercisesRouter\(\{/.test(src)) {
@@ -116,10 +139,13 @@ sleep 5
 echo "==> Smoke"
 login=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 12 \
   "https://app.torinvest-trading.com/login.html" || echo ERR)
-lex=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 12 \
-  "https://app.torinvest-trading.com/live-exercises.html" || echo ERR)
+health=$(curl -sS -o /tmp/lex-health.json -w "%{http_code}" --max-time 12 \
+  "http://127.0.0.1:3001/api/live-exercises-health" || echo ERR)
+api=$(curl -sS -o /tmp/lex-api.json -w "%{http_code}" --max-time 12 \
+  "http://127.0.0.1:3001/api/live-exercises" || echo ERR)
 echo "  login.html → $login"
-echo "  live-exercises.html → $lex"
+echo "  live-exercises-health → $health $(head -c 80 /tmp/lex-health.json 2>/dev/null || true)"
+echo "  api/live-exercises (no cookie) → $api $(head -c 80 /tmp/lex-api.json 2>/dev/null || true)"
 
 if [[ "$login" != "200" ]]; then
   echo "FAIL login=$login — rollback server.js"
@@ -130,5 +156,16 @@ if [[ "$login" != "200" ]]; then
   exit 1
 fi
 
+if [[ "$health" != "200" ]] || ! grep -q '"ok":true' /tmp/lex-health.json 2>/dev/null; then
+  echo "FAIL health=$health — API live-exercises pas montée correctement"
+  pm2 logs la-forge --err --lines 40 --nostream || true
+  exit 1
+fi
+
+if [[ "$api" != "401" ]]; then
+  echo "WARN api=$api (attendu 401 Non authentifié) — vérifier mount"
+fi
+
 echo "OK — Exercices lives ($(date -Is))"
 echo "→ https://app.torinvest-trading.com/live-exercises.html"
+echo "→ hard refresh navigateur (Ctrl+Shift+R)"
