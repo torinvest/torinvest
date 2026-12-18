@@ -390,12 +390,12 @@ function ensureQuantAcademyMounted() {
   if (!/routes-quant-academy/.test(content)) {
     let replaced = content.replace(
       /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
-      '$1\nconst createQuantAcademyRouter = require("./server-patches/routes-quant-academy");\nconst { createRequireQuantAcademy } = require("./server-patches/middleware-require-quant");'
+      '$1\nconst { createQuantAcademyRouter } = require("./server-patches/routes-quant-academy");\nconst { createRequireQuantAcademy } = require("./server-patches/middleware-require-quant");'
     );
     if (replaced === content) {
       replaced = content.replace(
         /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
-        '$1\nconst createQuantAcademyRouter = require("./server-patches/routes-quant-academy");\nconst { createRequireQuantAcademy } = require("./server-patches/middleware-require-quant");'
+        '$1\nconst { createQuantAcademyRouter } = require("./server-patches/routes-quant-academy");\nconst { createRequireQuantAcademy } = require("./server-patches/middleware-require-quant");'
       );
     }
     if (replaced === content) {
