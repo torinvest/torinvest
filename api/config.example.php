@@ -148,6 +148,8 @@ return [
     'brevo_list_waitlist' => 5,
     'brevo_sender_email' => 'contact@torinvest-trading.com',
     'brevo_sender_name' => 'TORINVEST',
+    // Alerte admin : pack USDC payé / coaching KRM payé (Brevo → cette boîte)
+    'krm_admin_notify_email' => 'contact@torinvest-trading.com',
     // 0 = email HTML intégré ; sinon ID template Brevo transactionnel
     'brevo_template_vip' => 0,
     'brevo_template_accompagnement' => 0,

@@ -56,6 +56,84 @@ function krmCoachNetwork(): string
     return $n === 'mainnet' ? 'mainnet' : 'devnet';
 }
 
+function krmCoachSolscanTxUrl(string $signature): string
+{
+    $sig = trim($signature);
+    if ($sig === '') {
+        return '';
+    }
+    $base = 'https://solscan.io/tx/' . rawurlencode($sig);
+    return krmCoachNetwork() === 'mainnet' ? $base : $base . '?cluster=devnet';
+}
+
+/**
+ * Notifie contact@ (Brevo) — ne doit jamais faire échouer un paiement confirmé.
+ *
+ * @param array<string,mixed>|null $order
+ * @param array<string,mixed> $extra
+ * @return array{ok:bool,skipped?:bool,reason?:string,error?:string}
+ */
+function krmCoachNotifyAdminPayment(string $event, ?array $order, string $signature = '', array $extra = []): array
+{
+    try {
+        $brevo = __DIR__ . '/brevo-lib.php';
+        if (!is_file($brevo)) {
+            return ['ok' => false, 'skipped' => true, 'reason' => 'brevo_lib_missing'];
+        }
+        require_once $brevo;
+        if (!function_exists('brevoSendKrmAdminNotify')) {
+            return ['ok' => false, 'skipped' => true, 'reason' => 'brevo_fn_missing'];
+        }
+
+        $cfg = krmCoachConfig();
+        $to = trim((string) ($cfg['krm_admin_notify_email'] ?? 'contact@torinvest-trading.com'));
+        $order = is_array($order) ? $order : [];
+        $memberEmail = (string) ($order['member_email'] ?? '');
+        $orderId = (string) ($order['id'] ?? '');
+        $wallet = (string) ($order['client_wallet'] ?? '');
+        $amountLabel = '';
+        $actionHint = '';
+
+        if ($event === 'usdc_pack_paid') {
+            $krm = (int) ($order['amount_krm'] ?? 0);
+            $usdc = $krm > 0 ? krmCoachPackUsdcAmount($krm) : 0;
+            $amountLabel = $usdc . ' USDC → Trésorerie · pack ' . number_format($krm, 0, ',', ' ') . ' KRM à débourser';
+            $actionHint = 'Paiement USDC confirmé. Envoyer les KRM depuis le wallet Trésorerie vers le wallet client (pending disbursement admin).';
+            $disId = trim((string) ($extra['pending_disbursement_id'] ?? ''));
+            if ($disId !== '') {
+                $actionHint .= ' Disbursement: ' . $disId;
+            }
+        } elseif ($event === 'coaching_krm_paid') {
+            $krm = (int) ($order['amount_krm'] ?? KRM_COACH_PRICE_KRM);
+            $amountLabel = number_format($krm, 0, ',', ' ') . ' KRM → wallet Coaching';
+            $actionHint = 'Coaching payé en KRM. Contacter le membre pour planifier la session 1h.';
+            $reward = (int) ($extra['reward_krm'] ?? 0);
+            if ($reward > 0) {
+                $actionHint .= ' Reward promo en attente: ' . number_format($reward, 0, ',', ' ') . ' KRM.';
+            }
+        } elseif ($event === 'coaching_stripe_paid') {
+            $amountLabel = (KRM_COACH_PRICE_EUR_CENTS / 100) . ' € Stripe (pas de reward KRM)';
+            $actionHint = 'Coaching payé via Stripe. Contacter le membre pour planifier la session 1h.';
+        }
+
+        return brevoSendKrmAdminNotify([
+            'to' => $to,
+            'event' => $event,
+            'member_email' => $memberEmail,
+            'order_id' => $orderId,
+            'signature' => $signature,
+            'amount_label' => $amountLabel,
+            'client_wallet' => $wallet,
+            'network' => krmCoachNetwork(),
+            'action_hint' => $actionHint,
+            'solscan_url' => krmCoachSolscanTxUrl($signature),
+            'admin_url' => 'https://www.torinvest-trading.com/admin-krm-coaching.html',
+        ]);
+    } catch (Throwable $e) {
+        return ['ok' => false, 'error' => $e->getMessage()];
+    }
+}
+
 function krmCoachAssertCommerceAllowed(): void
 {
     if (!krmCoachSalesEnabled()) {
@@ -1161,11 +1239,17 @@ function krmCoachConfirmUsdcPayment(string $orderId, string $signature): array
         throw $e;
     }
 
+    $orderFresh = krmCoachGetOrder($orderId);
+    $notify = krmCoachNotifyAdminPayment('usdc_pack_paid', $orderFresh, $signature, [
+        'pending_disbursement_id' => is_array($dis) ? (string) ($dis['id'] ?? '') : '',
+    ]);
+
     return [
         'ok' => true,
-        'order' => krmCoachGetOrder($orderId),
+        'order' => $orderFresh,
         'verification' => $verification,
         'pendingDisbursement' => $dis,
+        'adminNotify' => $notify,
     ];
 }
 
@@ -1261,13 +1345,19 @@ function krmCoachConfirmCoachingKrmPay(string $orderId, string $signature): arra
         throw $e;
     }
 
+    $orderFresh = krmCoachGetOrder($orderId);
+    $notify = krmCoachNotifyAdminPayment('coaching_krm_paid', $orderFresh, $signature, [
+        'reward_krm' => is_array($reward) ? (int) ($reward['amount_krm'] ?? 0) : 0,
+    ]);
+
     return [
         'ok' => true,
-        'order' => krmCoachGetOrder($orderId),
+        'order' => $orderFresh,
         'verification' => $verification,
         'reward' => $reward,
         'pendingDisbursement' => $dis,
         'stripeReward' => false,
+        'adminNotify' => $notify,
     ];
 }
 
@@ -1441,11 +1531,15 @@ function krmCoachFulfillStripeCheckout(array $session): array
         throw $e;
     }
 
+    $orderFresh = krmCoachGetOrder($orderId);
+    $notify = krmCoachNotifyAdminPayment('coaching_stripe_paid', $orderFresh, $stripeRef);
+
     return [
         'ok' => true,
-        'order' => krmCoachGetOrder($orderId),
+        'order' => $orderFresh,
         'reward' => null,
         'note' => 'Aucun KRM reward pour paiement Stripe',
+        'adminNotify' => $notify,
     ];
 }
 
