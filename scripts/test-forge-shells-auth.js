@@ -1,0 +1,50 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("assert");
+const path = require("path");
+const mw = require("../deploy/vps/formation-server/middleware-require-subscribed.js");
+const t = mw._test;
+
+function test(name, fn) {
+  try {
+    fn();
+    console.log("PASS — " + name);
+  } catch (e) {
+    console.log("FAIL — " + name + " :: " + e.message);
+    process.exitCode = 1;
+  }
+}
+
+test("course + crypto gated", function () {
+  assert.strictEqual(t.isCoursePath("/course/index.html"), true);
+  assert.strictEqual(t.isCryptoPath("/crypto/module.html"), true);
+});
+
+test("hub auth-only", function () {
+  assert.strictEqual(t.isAuthOnlyShell("/dashboard.html"), true);
+  assert.strictEqual(t.isAuthOnlyShell("/start.html"), true);
+  assert.strictEqual(t.isAuthOnlyShell("/calendar.html"), true);
+  assert.strictEqual(t.isPremiumShell("/dashboard.html"), false);
+});
+
+test("premium shells", function () {
+  assert.strictEqual(t.isPremiumShell("/books.html"), true);
+  assert.strictEqual(t.isPremiumShell("/chronos.html"), true);
+  assert.strictEqual(t.isPremiumShell("/quant-academy/index.html"), true);
+  assert.strictEqual(t.isPremiumShell("/intelligence-economique/module.html"), true);
+  assert.strictEqual(t.isPremiumShell("/journal.html"), true);
+});
+
+test("public leftovers", function () {
+  assert.strictEqual(t.isPremiumShell("/login.html"), false);
+  assert.strictEqual(t.isAuthOnlyShell("/login.html"), false);
+  assert.strictEqual(t.isPremiumShell("/fondamental.html"), false);
+  assert.strictEqual(t.isCoursePath("/login.html"), false);
+});
+
+test("middleware export", function () {
+  assert.equal(typeof mw, "function");
+});
+
+console.log("\nDone — " + path.basename(__filename));

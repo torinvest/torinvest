@@ -166,7 +166,7 @@ Code fautif : `api/krm-coaching-lib.php` → `krmCoachPublicConfig()` (`'usdc' =
 3. **P1-4** Réparer radar reminder/digest (500 → auth) — **fix** doublons `brevo-lib.php` (redeploy `HOTFIX-COACHING-REMINDERS.sh radar`)
 4. **P1-2** Gate serveur `/crypto/*` — **fix** middleware (redeploy `HOTFIX-CRYPTO-SERVER-GATE.sh`)
 5. **P1-5** CSP www — **fix** `_headers` (Netlify auto)
-6. **P1-1** Auth serveur shells HTML — **reste ouvert**
+6. **P1-1** Auth serveur shells HTML — **fix** middleware (redeploy `HOTFIX-FORGE-SHELLS-AUTH.sh`)
 7. **P1-3** / **P1-6** Curricula + admin surfaces — **reste ouvert**
 8. Ensuite seulement : `krm_commerce_network=mainnet` + `krm_commerce_sales_enabled=true`
 
