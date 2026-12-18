@@ -23,6 +23,7 @@ test("course + crypto gated", function () {
 
 test("hub auth-only", function () {
   assert.strictEqual(t.isAuthOnlyShell("/dashboard.html"), true);
+  assert.strictEqual(t.isAuthOnlyShell("/dashboard"), true);
   assert.strictEqual(t.isAuthOnlyShell("/start.html"), true);
   assert.strictEqual(t.isAuthOnlyShell("/calendar.html"), true);
   assert.strictEqual(t.isPremiumShell("/dashboard.html"), false);
