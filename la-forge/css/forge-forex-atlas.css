@@ -619,6 +619,80 @@
   animation: fxa-fade-in 1s ease 0.4s both;
 }
 
+/* ——— Forex desk ——— */
+.fxa-pair-group { margin-bottom: 0.75rem; }
+.fxa-pair-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.fxa-pair-chip {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.32rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--fxa-line);
+  background: #0a1118;
+  color: var(--fxa-aqua);
+  animation: fxa-fade-up 0.4s ease both;
+}
+.fxa-desk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin: 0.5rem 0 0.85rem;
+}
+.fxa-driver-list { display: grid; gap: 0.45rem; margin-bottom: 0.85rem; }
+.fxa-driver {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--fxa-line);
+  background: var(--fxa-panel2);
+}
+.fxa-driver strong { display: block; color: var(--fxa-text); font-size: 0.88rem; }
+.fxa-driver span { color: var(--fxa-muted); font-size: 0.82rem; line-height: 1.4; }
+.fxa-weight {
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.4rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  border: 1px solid var(--fxa-line);
+  color: var(--fxa-muted);
+}
+.fxa-weight--crit { color: var(--fxa-danger); border-color: rgba(224, 122, 106, 0.5); }
+.fxa-weight--high { color: var(--fxa-gold); border-color: rgba(212, 175, 95, 0.55); }
+.fxa-weight--mid { color: var(--fxa-aqua); border-color: rgba(110, 201, 184, 0.45); }
+.fxa-table-wrap { overflow-x: auto; margin-bottom: 0.85rem; }
+.fxa-cal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.fxa-cal-table th,
+.fxa-cal-table td {
+  text-align: left;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--fxa-muted);
+}
+.fxa-cal-table th { color: var(--fxa-gold); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.fxa-cal-table td:first-child { color: var(--fxa-text); }
+.fxa-impact {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--fxa-line);
+}
+.fxa-impact--crit { color: var(--fxa-danger); border-color: rgba(224, 122, 106, 0.5); }
+.fxa-impact--high { color: var(--fxa-gold); border-color: rgba(212, 175, 95, 0.5); }
+.fxa-impact--mid { color: var(--fxa-aqua); border-color: rgba(110, 201, 184, 0.45); }
+
+@media (max-width: 700px) {
+  .fxa-desk-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fxa-body.fxa-body--enter .fxa-anim,
   .fxa-schema .fxa-arrow,

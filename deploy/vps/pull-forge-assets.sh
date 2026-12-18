@@ -66,6 +66,7 @@ JS_FILES=(
   forge-atlas.js
   forex-atlas-countries.js
   forex-atlas-content.js
+  forex-atlas-desk.js
   forge-forex-atlas.js
   vendor/globe.gl.min.js
   forge-ict-atlas.js

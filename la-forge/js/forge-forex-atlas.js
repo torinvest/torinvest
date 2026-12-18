@@ -16,6 +16,7 @@
 
   var TABS = [
     { id: "overview", label: "Vue d’ensemble" },
+    { id: "forex", label: "Forex desk" },
     { id: "modules", label: "Modules" },
     { id: "cases", label: "Cas d’étude" },
     { id: "exercises", label: "Exercices" },
@@ -546,6 +547,170 @@
     );
   }
 
+  function weightClass(w) {
+    var s = String(w || "").toLowerCase();
+    if (s.indexOf("critique") >= 0 || s.indexOf("extrême") >= 0) return "crit";
+    if (s.indexOf("très") >= 0) return "high";
+    if (s.indexOf("haut") >= 0 || s.indexOf("élev") >= 0) return "mid";
+    return "low";
+  }
+
+  function renderPairGroup(title, arr) {
+    if (!arr || !arr.length) return "";
+    return (
+      '<div class="fxa-pair-group fxa-anim"><div class="fxa-schema-title">' +
+      esc(title) +
+      '</div><div class="fxa-pair-row">' +
+      arr
+        .map(function (p) {
+          return '<span class="fxa-pair-chip">' + esc(p) + "</span>";
+        })
+        .join("") +
+      "</div></div>"
+    );
+  }
+
+  function renderDesk(c) {
+    var desk =
+      typeof global.forexAtlasGetDesk === "function"
+        ? global.forexAtlasGetDesk(c.id)
+        : null;
+    if (!desk) {
+      return '<p class="fxa-empty fxa-anim">Fiche Forex desk à venir pour cette économie.</p>';
+    }
+    var drivers = (desk.drivers || [])
+      .map(function (d, i) {
+        return (
+          '<div class="fxa-driver fxa-anim" style="animation-delay:' +
+          i * 0.05 +
+          's"><span class="fxa-weight fxa-weight--' +
+          weightClass(d.weight) +
+          '">' +
+          esc(d.weight) +
+          "</span><div><strong>" +
+          esc(d.name) +
+          "</strong><span>" +
+          esc(d.why) +
+          "</span></div></div>"
+        );
+      })
+      .join("");
+    var cal = (desk.calendar || [])
+      .map(function (e) {
+        return (
+          "<tr><td>" +
+          esc(e.event) +
+          "</td><td>" +
+          esc(e.freq) +
+          '</td><td><span class="fxa-impact fxa-impact--' +
+          weightClass(e.impact) +
+          '">' +
+          esc(e.impact) +
+          "</span></td></tr>"
+        );
+      })
+      .join("");
+    var corrs = (desk.correlations || [])
+      .map(function (r) {
+        return (
+          '<article class="fxa-card fxa-anim"><strong>' +
+          esc(r.vs) +
+          "</strong><p><em>" +
+          esc(r.relation) +
+          "</em> — " +
+          esc(r.note) +
+          "</p></article>"
+        );
+      })
+      .join("");
+    var traps = (desk.traps || [])
+      .map(function (t) {
+        return "<li>" + esc(t) + "</li>";
+      })
+      .join("");
+    var checks = (desk.checklist || [])
+      .map(function (t) {
+        return "<li>" + esc(t) + "</li>";
+      })
+      .join("");
+    var cb = desk.centralBank || {};
+    var reg = desk.regime || {};
+    var car = desk.carry || {};
+    var vol = desk.volatility || {};
+    var pairs = desk.pairs || {};
+
+    return (
+      '<div class="fxa-section fxa-desk">' +
+      '<p class="fxa-thesis fxa-anim"><strong>' +
+      esc(desk.quote) +
+      "</strong> — " +
+      esc(desk.role || "") +
+      "</p>" +
+      renderPairGroup("Paires majeures", pairs.majors) +
+      renderPairGroup("Crosses", pairs.crosses) +
+      renderPairGroup("Liés / proxies", pairs.related) +
+      '<div class="fxa-desk-grid">' +
+      '<article class="fxa-card fxa-anim"><div class="mins">SESSION</div><strong>' +
+      esc((desk.sessions && desk.sessions.best) || "") +
+      "</strong><p>" +
+      esc((desk.sessions && desk.sessions.hoursUTC) || "") +
+      "</p><p><em>Liquidité :</em> " +
+      esc((desk.sessions && desk.sessions.liquidity) || "") +
+      "</p><p>" +
+      esc((desk.sessions && desk.sessions.notes) || "") +
+      "</p></article>" +
+      '<article class="fxa-card fxa-anim"><div class="mins">RÉGIME</div><strong>' +
+      esc(reg.type || "") +
+      "</strong><p><em>Intervention :</em> " +
+      esc(reg.intervention || "") +
+      "</p><p><em>Convertibilité :</em> " +
+      esc(reg.convertibility || "") +
+      "</p><p>" +
+      esc(reg.notes || "") +
+      "</p></article>" +
+      "</div>" +
+      '<h3 class="fxa-anim">Banque centrale</h3>' +
+      '<article class="fxa-card fxa-anim"><strong>' +
+      esc(cb.name || c.centralBank) +
+      "</strong><p><em>Mandat :</em> " +
+      esc(cb.mandate || "") +
+      "</p><p><em>Outils :</em> " +
+      esc(cb.tools || "") +
+      "</p><p><em>À surveiller :</em> " +
+      esc(cb.watch || "") +
+      "</p></article>" +
+      '<h3 class="fxa-anim">Drivers FX (poids desk)</h3><div class="fxa-driver-list">' +
+      drivers +
+      "</div>" +
+      '<h3 class="fxa-anim">Calendrier qui bouge la devise</h3>' +
+      '<div class="fxa-table-wrap fxa-anim"><table class="fxa-cal-table"><thead><tr><th>Événement</th><th>Fréquence</th><th>Impact</th></tr></thead><tbody>' +
+      cal +
+      "</tbody></table></div>" +
+      '<h3 class="fxa-anim">Carry & volatilité</h3>' +
+      '<div class="fxa-desk-grid">' +
+      '<article class="fxa-card fxa-anim"><div class="mins">CARRY</div><p><em>Long bias :</em> ' +
+      esc(car.long || "") +
+      "</p><p><em>Short bias :</em> " +
+      esc(car.short || "") +
+      "</p><p><em>Risque :</em> " +
+      esc(car.risk || "") +
+      "</p></article>" +
+      '<article class="fxa-card fxa-anim"><div class="mins">VOL</div><p><em>Typique :</em> ' +
+      esc(vol.typical || "") +
+      "</p><p><em>Spikes :</em> " +
+      esc(vol.spikes || "") +
+      "</p></article>" +
+      "</div>" +
+      '<h3 class="fxa-anim">Corrélations desk</h3>' +
+      corrs +
+      '<h3 class="fxa-anim">Pièges classiques</h3><ul class="fxa-anim">' +
+      traps +
+      '</ul><div class="fxa-lens fxa-anim"><div class="kicker">Checklist pre-trade</div><ul style="margin:0.4rem 0 0">' +
+      checks +
+      "</ul></div></div>"
+    );
+  }
+
   function renderCorrelations(content) {
     var rows = content.correlations || [];
     var map = countryByIdMap();
@@ -774,6 +939,9 @@
     var content = contentFor(c.id);
     var html = "";
     switch (state.tab) {
+      case "forex":
+        html = renderDesk(c);
+        break;
       case "modules":
         html = renderModules(content);
         break;
