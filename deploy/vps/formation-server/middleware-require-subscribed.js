@@ -1,7 +1,7 @@
 /**
- * Bloque /course/* si l'utilisateur connecté n'est pas subscribed (serveur).
+ * Bloque /course/* et /crypto/* si l'utilisateur connecté n'est pas subscribed (serveur).
  * /fondamental.html : page publique — accès Premium ou KRM géré côté client.
- * Débloque les modules par lots de 3 selon la progression enregistrée.
+ * Débloque les modules trading par lots de 3 selon la progression enregistrée.
  * Monter AVANT express.static('public') sur le VPS.
  */
 const fs = require("fs");
@@ -31,19 +31,31 @@ function readProgressModules(email, dataDir) {
   }
 }
 
+function isCoursePath(p) {
+  return p.startsWith("/course/") || p === "/course" || p === "/course/index.html";
+}
+
+function isCryptoPath(p) {
+  return (
+    p.startsWith("/crypto/") ||
+    p === "/crypto" ||
+    p === "/crypto/index.html" ||
+    p === "/crypto/module.html"
+  );
+}
+
 module.exports = function requireSubscribedForCourse(req, res, next) {
   const coursePath = req.path || "";
-  if (
-    !coursePath.startsWith("/course/") &&
-    coursePath !== "/course" &&
-    coursePath !== "/course/index.html"
-  ) {
+  const gateCourse = isCoursePath(coursePath);
+  const gateCrypto = isCryptoPath(coursePath);
+  if (!gateCourse && !gateCrypto) {
     return next();
   }
 
   const user = req.session?.user || req.user;
   if (!user) {
-    const nextUrl = encodeURIComponent(req.originalUrl || "/course/index.html");
+    const fallback = gateCrypto ? "/crypto/index.html" : "/course/index.html";
+    const nextUrl = encodeURIComponent(req.originalUrl || fallback);
     return res.redirect("/login.html?next=" + nextUrl);
   }
 
@@ -52,6 +64,7 @@ module.exports = function requireSubscribedForCourse(req, res, next) {
   }
 
   if (
+    gateCourse &&
     /\/course\/[^/]+\.html$/i.test(coursePath) &&
     !/\/course\/index\.html$/i.test(coursePath)
   ) {

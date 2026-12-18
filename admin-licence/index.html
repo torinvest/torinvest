@@ -563,7 +563,6 @@
         return;
       }
       tbody.innerHTML = data.passwords.map(function (r) {
-        const pwd = r.password_plain || "";
         let brevoCell = "—";
         if (r.brevo_ok === 1 || r.brevo_ok === "1") {
           brevoCell = "<span class='ok'>envoyé</span>";
@@ -573,11 +572,8 @@
         return "<tr>" +
           "<td>" + esc((r.created_at || "").replace("T", " ").slice(0, 19)) + "</td>" +
           "<td>" + esc(r.email || "—") + "</td>" +
-          "<td class='mono'>" + esc(pwd || "—") +
-          (pwd
-            ? " <button type='button' class='copy-sm' data-copy='" + esc(pwd) + "'>copier</button>"
-            : "") +
-          "</td>" +
+          "<td class='mono' title='Les MDP ne sont plus stockés (sécurité). Utilise Créer/reset + Brevo.'>" +
+          "<span style='color:var(--muted)'>non stocké</span></td>" +
           "<td class='mono'>" + esc(r.license_code || "—") + "</td>" +
           "<td class='mono'>" + esc(r.source || "—") + "</td>" +
           "<td>" + brevoCell + "</td>" +

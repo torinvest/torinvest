@@ -161,13 +161,13 @@ Code fautif : `api/krm-coaching-lib.php` → `krmCoachPublicConfig()` (`'usdc' =
 
 ## Priorités d’action (ordre)
 
-1. **P0-1** Corriger ratio USDC packs (lib + tests + vérif Phantom) — **bloquant avant ventes**
-2. **P0-2** Supprimer `password_plain`
-3. **P1-4** Réparer radar reminder/digest (500 → auth)
-4. **P1-2** Gate serveur `/crypto/*`
-5. **P1-1** Auth serveur shells HTML
-6. **P1-5** CSP www
-7. **P1-3** / **P1-6** Curricula + admin surfaces
+1. **P0-1** Corriger ratio USDC packs — **FAIT** (#310)
+2. **P0-2** Supprimer `password_plain` — **fix code** (redeploy radar `pull-api.sh`)
+3. **P1-4** Réparer radar reminder/digest (500 → auth) — **fix** doublons `brevo-lib.php` (redeploy `HOTFIX-COACHING-REMINDERS.sh radar`)
+4. **P1-2** Gate serveur `/crypto/*` — **fix** middleware (redeploy `HOTFIX-CRYPTO-SERVER-GATE.sh`)
+5. **P1-5** CSP www — **fix** `_headers` (Netlify auto)
+6. **P1-1** Auth serveur shells HTML — **reste ouvert**
+7. **P1-3** / **P1-6** Curricula + admin surfaces — **reste ouvert**
 8. Ensuite seulement : `krm_commerce_network=mainnet` + `krm_commerce_sales_enabled=true`
 
 ## Notes ops (pas de code)

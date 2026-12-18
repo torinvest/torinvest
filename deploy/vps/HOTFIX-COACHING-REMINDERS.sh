@@ -15,7 +15,7 @@
 set -euo pipefail
 
 TARGET="${1:-all}"
-SHA="${SHA:-68d9dca}"
+SHA="${SHA:-main}"
 RAW="https://raw.githubusercontent.com/torinvest/torinvest/${SHA}"
 APP_DIR="${APP_DIR:-$HOME/torinvest-formation}"
 # Même chemin que FIX-LOGIN-FINAL.sh (souvent le même VPS que formation)
@@ -54,19 +54,22 @@ deploy_radar() {
     exit 1
   fi
   sudo mkdir -p "$API_DIR"
-  curl -fsSL "${RAW}/api/coaching-live-reminder.php" -o /tmp/coaching-live-reminder.php
-  curl -fsSL "${RAW}/api/brevo-lib.php" -o /tmp/brevo-lib.php
-  sudo cp /tmp/coaching-live-reminder.php "$API_DIR/coaching-live-reminder.php"
-  sudo cp /tmp/brevo-lib.php "$API_DIR/brevo-lib.php"
-  sudo chown www-data:www-data "$API_DIR/coaching-live-reminder.php" "$API_DIR/brevo-lib.php" 2>/dev/null || true
-  sudo chmod 644 "$API_DIR/coaching-live-reminder.php" "$API_DIR/brevo-lib.php"
+  for f in brevo-lib.php coaching-live-reminder.php collective-live-reminder.php weekly-digest.php; do
+    echo "→ $f"
+    curl -fsSL "${RAW}/api/$f" -o "/tmp/$f"
+    sudo cp "/tmp/$f" "$API_DIR/$f"
+    sudo chown www-data:www-data "$API_DIR/$f" 2>/dev/null || true
+    sudo chmod 644 "$API_DIR/$f"
+  done
 
-  echo "Vérif HTTP :"
-  code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
-    "https://radar.torinvest-trading.com/api/coaching-live-reminder.php" \
-    -H "Content-Type: application/json" -d '{}')
-  echo "POST sans auth → $code (attendu 401)"
-  [[ "$code" == "401" || "$code" == "400" ]] && echo "OK endpoint radar" || echo "WARN endpoint encore KO ($code)"
+  echo "Vérif HTTP (sans auth → 401) :"
+  for ep in coaching-live-reminder.php collective-live-reminder.php weekly-digest.php; do
+    code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+      "https://radar.torinvest-trading.com/api/$ep" \
+      -H "Content-Type: application/json" -d '{}')
+    echo "POST $ep → $code"
+    [[ "$code" == "401" || "$code" == "400" ]] && echo "OK $ep" || echo "WARN $ep encore KO ($code)"
+  done
 }
 
 case "$TARGET" in

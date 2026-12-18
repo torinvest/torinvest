@@ -22,6 +22,9 @@ FILES=(
   stripe-webhook.php
   stripe-lib.php
   brevo-lib.php
+  coaching-live-reminder.php
+  collective-live-reminder.php
+  weekly-digest.php
   access-config.php
   solana-rpc.php
   krm-service-payment.php

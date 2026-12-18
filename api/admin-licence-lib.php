@@ -412,14 +412,16 @@ function licenceCrmProvisionFormationAccount(string $email): array
 }
 
 /**
- * Enregistre un mot de passe formation généré (suivi CRM admin).
- * Stockage clair côté CRM uniquement — usage support / renvoi client.
+ * Journalise un événement mot de passe formation (suivi CRM).
+ * Ne stocke PLUS le mot de passe en clair (P0 audit) — colonne historique vidée.
+ * Renvoi client = reset + Brevo, pas lecture d’un secret persisté.
  */
 function licenceCrmLogFormationPassword(string $email, string $password, array $meta = []): int
 {
     $email = strtolower(trim($email));
     $password = trim($password);
-    if ($email === '' || $password === '') {
+    // On journalise même sans password (événement « issued ») ; le secret n’est jamais persisté.
+    if ($email === '') {
         return 0;
     }
 
@@ -439,7 +441,13 @@ function licenceCrmLogFormationPassword(string $email, string $password, array $
         $brevoError = (string) $meta['brevo_error'];
     }
 
+    $notes = isset($meta['notes']) ? (string) $meta['notes'] : '';
+    if ($password !== '') {
+        $notes = trim($notes . ($notes !== '' ? ' · ' : '') . 'password_issued_not_stored');
+    }
+
     $pdo = licenceCrmPdo();
+    licenceCrmScrubFormationPasswordPlaintext($pdo);
     $stmt = $pdo->prepare(
         'INSERT INTO formation_password_events (
             created_at, email, password_plain, license_code, source, brevo_ok, brevo_error, notes
@@ -450,14 +458,31 @@ function licenceCrmLogFormationPassword(string $email, string $password, array $
     $stmt->execute([
         ':created_at' => gmdate('c'),
         ':email' => $email,
-        ':password_plain' => $password,
+        ':password_plain' => '',
         ':license_code' => $license !== '' ? $license : null,
         ':source' => (string) ($meta['source'] ?? 'crm'),
         ':brevo_ok' => $brevoOk,
         ':brevo_error' => $brevoError,
-        ':notes' => isset($meta['notes']) ? (string) $meta['notes'] : null,
+        ':notes' => $notes !== '' ? $notes : null,
     ]);
     return (int) $pdo->lastInsertId();
+}
+
+/** Efface les mots de passe formation encore stockés en clair (idempotent). */
+function licenceCrmScrubFormationPasswordPlaintext(?PDO $pdo = null): void
+{
+    static $done = false;
+    if ($done) {
+        return;
+    }
+    $done = true;
+    try {
+        ($pdo ?? licenceCrmPdo())->exec(
+            "UPDATE formation_password_events SET password_plain = '' WHERE password_plain IS NOT NULL AND password_plain != ''"
+        );
+    } catch (Throwable $e) {
+        // Table absente / DB read-only : ignore
+    }
 }
 
 /**
@@ -467,20 +492,32 @@ function licenceCrmListFormationPasswords(int $limit = 200, ?string $email = nul
 {
     $limit = max(1, min(500, $limit));
     $pdo = licenceCrmPdo();
+    licenceCrmScrubFormationPasswordPlaintext($pdo);
     $email = $email !== null ? strtolower(trim($email)) : '';
     if ($email !== '') {
         $stmt = $pdo->prepare(
-            'SELECT * FROM formation_password_events WHERE lower(email) = :email
+            'SELECT id, created_at, email, license_code, source, brevo_ok, brevo_error, notes
+             FROM formation_password_events WHERE lower(email) = :email
              ORDER BY id DESC LIMIT ' . $limit
         );
         $stmt->execute([':email' => $email]);
     } else {
         $stmt = $pdo->query(
-            'SELECT * FROM formation_password_events ORDER BY id DESC LIMIT ' . $limit
+            'SELECT id, created_at, email, license_code, source, brevo_ok, brevo_error, notes
+             FROM formation_password_events ORDER BY id DESC LIMIT ' . $limit
         );
     }
     $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    return is_array($rows) ? $rows : [];
+    if (!is_array($rows)) {
+        return [];
+    }
+    // Jamais exposer password_plain (même colonne historique).
+    foreach ($rows as &$row) {
+        $row['password_plain'] = '';
+        $row['password_stored'] = false;
+    }
+    unset($row);
+    return $rows;
 }
 
 /**
