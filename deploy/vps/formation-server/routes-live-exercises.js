@@ -57,6 +57,12 @@ function sessionEmail(req) {
   return normalizeEmail(req.session?.user?.email || req.user?.email || "");
 }
 
+function isSessionAdmin(req) {
+  const u = req.session?.user || req.user || {};
+  if (u.isAdmin === true || u.admin === true || u.role === "admin") return true;
+  return isAdminEmail(sessionEmail(req));
+}
+
 function isSubscribed(req) {
   const u = req.session?.user || req.user || {};
   if (u.subscribed === true || u.subscribed === 1 || u.subscribed === "true") return true;
@@ -209,7 +215,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
       res.status(401).json({ error: "Non authentifié" });
       return null;
     }
-    if (!isAdminEmail(email) && !isSubscribed(req)) {
+    if (!isSessionAdmin(req) && !isSubscribed(req)) {
       res.status(403).json({ error: "Premium requis" });
       return null;
     }
@@ -219,10 +225,15 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
   const router = express.Router();
   router.use(express.json({ limit: "12mb" }));
 
+  // Health hors :id — diagnostique mount sans session
+  router.get("/api/live-exercises-health", (_req, res) => {
+    res.json({ ok: true, service: "live-exercises", maxFiles: MAX_FILES_PER_SUBMISSION });
+  });
+
   router.get("/api/live-exercises", requireAuth, (req, res) => {
     const email = requirePremiumOrAdmin(req, res);
     if (!email) return;
-    const admin = isAdminEmail(email);
+    const admin = isSessionAdmin(req);
     const items = listAssignments({ includeDrafts: admin }).map((ex) => ({
       ...ex,
       submissionCount: admin ? countSubmissions(ex.id) : undefined,
@@ -238,7 +249,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
 
   router.post("/api/live-exercises", requireAuth, (req, res) => {
     const email = sessionEmail(req);
-    if (!isAdminEmail(email)) return res.status(403).json({ error: "Admin uniquement" });
+    if (!isSessionAdmin(req)) return res.status(403).json({ error: "Admin uniquement" });
     const title = clip(req.body?.title, 200);
     const body = clip(req.body?.body, 20000);
     if (!title || !body) return res.status(400).json({ error: "Titre et consignes requis" });
@@ -264,7 +275,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const ex = readAssignment(id);
     if (!ex) return res.status(404).json({ error: "Exercice introuvable" });
-    const admin = isAdminEmail(email);
+    const admin = isSessionAdmin(req);
     if (ex.status !== "published" && !admin) {
       return res.status(404).json({ error: "Exercice introuvable" });
     }
@@ -278,7 +289,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
 
   router.put("/api/live-exercises/:id", requireAuth, (req, res) => {
     const email = sessionEmail(req);
-    if (!isAdminEmail(email)) return res.status(403).json({ error: "Admin uniquement" });
+    if (!isSessionAdmin(req)) return res.status(403).json({ error: "Admin uniquement" });
     const id = String(req.params.id || "");
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const prev = readAssignment(id);
@@ -308,7 +319,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
 
   router.delete("/api/live-exercises/:id", requireAuth, (req, res) => {
     const email = sessionEmail(req);
-    if (!isAdminEmail(email)) return res.status(403).json({ error: "Admin uniquement" });
+    if (!isSessionAdmin(req)) return res.status(403).json({ error: "Admin uniquement" });
     const id = String(req.params.id || "");
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const p = assignmentPath(id);
@@ -325,7 +336,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
     const id = String(req.params.id || "");
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const ex = readAssignment(id);
-    if (!ex || (ex.status !== "published" && !isAdminEmail(email))) {
+    if (!ex || (ex.status !== "published" && !isSessionAdmin(req))) {
       return res.status(404).json({ error: "Exercice introuvable" });
     }
     return res.json({ submission: readSubmission(id, email) });
@@ -337,7 +348,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
     const id = String(req.params.id || "");
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const ex = readAssignment(id);
-    if (!ex || (ex.status !== "published" && !isAdminEmail(email))) {
+    if (!ex || (ex.status !== "published" && !isSessionAdmin(req))) {
       return res.status(404).json({ error: "Exercice introuvable" });
     }
     const prev = readSubmission(id, email);
@@ -354,7 +365,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
     const id = String(req.params.id || "");
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const ex = readAssignment(id);
-    if (!ex || (ex.status !== "published" && !isAdminEmail(email))) {
+    if (!ex || (ex.status !== "published" && !isSessionAdmin(req))) {
       return res.status(404).json({ error: "Exercice introuvable" });
     }
 
@@ -432,7 +443,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
     if (!isValidExerciseId(id) || !slug || !fileName || fileName.includes("..")) {
       return res.status(400).json({ error: "Requête invalide" });
     }
-    const admin = isAdminEmail(email);
+    const admin = isSessionAdmin(req);
     const mySlug = emailSlug(email);
     if (!admin && slug !== mySlug) return res.status(403).json({ error: "Interdit" });
 
@@ -455,7 +466,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
 
   router.get("/api/live-exercises/:id/submissions", requireAuth, (req, res) => {
     const email = sessionEmail(req);
-    if (!isAdminEmail(email)) return res.status(403).json({ error: "Admin uniquement" });
+    if (!isSessionAdmin(req)) return res.status(403).json({ error: "Admin uniquement" });
     const id = String(req.params.id || "");
     if (!isValidExerciseId(id)) return res.status(400).json({ error: "id invalide" });
     const ex = readAssignment(id);
@@ -488,7 +499,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
 
   router.get("/api/live-exercises/:id/submissions/:emailSlug", requireAuth, (req, res) => {
     const email = sessionEmail(req);
-    if (!isAdminEmail(email)) return res.status(403).json({ error: "Admin uniquement" });
+    if (!isSessionAdmin(req)) return res.status(403).json({ error: "Admin uniquement" });
     const id = String(req.params.id || "");
     const slug = String(req.params.emailSlug || "").replace(/[^a-z0-9@._+-]/gi, "");
     if (!isValidExerciseId(id) || !slug) return res.status(400).json({ error: "Paramètres invalides" });
