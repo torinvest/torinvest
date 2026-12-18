@@ -109,11 +109,23 @@ try {
         exit;
     }
 
+    if ($action === 'admin_list' || $action === 'admin_list_purchases' || $action === 'admin_update_status') {
+        // Rate-limit PIN admin (échecs) — 5 / 15 min / IP
+        try {
+            torinvestRateLimitGuard('krm_admin_pin', 5, 900);
+        } catch (RuntimeException $e) {
+            http_response_code(429);
+            echo json_encode(['ok' => false, 'error' => 'RATE_LIMIT', 'message' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+    }
+
     if ($action === 'admin_list') {
         $result = krmServicesAdminList((string) ($payload['pin'] ?? ''));
         if (empty($result['ok'])) {
             $err = (string) ($result['error'] ?? '');
             if ($err === 'UNAUTHORIZED') {
+                torinvestRateLimitHit('krm_admin_pin');
                 http_response_code(401);
             } elseif ($err === 'PIN_NOT_CONFIGURED') {
                 http_response_code(503);
@@ -131,6 +143,7 @@ try {
         if (empty($result['ok'])) {
             $err = (string) ($result['error'] ?? '');
             if ($err === 'UNAUTHORIZED') {
+                torinvestRateLimitHit('krm_admin_pin');
                 http_response_code(401);
             } elseif ($err === 'PIN_NOT_CONFIGURED') {
                 http_response_code(503);
@@ -148,6 +161,7 @@ try {
             $err = (string) ($result['error'] ?? '');
             $code = 400;
             if ($err === 'UNAUTHORIZED') {
+                torinvestRateLimitHit('krm_admin_pin');
                 $code = 401;
             } elseif ($err === 'PIN_NOT_CONFIGURED') {
                 $code = 503;

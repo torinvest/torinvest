@@ -36,6 +36,13 @@ test("premium shells", function () {
   assert.strictEqual(t.isPremiumShell("/journal.html"), true);
 });
 
+test("premium curriculum assets", function () {
+  assert.strictEqual(t.isPremiumAsset("/js/crypto-course-data.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/ie-course-data.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/quant-course-data.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/auth.js"), false);
+});
+
 test("public leftovers", function () {
   assert.strictEqual(t.isPremiumShell("/login.html"), false);
   assert.strictEqual(t.isAuthOnlyShell("/login.html"), false);

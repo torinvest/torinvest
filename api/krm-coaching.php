@@ -83,7 +83,14 @@ function krmCoachRequireMember(): array
 function krmCoachRequireAdmin(array $payload): void
 {
     $pin = trim((string) ($payload['pin'] ?? $payload['adminPin'] ?? ''));
+    // Rate-limit les mauvais PIN (pas les succès) — 5 / 15 min / IP
+    try {
+        torinvestRateLimitGuard('krm_admin_pin', 5, 900);
+    } catch (RuntimeException $e) {
+        krmCoachJson(['ok' => false, 'error' => 'RATE_LIMIT', 'message' => $e->getMessage()], 429);
+    }
     if (!krmCoachAdminPinOk($pin)) {
+        torinvestRateLimitHit('krm_admin_pin');
         krmCoachJson(['ok' => false, 'error' => 'ADMIN_FORBIDDEN'], 403);
     }
 }

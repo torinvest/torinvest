@@ -51,6 +51,15 @@ const PREMIUM_SHELL_PREFIXES = [
   "/intelligence-economique/",
 ];
 
+/** Curricula / données pédagogiques — ne pas servir en public (401, pas de redirect HTML). */
+const PREMIUM_ASSET_EXACT = new Set([
+  "/js/crypto-course-data.js",
+  "/js/ie-course-data.js",
+  "/js/quant-course-data.js",
+  "/js/quant-course-index.js",
+  "/js/masterclass-data.js",
+]);
+
 function safeEmailFile(email) {
   return String(email || "guest").replace(/[^a-z0-9@._-]/gi, "_");
 }
@@ -94,9 +103,20 @@ function isPremiumShell(p) {
   );
 }
 
+function isPremiumAsset(p) {
+  return PREMIUM_ASSET_EXACT.has(p);
+}
+
 function redirectLogin(req, res, fallback) {
   const nextUrl = encodeURIComponent(req.originalUrl || fallback || "/dashboard.html");
   return res.redirect("/login.html?next=" + nextUrl);
+}
+
+function denyAsset(res, status, error) {
+  res.status(status);
+  res.setHeader("Cache-Control", "no-store");
+  res.type("application/json");
+  return res.send(JSON.stringify({ error: error || "forbidden" }));
 }
 
 module.exports = function requireSubscribedForCourse(req, res, next) {
@@ -105,13 +125,23 @@ module.exports = function requireSubscribedForCourse(req, res, next) {
   const gateCrypto = isCryptoPath(p);
   const gateAuthOnly = isAuthOnlyShell(p);
   const gatePremiumShell = isPremiumShell(p);
+  const gatePremiumAsset = isPremiumAsset(p);
 
-  if (!gateCourse && !gateCrypto && !gateAuthOnly && !gatePremiumShell) {
+  if (
+    !gateCourse &&
+    !gateCrypto &&
+    !gateAuthOnly &&
+    !gatePremiumShell &&
+    !gatePremiumAsset
+  ) {
     return next();
   }
 
   const user = req.session?.user || req.user;
   if (!user) {
+    if (gatePremiumAsset) {
+      return denyAsset(res, 401, "login_required");
+    }
     const fallback = gateCrypto
       ? "/crypto/index.html"
       : gateCourse
@@ -121,11 +151,14 @@ module.exports = function requireSubscribedForCourse(req, res, next) {
   }
 
   // Hub : connecté suffit
-  if (gateAuthOnly && !gateCourse && !gateCrypto && !gatePremiumShell) {
+  if (gateAuthOnly && !gateCourse && !gateCrypto && !gatePremiumShell && !gatePremiumAsset) {
     return next();
   }
 
   if (!user.subscribed) {
+    if (gatePremiumAsset) {
+      return denyAsset(res, 403, "premium_required");
+    }
     return res.redirect("/dashboard.html?locked=1");
   }
 
@@ -151,6 +184,8 @@ module.exports._test = {
   isCryptoPath,
   isAuthOnlyShell,
   isPremiumShell,
+  isPremiumAsset,
   AUTH_ONLY_EXACT,
   PREMIUM_SHELL_EXACT,
+  PREMIUM_ASSET_EXACT,
 };
