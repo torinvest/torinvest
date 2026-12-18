@@ -58,16 +58,23 @@
       var params = new URLSearchParams(location.search);
       var plan = (params.get("plan") || "vip").toLowerCase();
       var isAccomp = plan === "accompagnement" || plan === "formation" || plan === "349";
-      var isCoaching =
+      // Stripe fiat coaching (après Payment Link 25 €)
+      var isCoachingFiat =
         plan === "coaching" ||
         plan === "coaching_1h" ||
         plan === "coach" ||
         plan === "25";
+      // Étape 1 KRM : client paie USDC → Trésorerie → reçoit KRM
       var isPack =
         plan === "pack" ||
         plan === "krm" ||
         plan === "usdc" ||
         plan === "treasury";
+      // Étape 2 KRM : client envoie KRM → Coaching (puis Coaching → Trésorerie)
+      var isCoachingKrm =
+        plan === "coaching_krm" ||
+        plan === "krm_coaching" ||
+        plan === "pay_krm";
 
       var W =
         (window.TORINVEST_KRM && window.TORINVEST_KRM.KRM_WALLETS) ||
@@ -118,54 +125,78 @@
         ? "/accompagnement-access.html"
         : "/ai-access.html";
 
-      if (isCoaching) {
+      // Stripe 25 € = fiat uniquement (pas d’envoi KRM)
+      if (isCoachingFiat && !isCoachingKrm) {
         document.getElementById("pill").innerHTML =
-          '<span class="dot"></span> Coaching 1 h — finaliser en KRM';
+          '<span class="dot"></span> Coaching 1 h — paiement Stripe 25 €';
         document.getElementById("title").innerHTML =
-          '<span class="grad">Merci !</span> Envoie tes KRM pour finaliser.';
+          '<span class="grad">Merci !</span> Coaching confirmé.';
         document.getElementById("intro").textContent =
-          "Ce n’est pas une licence. Pour valider la prise de rendez-vous coaching, envoie 20 000 KRM depuis ton wallet Phantom vers le wallet KRM COACHING ci-dessous.";
+          "Ton paiement Stripe 25 € est enregistré. Aucun envoi KRM / Phantom n’est requis pour ce parcours fiat. On te recontacte pour fixer le créneau (même email que Stripe).";
         document.getElementById("steps").innerHTML =
-          '<div class="step"><b>1.</b> Ouvre <strong>Phantom</strong> (réseau Solana) avec le wallet qui détient tes KRM.</div>' +
-          '<div class="step"><b>2.</b> Envoie <strong>exactement 20 000 KRM</strong> vers l’adresse KRM COACHING (copie ci-dessous).</div>' +
-          '<div class="step"><b>3.</b> Vérifie le token (mint KRM TORINVEST) — ne pas envoyer de SOL / USDC à la place.</div>' +
-          '<div class="step"><b>4.</b> Une fois la tx confirmée, la réservation peut être finalisée. Parcours guidé aussi sur Espace KRM.</div>';
-        var panel = document.getElementById("walletPanel");
-        panel.hidden = false;
-        panel.innerHTML = walletHtml(
-          "Wallet KRM COACHING (destinataire)",
-          COACHING,
-          "Montant : 20 000 KRM · Solana · ne jamais envoyer vers la Réserve."
-        );
-        wireCopy(COACHING);
-        document.getElementById("ctaProfile").href = "/espace-krm.html";
-        document.getElementById("ctaProfile").textContent = "Parcours guidé (Espace KRM)";
-        document.getElementById("ctaAccess").href = "/espace-membre.html";
-        document.getElementById("ctaAccess").textContent = "Mon espace membre";
+          '<div class="step"><b>1.</b> Garde l’email / reçu Stripe (preuve de paiement).</div>' +
+          '<div class="step"><b>2.</b> Tu seras contacté pour choisir la date / l’heure (Discord ou email).</div>' +
+          '<div class="step"><b>3.</b> Jour J : session privée 60 min.</div>' +
+          '<div class="step"><b>Note.</b> Le parcours crypto est différent : 20 USDC → Trésorerie → tu reçois 20 000 KRM → tu envoies 20 000 KRM au wallet Coaching.</div>';
+        document.getElementById("ctaProfile").href = "/espace-membre.html";
+        document.getElementById("ctaProfile").textContent = "Mon espace membre";
+        document.getElementById("ctaAccess").href = "/espace-krm.html";
+        document.getElementById("ctaAccess").textContent = "Voir le parcours KRM";
         return;
       }
 
+      // Étape 1 : USDC → Trésorerie → Trésorerie envoie KRM au client
       if (isPack) {
         document.getElementById("pill").innerHTML =
-          '<span class="dot"></span> Achat KRM — USDC → Trésorerie';
+          '<span class="dot"></span> Étape 1 — USDC → Trésorerie → KRM';
         document.getElementById("title").innerHTML =
-          '<span class="grad">Pack KRM</span> — paie en USDC';
+          '<span class="grad">Acheter des KRM</span> en USDC';
         document.getElementById("intro").textContent =
-          "Pour recevoir 20 000 KRM, envoie 20 USDC (SPL) vers le wallet KRM TRÉSORERIE. Après confirmation on-chain, le disbursement KRM est signé côté TORINVEST.";
+          "Tu paies 20 USDC sur le wallet KRM TRÉSORERIE. Ensuite la Trésorerie t’envoie 20 000 KRM sur ton wallet Phantom. (Ne pas envoyer d’USDC au wallet Coaching.)";
         document.getElementById("steps").innerHTML =
-          '<div class="step"><b>1.</b> Ouvre Phantom · Solana · token USDC.</div>' +
-          '<div class="step"><b>2.</b> Envoie <strong>20 USDC</strong> (ou le montant du pack choisi) vers KRM TRÉSORERIE.</div>' +
-          '<div class="step"><b>3.</b> Garde le hash de transaction. Le parcours guidé est aussi dans Espace KRM.</div>';
+          '<div class="step"><b>1.</b> Ouvre Phantom · Solana · token <strong>USDC</strong>.</div>' +
+          '<div class="step"><b>2.</b> Envoie <strong>20 USDC</strong> (pack 20k) vers <strong>KRM TRÉSORERIE</strong> ci-dessous.</div>' +
+          '<div class="step"><b>3.</b> La Trésorerie t’envoie <strong>20 000 KRM</strong> sur ton wallet (après confirmation).</div>' +
+          '<div class="step"><b>4.</b> Ensuite seulement : envoie ces 20 000 KRM au wallet <strong>KRM COACHING</strong> pour finaliser le RDV.</div>';
         var panelPack = document.getElementById("walletPanel");
         panelPack.hidden = false;
         panelPack.innerHTML = walletHtml(
-          "Wallet KRM TRÉSORERIE (destinataire USDC)",
+          "Wallet KRM TRÉSORERIE — destinataire USDC uniquement",
           TREASURY,
-          "Exemple pack : 20 000 KRM = 20 USDC · mint USDC Solana officiel."
+          "BibPz3… · 20 USDC → puis tu reçois 20 000 KRM. Jamais d’USDC vers Coaching."
         );
         wireCopy(TREASURY);
         document.getElementById("ctaProfile").href = "/espace-krm.html";
         document.getElementById("ctaProfile").textContent = "Payer via Espace KRM";
+        document.getElementById("ctaAccess").href =
+          "/payment-success.html?plan=coaching_krm";
+        document.getElementById("ctaAccess").textContent = "Étape suivante (envoyer KRM)";
+        return;
+      }
+
+      // Étape 2 : client → Coaching (20k KRM) ; Coaching renvoie ensuite à la Trésorerie
+      if (isCoachingKrm) {
+        document.getElementById("pill").innerHTML =
+          '<span class="dot"></span> Étape 2 — KRM → Coaching → Trésorerie';
+        document.getElementById("title").innerHTML =
+          '<span class="grad">Finaliser</span> le coaching en KRM';
+        document.getElementById("intro").textContent =
+          "Quand tu as déjà 20 000 KRM (reçus de la Trésorerie), envoie-les au wallet KRM COACHING. Le Coaching renverra ensuite ces 20 000 KRM à la Trésorerie. Ne jamais envoyer d’USDC ici.";
+        document.getElementById("steps").innerHTML =
+          '<div class="step"><b>1.</b> Vérifie ton solde Phantom : <strong>20 000 KRM</strong> (mint TORINVEST).</div>' +
+          '<div class="step"><b>2.</b> Envoie <strong>exactement 20 000 KRM</strong> vers <strong>KRM COACHING</strong> ci-dessous.</div>' +
+          '<div class="step"><b>3.</b> Ne pas envoyer SOL / USDC — uniquement KRM.</div>' +
+          '<div class="step"><b>4.</b> Côté TORINVEST : le wallet Coaching renvoie les 20 000 KRM vers la <strong>Trésorerie</strong> (boucle comptable).</div>';
+        var panel = document.getElementById("walletPanel");
+        panel.hidden = false;
+        panel.innerHTML = walletHtml(
+          "Wallet KRM COACHING — destinataire 20 000 KRM uniquement",
+          COACHING,
+          "HVh9o… · après réception, Coaching → Trésorerie (20 000 KRM). Pas d’USDC ici."
+        );
+        wireCopy(COACHING);
+        document.getElementById("ctaProfile").href = "/espace-krm.html";
+        document.getElementById("ctaProfile").textContent = "Parcours guidé (Espace KRM)";
         document.getElementById("ctaAccess").href = "/espace-membre.html";
         document.getElementById("ctaAccess").textContent = "Mon espace membre";
         return;
