@@ -1,8 +1,10 @@
 /**
- * Bloque /course/* et /crypto/* si l'utilisateur connecté n'est pas subscribed (serveur).
- * /fondamental.html : page publique — accès Premium ou KRM géré côté client.
- * Débloque les modules trading par lots de 3 selon la progression enregistrée.
- * Monter AVANT express.static('public') sur le VPS.
+ * Paywall serveur La Forge — avant express.static('public').
+ *
+ * - /course/* + /crypto/* : login + subscribed (+ unlock modules trading)
+ * - Shells Premium (books, atlases, quant, chronos, …) : login + subscribed
+ * - dashboard / start / calendar : login seulement (affichage locked OK)
+ * - login / forgot-password / fondamental : publics (fondamental = gate client Premium|KRM)
  */
 const fs = require("fs");
 const path = require("path");
@@ -11,6 +13,43 @@ const moduleOrder = require("./course-module-order.json");
 const unlock = require("./forge-unlock-server");
 
 const ALLOWED_IDS = moduleOrder.map((m) => m.id);
+
+/** Login requis, abonnement non exigé (hub / onboarding). */
+const AUTH_ONLY_EXACT = new Set([
+  "/dashboard.html",
+  "/start.html",
+  "/calendar.html",
+  "/calendar-day.html",
+  "/account-password.html",
+]);
+
+/** Contenu Premium : login + subscribed. */
+const PREMIUM_SHELL_EXACT = new Set([
+  "/books.html",
+  "/journal.html",
+  "/resources.html",
+  "/atlas.html",
+  "/ict-atlas.html",
+  "/styles-atlas.html",
+  "/psycho-atlas.html",
+  "/indicateurs-atlas.html",
+  "/indicateurs-torinvest.html",
+  "/strategies.html",
+  "/swing-analyses.html",
+  "/macro-edge.html",
+  "/chronos.html",
+  "/masterclass.html",
+  "/masterclass-chapter.html",
+  "/coaching-fiches.html",
+  "/coaching-fiche.html",
+  "/chart-exercises-admin.html",
+  "/module-qa.html",
+]);
+
+const PREMIUM_SHELL_PREFIXES = [
+  "/quant-academy/",
+  "/intelligence-economique/",
+];
 
 function safeEmailFile(email) {
   return String(email || "guest").replace(/[^a-z0-9@._-]/gi, "_");
@@ -44,19 +83,46 @@ function isCryptoPath(p) {
   );
 }
 
+function isAuthOnlyShell(p) {
+  return AUTH_ONLY_EXACT.has(p);
+}
+
+function isPremiumShell(p) {
+  if (PREMIUM_SHELL_EXACT.has(p)) return true;
+  return PREMIUM_SHELL_PREFIXES.some(
+    (prefix) => p === prefix.slice(0, -1) || p.startsWith(prefix)
+  );
+}
+
+function redirectLogin(req, res, fallback) {
+  const nextUrl = encodeURIComponent(req.originalUrl || fallback || "/dashboard.html");
+  return res.redirect("/login.html?next=" + nextUrl);
+}
+
 module.exports = function requireSubscribedForCourse(req, res, next) {
-  const coursePath = req.path || "";
-  const gateCourse = isCoursePath(coursePath);
-  const gateCrypto = isCryptoPath(coursePath);
-  if (!gateCourse && !gateCrypto) {
+  const p = req.path || "";
+  const gateCourse = isCoursePath(p);
+  const gateCrypto = isCryptoPath(p);
+  const gateAuthOnly = isAuthOnlyShell(p);
+  const gatePremiumShell = isPremiumShell(p);
+
+  if (!gateCourse && !gateCrypto && !gateAuthOnly && !gatePremiumShell) {
     return next();
   }
 
   const user = req.session?.user || req.user;
   if (!user) {
-    const fallback = gateCrypto ? "/crypto/index.html" : "/course/index.html";
-    const nextUrl = encodeURIComponent(req.originalUrl || fallback);
-    return res.redirect("/login.html?next=" + nextUrl);
+    const fallback = gateCrypto
+      ? "/crypto/index.html"
+      : gateCourse
+        ? "/course/index.html"
+        : p || "/dashboard.html";
+    return redirectLogin(req, res, fallback);
+  }
+
+  // Hub : connecté suffit
+  if (gateAuthOnly && !gateCourse && !gateCrypto && !gatePremiumShell) {
+    return next();
   }
 
   if (!user.subscribed) {
@@ -65,16 +131,26 @@ module.exports = function requireSubscribedForCourse(req, res, next) {
 
   if (
     gateCourse &&
-    /\/course\/[^/]+\.html$/i.test(coursePath) &&
-    !/\/course\/index\.html$/i.test(coursePath)
+    /\/course\/[^/]+\.html$/i.test(p) &&
+    !/\/course\/index\.html$/i.test(p)
   ) {
     const dataDir = path.join(__dirname, "..", "data");
     const progress = readProgressModules(user.email, dataDir);
-    const moduleId = unlock.getModuleIdFromCoursePath(coursePath);
+    const moduleId = unlock.getModuleIdFromCoursePath(p);
     if (!moduleId || !unlock.isModuleUnlocked(moduleId, progress)) {
       return res.redirect("/course/index.html?locked_module=1");
     }
   }
 
   return next();
+};
+
+// Exported for unit-style checks in deploy scripts
+module.exports._test = {
+  isCoursePath,
+  isCryptoPath,
+  isAuthOnlyShell,
+  isPremiumShell,
+  AUTH_ONLY_EXACT,
+  PREMIUM_SHELL_EXACT,
 };
