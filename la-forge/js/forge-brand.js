@@ -499,6 +499,7 @@ function initMemberHeader(active) {
       "Desk",
       "Lecture & décision",
       memberNavLink(base + "/atlas.html", "atlas", "Atlas géopolitique", "steel", active) +
+        memberNavLink(base + "/forex-atlas.html", "forex-atlas", "Atlas Forex", "gold", active) +
         memberNavLink(base + "/ict-atlas.html", "ict-atlas", "Atlas ICT", "cyan", active) +
         memberNavLink(base + "/styles-atlas.html", "styles-atlas", "Atlas Styles", "rose", active) +
         memberNavLink(base + "/psycho-atlas.html", "psycho-atlas", "Atlas Psycho", "violet", active) +

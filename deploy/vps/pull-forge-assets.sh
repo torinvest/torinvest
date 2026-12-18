@@ -64,6 +64,9 @@ JS_FILES=(
   forge-journal-native.js
   forge-journal-trade-screens.js
   forge-atlas.js
+  forex-atlas-countries.js
+  forex-atlas-content.js
+  forge-forex-atlas.js
   forge-ict-atlas.js
   forge-styles-atlas.js
   forge-psycho-atlas.js
@@ -91,6 +94,7 @@ JS_FILES=(
 
 CSS_FILES=(
   forge-charts.css
+  forge-forex-atlas.css
   forge-ict-atlas.css
   forge-styles-atlas.css
   forge-psycho-atlas.css
@@ -133,6 +137,7 @@ IMG_FILES=(
   forge-wallpaper-duo.jpg
   icon-bull.svg
   icon-bear.svg
+  forex-atlas-icon.svg
   ict-atlas-icon.svg
   styles-atlas-icon.svg
   psycho-atlas-icon.svg
