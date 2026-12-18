@@ -766,3 +766,108 @@ function brevoSendWeeklyDigest(array $context): array
         return ['ok' => false, 'error' => $e->getMessage(), 'listIds' => $listIds];
     }
 }
+
+/**
+ * Alerte admin KRM / coaching → contact@ (ou krm_admin_notify_email).
+ * Events : usdc_pack_paid | coaching_krm_paid | coaching_stripe_paid
+ *
+ * @return array{ok:bool,skipped?:bool,reason?:string,error?:string}
+ */
+function brevoSendKrmAdminNotify(array $context): array
+{
+    if (!brevoIsConfigured()) {
+        return ['ok' => false, 'skipped' => true, 'reason' => 'brevo_not_configured'];
+    }
+
+    $to = strtolower(trim((string) (
+        $context['to']
+        ?? brevoConfigValue('krm_admin_notify_email', '')
+        ?? ''
+    )));
+    if ($to === '') {
+        $to = 'contact@torinvest-trading.com';
+    }
+    if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+        return ['ok' => false, 'skipped' => true, 'reason' => 'invalid_admin_email'];
+    }
+
+    $event = trim((string) ($context['event'] ?? 'krm_event'));
+    $labels = [
+        'usdc_pack_paid' => 'Pack KRM payé en USDC',
+        'coaching_krm_paid' => 'Coaching payé en KRM',
+        'coaching_stripe_paid' => 'Coaching payé en Stripe (EUR)',
+    ];
+    $label = $labels[$event] ?? ('KRM / coaching — ' . $event);
+
+    $memberEmail = strtolower(trim((string) ($context['member_email'] ?? '')));
+    $orderId = trim((string) ($context['order_id'] ?? ''));
+    $signature = trim((string) ($context['signature'] ?? ''));
+    $amountLabel = trim((string) ($context['amount_label'] ?? ''));
+    $wallet = trim((string) ($context['client_wallet'] ?? ''));
+    $network = trim((string) ($context['network'] ?? ''));
+    $actionHint = trim((string) ($context['action_hint'] ?? ''));
+    $solscan = trim((string) ($context['solscan_url'] ?? ''));
+    $adminUrl = trim((string) ($context['admin_url'] ?? 'https://www.torinvest-trading.com/admin-krm-coaching.html'));
+
+    $senderEmail = trim((string) brevoConfigValue('brevo_sender_email', 'contact@torinvest-trading.com'));
+    $senderName = trim((string) brevoConfigValue('brevo_sender_name', 'TORINVEST'));
+
+    $h = static function (string $s): string {
+        return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+    };
+
+    $html = '<div style="font-family:system-ui,sans-serif;color:#1a1a1a;max-width:560px;margin:0 auto;">';
+    $html .= '<div style="background:linear-gradient(135deg,#ffb400,#ff4b5c);padding:18px 22px;border-radius:12px 12px 0 0;">';
+    $html .= '<strong style="color:#1a1200;font-size:18px;">TORINVEST — Alerte KRM / Coaching</strong></div>';
+    $html .= '<div style="border:1px solid #eee;border-top:none;padding:22px;border-radius:0 0 12px 12px;">';
+    $html .= '<p style="font-size:16px;margin:0 0 12px;"><strong>' . $h($label) . '</strong></p>';
+    $html .= '<table style="width:100%;border-collapse:collapse;font-size:14px;">';
+    if ($memberEmail !== '') {
+        $html .= '<tr><td style="padding:6px 0;color:#666;">Membre</td><td style="padding:6px 0;"><code>' . $h($memberEmail) . '</code></td></tr>';
+    }
+    if ($orderId !== '') {
+        $html .= '<tr><td style="padding:6px 0;color:#666;">Order</td><td style="padding:6px 0;"><code>' . $h($orderId) . '</code></td></tr>';
+    }
+    if ($amountLabel !== '') {
+        $html .= '<tr><td style="padding:6px 0;color:#666;">Montant</td><td style="padding:6px 0;"><strong>' . $h($amountLabel) . '</strong></td></tr>';
+    }
+    if ($wallet !== '') {
+        $html .= '<tr><td style="padding:6px 0;color:#666;">Wallet client</td><td style="padding:6px 0;word-break:break-all;"><code>' . $h($wallet) . '</code></td></tr>';
+    }
+    if ($network !== '') {
+        $html .= '<tr><td style="padding:6px 0;color:#666;">Réseau</td><td style="padding:6px 0;">' . $h($network) . '</td></tr>';
+    }
+    if ($signature !== '') {
+        $html .= '<tr><td style="padding:6px 0;color:#666;">Tx</td><td style="padding:6px 0;word-break:break-all;"><code>' . $h($signature) . '</code></td></tr>';
+    }
+    $html .= '</table>';
+    if ($actionHint !== '') {
+        $html .= '<p style="margin:16px 0 8px;padding:12px;background:#fff8e6;border:1px solid #ffd666;border-radius:8px;">';
+        $html .= '<strong>Action :</strong> ' . $h($actionHint) . '</p>';
+    }
+    if ($solscan !== '') {
+        $html .= '<p><a href="' . $h($solscan) . '">Voir la transaction sur Solscan</a></p>';
+    }
+    if ($adminUrl !== '') {
+        $html .= '<p><a href="' . $h($adminUrl) . '" style="display:inline-block;background:#ffb400;color:#1a1200;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;">Ouvrir admin KRM coaching</a></p>';
+    }
+    $html .= '<p style="font-size:12px;color:#888;margin-top:18px;">Alerte automatique Brevo — ne pas répondre à ce message.</p>';
+    $html .= '</div></div>';
+
+    $subject = '[KRM] ' . $label;
+    if ($memberEmail !== '') {
+        $subject .= ' — ' . $memberEmail;
+    }
+
+    try {
+        brevoApiRequest('POST', '/smtp/email', [
+            'sender' => ['name' => $senderName, 'email' => $senderEmail],
+            'to' => [['email' => $to, 'name' => 'TORINVEST']],
+            'subject' => $subject,
+            'htmlContent' => $html,
+        ]);
+        return ['ok' => true, 'to' => $to, 'event' => $event];
+    } catch (Throwable $e) {
+        return ['ok' => false, 'error' => $e->getMessage(), 'to' => $to, 'event' => $event];
+    }
+}

@@ -122,6 +122,18 @@ test("config.example kill-switch + wallets", function () {
   assert.ok(cfg.indexOf("BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu") !== -1);
   assert.ok(cfg.indexOf("HVh9oAtjQ9fghqB8mLCauJKqFgjJMorwg8216vQQCzNs") !== -1);
   assert.ok(cfg.indexOf("52nk3AN5hecfEodtgyRk5NF5bKkmxVubdAvqK1nA54ZK") !== -1);
+  assert.ok(cfg.indexOf("krm_admin_notify_email") !== -1);
+});
+
+test("Brevo admin notify KRM branché sur confirm USDC + coaching", function () {
+  var lib = fs.readFileSync(path.join(root, "api/krm-coaching-lib.php"), "utf8");
+  var brevo = fs.readFileSync(path.join(root, "api/brevo-lib.php"), "utf8");
+  assert.ok(brevo.indexOf("function brevoSendKrmAdminNotify") !== -1);
+  assert.ok(lib.indexOf("function krmCoachNotifyAdminPayment") !== -1);
+  assert.ok(lib.indexOf("usdc_pack_paid") !== -1);
+  assert.ok(lib.indexOf("coaching_krm_paid") !== -1);
+  assert.ok(lib.indexOf("krmCoachNotifyAdminPayment('usdc_pack_paid'") !== -1);
+  assert.ok(lib.indexOf("krmCoachNotifyAdminPayment('coaching_krm_paid'") !== -1);
 });
 
 test("espace-membre lien KRM", function () {
