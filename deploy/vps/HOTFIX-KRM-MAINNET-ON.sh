@@ -6,24 +6,18 @@
 #     "https://raw.githubusercontent.com/torinvest/torinvest/main/deploy/vps/HOTFIX-KRM-MAINNET-ON.sh")
 #
 # Sans CONFIRM=YES → dry-run (affiche l’état, ne modifie rien).
+# config.local.php est souvent root/www-data → sudo obligatoire.
 set -euo pipefail
 
 API_DIR="${API_DIR:-/var/www/torinvest/api}"
 CFG="$API_DIR/config.local.php"
 CONFIRM="${CONFIRM:-}"
 
-TREASURY_MAIN="BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu"
-COACHING_MAIN="HVh9oAtjQ9fghqB8mLCauJKqFgjJMorwg8216vQQCzNs"
-RESERVE_MAIN="52nk3AN5hecfEodtgyRk5NF5bKkmxVubdAvqK1nA54ZK"
-MINT_KRM="Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA"
-MINT_USDC="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
-STRIPE_LIVE="https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03"
-
 echo "======== KRM MAINNET ON ========"
 echo "API_DIR=$API_DIR CONFIRM=${CONFIRM:-no}"
 
-if [[ ! -f "$CFG" ]]; then
-  echo "ERREUR: $CFG introuvable"
+if ! sudo test -f "$CFG"; then
+  echo "ERREUR: $CFG introuvable (sudo test)"
   exit 1
 fi
 
@@ -58,15 +52,19 @@ if [[ "$CONFIRM" != "YES" ]]; then
   echo
   echo "DRY-RUN — aucune écriture."
   echo "Pour activer vraiment :"
-  echo "  CONFIRM=YES bash $0"
+  echo "  CONFIRM=YES bash <(curl -fsSL https://raw.githubusercontent.com/torinvest/torinvest/main/deploy/vps/HOTFIX-KRM-MAINNET-ON.sh)"
   exit 0
 fi
 
 TS="$(date +%s)"
-cp -a "$CFG" "$CFG.bak.krm-mainnet.$TS"
-echo "Backup → $CFG.bak.krm-mainnet.$TS"
+BAK="$CFG.bak.krm-mainnet.$TS"
+TMP="/tmp/krm-config.local.$TS.php"
+sudo cp -a "$CFG" "$BAK"
+sudo cp -a "$CFG" "$TMP"
+sudo chown "$(id -u):$(id -g)" "$TMP"
+echo "Backup → $BAK"
 
-python3 - "$CFG" <<'PY'
+python3 - "$TMP" <<'PY'
 from pathlib import Path
 import re, sys
 
@@ -74,14 +72,12 @@ path = Path(sys.argv[1])
 src = path.read_text(encoding="utf-8", errors="replace")
 
 def upsert(src, key, php_value):
-    """Remplace ou ajoute une entrée dans le return [...] de config.local.php."""
     pat = re.compile(
         r"(['\"]" + re.escape(key) + r"['\"]\s*=>\s*)([^,\n]+),",
         re.M,
     )
     if pat.search(src):
         return pat.sub(r"\g<1>" + php_value + ",", src, count=1)
-    # Insérer avant le ]; final
     marker = "];"
     idx = src.rfind(marker)
     if idx < 0:
@@ -104,18 +100,25 @@ for k, v in pairs:
     src = upsert(src, k, v)
 
 path.write_text(src, encoding="utf-8")
-print("OK config.local.php patché")
+print("OK patch écrit dans /tmp")
 PY
 
-# Helius doit déjà être là (utilisé ailleurs) — on refuse d’activer si placeholder
-if grep -q "VOTRE_CLE_HELIUS_ICI" "$CFG" 2>/dev/null; then
+# Helius : refuse si placeholder
+if sudo grep -q "VOTRE_CLE_HELIUS_ICI" "$TMP" 2>/dev/null; then
   echo "ERREUR: helius_api_key encore placeholder — configure la clé avant mainnet"
-  cp -a "$CFG.bak.krm-mainnet.$TS" "$CFG"
+  rm -f "$TMP"
   exit 1
 fi
-if ! grep -q "helius_api_key" "$CFG"; then
+if ! sudo grep -q "helius_api_key" "$TMP"; then
   echo "WARN: helius_api_key absent de config.local — vérifie que la clé est bien chargée"
 fi
+
+# Remettre en place avec droits www-data
+sudo cp -a "$TMP" "$CFG"
+sudo chown www-data:www-data "$CFG" 2>/dev/null || sudo chown root:root "$CFG" || true
+sudo chmod 640 "$CFG" 2>/dev/null || true
+rm -f "$TMP"
+echo "OK $CFG mis à jour (sudo)"
 
 echo "==> Smoke config"
 HTTP=$(curl -sS -o /tmp/krm-mainnet-cfg.json -w "%{http_code}" -X POST \
@@ -143,9 +146,8 @@ PY
 
 echo
 echo "Suite opérationnelle :"
-echo "  1) www : merger/deploy le client (KRM_COMMERCE.salesEnabled=true)"
-echo "  2) Test pack 5 USDC (petit) → confirm_usdc → débourser KRM depuis Trésorerie (admin)"
-echo "  3) Payer 20k KRM → wallet Coaching → reward 5k si promo ON"
-echo "  4) Stripe 25 € reste Live (sans reward)"
+echo "  1) Test pack (ex. 5 USDC) → Trésorerie → débourser KRM (admin)"
+echo "  2) Payer 20k KRM → wallet Coaching"
+echo "  3) Stripe 25 € reste Live (sans reward)"
 echo
-echo "Rollback : cp -a $CFG.bak.krm-mainnet.$TS $CFG"
+echo "Rollback : sudo cp -a $BAK $CFG"
