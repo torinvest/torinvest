@@ -217,7 +217,7 @@
       <div class="tabs" id="packTabs" role="tablist" aria-label="Packs KRM"></div>
       <div class="summary">
         <div class="big" id="packTitle">20 000 KRM = 20 USDC</div>
-        <p id="packHint">Tu envoies 20 USDC à la Trésorerie. Ensuite tu reçois 20 000 KRM sur ton Phantom.</p>
+        <p id="packHint">Tu envoies 20 USDC à la Trésorerie. Ensuite tu reçois 20 000 KRM sur ton Phantom. (1 000 KRM = 1 USDC)</p>
       </div>
       <p class="flow">
         <b>Boucle :</b>
@@ -274,8 +274,13 @@
       document.getElementById("coachingAddr").textContent = COACHING;
 
       var tabs = document.getElementById("packTabs");
+      function usdcFor(krm) {
+        // Packs : 5 000 KRM = 5 USDC · 20 000 KRM = 20 USDC
+        return Math.round(Number(krm) / 1000);
+      }
+
       PACKS.forEach(function (n) {
-        var usdc = n; // 1 KRM pack UI = 1 USDC
+        var usdc = usdcFor(n);
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "tab" + (n === selected ? " active" : "");
@@ -283,7 +288,11 @@
         btn.setAttribute("aria-selected", n === selected ? "true" : "false");
         btn.dataset.pack = String(n);
         btn.innerHTML =
-          "<strong>" + n.toLocaleString("fr-FR") + "</strong><span>" + usdc + " USDC</span>";
+          "<strong>" +
+          n.toLocaleString("fr-FR") +
+          " KRM</strong><span>" +
+          usdc +
+          " USDC</span>";
         btn.addEventListener("click", function () {
           selected = n;
           render();
@@ -292,22 +301,23 @@
       });
 
       function render() {
+        var usdc = usdcFor(selected);
         Array.prototype.forEach.call(tabs.querySelectorAll(".tab"), function (el) {
           var on = Number(el.dataset.pack) === selected;
           el.classList.toggle("active", on);
           el.setAttribute("aria-selected", on ? "true" : "false");
         });
         document.getElementById("packTitle").textContent =
-          selected.toLocaleString("fr-FR") + " KRM = " + selected + " USDC";
+          selected.toLocaleString("fr-FR") + " KRM = " + usdc + " USDC";
         document.getElementById("packHint").textContent =
           "Tu envoies " +
-          selected +
+          usdc +
           " USDC à la Trésorerie. Ensuite tu reçois " +
           selected.toLocaleString("fr-FR") +
           " KRM sur ton Phantom.";
         document.getElementById("treasuryHint").textContent =
           "Envoie " +
-          selected +
+          usdc +
           " USDC (Solana) vers la Trésorerie. Pas de SOL / pas de KRM ici.";
         document.getElementById("coachAmount").textContent =
           selected.toLocaleString("fr-FR") + " KRM";
