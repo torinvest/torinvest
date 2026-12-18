@@ -10,7 +10,7 @@
  *
  * Aucune private key. Aucune seed. Aucune adresse inventée.
  * Tant que KRM_SERVICES_TREASURY === "", les paiements TorPass on-chain sont désactivés.
- * Tant que KRM_COMMERCE.salesEnabled === false, aucune vente coaching/pack réelle.
+ * Miroir client : la vérité reste l’API radar (kill-switch config.local).
  */
 (function (global) {
   "use strict";
@@ -48,11 +48,11 @@
 
   /**
    * Commerce coaching / packs — miroir client (la vérité = API + config.local).
-   * salesEnabled false = aucun parcours de vente réelle côté UI.
+   * Activer aussi krm_commerce_sales_enabled + network=mainnet sur le radar.
    */
   var KRM_COMMERCE = {
-    salesEnabled: false,
-    network: "devnet",
+    salesEnabled: true,
+    network: "mainnet",
     coachingServiceId: "coaching_1h",
     coachingPriceKrm: 20000,
     coachingPriceEurCents: 2500,

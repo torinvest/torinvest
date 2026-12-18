@@ -48,10 +48,10 @@ test("TorPass treasury pointe vers Coaching (prestations), pas Treasury USDC", f
   assert.strictEqual(KRM.KRM_SERVICES_TREASURY, KRM.KRM_WALLETS.coaching);
 });
 
-test("kill-switch client OFF par défaut", function () {
-  assert.strictEqual(KRM.KRM_COMMERCE.salesEnabled, false);
-  assert.strictEqual(KRM.isCommerceSalesEnabled(), false);
-  assert.strictEqual(KRM.KRM_COMMERCE.network, "devnet");
+test("client miroir mainnet (vérité = API radar)", function () {
+  assert.strictEqual(KRM.KRM_COMMERCE.salesEnabled, true);
+  assert.strictEqual(KRM.isCommerceSalesEnabled(), true);
+  assert.strictEqual(KRM.KRM_COMMERCE.network, "mainnet");
 });
 
 test("modèle économique coaching figé", function () {
