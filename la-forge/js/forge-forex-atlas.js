@@ -210,14 +210,198 @@
     });
   }
 
+  /* ---------- Schemas ---------- */
+
+  function renderSchema(schema) {
+    if (!schema) return "";
+    if (schema.type === "bars") return renderBarsSchema(schema);
+    if (schema.type === "flow") return renderFlowSchema(schema);
+    return "";
+  }
+
+  var schemaUid = 0;
+
+  function renderFlowSchema(schema) {
+    var steps = schema.steps || [];
+    var n = steps.length;
+    if (!n) return "";
+    var mid = "fxaArr" + ++schemaUid;
+    var w = 360;
+    var h = 78;
+    var boxW = Math.min(78, (w - 20) / n - 8);
+    var gap = (w - 20 - n * boxW) / Math.max(n - 1, 1);
+    var nodes = "";
+    var arrows = "";
+    var i;
+    for (i = 0; i < n; i++) {
+      var x = 10 + i * (boxW + gap);
+      var s = steps[i];
+      var label = typeof s === "string" ? s : s.label;
+      var sub = typeof s === "string" ? "" : s.sub || "";
+      nodes +=
+        '<rect class="fxa-flow-node" x="' +
+        x +
+        '" y="18" width="' +
+        boxW +
+        '" height="44" rx="8"/>' +
+        '<text class="fxa-flow-text" x="' +
+        (x + boxW / 2) +
+        '" y="' +
+        (sub ? 36 : 44) +
+        '" text-anchor="middle">' +
+        esc(label) +
+        "</text>";
+      if (sub) {
+        nodes +=
+          '<text class="fxa-flow-sub" x="' +
+          (x + boxW / 2) +
+          '" y="50" text-anchor="middle">' +
+          esc(sub) +
+          "</text>";
+      }
+      if (i < n - 1) {
+        var x1 = x + boxW + 2;
+        var x2 = x + boxW + gap - 2;
+        var cx = (x1 + x2) / 2;
+        arrows +=
+          '<path class="fxa-arrow" d="M' +
+          x1 +
+          " 40 L" +
+          x2 +
+          ' 40" marker-end="url(#' +
+          mid +
+          ')"/>' +
+          '<circle class="fxa-dot" cx="' +
+          cx +
+          '" cy="40" r="2.2" style="animation-delay:' +
+          i * 0.2 +
+          's"/>';
+      }
+    }
+    return (
+      '<div class="fxa-schema fxa-anim">' +
+      '<div class="fxa-schema-title">' +
+      esc(schema.title || "Schéma") +
+      "</div>" +
+      '<svg viewBox="0 0 ' +
+      w +
+      " " +
+      h +
+      '" role="img" aria-label="' +
+      esc(schema.title || "Schéma") +
+      '">' +
+      "<defs><marker id=\"" +
+      mid +
+      "\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\">" +
+      '<path d="M0,0 L6,3 L0,6 Z" fill="#6ec9b8"/></marker></defs>' +
+      arrows +
+      nodes +
+      "</svg></div>"
+    );
+  }
+
+  function renderBarsSchema(schema) {
+    var bars = schema.bars || [];
+    if (!bars.length) return "";
+    var barsHtml = bars
+      .map(function (b) {
+        return (
+          '<div class="fxa-bar" style="height:' +
+          Math.max(8, Math.min(100, b.h || 50)) +
+          '%"></div>'
+        );
+      })
+      .join("");
+    var labels = bars
+      .map(function (b) {
+        return "<span>" + esc(b.label) + "</span>";
+      })
+      .join("");
+    return (
+      '<div class="fxa-schema fxa-anim">' +
+      '<div class="fxa-schema-title">' +
+      esc(schema.title || "Poids relatifs") +
+      "</div>" +
+      '<div class="fxa-bars">' +
+      barsHtml +
+      "</div>" +
+      '<div class="fxa-bar-labels">' +
+      labels +
+      "</div></div>"
+    );
+  }
+
+  function renderChain(chain) {
+    if (!chain || !chain.length) return "";
+    var html = '<div class="fxa-case-chain">';
+    chain.forEach(function (node, idx) {
+      if (idx) html += '<span class="fxa-flow-arrow" aria-hidden="true">→</span>';
+      html +=
+        '<span class="fxa-case-node ' +
+        esc(node.tone || "") +
+        '" style="animation-delay:' +
+        idx * 0.08 +
+        's">' +
+        esc(node.label) +
+        "</span>";
+    });
+    return html + "</div>";
+  }
+
+  function renderKeyTerms(terms) {
+    if (!terms || !terms.length) return "";
+    return (
+      '<div class="fxa-terms"><h4>Vocabulaire</h4>' +
+      terms
+        .map(function (t) {
+          return (
+            '<div class="fxa-term"><dt>' +
+            esc(t.term) +
+            "</dt><dd>" +
+            esc(t.def) +
+            "</dd></div>"
+          );
+        })
+        .join("") +
+      "</div>"
+    );
+  }
+
+  function renderSections(sections) {
+    if (!sections || !sections.length) return "";
+    return sections
+      .map(function (sec) {
+        var paras = (sec.paragraphs || [])
+          .map(function (p) {
+            return "<p>" + esc(p) + "</p>";
+          })
+          .join("");
+        var bullets = "";
+        if (sec.bullets && sec.bullets.length) {
+          bullets =
+            "<ul>" +
+            sec.bullets
+              .map(function (b) {
+                return "<li>" + esc(b) + "</li>";
+              })
+              .join("") +
+            "</ul>";
+        }
+        return "<h4>" + esc(sec.title) + "</h4>" + paras + bullets;
+      })
+      .join("");
+  }
+
   /* ---------- Panel body ---------- */
 
   function renderMeta(c) {
-    var pairs = (c.pairs || []).map(function (p) {
-      return '<span class="fxa-pill">' + esc(p) + "</span>";
-    }).join("");
+    var pairs = (c.pairs || [])
+      .map(function (p) {
+        return '<span class="fxa-pill">' + esc(p) + "</span>";
+      })
+      .join("");
     return (
-      '<div class="fxa-meta">' +
+      '<div class="fxa-meta fxa-anim">' +
       '<span class="fxa-pill">' +
       esc(c.currency) +
       "</span>" +
@@ -234,28 +418,42 @@
 
   function renderOverview(c, content) {
     var o = content.overview || {};
-    var pillars = (o.pillars || [])
-      .map(function (p) {
-        return "<li>" + esc(p) + "</li>";
+    var pillars = o.pillars || [];
+    var pillarHtml = pillars
+      .map(function (p, i) {
+        var title = typeof p === "string" ? p : p.title;
+        var detail = typeof p === "string" ? "" : p.detail || "";
+        return (
+          '<div class="fxa-pillar fxa-anim">' +
+          '<span class="fxa-pillar-num">' +
+          (i + 1) +
+          "</span><div><strong>" +
+          esc(title) +
+          "</strong>" +
+          (detail ? "<span>" + esc(detail) + "</span>" : "") +
+          "</div></div>"
+        );
       })
       .join("");
     return (
       '<div class="fxa-section">' +
       renderMeta(c) +
-      "<h2>" +
+      '<h2 class="fxa-anim">' +
       esc(c.name) +
       "</h2>" +
-      "<p>" +
+      '<p class="fxa-thesis fxa-anim">' +
       esc(o.thesis || c.blurb) +
       "</p>" +
-      "<h3>Piliers</h3><ul>" +
-      pillars +
-      "</ul>" +
-      "<h3>Lentille trader</h3><p>" +
+      renderSchema(o.schema) +
+      renderSchema(o.bars) +
+      '<h3 class="fxa-anim">Piliers</h3><div class="fxa-pillar-grid">' +
+      pillarHtml +
+      "</div>" +
+      '<div class="fxa-lens fxa-anim"><div class="kicker">Lentille trader</div><p style="margin:0.35rem 0 0">' +
       esc(o.traderLens || "") +
-      "</p>" +
+      "</p></div>" +
       (c.status !== "ready"
-        ? '<p class="fxa-empty">Contenu complet en rédaction — le modèle USA est la référence. Tu peux déjà faire l’exercice « fiche pays ».</p>'
+        ? '<p class="fxa-empty fxa-anim">Contenu encore enrichi progressivement — utilise la fiche pays et les modèles USA / Zone euro / Chine / Japon.</p>'
         : "") +
       "</div>"
     );
@@ -265,17 +463,32 @@
     var mods = content.modules || [];
     if (!mods.length) return '<p class="fxa-empty">Modules à venir.</p>';
     return (
-      '<div class="fxa-section"><h2>Cours & modules</h2>' +
+      '<div class="fxa-section"><h2 class="fxa-anim">Cours & modules</h2>' +
       mods
-        .map(function (m) {
+        .map(function (m, idx) {
           return (
-            '<article class="fxa-card"><div class="mins">' +
-            (m.minutes ? esc(m.minutes) + " min" : "Bientôt") +
-            "</div><strong>" +
+            '<article class="fxa-module fxa-anim' +
+            (idx === 0 ? " open" : "") +
+            '" data-module="' +
+            esc(m.id) +
+            '">' +
+            '<button type="button" class="fxa-module-head" aria-expanded="' +
+            (idx === 0 ? "true" : "false") +
+            '">' +
+            '<span class="fxa-module-chevron" aria-hidden="true"></span>' +
+            "<strong>" +
             esc(m.title) +
-            "</strong><p>" +
+            '</strong><span class="mins">' +
+            (m.minutes ? esc(m.minutes) + " min" : "Bientôt") +
+            "</span></button>" +
+            '<div class="fxa-module-body">' +
+            "<p>" +
             esc(m.body) +
-            "</p></article>"
+            "</p>" +
+            renderSchema(m.schema) +
+            renderSections(m.sections) +
+            renderKeyTerms(m.keyTerms) +
+            "</div></article>"
           );
         })
         .join("") +
@@ -286,16 +499,18 @@
   function renderCases(content) {
     var cases = content.cases || [];
     if (!cases.length) {
-      return '<p class="fxa-empty">Cas d’étude détaillés à venir pour cette économie. Voir USA pour le modèle.</p>';
+      return '<p class="fxa-empty fxa-anim">Cas d’étude détaillés à venir. Voir USA / Zone euro / Chine / Japon.</p>';
     }
     return (
-      '<div class="fxa-section"><h2>Cas d’étude</h2>' +
+      '<div class="fxa-section"><h2 class="fxa-anim">Cas d’étude</h2>' +
       cases
         .map(function (k) {
           return (
-            '<article class="fxa-card"><strong>' +
+            '<article class="fxa-card fxa-anim"><strong>' +
             esc(k.title) +
-            "</strong><p><em>Setup :</em> " +
+            "</strong>" +
+            renderChain(k.chain) +
+            "<p><em>Setup :</em> " +
             esc(k.setup) +
             "</p><p><em>Impact :</em> " +
             esc(k.impact) +
@@ -313,11 +528,11 @@
     var ex = content.exercises || [];
     if (!ex.length) return '<p class="fxa-empty">Exercices à venir.</p>';
     return (
-      '<div class="fxa-section"><h2>Exercices</h2>' +
+      '<div class="fxa-section"><h2 class="fxa-anim">Exercices</h2>' +
       ex
         .map(function (e) {
           return (
-            '<article class="fxa-card"><span class="mins">' +
+            '<article class="fxa-card fxa-anim"><span class="mins">' +
             esc(e.type || "pratique") +
             "</span><strong>" +
             esc(e.title) +
@@ -335,16 +550,16 @@
     var rows = content.correlations || [];
     var map = countryByIdMap();
     if (!rows.length) {
-      return '<p class="fxa-empty">Corrélations détaillées à venir. En attendant : mappe banque centrale + 2 partenaires commerciaux.</p>';
+      return '<p class="fxa-empty fxa-anim">Corrélations détaillées à venir. Mappe banque centrale + 2 partenaires.</p>';
     }
     return (
-      '<div class="fxa-section"><h2>Interdépendances</h2>' +
+      '<div class="fxa-section"><h2 class="fxa-anim">Interdépendances</h2><div class="fxa-corr-map">' +
       rows
         .map(function (r) {
           var other = map[r.with];
           var name = other ? other.name : r.with;
           return (
-            '<article class="fxa-card"><strong>' +
+            '<article class="fxa-card fxa-corr-card fxa-anim"><strong>' +
             esc(name) +
             '</strong><p><em>Canal :</em> ' +
             esc(r.channel) +
@@ -362,7 +577,7 @@
           );
         })
         .join("") +
-      "</div>"
+      "</div></div>"
     );
   }
 
@@ -524,12 +739,37 @@
     );
   }
 
+  function bindModules(body) {
+    body.querySelectorAll(".fxa-module-head").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var art = btn.closest(".fxa-module");
+        if (!art) return;
+        var open = art.classList.contains("open");
+        body.querySelectorAll(".fxa-module.open").forEach(function (el) {
+          el.classList.remove("open");
+          var h = el.querySelector(".fxa-module-head");
+          if (h) h.setAttribute("aria-expanded", "false");
+        });
+        if (!open) {
+          art.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+  }
+
   function renderBody() {
     var c = findCountry(state.countryId);
     var body = document.getElementById("fxa-body");
     var title = document.getElementById("fxa-country-title");
     if (!c || !body) return;
-    if (title) title.textContent = c.name;
+    if (title) {
+      title.textContent = c.name;
+      title.style.letterSpacing = "0.04em";
+      requestAnimationFrame(function () {
+        title.style.letterSpacing = "0";
+      });
+    }
 
     var content = contentFor(c.id);
     var html = "";
@@ -552,13 +792,18 @@
       default:
         html = renderOverview(c, content);
     }
+    body.classList.remove("fxa-body--enter");
     body.innerHTML = html;
+    // retrigger stagger animations
+    void body.offsetWidth;
+    body.classList.add("fxa-body--enter");
 
     body.querySelectorAll("[data-jump]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         selectCountry(btn.getAttribute("data-jump"), true);
       });
     });
+    bindModules(body);
 
     if (state.tab === "news") {
       loadRates(c);

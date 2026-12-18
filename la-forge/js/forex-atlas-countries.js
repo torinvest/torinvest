@@ -31,7 +31,7 @@
       lat: 45.4,
       lng: -75.7,
       centralBank: "Bank of Canada (BoC)",
-      status: "stub",
+      status: "ready",
       blurb: "Commodités, pétrole, corridor US, politique monétaire liée à la Fed.",
     },
     {
@@ -73,7 +73,7 @@
       lat: 50.1,
       lng: 8.7,
       centralBank: "BCE / ECB",
-      status: "stub",
+      status: "ready",
       blurb: "Union monétaire, BCE, fragmentation Nord/Sud, énergie et Allemagne.",
     },
     {
@@ -101,7 +101,7 @@
       lat: 52.5,
       lng: 13.4,
       centralBank: "Bundesbank (Eurosystème)",
-      status: "stub",
+      status: "ready",
       blurb: "Moteur industriel UE, exportations, énergie, modèle salarial.",
     },
     {
@@ -115,7 +115,7 @@
       lat: 51.5,
       lng: -0.1,
       centralBank: "Bank of England (BoE)",
-      status: "stub",
+      status: "ready",
       blurb: "City, post-Brexit, inflation sticky, gilt market et sterling.",
     },
     {
@@ -185,7 +185,7 @@
       lat: 39.9,
       lng: 116.4,
       centralBank: "PBOC",
-      status: "stub",
+      status: "ready",
       blurb: "2ᵉ économie, yuan géré, immobilier, chaîne d’approvisionnement mondiale.",
     },
     {
@@ -199,7 +199,7 @@
       lat: 35.7,
       lng: 139.7,
       centralBank: "Bank of Japan (BoJ)",
-      status: "stub",
+      status: "ready",
       blurb: "Yen safe-haven, YCC/normalisation, carry trade, démographie.",
     },
     {
@@ -269,7 +269,7 @@
       lat: -35.3,
       lng: 149.1,
       centralBank: "RBA",
-      status: "stub",
+      status: "ready",
       blurb: "Commodités Chine, AUD risk-on, immobilier, minerais.",
     },
     {

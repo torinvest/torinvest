@@ -34,6 +34,9 @@ pull() {
 
 pull deploy/vps/app-shells/forex-atlas.html "$APP_DIR/public/forex-atlas.html"
 pull la-forge/js/forge-forex-atlas.js "$APP_DIR/public/js/forge-forex-atlas.js"
+pull la-forge/js/forex-atlas-content.js "$APP_DIR/public/js/forex-atlas-content.js"
+pull la-forge/js/forex-atlas-countries.js "$APP_DIR/public/js/forex-atlas-countries.js"
+pull la-forge/css/forge-forex-atlas.css "$APP_DIR/public/css/forge-forex-atlas.css"
 pull la-forge/js/vendor/globe.gl.min.js "$APP_DIR/public/js/vendor/globe.gl.min.js"
 pull la-forge/img/globe/earth-blue-marble.jpg "$APP_DIR/public/img/globe/earth-blue-marble.jpg"
 pull la-forge/img/globe/earth-topology.png "$APP_DIR/public/img/globe/earth-topology.png"

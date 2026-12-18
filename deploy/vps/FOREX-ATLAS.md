@@ -18,8 +18,9 @@ Planète 3D des économies : modules pédagogiques, cas d’étude, exercices, c
 | Zone | État |
 |------|------|
 | Catalogue 21 économies | USA, Canada, Brésil, Argentine, Zone euro, France, Allemagne, UK, Pologne, Russie, Norvège, Suède, Chine, Japon, Inde, Indonésie, Viêt Nam, Thaïlande, Australie, Arabie saoudite, Algérie |
-| USA | Modules + cas + exercices + corrélations (modèle) |
-| Autres | Stub structure + exercice fiche pays |
+| USA | Modules détaillés + schémas animés + cas/exercices |
+| Ready | USA, Canada, Zone euro, Allemagne, UK, Chine, Japon, Australie |
+| Autres | Stub enrichi (grille + schéma + fiche pays) |
 | Actu | Frankfurter (taux) + Wikipedia summary + GDELT expérimental |
 | Globe | globe.gl self-hosted (`/js/vendor/`) — CSP `script-src 'self'` bloque unpkg |
 
