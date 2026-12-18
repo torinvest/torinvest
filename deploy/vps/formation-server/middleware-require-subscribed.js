@@ -30,6 +30,7 @@ const PREMIUM_SHELL_EXACT = new Set([
   "/journal.html",
   "/resources.html",
   "/atlas.html",
+  "/forex-atlas.html",
   "/ict-atlas.html",
   "/styles-atlas.html",
   "/psycho-atlas.html",
