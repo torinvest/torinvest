@@ -11,6 +11,8 @@
 /actualites      /actualites.html      200
 /crypto          /crypto.html          200
 /torpass         /torpass.html         200
+/achat-krm       /achat-krm.html       200
+/espace-krm      /espace-krm.html      200
 # Appli Fondamental — proxy forcé VPS (session KRM serveur). 200! = ignore fichiers Netlify publics.
 /fondamental            /applifonda/               302
 /fondamental/           /applifonda/               302
