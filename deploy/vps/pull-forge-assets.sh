@@ -75,6 +75,7 @@ JS_FILES=(
   forge-masterclass.js
   forge-chronos.js
   forge-chart-exercises-admin.js
+  forge-live-exercises.js
   books-data.js
   forge-books.js
   forge-live-resources.js
@@ -105,6 +106,7 @@ CSS_FILES=(
   forge-ie.css
   forge-quant.css
   forge-coaching-fiches.css
+  forge-live-exercises.css
   forge-module-tabs.css
   forge-lesson-video.css
   landing.css

@@ -44,6 +44,7 @@ const PREMIUM_SHELL_EXACT = new Set([
   "/coaching-fiches.html",
   "/coaching-fiche.html",
   "/chart-exercises-admin.html",
+  "/live-exercises.html",
   "/module-qa.html",
 ]);
 
