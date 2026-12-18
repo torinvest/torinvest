@@ -406,7 +406,11 @@ function ensureQuantAcademyMounted() {
   }
 
   // Ne jamais monter app.use(createQuantAcademyRouter) sans require
-  if (!/createQuantAcademyRouter\s*=\s*require/.test(content)) {
+  // Accepte: const createQuantAcademyRouter = require(...) OU const { createQuantAcademyRouter } = require(...)
+  if (
+    !/createQuantAcademyRouter\s*=\s*require/.test(content) &&
+    !/\{\s*createQuantAcademyRouter\s*\}\s*=\s*require/.test(content)
+  ) {
     console.warn("WARN — createQuantAcademyRouter non requis ; skip mount Quant.");
     return;
   }
@@ -504,7 +508,7 @@ function ensureChronosMounted() {
     const reqPatterns = [
       /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
       /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
-      /(const createQuantAcademyRouter = require\(["']\.\/server-patches\/routes-quant-academy["']\);)/,
+      /(const (?:\{\s*)?createQuantAcademyRouter(?:\s*\})? = require\(["']\.\/server-patches\/routes-quant-academy["']\);)/,
       /(const createChartExercisesRouter = require\(["']\.\/server-patches\/routes-chart-exercises["']\);)/,
       /(const createProgressRouter = require\(["']\.\/server-patches\/routes-progress["']\);)/,
     ];

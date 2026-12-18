@@ -74,7 +74,7 @@ const useBlock = [
 const reqAnchors = [
   /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
   /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
-  /(const createQuantAcademyRouter = require\(["']\.\/server-patches\/routes-quant-academy["']\);)/,
+  /(const (?:\{\s*)?createQuantAcademyRouter(?:\s*\})? = require\(["']\.\/server-patches\/routes-quant-academy["']\);)/,
   /(const createChartExercisesRouter = require\(["']\.\/server-patches\/routes-chart-exercises["']\);)/,
   /(const createProgressRouter = require\(["']\.\/server-patches\/routes-progress["']\);)/,
 ];

@@ -225,4 +225,8 @@ function createQuantAcademyRouter(options) {
   return router;
 }
 
-module.exports = { createQuantAcademyRouter };
+// Dual-compat: both styles work on VPS (avoid "is not a function")
+//   const createQuantAcademyRouter = require("...")
+//   const { createQuantAcademyRouter } = require("...")
+module.exports = createQuantAcademyRouter;
+module.exports.createQuantAcademyRouter = createQuantAcademyRouter;
