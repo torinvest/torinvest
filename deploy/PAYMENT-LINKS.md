@@ -17,6 +17,7 @@ Configure ces URLs dans **Stripe → Payment Links → Modifier** (redirection a
 | **Coaching 1 h 25€ (Stripe fiat)** | `https://www.torinvest-trading.com/payment-success.html?plan=coaching` |
 | **Guide pack USDC → Trésorerie → KRM** | `https://www.torinvest-trading.com/payment-success.html?plan=pack` |
 | **Guide envoi KRM → Coaching** | `https://www.torinvest-trading.com/payment-success.html?plan=coaching_krm` |
+| **Page achat KRM (onglets + copie wallets)** | `https://www.torinvest-trading.com/achat-krm.html` |
 
 Boucle KRM :
 1. Client → **20 USDC** → wallet **TRÉSORERIE** `BibPz3…`
