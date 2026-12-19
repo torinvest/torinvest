@@ -1,24 +1,50 @@
 /**
  * Lecteur de module La Forge du Patrimoine.
- * N’ouvre que les modules ready. Progression locale + sync /api/progress si l’ID est autorisé.
+ * Un chapitre à la fois, blocs A–Q, schéma, navigation.
  */
 (function () {
   "use strict";
+
+  var LABELS = {
+    A: "Introduction",
+    B: "Objectifs",
+    C: "Définitions",
+    D: "Mécanisme",
+    E: "Cadre juridique",
+    F: "Exemple",
+    G: "Calcul",
+    H: "Schéma",
+    I: "Mise en situation",
+    J: "Erreurs fréquentes",
+    K: "Exercice",
+    L: "Correction",
+    M: "Question",
+    N: "Synthèse",
+    O: "Glossaire",
+    P: "Sources",
+    Q: "Vérification",
+  };
+
+  var SCHEMAS = [
+    ["Faits", "Objectifs", "Risques", "Options", "Décision du client"],
+    ["Métier", "Statut", "Association", "ORIAS", "Contrôle"],
+    ["Rôle", "Écrit", "Limites", "Renvoi pro", "Suivi"],
+    ["Banque", "Assurance", "Entreprise d’investissement", "CIF"],
+    ["Indépendance affichée", "Périmètre réel", "Rémunération", "Information client"],
+    ["Compétence", "Assurance", "Association", "ORIAS"],
+    ["Collecter", "Vérifier", "Adapter", "Expliquer", "Écrire"],
+    ["Honoraires", "Commissions", "Conflit possible", "Transparence"],
+    ["Intérêt du client", "Conflit", "Le dire", "Tracer"],
+    ["Formation", "Titre RNCP", "Examen AMF", "Habilitation"],
+  ];
+
+  var state = { index: 0, steps: [], id: "" };
 
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
-  }
-
-  function prose(text) {
-    return esc(text)
-      .split(/\n\n+/)
-      .map(function (p) {
-        return "<p>" + p.replace(/\n/g, "<br/>") + "</p>";
-      })
-      .join("");
   }
 
   function qsId() {
@@ -37,25 +63,140 @@
     return null;
   }
 
+  function parseBlocks(body) {
+    var parts = String(body || "").split(/\n\n+/);
+    var blocks = [];
+    parts.forEach(function (part) {
+      var m = part.match(/^([A-Q](?:–[A-Q])?)\.\s*([\s\S]*)$/);
+      if (!m) {
+        blocks.push({ key: "", title: "", text: part });
+        return;
+      }
+      var key = m[1];
+      var first = key.charAt(0);
+      blocks.push({
+        key: key,
+        title: LABELS[first] || key,
+        text: m[2],
+      });
+    });
+    return blocks;
+  }
+
+  function schemaHtml(index) {
+    var steps = SCHEMAS[index] || [];
+    if (!steps.length) return "";
+    return (
+      '<div class="pat-schema" aria-label="Schéma du chapitre"><p class="pat-schema-kicker">Schéma</p><div class="pat-schema-row">' +
+      steps
+        .map(function (label, i) {
+          return (
+            (i ? '<span class="pat-schema-arrow" aria-hidden="true">→</span>' : "") +
+            '<span class="pat-schema-node" style="animation-delay:' +
+            i * 0.08 +
+            's">' +
+            esc(label) +
+            "</span>"
+          );
+        })
+        .join("") +
+      "</div></div>"
+    );
+  }
+
+  function blocksHtml(body) {
+    return parseBlocks(body)
+      .map(function (b, i) {
+        var tone = "pat-block";
+        if (b.key === "J") tone += " pat-block--warn";
+        if (b.key === "N" || b.key.indexOf("K") === 0) tone += " pat-block--focus";
+        if (b.key === "F" || b.key === "I") tone += " pat-block--case";
+        return (
+          '<article class="' +
+          tone +
+          '" style="animation-delay:' +
+          Math.min(i, 8) * 0.04 +
+          's">' +
+          (b.key
+            ? '<header><span class="pat-block-key">' +
+              esc(b.key) +
+              "</span><h3>" +
+              esc(b.title) +
+              "</h3></header>"
+            : "") +
+          "<p>" +
+          esc(b.text) +
+          "</p></article>"
+        );
+      })
+      .join("");
+  }
+
+  function renderChapter() {
+    var step = state.steps[state.index];
+    var stage = document.getElementById("pat-stage");
+    var counter = document.getElementById("pat-counter");
+    if (!step || !stage) return;
+    stage.classList.remove("pat-stage--in");
+    stage.innerHTML =
+      '<p class="pat-kicker">Chapitre ' +
+      (state.index + 1) +
+      " / " +
+      state.steps.length +
+      "</p>" +
+      "<h2>" +
+      esc(step.title) +
+      "</h2>" +
+      schemaHtml(state.index) +
+      '<div class="pat-blocks">' +
+      blocksHtml(step.body) +
+      "</div>";
+    void stage.offsetWidth;
+    stage.classList.add("pat-stage--in");
+    if (counter) counter.textContent = state.index + 1 + " / " + state.steps.length;
+    document.querySelectorAll("[data-chapter]").forEach(function (btn) {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-chapter")) === state.index);
+    });
+    var prev = document.getElementById("pat-prev");
+    var next = document.getElementById("pat-next");
+    if (prev) prev.disabled = state.index === 0;
+    if (next) next.disabled = state.index >= state.steps.length - 1;
+    try {
+      history.replaceState(null, "", "?id=" + encodeURIComponent(state.id) + "&ch=" + (state.index + 1));
+    } catch (e) {}
+    if (typeof setModuleSteps === "function") {
+      setModuleSteps(state.id, Math.max(state.index + 1, 1), 12);
+    }
+  }
+
+  function go(delta) {
+    var next = state.index + delta;
+    if (next < 0 || next >= state.steps.length) return;
+    state.index = next;
+    renderChapter();
+    var stage = document.getElementById("pat-stage");
+    if (stage && stage.scrollIntoView) stage.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function renderQuiz(form, items, name) {
     form.innerHTML = (items || [])
       .map(function (q, i) {
         var opts = q.a || q.options || [];
         return (
-          '<fieldset class="pat-module"><legend>' +
+          '<fieldset class="pat-q"><legend>' +
           esc(q.q) +
           "</legend>" +
           opts
             .map(function (opt, j) {
               return (
-                '<label style="display:block;margin:0.25rem 0"><input type="radio" name="' +
+                '<label class="pat-opt"><input type="radio" name="' +
                 name +
                 i +
                 '" value="' +
                 j +
-                '"/> ' +
+                '"/> <span>' +
                 esc(opt) +
-                "</label>"
+                "</span></label>"
               );
             })
             .join("") +
@@ -98,19 +239,48 @@
       (mod.hoursNote || "") + " Vérifié le " + (lesson.verifiedAt || "") + ".";
 
     document.getElementById("pat-objectives").innerHTML =
-      '<section class="pat-module"><h2>Objectifs</h2><ul>' +
+      '<section class="pat-obj"><h2>Objectifs</h2><ol>' +
       (lesson.objectives || [])
         .map(function (o) {
           return "<li>" + esc(o) + "</li>";
         })
         .join("") +
-      "</ul></section>";
+      "</ol></section>";
 
-    document.getElementById("pat-steps").innerHTML = (lesson.steps || [])
-      .map(function (s) {
-        return '<article class="pat-module"><h2>' + esc(s.title) + "</h2>" + prose(s.body) + "</article>";
-      })
-      .join("");
+    state.steps = lesson.steps || [];
+    state.id = id;
+    var start = 0;
+    try {
+      var ch = Number(new URLSearchParams(location.search || "").get("ch") || "1");
+      if (ch >= 1 && ch <= state.steps.length) start = ch - 1;
+    } catch (e) {}
+    state.index = start;
+
+    var nav = document.getElementById("pat-chapters");
+    if (nav) {
+      nav.innerHTML = state.steps
+        .map(function (s, i) {
+          return (
+            '<button type="button" data-chapter="' +
+            i +
+            '">' +
+            esc(s.title) +
+            "</button>"
+          );
+        })
+        .join("");
+      nav.querySelectorAll("[data-chapter]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.index = Number(btn.getAttribute("data-chapter"));
+          renderChapter();
+        });
+      });
+    }
+    var prev = document.getElementById("pat-prev");
+    var next = document.getElementById("pat-next");
+    if (prev) prev.addEventListener("click", function () { go(-1); });
+    if (next) next.addEventListener("click", function () { go(1); });
+    renderChapter();
 
     var practiceForm = document.getElementById("pat-practice");
     renderQuiz(practiceForm, lesson.practice, "pp");
@@ -123,17 +293,17 @@
         return;
       }
       box.innerHTML =
-        "<p>" +
+        "<p class=\"pat-score\">" +
         r.ok +
         " / " +
         r.total +
         "</p>" +
         (lesson.practice || [])
           .map(function (q) {
-            return "<p><strong>" + esc(q.q) + "</strong> " + esc(q.explain) + "</p>";
+            return '<p class="pat-explain"><strong>' + esc(q.q) + "</strong> " + esc(q.explain) + "</p>";
           })
           .join("");
-      save(id, { practiceTotal: r.total, practiceScore: r.ok, stepsDone: (lesson.steps || []).length, totalSteps: (lesson.steps || []).length });
+      if (typeof setModulePractice === "function") setModulePractice(id, r.ok, r.total);
     });
 
     var quizForm = document.getElementById("pat-quiz");
@@ -149,7 +319,7 @@
       }
       var pct = r.total ? Math.round((r.ok / r.total) * 100) : 0;
       box.innerHTML =
-        "<p>" +
+        "<p class=\"pat-score\">" +
         r.ok +
         " / " +
         r.total +
@@ -160,26 +330,22 @@
         "</p>" +
         (lesson.quiz || [])
           .map(function (q) {
-            return "<p><strong>" + esc(q.q) + "</strong> " + esc(q.explain) + "</p>";
+            return '<p class="pat-explain"><strong>' + esc(q.q) + "</strong> " + esc(q.explain) + "</p>";
           })
           .join("");
-      save(id, {
-        quizTotal: r.total,
-        quizScore: r.ok,
-        stepsDone: (lesson.steps || []).length,
-        totalSteps: (lesson.steps || []).length,
-      });
+      if (typeof setModuleQuiz === "function") setModuleQuiz(id, r.ok, r.total, 12);
     });
 
-    document.getElementById("pat-review").innerHTML = "<h2>Fiche de synthèse</h2><p>" + esc(lesson.review || "") + "</p>";
+    document.getElementById("pat-review").innerHTML =
+      "<h2>Fiche de synthèse</h2><p>" + esc(lesson.review || "") + "</p>";
     document.getElementById("pat-glossary").innerHTML =
-      "<h2>Glossaire</h2><ul>" +
+      "<h2>Glossaire</h2><dl class=\"pat-glossary\">" +
       (lesson.glossary || [])
         .map(function (g) {
-          return "<li><strong>" + esc(g.term) + "</strong> — " + esc(g.def) + "</li>";
+          return "<div><dt>" + esc(g.term) + "</dt><dd>" + esc(g.def) + "</dd></div>";
         })
         .join("") +
-      "</ul>";
+      "</dl>";
     document.getElementById("pat-sources").innerHTML =
       "<h2>Sources</h2><ul>" +
       (lesson.sources || [])
@@ -190,24 +356,10 @@
       "</ul><p class=\"pat-muted\">Dernière vérification : " +
       esc(lesson.verifiedAt || "") +
       ".</p>";
-
-    save(id, { stepsDone: (lesson.steps || []).length, totalSteps: (lesson.steps || []).length });
-  }
-
-  function save(id, patch) {
-    var steps = patch.totalSteps || 12;
-    if (typeof setModuleSteps === "function" && patch.stepsDone != null) {
-      setModuleSteps(id, Math.max(patch.stepsDone, 12), Math.max(steps, 12));
-    }
-    if (typeof setModulePractice === "function" && patch.practiceTotal) {
-      setModulePractice(id, patch.practiceScore, patch.practiceTotal);
-    }
-    if (typeof setModuleQuiz === "function" && patch.quizTotal) {
-      setModuleQuiz(id, patch.quizScore, patch.quizTotal, 12);
-    }
   }
 
   window.bootPatrimoineLesson = boot;
+  window.patrimoineParseBlocks = parseBlocks;
 })();
 
 document.addEventListener("DOMContentLoaded", function () {

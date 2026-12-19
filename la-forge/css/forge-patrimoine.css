@@ -179,3 +179,244 @@ body.pat-shell {
     flex-direction: column;
   }
 }
+
+/* ——— Lecteur de module ——— */
+@keyframes pat-rise {
+  from { opacity: 1; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pat-flow {
+  0%, 100% { transform: translateX(0); opacity: 0.55; }
+  50% { transform: translateX(3px); opacity: 1; }
+}
+
+.pat-lesson-wrap { max-width: 1120px; }
+.pat-back { margin: 0.8rem 0 0.4rem; }
+.pat-back a { color: var(--pat-gold); text-decoration: none; }
+.pat-legal-fold {
+  margin: 0.4rem 0 0.8rem;
+  color: var(--pat-muted);
+  font-size: 0.86rem;
+}
+.pat-legal-fold summary { cursor: pointer; color: var(--pat-metal); }
+.pat-lesson-hero { margin: 0.4rem 0 0.8rem; }
+.pat-lesson-hero h1 {
+  margin: 0.25rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--pat-gold);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.pat-obj {
+  background: var(--pat-panel);
+  border: 1px solid var(--pat-line);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.9rem;
+}
+.pat-obj h2, .pat-panel h2, .pat-stage h2 {
+  margin: 0 0 0.45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--pat-gold);
+  font-size: 1.15rem;
+}
+.pat-obj ol { margin: 0; padding-left: 1.15rem; color: var(--pat-muted); }
+.pat-obj li { margin: 0.25rem 0; }
+
+.pat-reader {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.pat-rail {
+  position: sticky;
+  top: 0.75rem;
+  background: var(--pat-panel);
+  border: 1px solid var(--pat-line);
+  border-radius: 12px;
+  padding: 0.7rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+.pat-rail-label {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pat-gold);
+}
+.pat-rail nav { display: grid; gap: 0.28rem; }
+.pat-rail button {
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--pat-muted);
+  border-radius: 8px;
+  padding: 0.42rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.pat-rail button:hover { border-color: var(--pat-line); color: var(--pat-text); }
+.pat-rail button.active {
+  background: rgba(212, 175, 95, 0.14);
+  border-color: var(--pat-gold);
+  color: var(--pat-text);
+}
+
+.pat-stage {
+  background: var(--pat-panel);
+  border: 1px solid var(--pat-line);
+  border-radius: 14px;
+  padding: 1rem 1.05rem 1.15rem;
+}
+.pat-stage--in { animation: pat-rise 0.35s ease both; }
+.pat-schema {
+  margin: 0.7rem 0 0.9rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 10px;
+  background: #0e1016;
+  border: 1px solid var(--pat-line);
+}
+.pat-schema-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pat-gold);
+}
+.pat-schema-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.pat-schema-node {
+  background: #1c212b;
+  border: 1px solid rgba(212, 175, 95, 0.55);
+  border-radius: 999px;
+  padding: 0.32rem 0.65rem;
+  font-size: 0.8rem;
+  color: #f4f1ea;
+  animation: pat-rise 0.4s ease both;
+}
+.pat-schema-arrow {
+  color: var(--pat-gold);
+  animation: pat-flow 1.4s ease-in-out infinite;
+}
+.pat-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.pat-block {
+  background: var(--pat-panel-2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  animation: pat-rise 0.4s ease both;
+}
+.pat-block header {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+.pat-block h3 {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--pat-text);
+}
+.pat-block p {
+  margin: 0;
+  color: #e6e1d6;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.pat-block-key {
+  flex: 0 0 auto;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--pat-gold);
+  color: #1a1408;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.pat-block--case { border-color: rgba(197, 201, 209, 0.28); }
+.pat-block--warn { border-color: rgba(224, 122, 106, 0.45); }
+.pat-block--focus { border-color: rgba(212, 175, 95, 0.55); grid-column: 1 / -1; }
+.pat-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.pat-pager button:disabled { opacity: 0.4; cursor: default; }
+
+.pat-panel {
+  background: var(--pat-panel);
+  border: 1px solid var(--pat-line);
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  margin-top: 0.85rem;
+}
+.pat-q {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  margin: 0 0 0.55rem;
+  padding: 0.65rem 0.75rem;
+}
+.pat-q legend { color: var(--pat-text); font-weight: 650; padding: 0 0.2rem; }
+.pat-opt {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  margin: 0.3rem 0;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--pat-muted);
+  cursor: pointer;
+}
+.pat-opt:hover, .pat-opt:has(input:checked) {
+  border-color: var(--pat-line);
+  background: rgba(212, 175, 95, 0.08);
+  color: var(--pat-text);
+}
+.pat-result { margin-top: 0.7rem; }
+.pat-score { color: var(--pat-gold); font-weight: 700; }
+.pat-explain { color: var(--pat-muted); font-size: 0.9rem; }
+.pat-glossary { display: grid; gap: 0.45rem; margin: 0; }
+.pat-glossary div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pat-glossary dt { color: var(--pat-gold); font-weight: 700; }
+.pat-glossary dd { margin: 0; color: var(--pat-muted); }
+.pat-panel a { color: var(--pat-gold); }
+
+@media (max-width: 860px) {
+  .pat-reader { grid-template-columns: 1fr; }
+  .pat-stage-wrap { order: -1; }
+  .pat-rail { position: static; max-height: none; }
+  .pat-rail nav {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+  }
+  .pat-rail button { flex: 0 0 auto; max-width: 11rem; }
+  .pat-blocks { grid-template-columns: 1fr; }
+  .pat-block--focus { grid-column: auto; }
+  .pat-glossary div { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pat-stage--in, .pat-block, .pat-schema-node, .pat-schema-arrow { animation: none; }
+}

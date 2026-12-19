@@ -69,6 +69,10 @@ test("hub ouvre seulement les modules prêts et porte les mentions", function ()
   assert.ok(js.indexOf("Cours non publié") !== -1);
   assert.ok(js.indexOf("Ouvrir le cours") !== -1);
   assert.ok(mod.indexOf("patrimoine-lessons-m01.js") !== -1);
+  assert.ok(mod.indexOf("pat-chapters") !== -1);
+  var lessonJs = fs.readFileSync(path.join(root, "la-forge/js/forge-patrimoine-lesson.js"), "utf8");
+  assert.ok(lessonJs.indexOf("pat-schema") !== -1);
+  assert.ok(lessonJs.indexOf("patrimoineParseBlocks") !== -1);
 });
 
 test("gate serveur Premium", function () {
