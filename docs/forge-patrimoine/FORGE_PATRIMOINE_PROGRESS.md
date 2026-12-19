@@ -15,7 +15,7 @@ Date de suivi : 19 décembre 2026 (Europe/Paris).
 
 ## Modules réellement rédigés
 
-Module 01 uniquement : 10 chapitres, exercices, QCM, glossaire, sources. **2 h publiées** (estimation de lecture + exercices), pas les 10 h cibles. Modules 02 à 13 : non publiés.
+Les 13 modules ont un cours, un quiz et des sources. **34 h publiées** au total (estimations), sous la cible de 240 h. Les seuils non revérifiés (LMNP, micro-foncier, plafonds PER, Dutreil) ne sont pas inventés : le cours dit de les lire dans le texte à jour.
 
 | Module | Cible | Publié | Statut |
 |--------|------:|-------:|--------|
