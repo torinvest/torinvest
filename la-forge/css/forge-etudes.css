@@ -1,0 +1,244 @@
+/* Les Études Torinvest — lecture, fond sombre, accent doré */
+:root {
+  --etu-bg: #0b0c10;
+  --etu-panel: #14161c;
+  --etu-gold: #d4af5f;
+  --etu-text: #f4f1ea;
+  --etu-muted: #b7bec9;
+  --etu-line: rgba(212, 175, 95, 0.28);
+}
+
+body.etu-shell {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -8%, rgba(212, 175, 95, 0.1), transparent 55%),
+    var(--etu-bg);
+  color: var(--etu-text);
+}
+
+.etu-hero {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1.25rem 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--etu-line);
+}
+
+.etu-hero h1,
+.etu-study-head h1 {
+  margin: 0.2rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  color: var(--etu-gold);
+  font-weight: 600;
+}
+
+.etu-kicker {
+  margin: 0;
+  color: var(--etu-gold);
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.etu-lead,
+.etu-muted,
+.etu-meta {
+  color: var(--etu-muted);
+}
+
+.etu-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.etu-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  color: var(--etu-muted);
+}
+
+.etu-filters input,
+.etu-filters select {
+  min-height: 2.4rem;
+  border: 1px solid var(--etu-line);
+  border-radius: 8px;
+  background: #101218;
+  color: var(--etu-text);
+  padding: 0.35rem 0.55rem;
+}
+
+.etu-card {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) 1fr;
+  gap: 1rem;
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.8rem;
+  background: var(--etu-panel);
+  border: 1px solid var(--etu-line);
+  border-radius: 14px;
+}
+
+.etu-card-visual img,
+.etu-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #07080b;
+  border-radius: 10px;
+}
+
+.etu-card h2 {
+  margin: 0.25rem 0;
+  font-size: 1.2rem;
+}
+
+.etu-card h2 a {
+  color: var(--etu-text);
+  text-decoration: none;
+}
+
+.etu-empty {
+  padding: 1rem;
+  border: 1px dashed var(--etu-line);
+  border-radius: 12px;
+}
+
+.etu-study {
+  max-width: 820px;
+}
+
+.etu-panel,
+.etu-section,
+.etu-toc {
+  margin: 1.1rem 0;
+}
+
+.etu-section h2,
+.etu-toc h2,
+.etu-panel h2 {
+  color: var(--etu-gold);
+  font-size: 1.25rem;
+}
+
+.etu-section p,
+.etu-section li {
+  line-height: 1.65;
+  font-size: 1.02rem;
+}
+
+.etu-figure {
+  margin: 1rem 0 1.2rem;
+}
+
+.etu-figure-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.etu-figure figcaption,
+.etu-download {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--etu-muted);
+  font-size: 0.9rem;
+}
+
+.etu-figure figcaption span {
+  display: block;
+}
+
+.etu-table-wrap {
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+
+.etu-section table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.etu-section th,
+.etu-section td {
+  border: 1px solid var(--etu-line);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.etu-tags span,
+.etu-source-type {
+  display: inline-block;
+  margin: 0.15rem 0.3rem 0.15rem 0;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--etu-line);
+  border-radius: 999px;
+  color: var(--etu-gold);
+  font-size: 0.78rem;
+}
+
+.etu-exercise,
+.etu-section fieldset {
+  margin: 0.8rem 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--etu-line);
+  border-radius: 12px;
+  background: var(--etu-panel);
+}
+
+.etu-section fieldset label {
+  display: block;
+  margin: 0.35rem 0;
+}
+
+.etu-quiz-feedback.is-ok { color: #9ddeb0; }
+.etu-quiz-feedback.is-bad { color: #f0b4a8; }
+
+.etu-sources a,
+.etu-back a,
+.etu-toc a {
+  color: var(--etu-gold);
+}
+
+.etu-lightbox {
+  width: min(1100px, 96vw);
+  max-height: 94vh;
+  border: 1px solid var(--etu-line);
+  border-radius: 12px;
+  background: #090a0d;
+  color: var(--etu-text);
+  padding: 0.7rem;
+}
+
+.etu-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.etu-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+@media (max-width: 760px) {
+  .etu-card,
+  .etu-hero {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+  .etu-study {
+    max-width: none;
+  }
+}

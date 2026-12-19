@@ -36,6 +36,8 @@ test("premium shells", function () {
   assert.strictEqual(t.isPremiumShell("/intelligence-economique/module.html"), true);
   assert.strictEqual(t.isPremiumShell("/journal.html"), true);
   assert.strictEqual(t.isPremiumShell("/live-exercises.html"), true);
+  assert.strictEqual(t.isPremiumShell("/etudes/index.html"), true);
+  assert.strictEqual(t.isPremiumShell("/etudes/etude.html"), true);
 });
 
 test("premium curriculum assets", function () {
@@ -43,6 +45,9 @@ test("premium curriculum assets", function () {
   assert.strictEqual(t.isPremiumAsset("/js/ie-course-data.js"), true);
   assert.strictEqual(t.isPremiumAsset("/js/quant-course-data.js"), true);
   assert.strictEqual(t.isPremiumAsset("/js/auth.js"), false);
+  assert.strictEqual(t.isPremiumAsset("/js/etudes-data.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/img/etudes/meadows/01-les-limites-a-la-croissance.png"), true);
+  assert.strictEqual(t.isPremiumAsset("/img/torinvest-logo-full.png"), false);
 });
 
 test("public leftovers", function () {

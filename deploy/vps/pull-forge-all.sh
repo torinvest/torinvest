@@ -55,6 +55,9 @@ pull_shell "deploy/vps/app-shells/forge-patrimoine/index.html" "public/forge-pat
 pull_shell "deploy/vps/app-shells/forge-patrimoine/matrice.html" "public/forge-patrimoine/matrice.html"
 pull_shell "deploy/vps/app-shells/forge-patrimoine/mentions.html" "public/forge-patrimoine/mentions.html"
 pull_shell "deploy/vps/app-shells/forge-patrimoine/module.html" "public/forge-patrimoine/module.html"
+mkdir -p "$APP_DIR/public/etudes"
+pull_shell "deploy/vps/app-shells/etudes/index.html" "public/etudes/index.html"
+pull_shell "deploy/vps/app-shells/etudes/etude.html" "public/etudes/etude.html"
 
 echo "==> Patches serveur (server-patches/)"
 PATCHES_DIR="$APP_DIR/server-patches"

@@ -53,6 +53,7 @@ const PREMIUM_SHELL_PREFIXES = [
   "/quant-academy/",
   "/intelligence-economique/",
   "/forge-patrimoine/",
+  "/etudes/",
 ];
 
 /** Curricula / données pédagogiques — ne pas servir en public (401, pas de redirect HTML). */
@@ -75,6 +76,7 @@ const PREMIUM_ASSET_EXACT = new Set([
   "/js/patrimoine-lessons-m12.js",
   "/js/patrimoine-lessons-m13.js",
   "/js/patrimoine-diagrams.js",
+  "/js/etudes-data.js",
   "/js/quant-course-data.js",
   "/js/quant-course-index.js",
   "/js/masterclass-data.js",
@@ -124,7 +126,8 @@ function isPremiumShell(p) {
 }
 
 function isPremiumAsset(p) {
-  return PREMIUM_ASSET_EXACT.has(p);
+  if (PREMIUM_ASSET_EXACT.has(p)) return true;
+  return p.indexOf("/img/etudes/") === 0;
 }
 
 function redirectLogin(req, res, fallback) {
