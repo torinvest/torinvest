@@ -428,8 +428,15 @@
 .logo-block .logo-slogan { font-size: 0.72rem; color: var(--aqua); font-style: italic; letter-spacing: 0.06em; }
 
 /* Hero logo full — sizing accueil (blend dans main.css) */
-.hero-landing .hero-logo-full {
+.hero-landing .hero-logo-full,
+.hero-landing .hero-emblem {
   margin-bottom: 1rem;
+}
+.hero-landing .hero-emblem {
+  width: min(168px, 46vw);
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Live section */

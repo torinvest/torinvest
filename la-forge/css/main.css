@@ -105,6 +105,21 @@ img[src*="torinvest-logo-full"] {
   margin-left: auto;
   margin-right: auto;
 }
+.forge-logo-emblem,
+.hero-emblem {
+  width: min(148px, 42vw);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background: transparent;
+}
+.hero-emblem {
+  margin: 0 auto 0.85rem;
+}
+.forge-dash-brand .forge-logo-emblem {
+  width: 96px;
+  height: 96px;
+}
 .forge-logo-header .forge-logo-img {
   display: block;
   flex-shrink: 0;
@@ -1372,8 +1387,12 @@ body.forge-ambient > .forge-nav-drawer {
 .forge-logo-img.forge-logo-lockup,
 .footer-anvil.forge-logo-lockup,
 img.forge-logo-lockup,
-img[src*="torinvest-logo-full"] {
-  border-radius: 10px !important;
+img[src*="torinvest-logo-full"],
+.forge-logo-emblem,
+.hero-emblem,
+img[src*="torinvest-emblem"],
+img[src*="forge-emblem"] {
+  border-radius: 0 !important;
   box-shadow: none !important;
   animation: none !important;
 }
