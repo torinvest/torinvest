@@ -269,7 +269,7 @@ function forgeLogoHtml(size) {
   if (s === "header") {
     return (
       '<a href="' + forgePublicUrl("/la-forge/") + '" class="forge-logo forge-logo-header" aria-label="TORINVEST Trading — La Forge">' +
-      '<img src="' + FORGE_BRAND.logos.full + '" alt="TORINVEST Trading — La Forge" height="52" class="forge-logo-img forge-logo-lockup" decoding="async" />' +
+      '<img src="' + FORGE_BRAND.logos.emblem + '" alt="TORINVEST Trading" width="52" height="52" class="forge-logo-img forge-logo-emblem" decoding="async" />' +
       "</a>"
     );
   }
@@ -283,7 +283,7 @@ function forgeLogoHtml(size) {
   const cls = "forge-logo forge-logo-header";
   return (
     '<a href="' + forgePublicUrl("/la-forge/") + '" class="' + cls + '" aria-label="TORINVEST Trading — La Forge">' +
-    '<img src="' + FORGE_BRAND.logos.full + '" alt="TORINVEST Trading — La Forge" class="forge-logo-img forge-logo-lockup" height="44" decoding="async" />' +
+    '<img src="' + FORGE_BRAND.logos.emblem + '" alt="TORINVEST Trading" width="44" height="44" class="forge-logo-img forge-logo-emblem" decoding="async" />' +
     "</a>"
   );
 }

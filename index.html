@@ -93,15 +93,15 @@
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: 14px 18px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(18, 18, 32, 0.92), rgba(5, 5, 9, 0.88));
-      backdrop-filter: blur(18px);
-      border-radius: 22px;
+      padding: 4px 0;
+      border: none;
+      background: transparent;
+      backdrop-filter: none;
+      border-radius: 0;
       position: sticky;
-      top: 14px;
+      top: 8px;
       z-index: 50;
-      box-shadow: 0 12px 40px rgba(0,0,0,.36);
+      box-shadow: none;
     }
 
     .brand {
@@ -120,12 +120,11 @@
       max-width: 100%;
       object-fit: contain;
       object-position: left center;
-      /* pas de mix-blend-mode: lighten — ça mange l’anti-alias du T */
       mix-blend-mode: normal;
       background: transparent;
       border: none;
-      border-radius: 10px;
-      padding: 2px 4px;
+      border-radius: 0;
+      padding: 0;
       box-sizing: content-box;
     }
 
@@ -1495,7 +1494,7 @@
   <div class="page">
     <header class="topbar">
       <a class="brand" href="/">
-        <img src="forge-logo.png?v=clear1" alt="TORINVEST Trading — La Forge" class="logo-img">
+        <img src="forge-emblem.png?v=clear2" alt="TORINVEST Trading" class="logo-img">
       </a>
 
       <nav>
