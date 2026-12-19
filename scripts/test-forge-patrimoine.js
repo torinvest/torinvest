@@ -93,6 +93,10 @@ test("hub ouvre seulement les modules prêts et porte les mentions", function ()
   assert.ok(lessonJs.indexOf("patrimoineParseBlocks") !== -1);
   assert.ok(lessonJs.indexOf("lesson.atelier") !== -1);
   assert.ok(lessonJs.indexOf("lesson.drills") !== -1);
+  assert.ok(lessonJs.indexOf("pat-mech-grid") !== -1);
+  assert.ok(lessonJs.indexOf("Cas d’étude") !== -1);
+  assert.ok(lessonJs.indexOf("Chronologie du module") !== -1);
+  assert.ok(lessonJs.indexOf("pat-caseboard") !== -1);
 });
 
 test("gate serveur Premium", function () {
