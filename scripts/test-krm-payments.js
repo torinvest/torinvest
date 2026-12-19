@@ -255,12 +255,12 @@ test("16. actualisation du solde après paiement", function () {
 });
 
 test("17. downgrade TorPass après paiement", function () {
-  var before = TP.buildStatus(270);
-  assert.strictEqual(before.level, "ACADEMY");
-  var after = PAY.levelAfterPayment(270, "trade_idea_review");
+  var before = TP.buildStatus(25040);
+  assert.strictEqual(before.level, "FONDAMENTAL");
+  var after = PAY.levelAfterPayment(25040, "trade_idea_review");
   assert.strictEqual(after.level, "COMMUNITY");
-  assert.strictEqual(after.krm, 220);
-  assert.strictEqual(after.access.formations, false);
+  assert.strictEqual(after.krm, 24990);
+  assert.strictEqual(after.access.fondamental, false);
   assert.strictEqual(after.access.discord, true);
 });
 
@@ -274,19 +274,17 @@ test("TransferChecked data encoding (50 KRM)", function () {
   assert.strictEqual(n.toString(), "50000000");
 });
 
-test("niveaux TorPass (PRO + alias COACHING)", function () {
+test("niveaux TorPass (Fondamental à 25 000)", function () {
   assert.strictEqual(TP.TORPASS_LEVELS.PUBLIC, 0);
   assert.strictEqual(TP.TORPASS_LEVELS.COMMUNITY, 100);
-  assert.strictEqual(TP.TORPASS_LEVELS.ACADEMY, 250);
-  assert.strictEqual(TP.TORPASS_LEVELS.PRO, 500);
-  assert.strictEqual(TP.TORPASS_LEVELS.COACHING, 500);
+  assert.strictEqual(TP.TORPASS_LEVELS.FONDAMENTAL, 25000);
   assert.strictEqual(TP.getLevelFromBalance(0), "PUBLIC");
   assert.strictEqual(TP.getLevelFromBalance(100), "COMMUNITY");
-  assert.strictEqual(TP.getLevelFromBalance(250), "ACADEMY");
-  assert.strictEqual(TP.getLevelFromBalance(500), "PRO");
+  assert.strictEqual(TP.getLevelFromBalance(250), "COMMUNITY");
+  assert.strictEqual(TP.getLevelFromBalance(25000), "FONDAMENTAL");
   assert.ok(!TP.getAccessForBalance(250).memberRobot);
-  assert.ok(TP.getAccessForBalance(250).memberFormation);
-  assert.ok(TP.getAccessForBalance(500).memberRobot);
+  assert.ok(!TP.getAccessForBalance(250).memberFormation);
+  assert.ok(TP.getAccessForBalance(25000).fondamental);
 });
 
 test("aucune private key dans assets krm", function () {

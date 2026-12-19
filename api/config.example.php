@@ -166,7 +166,7 @@ return [
 
     // --- Fondamental (appli pédagogique, accès TorPass ACADEMY) ---
     // Seuil KRM en détention (même logique que TORPASS_LEVELS.ACADEMY)
-    'fondamental_min_krm' => 250,
+    'fondamental_min_krm' => 25000,
     // Durée session cookie HttpOnly torinvest_fondamental (secondes) — 12 h
     'fondamental_access_session_ttl' => 43200,
     // Pont La Forge Premium → Fondamental (secret identique sur VPS formation : FORGE_FONDAMENTAL_BRIDGE_SECRET)

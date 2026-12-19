@@ -141,7 +141,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.torinvest-trading.com/factory-ia.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -304,11 +303,6 @@
     <loc>https://www.torinvest-trading.com/whitepaper.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.torinvest-trading.com/crypto-radar/</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.torinvest-trading.com/la-forge/</loc>

@@ -83,7 +83,7 @@
       id: "fondamental",
       title: "Fondamental",
       accent: "aqua",
-      blurb: "Macro & contexte — Premium ou TorPass ACADEMY.",
+      blurb: "Macro & contexte — Premium ou 25 000 KRM.",
       steps: [
         "Ouvre un cours court (~13 h au total).",
         "Note le biais macro du jour (taux, USD, liquidité).",

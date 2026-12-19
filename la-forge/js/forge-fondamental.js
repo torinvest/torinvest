@@ -1,6 +1,6 @@
 /**
  * La Forge — hub Fondamental dans l'app formation.
- * Accès : abonnement Premium La Forge OU Phantom + KRM TorPass ACADEMY (≥ seuil).
+ * Accès : abonnement Premium La Forge OU Phantom + 25 000 KRM détenus.
  */
 (function () {
   "use strict";
@@ -199,7 +199,7 @@
     try {
       var provider = getProvider();
       if (!provider) {
-        setStatus("Installe Phantom pour vérifier ton niveau TorPass ACADEMY.", "warn");
+        setStatus("Installe Phantom pour vérifier le solde de 25 000 KRM.", "warn");
         window.open("https://phantom.app/", "_blank", "noopener,noreferrer");
         return;
       }
@@ -218,7 +218,7 @@
             fmtKrm(p.krm) +
             " KRM. Il faut ≥ " +
             fmtKrm(p.minKrm) +
-            " KRM (TorPass ACADEMY) ou l'abonnement La Forge Premium.",
+            " KRM pour Fondamental, ou l'abonnement La Forge Premium.",
           "warn"
         );
       } else if ((e.payload && e.payload.error) === "premium_required") {
@@ -274,12 +274,12 @@
 
     if (me) {
       setStatus(
-        "Deux accès : abonnement La Forge Premium (349€/an) ou TorPass ACADEMY (≥ 250 KRM via Phantom).",
+        "Deux accès : abonnement La Forge Premium (349€/an) ou 25 000 KRM détenus via Phantom.",
         "ok"
       );
     } else {
       setStatus(
-        "TorPass ACADEMY : connecte Phantom ci-dessous. Abonnés La Forge : connectez-vous avec l'email Stripe.",
+        "Fondamental : connecte Phantom ci-dessous (25 000 KRM). Abonnés La Forge : connectez-vous avec l'email Stripe.",
         "ok"
       );
     }

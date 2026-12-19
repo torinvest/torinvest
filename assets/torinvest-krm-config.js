@@ -87,7 +87,7 @@
   var KRM_BUY_PRIMARY_URL = KRM_POOL_URL;
 
   var KRM_BETA_LIQUIDITY_NOTE =
-    "KRM Economy est actuellement en phase BETA. La liquidité du marché est limitée et le prix peut varier fortement lors d’un achat ou d’une vente.";
+    "Les KRM s’achètent pour le moment auprès de la Trésorerie TORINVEST, en USDC. Le marché secondaire n’est pas utilisé.";
 
   function amountKrmToRaw(amountKrm) {
     var n = Number(amountKrm);

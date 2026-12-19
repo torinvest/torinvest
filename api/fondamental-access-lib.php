@@ -1,6 +1,6 @@
 <?php
 /**
- * Fondamental — accès TorPass ACADEMY (≥ 250 KRM) via session serveur.
+ * Fondamental — accès dès 25 000 KRM détenus, via session serveur.
  * Preuve wallet (signMessage Phantom) + solde vérifié on-chain (Helius).
  */
 declare(strict_types=1);
@@ -10,7 +10,7 @@ require_once __DIR__ . '/rate-limit.php';
 require_once __DIR__ . '/ai-access-lib.php';
 
 const FONDA_KRM_MINT = 'Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA';
-const FONDA_MIN_KRM_DEFAULT = 250.0;
+const FONDA_MIN_KRM_DEFAULT = 25000.0;
 
 final class FondaAccessException extends RuntimeException
 {
@@ -32,7 +32,10 @@ function fondaMinKrm(): float
 {
     $cfg = fondaConfig();
     $n = (float) ($cfg['fondamental_min_krm'] ?? FONDA_MIN_KRM_DEFAULT);
-    return $n > 0 ? $n : FONDA_MIN_KRM_DEFAULT;
+    if ($n < FONDA_MIN_KRM_DEFAULT) {
+        $n = FONDA_MIN_KRM_DEFAULT;
+    }
+    return $n;
 }
 
 function fondaSessionTtl(): int
@@ -305,7 +308,7 @@ function fondaLoginWallet(string $wallet, string $signatureBase64, string $messa
             throw new FondaAccessException([
                 'ok' => false,
                 'code' => 'INSUFFICIENT_KRM',
-                'error' => 'Solde KRM insuffisant — niveau TorPass ACADEMY requis',
+                'error' => 'Solde KRM insuffisant — Fondamental demande 25 000 KRM',
                 'wallet' => $wallet,
                 'krm' => $bal,
                 'minKrm' => $min,
@@ -321,7 +324,7 @@ function fondaLoginWallet(string $wallet, string $signatureBase64, string $messa
         'wallet' => $wallet,
         'krm' => $bal,
         'minKrm' => $min,
-        'level' => 'ACADEMY',
+        'level' => 'FONDAMENTAL',
     ];
     $token = aiAccessGenerateToken($expiresAt, 'client', $meta, aiAccessHmacSecret());
     torinvestSessionSetCookie('fondamental_access', $token, $expiresAt);
@@ -440,7 +443,7 @@ function fondaPing(array $session): array
     $min = fondaMinKrm();
     if ($bal + 1e-9 < $min) {
         torinvestSessionClearCookie('fondamental_access');
-        throw new RuntimeException('Accès révoqué — solde KRM sous le seuil ACADEMY');
+        throw new RuntimeException('Accès révoqué — solde KRM sous 25 000');
     }
     return [
         'ok' => true,

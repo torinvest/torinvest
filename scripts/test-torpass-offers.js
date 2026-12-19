@@ -47,38 +47,40 @@ test("100 KRM → COMMUNITY", function () {
   assert.strictEqual(TP.getLevelFromBalance(100), "COMMUNITY");
 });
 
-test("250 KRM → ACADEMY sans Robot membre", function () {
+test("250 KRM reste COMMUNITY, sans Formation ni Robot", function () {
   var st = TP.buildStatus(250);
-  assert.strictEqual(st.level, "ACADEMY");
-  assert.strictEqual(st.access.memberFormation, true);
+  assert.strictEqual(st.level, "COMMUNITY");
+  assert.strictEqual(st.access.memberFormation, false);
   assert.strictEqual(st.access.memberRobot, false);
+  assert.strictEqual(st.access.fondamental, false);
   assert.strictEqual(st.access.discord, true);
 });
 
-test("500 KRM → PRO sans gratuité produit", function () {
-  var st = TP.buildStatus(500);
-  assert.strictEqual(st.level, "PRO");
-  assert.strictEqual(st.access.memberRobot, true);
-  assert.strictEqual(st.access.memberFormation, true);
-  assert.ok(CFG.DISCLAIMER.indexOf("ne remplacent pas") !== -1);
+test("25 000 KRM → FONDAMENTAL sans Formation ni Robot", function () {
+  var st = TP.buildStatus(25000);
+  assert.strictEqual(st.level, "FONDAMENTAL");
+  assert.strictEqual(st.access.fondamental, true);
+  assert.strictEqual(st.access.memberRobot, false);
+  assert.strictEqual(st.access.memberFormation, false);
+  assert.ok(CFG.DISCLAIMER.indexOf("formation") !== -1);
 });
 
-test("250 KRM : Academy OUI, abonnement Formation défaut NON", function () {
+test("250 KRM : abonnement Formation défaut NON", function () {
   var st = TP.buildStatus(250);
-  assert.strictEqual(st.level, "ACADEMY");
+  assert.strictEqual(st.level, "COMMUNITY");
   global.localStorage.removeItem("torinvest_sub_formation");
   var subs = CFG.getClientSubscriptions("test");
   assert.strictEqual(subs.formationActive, false);
-  assert.strictEqual(st.access.memberFormation, true);
+  assert.strictEqual(st.access.memberFormation, false);
 });
 
-test("500 KRM : Pro OUI, Robot Access défaut NON ABONNÉ", function () {
+test("500 KRM : Robot Access défaut NON ABONNÉ", function () {
   var st = TP.buildStatus(500);
-  assert.strictEqual(st.level, "PRO");
+  assert.strictEqual(st.level, "COMMUNITY");
   global.localStorage.removeItem("torinvest_sub_robot");
   var subs = CFG.getClientSubscriptions("test");
   assert.strictEqual(subs.robotActive, false);
-  assert.strictEqual(st.access.memberRobot, true);
+  assert.strictEqual(st.access.memberRobot, false);
 });
 
 test("Formation payée (stub localStorage) → ACTIF", function () {
@@ -93,19 +95,19 @@ test("Robot payé (stub localStorage) → ACTIF", function () {
   global.localStorage.removeItem("torinvest_sub_robot");
 });
 
-test("niveau max ≥ 500 : isMax + prochain null", function () {
-  var st = TP.buildStatus(500);
+test("niveau max ≥ 25 000 : isMax + prochain null", function () {
+  var st = TP.buildStatus(25000);
   assert.strictEqual(st.isMax, true);
   assert.strictEqual(st.next, null);
-  assert.strictEqual(TP.isMaxLevel(500), true);
+  assert.strictEqual(TP.isMaxLevel(25000), true);
 });
 
-test("183.42 KRM → COMMUNITY, manque ACADEMY", function () {
+test("183.42 KRM → COMMUNITY, manque FONDAMENTAL", function () {
   var st = TP.buildStatus(183.42);
   assert.strictEqual(st.level, "COMMUNITY");
   assert.ok(st.next);
-  assert.strictEqual(st.next.key, "ACADEMY");
-  assert.ok(Math.abs(st.next.missing - 66.58) < 0.001);
+  assert.strictEqual(st.next.key, "FONDAMENTAL");
+  assert.ok(Math.abs(st.next.missing - 24816.58) < 0.001);
 });
 
 test("ROBOT checkout paused : pas de lien Stripe", function () {
@@ -131,27 +133,26 @@ test("PUBLIC_PROMO : 0 KRM voit 79 et 349", function () {
   assert.ok(robot.futureAdvantageText.indexOf("après la période de lancement") !== -1);
 });
 
-test("MEMBER_PRICING : 0 KRM voit 149 / 499", function () {
+test("MEMBER_PRICING : 0 KRM voit le tarif membre, sans seuil KRM", function () {
   var saved = CFG.PRICING_MODE;
   CFG.PRICING_MODE = "MEMBER_PRICING";
   var robot = CFG.resolveOfferPrice("ROBOT", "PUBLIC");
   var form = CFG.resolveOfferPrice("FORMATION", "PUBLIC");
-  assert.strictEqual(robot.displayPrice, 149);
-  assert.strictEqual(form.displayPrice, 499);
+  assert.strictEqual(robot.displayPrice, 79);
+  assert.strictEqual(form.displayPrice, 349);
+  assert.strictEqual(robot.krmRequiredNow, true);
   CFG.PRICING_MODE = saved;
 });
 
-test("MEMBER_PRICING : 250 Formation 349, Robot 149 ; 500 les deux membres", function () {
+test("MEMBER_PRICING : Formation et Robot ne dépendent plus du solde KRM", function () {
   var saved = CFG.PRICING_MODE;
   CFG.PRICING_MODE = "MEMBER_PRICING";
-  assert.strictEqual(CFG.resolveOfferPrice("FORMATION", "ACADEMY").displayPrice, 349);
-  assert.strictEqual(CFG.resolveOfferPrice("ROBOT", "ACADEMY").displayPrice, 149);
-  assert.strictEqual(CFG.resolveOfferPrice("FORMATION", "PRO").displayPrice, 349);
-  assert.strictEqual(CFG.resolveOfferPrice("ROBOT", "PRO").displayPrice, 79);
-  var gateFail = CFG.canUseMemberPriceAtCheckout("FORMATION", 0);
-  assert.strictEqual(gateFail.eligible, false);
-  var gateOk = CFG.canUseMemberPriceAtCheckout("FORMATION", 250);
-  assert.strictEqual(gateOk.eligible, true);
+  assert.strictEqual(CFG.resolveOfferPrice("FORMATION", "PUBLIC").displayPrice, 349);
+  assert.strictEqual(CFG.resolveOfferPrice("ROBOT", "PUBLIC").displayPrice, 79);
+  assert.strictEqual(CFG.TORINVEST_OFFERS.FORMATION.requiredKrm, 0);
+  assert.strictEqual(CFG.TORINVEST_OFFERS.ROBOT.requiredKrm, 0);
+  var gate = CFG.canUseMemberPriceAtCheckout("FORMATION", 0);
+  assert.strictEqual(gate.eligible, true);
   CFG.PRICING_MODE = saved;
 });
 
@@ -184,13 +185,15 @@ test("RAYDIUM_CONFIG centralisé + mint exact", function () {
 });
 
 test("BETA liquidité note présente", function () {
-  assert.ok(KRM.KRM_BETA_LIQUIDITY_NOTE.indexOf("BETA") !== -1);
-  assert.ok(KRM.KRM_BETA_LIQUIDITY_NOTE.indexOf("liquidité") !== -1);
+  assert.ok(KRM.KRM_BETA_LIQUIDITY_NOTE.indexOf("Trésorerie") !== -1);
+  assert.ok(KRM.KRM_BETA_LIQUIDITY_NOTE.indexOf("secondaire") !== -1);
 });
 
 test("HOW_KRM_WORKS_STEPS = 3 étapes", function () {
   assert.strictEqual(CFG.HOW_KRM_WORKS_STEPS.length, 3);
   assert.ok(CFG.HOW_KRM_WORKS_STEPS[0].title.indexOf("KRM") !== -1);
+  assert.ok(CFG.HOW_KRM_WORKS_STEPS[0].body.indexOf("Trésorerie") !== -1);
+  assert.ok(CFG.HOW_KRM_WORKS_STEPS[1].body.indexOf("25 000") !== -1);
   assert.ok(CFG.HOLD_VS_SPEND.holdTitle.indexOf("DÉTENIR") !== -1);
   assert.ok(CFG.HOLD_VS_SPEND.spendTitle.indexOf("DÉPENSER") !== -1);
 });

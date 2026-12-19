@@ -25,9 +25,10 @@ function torinvestOffersConfig(): array
     $levels = [
         'PUBLIC' => 0,
         'COMMUNITY' => 100,
-        'ACADEMY' => 250,
-        'PRO' => 500,
-        'COACHING' => 500, // alias
+        'FONDAMENTAL' => 25000,
+        'ACADEMY' => 25000,
+        'PRO' => 25000,
+        'COACHING' => 25000,
     ];
 
     $cfg = [
@@ -40,8 +41,8 @@ function torinvestOffersConfig(): array
                 'regular_price' => (float) ($local['robot_regular_price'] ?? 149),
                 'promo_price' => (float) ($local['robot_promo_price'] ?? 79),
                 'member_price' => (float) ($local['robot_member_price'] ?? 79),
-                'required_krm_level' => 'PRO',
-                'required_krm' => 500,
+                'required_krm_level' => 'PUBLIC',
+                'required_krm' => 0,
                 'licence_type' => 'VIP',
             ],
             'FORMATION' => [
@@ -50,8 +51,8 @@ function torinvestOffersConfig(): array
                 'regular_price' => (float) ($local['formation_regular_price'] ?? 499),
                 'promo_price' => (float) ($local['formation_promo_price'] ?? 349),
                 'member_price' => (float) ($local['formation_member_price'] ?? 349),
-                'required_krm_level' => 'ACADEMY',
-                'required_krm' => 250,
+                'required_krm_level' => 'PUBLIC',
+                'required_krm' => 0,
                 'licence_type' => 'ACCOMPAGNEMENT',
             ],
         ],
@@ -62,11 +63,8 @@ function torinvestOffersConfig(): array
 function torinvestOffersLevelFromBalance(float $krmBalance): string
 {
     $levels = torinvestOffersConfig()['torpass_levels'];
-    if ($krmBalance + 1e-9 >= (float) $levels['PRO']) {
-        return 'PRO';
-    }
-    if ($krmBalance + 1e-9 >= (float) $levels['ACADEMY']) {
-        return 'ACADEMY';
+    if ($krmBalance + 1e-9 >= (float) $levels['FONDAMENTAL']) {
+        return 'FONDAMENTAL';
     }
     if ($krmBalance + 1e-9 >= (float) $levels['COMMUNITY']) {
         return 'COMMUNITY';
@@ -79,9 +77,10 @@ function torinvestOffersLevelRank(string $level): int
     $map = [
         'PUBLIC' => 0,
         'COMMUNITY' => 1,
+        'FONDAMENTAL' => 2,
         'ACADEMY' => 2,
-        'PRO' => 3,
-        'COACHING' => 3,
+        'PRO' => 2,
+        'COACHING' => 2,
     ];
     return $map[$level] ?? 0;
 }

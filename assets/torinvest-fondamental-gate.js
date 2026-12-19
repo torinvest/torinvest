@@ -1,5 +1,5 @@
 /**
- * Gate Fondamental — session serveur (signature Phantom + solde KRM ≥ ACADEMY).
+ * Gate Fondamental — session serveur (signature Phantom + solde KRM ≥ 25 000).
  * Le solde lu côté navigateur n’est PAS une preuve d’accès.
  */
 (function () {
@@ -102,7 +102,7 @@
     });
 
     setMsg(
-      'Accès ACADEMY OK — ' + fmtKrm(login.krm) + ' KRM. Chargement…',
+      'Accès Fondamental OK — ' + fmtKrm(login.krm) + ' KRM. Chargement…',
       true
     );
     hideGate();
@@ -138,7 +138,7 @@
             fmtKrm(p.krm) +
             ' KRM. Il faut ≥ ' +
             fmtKrm(p.minKrm) +
-            ' KRM (ACADEMY).',
+            ' KRM pour Fondamental.',
           false
         );
       } else {
@@ -156,6 +156,10 @@
       return;
     }
 
+    var meta = document.querySelector("#tf-fonda-gate .meta, .meta");
+    if (meta && /250|ACADEMY/i.test(meta.textContent || "")) {
+      meta.textContent = "Niveau requis : 25 000 KRM détenus";
+    }
     showGate();
     setMsg('Vérification de session…', true);
 

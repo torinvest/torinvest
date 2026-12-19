@@ -118,7 +118,7 @@
 
         <p>
           Entre ton email de paiement et ta licence accompagnement. Une fois validée,
-          la page débloque les consignes, le lien Discord privé, le Crypto Radar IA et l’espace modules.
+          la page débloque les consignes, le lien Discord privé et l’espace modules.
         </p>
       </div>
 
@@ -126,7 +126,7 @@
         <div class="step"><b>1.</b> Tu entres ton email de paiement.</div>
         <div class="step"><b>2.</b> Tu colles ta licence TOR-ACCOMPAGNEMENT.</div>
         <div class="step"><b>3.</b> Le Worker TORINVEST vérifie ton accès.</div>
-        <div class="step"><b>4.</b> Tu accèdes au Crypto Radar, aux modules et à l’espace privé.</div>
+        <div class="step"><b>4.</b> Tu accèdes aux modules et à l’espace privé.</div>
       </div>
     </section>
 
@@ -157,12 +157,12 @@
       </div>
 
       <div id="panel-admin" class="panel">
-        <h2>Accès admin Crypto Radar</h2>
+        <h2>Accès admin</h2>
         <p class="intro">PIN développeur TORINVEST — sans licence accompagnement. Session 7 jours.</p>
         <form id="adminForm">
           <label for="adminPin">PIN admin</label>
           <input id="adminPin" type="password" placeholder="Code personnel" autocomplete="off" required />
-          <button id="adminBtn" type="submit">Ouvrir Crypto Radar admin</button>
+          <button id="adminBtn" type="submit">Ouvrir la session admin</button>
         </form>
       </div>
 
@@ -183,10 +183,6 @@
           <li>Pose tes questions dans les salons dédiés pour garder le suivi clair.</li>
           <li>Le trading comporte des risques : l’objectif est d’apprendre, pas de promettre des gains.</li>
         </ul>
-
-        <a id="cryptoRadarBtn" class="btn" href="https://radar.torinvest-trading.com/crypto-radar/" style="margin-top:10px">
-          Ouvrir Crypto Radar (dashboard IA top 100)
-        </a>
 
         <a id="discordBtn" class="ghost" href="#" target="_blank" rel="noopener" style="margin-top:10px">
           Rejoindre le Discord privé accompagnement
@@ -220,9 +216,8 @@
   <script>
     const ACCESS_CFG = "/api/access-config.php";
     const SESSION_API = "https://radar.torinvest-trading.com/api/accompagnement-access.php";
-    const CRYPTO_RADAR_URL = "https://radar.torinvest-trading.com/crypto-radar/";
     const params = new URLSearchParams(window.location.search);
-    /** Anti open-redirect : only same-site radar paths or CRYPTO_RADAR default. */
+    /** Anti open-redirect : uniquement les hôtes TORINVEST. */
     function safeReturnUrl(raw) {
       const v = String(raw || "").trim();
       if (!v) return "";
@@ -256,8 +251,6 @@
     const discordBtn = document.getElementById("discordBtn");
     const telegramBtn = document.getElementById("telegramBtn");
     const appBtn = document.getElementById("appBtn");
-    const cryptoRadarBtn = document.getElementById("cryptoRadarBtn");
-
     let accessLinks = {
       discordAccompagnement: "https://discord.gg/vwkPp2aeEM",
       telegramVip: "https://t.me/+2qMkEX3KnhowNTU0",
@@ -283,13 +276,12 @@
       discordBtn.href = accessLinks.discordAccompagnement || accessLinks.discordPublic || "#";
       telegramBtn.href = accessLinks.telegramVip || accessLinks.telegramPublic || "#";
       appBtn.href = accessLinks.appLoginUrl || "https://app.torinvest-trading.com/login.html";
-      cryptoRadarBtn.href = CRYPTO_RADAR_URL;
       accessBox.style.display = "block";
     }
 
     function goToCryptoRadar(message) {
       if (!returnUrl) return;
-      setResult(message || '<span class="ok">Accès OK.</span><br>Redirection vers Crypto Radar…');
+      setResult(message || '<span class="ok">Accès OK.</span><br>Redirection…');
       window.setTimeout(function () {
         window.location.replace(returnUrl);
       }, 600);
@@ -321,10 +313,12 @@
       try {
         const session = await sessionApi("login_admin", { pin: document.getElementById("adminPin").value });
         if (!session.ok) throw new Error(session.error || "admin_failed");
-        setResult('<span class="ok">Admin connecté.</span><br>Redirection vers Crypto Radar…');
-        window.setTimeout(function () {
-          window.location.replace(returnUrl || CRYPTO_RADAR_URL);
-        }, 600);
+        setResult('<span class="ok">Admin connecté.</span>');
+        if (returnUrl) {
+          window.setTimeout(function () {
+            window.location.replace(returnUrl);
+          }, 600);
+        }
       } catch (err) {
         setResult('<span class="bad">PIN admin refusé.</span>');
       }
@@ -357,7 +351,7 @@
 
       accessBox.style.display = "none";
       submitBtn.disabled = true;
-      setResult('<span class="warn">Connexion accompagnement + Crypto Radar…</span>');
+      setResult('<span class="warn">Connexion accompagnement…</span>');
 
       try {
         const session = await sessionApi("login_client", {
@@ -373,9 +367,9 @@
 
         showAccessBox();
         if (returnUrl) {
-          goToCryptoRadar('<span class="ok">Licence validée.</span><br>Ouverture du Crypto Radar…');
+          goToCryptoRadar('<span class="ok">Licence validée.</span><br>Ouverture…');
         } else {
-          setResult('<span class="ok">Licence validée.</span><br>Choisis ton prochain pas : Discord, formation ou Crypto Radar ci-dessous.');
+          setResult('<span class="ok">Licence validée.</span><br>Choisis ton prochain pas : Discord ou formation ci-dessous.');
         }
 
       } catch (err) {
@@ -392,14 +386,14 @@
         showAccessBox();
         if (session.role === "admin") {
           if (returnUrl) goToCryptoRadar('<span class="ok">Session admin active.</span><br>Redirection…');
-          else setResult('<span class="ok">Session admin active.</span><br>Ouvre le Crypto Radar ci-dessous.');
+          else setResult('<span class="ok">Session admin active.</span>');
           return;
         }
         if (returnUrl) {
-          goToCryptoRadar('<span class="ok">Session active.</span><br>Redirection vers Crypto Radar…');
+          goToCryptoRadar('<span class="ok">Session active.</span><br>Redirection…');
         } else {
           showAccessBox();
-          setResult('<span class="ok">Session active.</span><br>Tu peux accéder au Crypto Radar et aux modules.');
+          setResult('<span class="ok">Session active.</span><br>Tu peux accéder aux modules.');
         }
       } catch (err) {}
     })();
