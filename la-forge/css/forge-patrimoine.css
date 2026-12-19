@@ -304,6 +304,53 @@ body.pat-shell {
   color: var(--pat-gold);
   animation: pat-flow 1.4s ease-in-out infinite;
 }
+.pat-visuals { display: grid; gap: 0.7rem; margin: 0.7rem 0 0.9rem; }
+.pat-mech, .pat-caseboard, .pat-chrono {
+  padding: 0.75rem 0.8rem;
+  border-radius: 10px;
+  background: #0e1016;
+  border: 1px solid var(--pat-line);
+}
+.pat-mech-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.45rem;
+}
+.pat-mech-card {
+  background: #171b24;
+  border-top: 2px solid var(--pat-gold);
+  border-radius: 8px;
+  padding: 0.5rem 0.55rem 0.6rem;
+  animation: pat-rise 0.4s ease both;
+}
+.pat-mech-card span {
+  display: inline-block;
+  color: var(--pat-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+.pat-mech-card strong { display: block; margin-top: 0.15rem; font-size: 0.86rem; }
+.pat-mech-card p { margin: 0.3rem 0 0; color: #ddd6c8; font-size: 0.78rem; line-height: 1.4; }
+.pat-caseboard { border-left: 3px solid var(--pat-gold); }
+.pat-caseboard p { margin: 0.35rem 0 0; line-height: 1.5; color: #e6e1d6; }
+.pat-case-flag { color: var(--pat-gold) !important; font-size: 0.78rem; }
+.pat-chrono ol { list-style: none; margin: 0.4rem 0 0; padding: 0 0 0 0.85rem; border-left: 2px solid rgba(212, 175, 95, 0.7); }
+.pat-chrono li { position: relative; padding: 0 0 0.7rem 0.85rem; }
+.pat-chrono li::before {
+  content: "";
+  position: absolute;
+  left: -1.12rem;
+  top: 0.28rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pat-gold);
+}
+.pat-chrono strong { display: block; color: var(--pat-gold); font-size: 0.8rem; }
+.pat-chrono span { display: block; color: #e6e1d6; font-size: 0.86rem; line-height: 1.45; }
 .pat-blocks {
   display: grid;
   grid-template-columns: 1fr 1fr;

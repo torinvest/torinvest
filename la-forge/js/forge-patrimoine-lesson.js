@@ -88,25 +88,138 @@
     return esc(text).replace(/\n/g, "<br>");
   }
 
-  function schemaHtml(index) {
+  var MODULE_CHRONO = {
+    "pat-m01": [
+      { when: "Avant le rendez-vous", what: "Vérifier l’immatriculation sur le registre ORIAS et le périmètre annoncé." },
+      { when: "1er janvier 2020", what: "L’AMF indique que les personnes concernées doivent justifier de l’examen d’un organisme certifié." },
+      { when: "1er janvier 2027", what: "Une révision du programme d’examen doit être relue avant toute inscription réelle." },
+    ],
+    "pat-m04": [
+      { when: "Revenus 2025", what: "Le barème de l’impôt sur le revenu 2026 s’applique à ces revenus, par part." },
+      { when: "1er janvier 2026", what: "Le seuil IFI vérifié est un patrimoine immobilier net taxable supérieur à 1 300 000 €." },
+      { when: "17 juillet 2026", what: "La page impots.gouv.fr sur les plus-values mobilières indique un PFU de 31,4 %, à dater avant tout commentaire." },
+    ],
+    "pat-m08": [
+      { when: "Du vivant", what: "Une donation peut utiliser l’abattement et entrer dans le rappel fiscal." },
+      { when: "Pendant 15 ans", what: "Le rappel fiscal reprend certaines donations antérieures pour le calcul des droits." },
+      { when: "Au décès", what: "Le notaire liquide la succession. Le conjoint marié et le partenaire de Pacs sont exonérés de droits." },
+    ],
+    "pat-m13": [
+      { when: "Référentiel consulté", what: "DOC-2010-09 : 120 questions, 2 heures, 80 % en A et 80 % en C, sans compensation." },
+      { when: "Pendant la préparation", what: "Les quiz et drills de ce module restent pédagogiques et non officiels." },
+      { when: "1er janvier 2027", what: "La révision annoncée du référentiel doit être relue. Torinvest n’est pas l’organisme d’examen." },
+    ],
+  };
+
+  function blockText(blocks, key) {
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].key === key || String(blocks[i].key).indexOf(key) === 0) return blocks[i].text || "";
+    }
+    return "";
+  }
+
+  function sentences(text) {
+    return String(text || "")
+      .replace(/\s+/g, " ")
+      .split(/(?<=[.!?])\s+/)
+      .map(function (s) { return s.trim(); })
+      .filter(function (s) { return s.length > 40; });
+  }
+
+  function clip(text, max) {
+    var s = String(text || "").trim();
+    if (s.length <= max) return s;
+    return s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
+  }
+
+  function schemaLabels(index, blocks) {
     var custom = state.lesson && state.lesson.schemas && state.lesson.schemas[index];
-    var steps = custom || SCHEMAS[index] || [];
-    if (!steps.length) return "";
+    if (custom && custom.length) return custom;
+    var h = blockText(blocks, "H");
+    var arrow = h.split(/→|->/).map(function (s) { return s.replace(/^[^:]*:\s*/, "").trim(); }).filter(Boolean);
+    if (arrow.length >= 3) return arrow.slice(0, 6);
+    return SCHEMAS[index] || [];
+  }
+
+  function buildVisuals(index, step) {
+    var blocks = parseBlocks(step.body);
+    var labels = schemaLabels(index, blocks);
+    var mechSentences = sentences(blockText(blocks, "D"));
+    var mechanism = labels.map(function (label, i) {
+      return {
+        label: label,
+        detail: clip(mechSentences[i] || mechSentences[mechSentences.length - 1] || blockText(blocks, "H"), 180),
+      };
+    });
+    var caseText = blockText(blocks, "F");
+    var question = blockText(blocks, "K") || blockText(blocks, "M");
+    var chrono = mechanism.map(function (item, i) {
+      return { when: "Étape " + (i + 1), what: item.label + " — " + item.detail };
+    });
+    return {
+      mechanism: mechanism,
+      caseStudy: caseText
+        ? { title: "Cas d’étude", body: clip(caseText, 520), question: clip(question, 240) }
+        : null,
+      chrono: chrono,
+    };
+  }
+
+  function schemaHtml(index) {
+    var step = state.steps[index];
+    var visuals = buildVisuals(index, step || { body: "" });
+    if (!visuals.mechanism.length && !visuals.caseStudy) return "";
+    var mech = visuals.mechanism
+      .map(function (item, i) {
+        return (
+          '<li class="pat-mech-card" style="animation-delay:' +
+          i * 0.06 +
+          's"><span>' +
+          (i + 1) +
+          "</span><strong>" +
+          esc(item.label) +
+          "</strong><p>" +
+          esc(item.detail) +
+          "</p></li>"
+        );
+      })
+      .join("");
+    var caseHtml = "";
+    if (visuals.caseStudy) {
+      var official = /officiel|service-public/i.test(visuals.caseStudy.body);
+      var fictif = /ficti/i.test(visuals.caseStudy.body) && !official;
+      caseHtml =
+        '<article class="pat-caseboard"><p class="pat-schema-kicker">Cas d’étude</p><p class="pat-case-flag">' +
+        (fictif ? "Situation fictive, pas un dossier réel." : "Cas du chapitre, à lire avec la source citée.") +
+        "</p><p>" +
+        esc(visuals.caseStudy.body) +
+        "</p>" +
+        (visuals.caseStudy.question
+          ? "<p><strong>À trancher.</strong> " + esc(visuals.caseStudy.question) + "</p>"
+          : "") +
+        "</article>";
+    }
     return (
-      '<div class="pat-schema" aria-label="Schéma du chapitre"><p class="pat-schema-kicker">Schéma</p><div class="pat-schema-row">' +
-      steps
-        .map(function (label, i) {
-          return (
-            (i ? '<span class="pat-schema-arrow" aria-hidden="true">→</span>' : "") +
-            '<span class="pat-schema-node" style="animation-delay:' +
-            i * 0.08 +
-            's">' +
-            esc(label) +
-            "</span>"
-          );
+      '<div class="pat-visuals">' +
+      '<section class="pat-mech" aria-label="Mécanisme du chapitre"><p class="pat-schema-kicker">Mécanisme</p><ol class="pat-mech-grid">' +
+      mech +
+      "</ol></section>" +
+      caseHtml +
+      "</div>"
+    );
+  }
+
+  function moduleChronoHtml(id) {
+    var items = MODULE_CHRONO[id] || [];
+    if (!items.length) return "";
+    return (
+      '<section class="pat-panel pat-chrono"><h2>Chronologie du module</h2><ol>' +
+      items
+        .map(function (item) {
+          return "<li><strong>" + esc(item.when) + "</strong><span>" + esc(item.what) + "</span></li>";
         })
         .join("") +
-      "</div></div>"
+      "</ol><p class=\"pat-muted\">Repères datés déjà vérifiés dans le cours. Le détail se relit dans le chapitre concerné.</p></section>"
     );
   }
 
@@ -251,7 +364,8 @@
           return "<li>" + esc(o) + "</li>";
         })
         .join("") +
-      "</ol></section>";
+      "</ol></section>" +
+      moduleChronoHtml(id);
 
     state.steps = lesson.steps || [];
     state.lesson = lesson;
@@ -422,6 +536,7 @@
 
   window.bootPatrimoineLesson = boot;
   window.patrimoineParseBlocks = parseBlocks;
+  window.patrimoineBuildVisuals = buildVisuals;
 })();
 
 document.addEventListener("DOMContentLoaded", function () {
