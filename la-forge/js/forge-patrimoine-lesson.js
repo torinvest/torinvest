@@ -64,7 +64,8 @@
   }
 
   function parseBlocks(body) {
-    var parts = String(body || "").split(/\n\n+/);
+    var raw = String(body || "").trim();
+    var parts = raw.split(/\n\n(?=[A-Q](?:–[A-Q])?\.\s)/);
     var blocks = [];
     parts.forEach(function (part) {
       var m = part.match(/^([A-Q](?:–[A-Q])?)\.\s*([\s\S]*)$/);
@@ -81,6 +82,10 @@
       });
     });
     return blocks;
+  }
+
+  function rich(text) {
+    return esc(text).replace(/\n/g, "<br>");
   }
 
   function schemaHtml(index) {
@@ -126,7 +131,7 @@
               "</h3></header>"
             : "") +
           "<p>" +
-          esc(b.text) +
+          rich(b.text) +
           "</p></article>"
         );
       })
@@ -284,6 +289,30 @@
     if (next) next.addEventListener("click", function () { go(1); });
     renderChapter();
 
+    var atelier = document.getElementById("pat-atelier");
+    if (atelier && lesson.atelier && lesson.atelier.length) {
+      atelier.hidden = false;
+      atelier.innerHTML =
+        "<h2>Ateliers</h2>" +
+        lesson.atelier
+          .map(function (item, i) {
+            return (
+              '<article class="pat-atelier"><h3>Atelier ' +
+              (i + 1) +
+              " — " +
+              esc(item.title || "") +
+              "</h3><p>" +
+              rich(item.brief || "") +
+              "</p><p><strong>Travail demandé.</strong> " +
+              rich(item.task || "") +
+              '</p><details><summary>Correction</summary><p>' +
+              rich(item.correction || "") +
+              "</p></details></article>"
+            );
+          })
+          .join("");
+    }
+
     var practiceForm = document.getElementById("pat-practice");
     renderQuiz(practiceForm, lesson.practice, "pp");
     document.getElementById("pat-practice-check").addEventListener("click", function () {
@@ -337,6 +366,37 @@
           .join("");
       if (typeof setModuleQuiz === "function") setModuleQuiz(id, r.ok, r.total, 12);
     });
+
+    var drillsPanel = document.getElementById("pat-drills-panel");
+    var drillsForm = document.getElementById("pat-drills");
+    if (drillsPanel && drillsForm && lesson.drills && lesson.drills.length) {
+      drillsPanel.hidden = false;
+      renderQuiz(drillsForm, lesson.drills, "pd");
+      drillsForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var r = score(drillsForm, lesson.drills, "pd");
+        var box = document.getElementById("pat-drills-result");
+        box.hidden = false;
+        if (r.missing) {
+          box.textContent = "Réponds à toutes les questions d’entraînement.";
+          return;
+        }
+        var pct = r.total ? Math.round((r.ok / r.total) * 100) : 0;
+        box.innerHTML =
+          '<p class="pat-score">' +
+          r.ok +
+          " / " +
+          r.total +
+          " (" +
+          pct +
+          "%).</p>" +
+          (lesson.drills || [])
+            .map(function (q) {
+              return '<p class="pat-explain"><strong>' + esc(q.q) + "</strong> " + esc(q.explain) + "</p>";
+            })
+            .join("");
+      });
+    }
 
     document.getElementById("pat-review").innerHTML =
       "<h2>Fiche de synthèse</h2><p>" + esc(lesson.review || "") + "</p>";

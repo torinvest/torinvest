@@ -333,6 +333,14 @@ body.pat-shell {
   font-size: 0.92rem;
   line-height: 1.55;
 }
+.pat-atelier {
+  border-top: 1px solid rgba(201, 168, 92, 0.25);
+  padding-top: 0.8rem;
+  margin-top: 0.8rem;
+}
+.pat-atelier h3 { margin: 0 0 0.35rem; color: var(--pat-gold); font-size: 1rem; }
+.pat-atelier p { margin: 0.35rem 0; line-height: 1.55; }
+.pat-drill-note { margin-top: 0.4rem; }
 .pat-block-key {
   flex: 0 0 auto;
   min-width: 1.5rem;
