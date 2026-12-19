@@ -43,6 +43,8 @@ JS_FILES=(
   forge-patrimoine.js
   forge-patrimoine-lesson.js
   patrimoine-diagrams.js
+  etudes-data.js
+  forge-etudes.js
   patrimoine-lessons-m01.js
   patrimoine-lessons-m02.js
   patrimoine-lessons-m03.js
@@ -129,6 +131,7 @@ CSS_FILES=(
   forge-crypto.css
   forge-ie.css
   forge-patrimoine.css
+  forge-etudes.css
   forge-quant.css
   forge-coaching-fiches.css
   forge-live-exercises.css
@@ -174,6 +177,12 @@ IMG_FILES=(
   dash-fonda.svg
   dash-crypto.svg
   patrimoine-icon.svg
+  etudes/meadows/01-les-limites-a-la-croissance.png
+  etudes/meadows/02-origines-du-rapport.png
+  etudes/meadows/03-comprendre-world3.png
+  etudes/meadows/04-boucles-de-retroaction.png
+  etudes/meadows/05-trois-experiences-world3.png
+  etudes/meadows/06-verifications-et-critiques.png
 )
 
 if [[ ! -d "$APP_DIR/public/js" ]]; then

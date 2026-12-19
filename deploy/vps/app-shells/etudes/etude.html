@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Étude — Les Études Torinvest</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-etudes.css?v=1" />
+</head>
+<body class="etu-shell forge-ambient">
+  <header class="site-header" data-forge-member-header="etudes"></header>
+
+  <div class="container etu-study">
+    <div id="etude-root">Chargement de l’étude…</div>
+  </div>
+
+  <dialog class="etu-lightbox" id="etu-lightbox" aria-label="Visuel agrandi">
+    <img alt="" />
+    <p>
+      <a data-lightbox-download href="#">Télécharger le visuel</a>
+      <button type="button" class="btn btn-secondary" onclick="this.closest('dialog').close()">Fermer</button>
+    </p>
+  </dialog>
+
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/etudes-data.js?v=1"></script>
+  <script src="/js/forge-etudes.js?v=1"></script>
+  <script>
+    initForgeGate({ requirePremium: true }).then(function (me) {
+      if (!me) return;
+      if (typeof bootEtudesDetail === "function") bootEtudesDetail();
+    });
+  </script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>
