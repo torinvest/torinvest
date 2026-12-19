@@ -483,6 +483,7 @@ function initMemberHeader(active) {
         memberNavLink(base + "/crypto/index.html", "crypto", "Crypto (~36 h)", "teal", active) +
         memberNavLink(base + "/quant-academy/index.html", "quant", "Quant Academy (~134 h)", "gold", active) +
         memberNavLink(base + "/intelligence-economique/index.html", "ie", "Intelligence Éco (~40 h)", "gold", active) +
+        memberNavLink(base + "/forge-patrimoine/index.html", "patrimoine", "Forge du Patrimoine", "gold", active) +
         memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental (~13 h)", "aqua", active) +
         memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass (~18 h)", "gold", active)
     ) +

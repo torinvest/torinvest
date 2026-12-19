@@ -52,12 +52,15 @@ const PREMIUM_SHELL_EXACT = new Set([
 const PREMIUM_SHELL_PREFIXES = [
   "/quant-academy/",
   "/intelligence-economique/",
+  "/forge-patrimoine/",
 ];
 
 /** Curricula / données pédagogiques — ne pas servir en public (401, pas de redirect HTML). */
 const PREMIUM_ASSET_EXACT = new Set([
   "/js/crypto-course-data.js",
   "/js/ie-course-data.js",
+  "/js/patrimoine-course-data.js",
+  "/js/patrimoine-matrix.js",
   "/js/quant-course-data.js",
   "/js/quant-course-index.js",
   "/js/masterclass-data.js",

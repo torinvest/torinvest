@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mentions — La Forge du Patrimoine</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-patrimoine.css?v=1" />
+</head>
+<body class="pat-shell">
+  <header class="site-header" data-forge-member-header="patrimoine"></header>
+  <div class="container">
+    <div class="pat-hero">
+      <img src="/img/torinvest-logo-full.png" alt="Torinvest" width="160" height="48" />
+      <div>
+        <span class="pat-kicker">Conformité</span>
+        <h1>Mentions du parcours</h1>
+      </div>
+    </div>
+    <div class="pat-tabs">
+      <a class="btn btn-secondary" href="/forge-patrimoine/index.html">Catalogue</a>
+      <a class="btn btn-secondary" href="/forge-patrimoine/matrice.html">Matrice</a>
+      <a class="btn btn-primary" href="/forge-patrimoine/mentions.html">Mentions</a>
+    </div>
+    <p class="pat-legal">
+      La Forge du Patrimoine est un parcours pédagogique préparatoire aux connaissances
+      et compétences des métiers de la gestion de patrimoine.
+      Il ne délivre pas, à lui seul, un diplôme reconnu par l’État, une certification AMF
+      ou une habilitation professionnelle.
+      L’accès aux certifications officielles et aux professions réglementées est soumis
+      aux conditions des organismes compétents.
+    </p>
+    <article class="pat-module">
+      <h2>Ce que ce parcours n’est pas</h2>
+      <ul>
+        <li>Pas un diplôme d’État.</li>
+        <li>Pas un titre RNCP délivré par Torinvest.</li>
+        <li>Pas une certification AMF.</li>
+        <li>Pas une habilitation professionnelle ni une autorisation d’exercer une activité réglementée.</li>
+        <li>Pas une garantie de réussite à un examen.</li>
+        <li>Pas un conseil patrimonial, fiscal ou d’investissement personnalisé.</li>
+      </ul>
+      <p class="pat-muted">
+        Une attestation interne, lorsqu’elle existera, mentionnera uniquement le suivi ou la réussite pédagogique Torinvest.
+        Elle ne sera jamais présentée comme une certification officielle.
+      </p>
+    </article>
+  </div>
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/forge-patrimoine.js?v=1"></script>
+  <script>
+    initForgeGate({ requirePremium: true }).then(function (me) {
+      if (!me) return;
+    });
+  </script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Forge du Patrimoine — La Forge | TORINVEST</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Cycle préparatoire aux métiers du conseil et de la gestion de patrimoine — parcours pédagogique Torinvest, non certificateur." />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-patrimoine.css?v=1" />
+</head>
+<body class="pat-shell forge-ambient">
+  <header class="site-header" data-forge-member-header="patrimoine"></header>
+
+  <div class="container">
+    <div class="pat-hero">
+      <img src="/img/torinvest-logo-full.png" alt="Torinvest" width="160" height="48" />
+      <div>
+        <span class="pat-kicker">La Forge · Filière patrimoniale</span>
+        <h1>La Forge du Patrimoine</h1>
+        <p class="pat-sub">Cycle préparatoire aux métiers du conseil et de la gestion de patrimoine.</p>
+        <p class="pat-muted" id="patrimoine-stats">Chargement du catalogue…</p>
+      </div>
+    </div>
+
+    <p class="pat-legal" id="patrimoine-legal"></p>
+
+    <div class="pat-tabs">
+      <a class="btn btn-secondary" href="/dashboard.html">Dashboard</a>
+      <a class="btn btn-primary" href="/forge-patrimoine/index.html">Catalogue</a>
+      <a class="btn btn-secondary" href="/forge-patrimoine/matrice.html">Matrice des compétences</a>
+      <a class="btn btn-secondary" href="/forge-patrimoine/mentions.html">Mentions</a>
+    </div>
+
+    <p class="pat-sub">
+      Phase 1 : structure des 13 modules. Les cours, le laboratoire, le cabinet virtuel et les examens blancs
+      ne sont pas encore ouverts. Les durées affichées distinguent la cible et les heures réellement publiées.
+    </p>
+
+    <div class="pat-roadmap" aria-label="Espaces prévus, non ouverts">
+      <div>Laboratoire patrimonial — simulateurs prévus en phases suivantes, aucun calcul n’est proposé tant qu’il n’est pas testé.</div>
+      <div>Cabinet virtuel — dossiers clients fictifs prévus ; aucun dossier n’est ouvert.</div>
+      <div>Centre d’examens — banque de questions et examens blancs AMF prévus en Phase 5. Aucune question n’est publiée.</div>
+    </div>
+
+    <div id="patrimoine-modules"></div>
+  </div>
+
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/patrimoine-course-data.js?v=1"></script>
+  <script src="/js/forge-patrimoine.js?v=1"></script>
+  <script>
+    initForgeGate({ requirePremium: true }).then(function (me) {
+      if (!me) return;
+      if (typeof bootPatrimoineHub === "function") bootPatrimoineHub();
+    });
+  </script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

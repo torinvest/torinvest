@@ -50,6 +50,10 @@ pull_shell "deploy/vps/app-shells/intelligence-economique/lab.html" "public/inte
 pull_shell "deploy/vps/app-shells/intelligence-economique/dictionnaire.html" "public/intelligence-economique/dictionnaire.html"
 pull_shell "deploy/vps/app-shells/intelligence-economique/atlas.html" "public/intelligence-economique/atlas.html"
 pull_shell "deploy/vps/app-shells/intelligence-economique/economistes.html" "public/intelligence-economique/economistes.html"
+mkdir -p "$APP_DIR/public/forge-patrimoine"
+pull_shell "deploy/vps/app-shells/forge-patrimoine/index.html" "public/forge-patrimoine/index.html"
+pull_shell "deploy/vps/app-shells/forge-patrimoine/matrice.html" "public/forge-patrimoine/matrice.html"
+pull_shell "deploy/vps/app-shells/forge-patrimoine/mentions.html" "public/forge-patrimoine/mentions.html"
 
 echo "==> Patches serveur (server-patches/)"
 PATCHES_DIR="$APP_DIR/server-patches"

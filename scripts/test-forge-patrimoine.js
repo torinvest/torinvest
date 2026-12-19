@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+"use strict";
+
+var assert = require("assert");
+var fs = require("fs");
+var path = require("path");
+var vm = require("vm");
+
+var root = path.join(__dirname, "..");
+var results = [];
+
+function test(name, fn) {
+  try {
+    fn();
+    results.push({ name: name, ok: true });
+  } catch (e) {
+    results.push({ name: name, ok: false, error: e.message });
+  }
+}
+
+function load(file) {
+  var g = {};
+  var ctx = vm.createContext({ window: g, globalThis: g });
+  vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), ctx);
+  return g;
+}
+
+test("13 modules, 0 publié, 0 ready", function () {
+  var g = load("la-forge/js/patrimoine-course-data.js");
+  assert.strictEqual(g.PATRIMOINE_MODULES.length, 13);
+  assert.strictEqual(g.getPatrimoinePublishedHours(), 0);
+  assert.ok(g.PATRIMOINE_MODULES.every(function (m) { return m.ready === false; }));
+  assert.ok(g.PATRIMOINE_MODULES.every(function (m) { return m.publishedHours === 0; }));
+  var target = g.PATRIMOINE_MODULES.reduce(function (s, m) { return s + m.targetHours; }, 0);
+  assert.strictEqual(target, 240);
+  assert.ok(g.getPatrimoineStatsLine().indexOf("0 h publiée") !== -1);
+});
+
+test("module 1 a 10 chapitres, module 13 a 12 thèmes", function () {
+  var g = load("la-forge/js/patrimoine-course-data.js");
+  assert.strictEqual(g.PATRIMOINE_MODULES[0].chapters.length, 10);
+  assert.strictEqual(g.PATRIMOINE_MODULES[12].chapters.length, 12);
+});
+
+test("matrice signale les écarts et les sources", function () {
+  var g = load("la-forge/js/patrimoine-matrix.js");
+  assert.ok(g.PATRIMOINE_REFS.length >= 5);
+  assert.ok(g.PATRIMOINE_MATRIX.some(function (r) { return r.coverage === "insuffisant"; }));
+  assert.strictEqual(g.PATRIMOINE_MATRIX_VERIFIED_AT, "2026-12-19");
+});
+
+test("hub n’ouvre pas de leçon et porte les mentions", function () {
+  var html = fs.readFileSync(path.join(root, "deploy/vps/app-shells/forge-patrimoine/index.html"), "utf8");
+  var js = fs.readFileSync(path.join(root, "la-forge/js/forge-patrimoine.js"), "utf8");
+  assert.ok(html.indexOf("requirePremium: true") !== -1);
+  assert.ok(html.indexOf("torinvest-logo-full.png") !== -1);
+  assert.ok(js.indexOf("ne délivre pas, à lui seul, un diplôme reconnu") !== -1);
+  assert.ok(js.indexOf("Cours non publié") !== -1);
+  assert.ok(html.indexOf("module.html") === -1);
+});
+
+test("gate serveur Premium", function () {
+  var mw = fs.readFileSync(path.join(root, "deploy/vps/formation-server/middleware-require-subscribed.js"), "utf8");
+  assert.ok(mw.indexOf('"/forge-patrimoine/"') !== -1);
+  assert.ok(mw.indexOf('"/js/patrimoine-course-data.js"') !== -1);
+  assert.ok(mw.indexOf('"/js/patrimoine-matrix.js"') !== -1);
+});
+
+test("nav et dashboard", function () {
+  var brand = fs.readFileSync(path.join(root, "la-forge/js/forge-brand.js"), "utf8");
+  var dash = fs.readFileSync(path.join(root, "deploy/vps/app-shells/dashboard.html"), "utf8");
+  assert.ok(brand.indexOf("/forge-patrimoine/index.html") !== -1);
+  assert.ok(dash.indexOf("/forge-patrimoine/index.html") !== -1);
+  assert.ok(dash.indexOf("0 h publiée") !== -1);
+});
+
+test("heures écosystème inchangées", function () {
+  var hours = fs.readFileSync(path.join(root, "la-forge/js/forge-ecosystem-hours.js"), "utf8");
+  assert.ok(hours.indexOf("FORGE_ECOSYSTEM_HOURS_EXACT = 298") !== -1);
+  assert.ok(hours.indexOf("patrimoine") === -1);
+});
+
+var failed = results.filter(function (r) { return !r.ok; });
+results.forEach(function (r) {
+  console.log((r.ok ? "PASS" : "FAIL") + " — " + r.name + (r.error ? " :: " + r.error : ""));
+});
+console.log("\n" + (results.length - failed.length) + "/" + results.length + " passed");
+process.exit(failed.length ? 1 : 0);
