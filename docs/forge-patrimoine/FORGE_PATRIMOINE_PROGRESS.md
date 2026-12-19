@@ -4,7 +4,7 @@ Date de suivi : 19 décembre 2026 (Europe/Paris).
 
 ## Phase en cours
 
-**Phase 1 — Audit et architecture.** Les phases 2 à 6 ne sont pas commencées.
+**Cours des 13 modules.** Le laboratoire, le cabinet virtuel et les examens blancs AMF ne sont pas ouverts.
 
 ## Fonctionnalités développées
 
@@ -15,25 +15,25 @@ Date de suivi : 19 décembre 2026 (Europe/Paris).
 
 ## Modules réellement rédigés
 
-Les 13 modules ont un cours, un quiz et des sources. **34 h publiées** au total (estimations), sous la cible de 240 h. Les seuils non revérifiés (LMNP, micro-foncier, plafonds PER, Dutreil) ne sont pas inventés : le cours dit de les lire dans le texte à jour.
+Les 13 modules ont un cours développé, des exercices, des ateliers, un quiz et des sources. **240 h publiées**, charge d’étude estimée : lecture guidée, exercices, corrections, ateliers et quiz. Le module 13 ajoute 120 questions d’entraînement commentées. Ce n’est pas une durée de visio. Les seuils non revérifiés (LMNP, micro-foncier, plafonds PER, Dutreil) ne sont pas inventés : le cours dit de les lire dans le texte à jour.
 
 | Module | Cible | Publié | Statut |
 |--------|------:|-------:|--------|
-| 01 Le métier de CGP | 10 h | 2 h | Publié |
-| 02 Fondamentaux du patrimoine | 15 h | 0 h | En cours de rédaction |
-| 03 Droit civil et patrimonial | 20 h | 0 h | Brouillon |
-| 04 Fiscalité française | 20 h | 0 h | Brouillon |
-| 05 Épargne, assurance et retraite | 15 h | 0 h | Brouillon |
-| 06 Marchés et instruments financiers | 25 h | 0 h | Brouillon |
-| 07 Patrimoine immobilier | 25 h | 0 h | Brouillon |
-| 08 Succession et transmission | 15 h | 0 h | Brouillon |
-| 09 Macroéconomie et allocation | 15 h | 0 h | Brouillon |
-| 10 Audit et bilan patrimonial | 15 h | 0 h | Brouillon |
-| 11 Réglementation | 15 h | 0 h | Brouillon |
-| 12 Ingénierie patrimoniale | 10 h | 0 h | Brouillon |
-| 13 Préparation AMF | 40 h | 0 h | Brouillon |
+| 01 Le métier de CGP | 10 h | 10 h | Publié |
+| 02 Fondamentaux du patrimoine | 15 h | 15 h | Publié |
+| 03 Droit civil et patrimonial | 20 h | 20 h | Publié |
+| 04 Fiscalité française | 20 h | 20 h | Publié |
+| 05 Épargne, assurance et retraite | 15 h | 15 h | Publié |
+| 06 Marchés et instruments financiers | 25 h | 25 h | Publié |
+| 07 Patrimoine immobilier | 25 h | 25 h | Publié |
+| 08 Succession et transmission | 15 h | 15 h | Publié |
+| 09 Macroéconomie et allocation | 15 h | 15 h | Publié |
+| 10 Audit et bilan patrimonial | 15 h | 15 h | Publié |
+| 11 Réglementation | 15 h | 15 h | Publié |
+| 12 Ingénierie patrimoniale | 10 h | 10 h | Publié |
+| 13 Préparation AMF | 40 h | 40 h | Publié |
 
-Cible catalogue : 240 h (200 + 40). Le total écosystème affiché (~300 h) **n’inclut pas** ces 240 h tant qu’elles ne sont pas publiées.
+Cible catalogue : 240 h (200 + 40). Le total écosystème affiché (~300 h) **n’inclut pas** ces 240 h : le compteur historique des autres parcours n’a pas été modifié.
 
 ## Questions originales
 
@@ -56,7 +56,7 @@ Cible catalogue : 240 h (200 + 40). Le total écosystème affiché (~300 h) **n�
 
 ## Tests exécutés
 
-Voir `scripts/test-forge-patrimoine.js` (catalogue, heures publiées = 0, gate, mentions, absence de cours `ready`).
+Voir `scripts/test-forge-patrimoine.js` et `scripts/check-patrimoine-volume.js` (catalogue, 240 h, volume des chapitres, gate, mentions).
 
 ## Anomalies restantes
 
