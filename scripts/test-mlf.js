@@ -23,6 +23,11 @@ test("la page publique reste philosophique et n’expose pas le setup", function
   assert.ok(html.indexOf("MLF-01") === -1);
   assert.ok(html.indexOf("Liquidity Sweep") === -1);
   assert.ok(html.indexOf("forge-emblem.png") !== -1);
+  var home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.ok(home.indexOf('href="/philosophie.html">Notre philosophie</a>') !== -1);
+  var dash = fs.readFileSync(path.join(root, "deploy/vps/app-shells/dashboard.html"), "utf8");
+  assert.ok(dash.indexOf('href="/mlf/index.html">Macro Liquidity Framework</a>') !== -1);
+  assert.ok(dash.indexOf("forge-brand.js?v=mlf1") !== -1);
   assert.ok(html.indexOf("Real Yield Gold Bias") !== -1);
   assert.ok(html.indexOf("Non publié") !== -1);
 });

@@ -308,6 +308,7 @@ function forgeNavHref(path) {
 function renderForgeHeader(active, extraNav) {
   const nav = [
     { id: "accueil", href: forgeNavHref("/"), label: "Accueil" },
+    { id: "philosophie", href: forgePublicUrl("/philosophie.html"), label: "Notre philosophie" },
     { id: "live", href: forgeNavHref("/#live"), label: "Live" },
     { id: "tarifs", href: forgeNavHref("/la-forge/pricing.html"), label: "Tarifs" },
     { id: "connexion", href: "https://app.torinvest-trading.com/login.html", label: "Connexion" },
@@ -494,6 +495,7 @@ function initMemberHeader(active) {
         memberNavLink(base + "/forge-patrimoine/index.html", "patrimoine", "Forge du Patrimoine (~240 h)", "gold", active) +
         memberNavLink(base + "/etudes/index.html", "etudes", "Études", "gold", active) +
         memberNavLink(base + "/mlf/index.html", "mlf", "Macro Liquidity Framework", "gold", active) +
+        memberNavLink(forgePublicUrl("/philosophie.html"), "philosophie", "Notre philosophie", "gold", active) +
         memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental (~13 h)", "aqua", active) +
         memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass (~18 h)", "gold", active)
     ) +
