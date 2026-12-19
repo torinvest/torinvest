@@ -17,6 +17,12 @@ function loadExtraModuleIds() {
       if (m && m.id) extra.push(m.id);
     });
   } catch (_) {}
+  try {
+    const pat = require("./patrimoine-module-order.json");
+    pat.forEach((m) => {
+      if (m && m.id) extra.push(m.id);
+    });
+  } catch (_) {}
   const cryptoIds = [
     "c01-intro-crypto",
     "c02-bitcoin",

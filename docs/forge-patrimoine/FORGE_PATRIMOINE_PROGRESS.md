@@ -15,11 +15,11 @@ Date de suivi : 19 décembre 2026 (Europe/Paris).
 
 ## Modules réellement rédigés
 
-Aucun. 0 chapitre publié. 0 heure pédagogique publiée.
+Module 01 uniquement : 10 chapitres, exercices, QCM, glossaire, sources. **2 h publiées** (estimation de lecture + exercices), pas les 10 h cibles. Modules 02 à 13 : non publiés.
 
 | Module | Cible | Publié | Statut |
 |--------|------:|-------:|--------|
-| 01 Le métier de CGP | 10 h | 0 h | En cours de rédaction |
+| 01 Le métier de CGP | 10 h | 2 h | Publié |
 | 02 Fondamentaux du patrimoine | 15 h | 0 h | En cours de rédaction |
 | 03 Droit civil et patrimonial | 20 h | 0 h | Brouillon |
 | 04 Fiscalité française | 20 h | 0 h | Brouillon |

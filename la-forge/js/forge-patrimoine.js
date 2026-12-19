@@ -69,8 +69,18 @@
         (m.chapters || []).forEach(function (c) {
           html += "<li>" + esc(c.title) + "</li>";
         });
-        html +=
-          '</ol><p class="pat-locked">Cours non publié — Phase 2 et suivantes. Aucune leçon vide n’est ouverte.</p></article>';
+        html += "</ol>";
+        if (m.ready) {
+          html +=
+            '<p><a class="btn btn-primary" href="/forge-patrimoine/module.html?id=' +
+            encodeURIComponent(m.id) +
+            '">Ouvrir le cours</a></p>';
+          if (m.hoursNote) html += '<p class="pat-note">' + esc(m.hoursNote) + "</p>";
+        } else {
+          html +=
+            '<p class="pat-locked">Cours non publié. Aucune leçon vide n’est ouverte.</p>';
+        }
+        html += "</article>";
       });
       html += "</section>";
     });
