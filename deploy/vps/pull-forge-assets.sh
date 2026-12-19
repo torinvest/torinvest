@@ -147,6 +147,8 @@ CSS_FILES=(
 IMG_FILES=(
   forge-anvil.png
   torinvest-logo-full.png
+  torinvest-emblem.png
+  torinvest-emblem-64.png
   live-trading-banner.png
   forge-wallpaper-bull.webp
   forge-wallpaper-bull.jpg
