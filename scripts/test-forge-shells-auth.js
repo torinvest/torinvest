@@ -48,7 +48,7 @@ test("premium curriculum assets", function () {
   assert.strictEqual(t.isPremiumAsset("/js/auth.js"), false);
   assert.strictEqual(t.isPremiumAsset("/js/etudes-data.js"), true);
   assert.strictEqual(t.isPremiumAsset("/img/etudes/meadows/01-les-limites-a-la-croissance.png"), true);
-  assert.strictEqual(t.isPremiumAsset("/img/torinvest-logo-full.png"), false);
+  assert.strictEqual(t.isPremiumAsset("/img/torinvest-logo-full.png?v=clear1"), false);
   assert.strictEqual(t.isPremiumAsset("/js/mlf-content.js"), true);
 });
 

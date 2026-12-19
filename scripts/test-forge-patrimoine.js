@@ -78,7 +78,7 @@ test("hub ouvre seulement les modules prêts et porte les mentions", function ()
   var js = fs.readFileSync(path.join(root, "la-forge/js/forge-patrimoine.js"), "utf8");
   var mod = fs.readFileSync(path.join(root, "deploy/vps/app-shells/forge-patrimoine/module.html"), "utf8");
   assert.ok(html.indexOf("requirePremium: true") !== -1);
-  assert.ok(html.indexOf("torinvest-logo-full.png") !== -1);
+  assert.ok(html.indexOf("forge-brand.js?v=clear1") !== -1);
   assert.ok(js.indexOf("ne délivre pas, à lui seul, un diplôme reconnu") !== -1);
   assert.ok(js.indexOf("Cours non publié") !== -1);
   assert.ok(js.indexOf("Ouvrir le cours") !== -1);
