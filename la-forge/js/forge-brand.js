@@ -11,7 +11,7 @@ const FORGE_BRAND = {
   homeUrl: "https://www.torinvest-trading.com/",
   logos: {
     anvil: "/la-forge/img/forge-anvil.png?v=20261213b",
-    full: "/la-forge/img/torinvest-logo-full.png?v=20261213b",
+    full: "/la-forge/img/torinvest-logo-full.png?v=clear1",
     emblem: "/la-forge/img/torinvest-emblem.png?v=20261219",
     liveBanner: "/la-forge/img/live-trading-banner.png",
     bull: "/la-forge/img/icon-bull.svg?v=1",
@@ -80,7 +80,7 @@ function applyForgeAppLogos() {
   if (!isForgeAppHost()) return;
   FORGE_BRAND.logos = {
     anvil: "/img/forge-anvil.png?v=20261213b",
-    full: "/img/torinvest-logo-full.png?v=20261213b",
+    full: "/img/torinvest-logo-full.png?v=clear1",
     emblem: "/img/torinvest-emblem.png?v=20261219",
     liveBanner: "/img/live-trading-banner.png",
     bull: "/img/icon-bull.svg?v=1",
