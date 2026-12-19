@@ -45,6 +45,8 @@ JS_FILES=(
   patrimoine-diagrams.js
   etudes-data.js
   forge-etudes.js
+  mlf-content.js
+  forge-mlf.js
   patrimoine-lessons-m01.js
   patrimoine-lessons-m02.js
   patrimoine-lessons-m03.js
@@ -133,6 +135,7 @@ CSS_FILES=(
   forge-ie.css
   forge-patrimoine.css
   forge-etudes.css
+  forge-mlf.css
   forge-quant.css
   forge-coaching-fiches.css
   forge-live-exercises.css

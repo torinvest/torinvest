@@ -1,0 +1,15 @@
+body.mlf-shell { background: #0b0c10; color: #f4f1ea; }
+.mlf-hero { display: flex; gap: 1rem; align-items: center; margin: 1.2rem 0; }
+.mlf-hero img { width: 88px; height: 88px; object-fit: contain; }
+.mlf-hero h1 { margin: 0.2rem 0; color: #d4af5f; font-family: Georgia, serif; }
+.mlf-muted { color: #b7bec9; }
+.mlf-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0; }
+.mlf-panel { background: #14161c; border: 1px solid rgba(212,175,95,.28); border-radius: 14px; padding: 1rem; margin: 0.8rem 0; }
+.mlf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem; }
+.mlf-panel label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.88rem; color: #b7bec9; margin: 0.4rem 0; }
+.mlf-panel input, .mlf-panel select, .mlf-panel textarea { background: #101218; color: #f4f1ea; border: 1px solid rgba(212,175,95,.28); border-radius: 8px; padding: 0.45rem; }
+.mlf-gate { display: grid; grid-template-columns: 1fr 160px; gap: 0.5rem; align-items: center; margin: 0.4rem 0; }
+.mlf-warn { border-left: 3px solid #d4af5f; padding-left: 0.7rem; }
+.mlf-bad { color: #f0b4a8; }
+.mlf-ok { color: #9ddeb0; }
+@media (max-width: 700px) { .mlf-gate { grid-template-columns: 1fr; } .mlf-hero { align-items: flex-start; } }
