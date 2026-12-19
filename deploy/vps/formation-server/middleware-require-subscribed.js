@@ -61,6 +61,7 @@ const PREMIUM_ASSET_EXACT = new Set([
   "/js/ie-course-data.js",
   "/js/patrimoine-course-data.js",
   "/js/patrimoine-matrix.js",
+  "/js/patrimoine-lessons-m01.js",
   "/js/quant-course-data.js",
   "/js/quant-course-index.js",
   "/js/masterclass-data.js",

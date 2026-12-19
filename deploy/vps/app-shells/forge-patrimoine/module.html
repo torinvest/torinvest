@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Module — La Forge du Patrimoine</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-patrimoine.css?v=2" />
+</head>
+<body class="pat-shell">
+  <header class="site-header" data-forge-member-header="patrimoine"></header>
+  <div class="container" id="pat-lesson-root" hidden>
+    <p><a href="/forge-patrimoine/index.html">← Catalogue</a></p>
+    <p class="pat-legal" id="pat-legal"></p>
+    <h1 id="pat-title">Module</h1>
+    <p class="pat-muted" id="pat-desc"></p>
+    <div id="pat-objectives"></div>
+    <div id="pat-steps"></div>
+    <section class="pat-module">
+      <h2>Exercices</h2>
+      <div id="pat-practice"></div>
+      <button type="button" class="btn btn-secondary" id="pat-practice-check">Corriger les exercices</button>
+      <div id="pat-practice-result" hidden></div>
+    </section>
+    <section class="pat-module">
+      <h2>QCM de validation</h2>
+      <p class="pat-muted">Seuil 70 %. Ce quiz ne valide aucune certification officielle.</p>
+      <form id="pat-quiz"></form>
+      <button type="submit" form="pat-quiz" class="btn btn-primary">Valider le quiz</button>
+      <div id="pat-quiz-result" hidden></div>
+    </section>
+    <section class="pat-module" id="pat-review"></section>
+    <section class="pat-module" id="pat-glossary"></section>
+    <section class="pat-module" id="pat-sources"></section>
+  </div>
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/progress.js"></script>
+  <script src="/js/patrimoine-course-data.js?v=2"></script>
+  <script src="/js/patrimoine-lessons-m01.js?v=1"></script>
+  <script src="/js/forge-patrimoine-lesson.js?v=1"></script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

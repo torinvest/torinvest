@@ -41,6 +41,8 @@ JS_FILES=(
   patrimoine-course-data.js
   patrimoine-matrix.js
   forge-patrimoine.js
+  forge-patrimoine-lesson.js
+  patrimoine-lessons-m01.js
   quant-course-data.js
   quant-lessons-q1.js
   quant-course-index.js

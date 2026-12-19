@@ -28,9 +28,10 @@
       part: "fondations",
       title: "Le métier de CGP",
       targetHours: 10,
-      publishedHours: 0,
-      ready: false,
-      status: "en_redaction",
+      publishedHours: 2,
+      ready: true,
+      status: "publie",
+      hoursNote: "2 h estimées de lecture, exercices et quiz — pas les 10 h cibles.",
       chapters: [
         ch(1, "Introduction à la gestion de patrimoine"),
         ch(2, "Histoire et évolution de la profession"),
