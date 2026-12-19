@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matrice des compétences — La Forge du Patrimoine</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-patrimoine.css?v=1" />
+</head>
+<body class="pat-shell">
+  <header class="site-header" data-forge-member-header="patrimoine"></header>
+  <div class="container">
+    <div class="pat-hero">
+      <img src="/img/torinvest-logo-full.png" alt="Torinvest" width="160" height="48" />
+      <div>
+        <span class="pat-kicker">La Forge du Patrimoine</span>
+        <h1>Matrice des compétences</h1>
+        <p class="pat-sub">Correspondance entre référentiels, modules et couverture. Vérifié le <span id="patrimoine-verified"></span>.</p>
+      </div>
+    </div>
+    <p class="pat-legal">
+      Cette matrice décrit un plan pédagogique Torinvest. Elle n’atteste aucune compétence certifiée et ne remplace pas un titre RNCP ni l’examen AMF.
+    </p>
+    <div class="pat-tabs">
+      <a class="btn btn-secondary" href="/forge-patrimoine/index.html">Catalogue</a>
+      <a class="btn btn-primary" href="/forge-patrimoine/matrice.html">Matrice</a>
+      <a class="btn btn-secondary" href="/forge-patrimoine/mentions.html">Mentions</a>
+    </div>
+    <h2>Référentiels vérifiés</h2>
+    <div id="patrimoine-refs"></div>
+    <h2>Correspondances</h2>
+    <div id="patrimoine-matrix" style="overflow-x:auto"></div>
+    <h2>Compétences insuffisamment couvertes</h2>
+    <ul id="patrimoine-gaps"></ul>
+  </div>
+  <footer data-forge-footer></footer>
+  <script src="/js/forge-brand.js"></script>
+  <script src="/js/auth.js?v=7"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/patrimoine-matrix.js?v=1"></script>
+  <script src="/js/forge-patrimoine.js?v=1"></script>
+  <script>
+    initForgeGate({ requirePremium: true }).then(function (me) {
+      if (!me) return;
+      if (typeof bootPatrimoineMatrix === "function") bootPatrimoineMatrix();
+    });
+  </script>
+  <script src="/js/forge-legal.js"></script>
+</body>
+</html>

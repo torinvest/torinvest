@@ -1,0 +1,181 @@
+/* La Forge du Patrimoine — identité sobre, palette Torinvest */
+:root {
+  --pat-bg: #0b0c10;
+  --pat-panel: #14161c;
+  --pat-panel-2: #1b1e26;
+  --pat-gold: #d4af5f;
+  --pat-text: #f4f1ea;
+  --pat-muted: #a7adb8;
+  --pat-line: rgba(212, 175, 95, 0.28);
+  --pat-metal: #c5c9d1;
+}
+
+body.pat-shell {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% -8%, rgba(212, 175, 95, 0.1), transparent 55%),
+    var(--pat-bg);
+  color: var(--pat-text);
+}
+
+.pat-hero {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1.25rem 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--pat-line);
+}
+
+.pat-hero h1 {
+  margin: 0.2rem 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  color: var(--pat-gold);
+  font-weight: 600;
+}
+
+.pat-kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1408;
+  background: var(--pat-gold);
+  padding: 0.18rem 0.5rem;
+  font-weight: 700;
+}
+
+.pat-sub,
+.pat-muted {
+  color: var(--pat-muted);
+  line-height: 1.5;
+}
+
+.pat-legal {
+  border-left: 3px solid var(--pat-gold);
+  background: var(--pat-panel);
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+  color: var(--pat-metal);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.pat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.pat-part {
+  margin: 1.4rem 0;
+}
+
+.pat-part h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--pat-gold);
+  font-size: 1.2rem;
+}
+
+.pat-module {
+  background: var(--pat-panel);
+  border: 1px solid var(--pat-line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin: 0.7rem 0;
+}
+
+.pat-module header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.pat-num {
+  flex: 0 0 auto;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--pat-gold);
+  color: #1a1408;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.pat-module h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--pat-text);
+}
+
+.pat-module ol {
+  margin: 0.6rem 0 0.4rem 1.2rem;
+  color: var(--pat-muted);
+  columns: 2;
+  column-gap: 1.5rem;
+}
+
+.pat-module li {
+  break-inside: avoid;
+  margin: 0.15rem 0;
+  font-size: 0.9rem;
+}
+
+.pat-status {
+  color: var(--pat-gold);
+}
+
+.pat-locked,
+.pat-note {
+  font-size: 0.86rem;
+  color: var(--pat-metal);
+}
+
+.pat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.pat-table th,
+.pat-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--pat-muted);
+}
+
+.pat-table th {
+  color: var(--pat-gold);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pat-roadmap {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.pat-roadmap div {
+  background: var(--pat-panel-2);
+  border: 1px solid var(--pat-line);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  color: var(--pat-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .pat-module ol {
+    columns: 1;
+  }
+  .pat-hero {
+    flex-direction: column;
+  }
+}

@@ -38,6 +38,9 @@ JS_FILES=(
   ie-lesson.js
   ie-lab.js
   ie-dictionary.js
+  patrimoine-course-data.js
+  patrimoine-matrix.js
+  forge-patrimoine.js
   quant-course-data.js
   quant-lessons-q1.js
   quant-course-index.js
@@ -110,6 +113,7 @@ CSS_FILES=(
   forge-chronos.css
   forge-crypto.css
   forge-ie.css
+  forge-patrimoine.css
   forge-quant.css
   forge-coaching-fiches.css
   forge-live-exercises.css
@@ -154,6 +158,7 @@ IMG_FILES=(
   dash-resources.svg
   dash-fonda.svg
   dash-crypto.svg
+  patrimoine-icon.svg
 )
 
 if [[ ! -d "$APP_DIR/public/js" ]]; then
