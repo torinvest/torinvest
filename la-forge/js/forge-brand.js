@@ -334,7 +334,7 @@ function renderForgeFooter() {
     .join("");
   return (
     '<div class="footer-brand">' +
-    '<img src="' + FORGE_BRAND.logos.full + '" alt="TORINVEST Trading — La Forge" height="36" class="footer-anvil forge-logo-lockup" />' +
+    '<img src="' + FORGE_BRAND.logos.emblem + '" alt="TORINVEST Trading" width="52" height="52" class="footer-anvil forge-logo-emblem footer-emblem" />' +
     "<div><strong>" + FORGE_BRAND.title + "</strong><br/><em>" + FORGE_BRAND.slogan + "</em></div>" +
     "</div>" +
     '<div class="footer-social">' + social + "</div>" +
