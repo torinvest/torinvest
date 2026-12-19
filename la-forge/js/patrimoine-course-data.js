@@ -1,6 +1,6 @@
 /**
  * La Forge du Patrimoine — catalogue pédagogique (Phase 1).
- * Aucun module n'est publié : ready=false, publishedHours=0.
+ * Modules rédigés et ouverts. publishedHours = estimation, pas la durée cible.
  * Les durées targetHours sont des cibles, pas des heures livrées.
  */
 (function (global) {
@@ -51,9 +51,9 @@
       part: "fondations",
       title: "Fondamentaux du patrimoine",
       targetHours: 15,
-      publishedHours: 0,
-      ready: false,
-      status: "en_redaction",
+      publishedHours: 3,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Définition du patrimoine"),
         ch(2, "Actifs et passifs"),
@@ -78,9 +78,9 @@
       part: "fondations",
       title: "Droit civil et patrimonial",
       targetHours: 20,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 3,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Fondamentaux du droit français"),
         ch(2, "Personnes physiques et morales"),
@@ -110,9 +110,9 @@
       part: "fondations",
       title: "Fiscalité française",
       targetHours: 20,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 4,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Fonctionnement de la fiscalité française"),
         ch(2, "Impôt sur le revenu"),
@@ -142,9 +142,9 @@
       part: "expertise",
       title: "Épargne, assurance et retraite",
       targetHours: 15,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 3,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Épargne de précaution"),
         ch(2, "Livrets réglementés"),
@@ -169,9 +169,9 @@
       part: "expertise",
       title: "Marchés et instruments financiers",
       targetHours: 25,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 4,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Architecture du système financier"),
         ch(2, "Marchés primaires et secondaires"),
@@ -206,9 +206,9 @@
       part: "expertise",
       title: "Patrimoine immobilier",
       targetHours: 25,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 4,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Fonctionnement du marché immobilier"),
         ch(2, "Résidence principale"),
@@ -243,9 +243,9 @@
       part: "expertise",
       title: "Succession et transmission",
       targetHours: 15,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 2,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Introduction au droit des successions"),
         ch(2, "Ordre des héritiers"),
@@ -270,9 +270,9 @@
       part: "pratique",
       title: "Macroéconomie et allocation d’actifs",
       targetHours: 15,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 2,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Cycles économiques"),
         ch(2, "Croissance et récession"),
@@ -297,9 +297,9 @@
       part: "pratique",
       title: "Audit et bilan patrimonial",
       targetHours: 15,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 2,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Préparation du rendez-vous client"),
         ch(2, "Entretien de découverte"),
@@ -324,9 +324,9 @@
       part: "pratique",
       title: "Réglementation et professionnalisation",
       targetHours: 15,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 2,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Autorité des marchés financiers"),
         ch(2, "ACPR"),
@@ -351,9 +351,9 @@
       part: "pratique",
       title: "Ingénierie patrimoniale",
       targetHours: 10,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 1,
+      ready: true,
+      status: "publie",
       chapters: [
         ch(1, "Construction d’une stratégie globale"),
         ch(2, "Patrimoine des jeunes actifs"),
@@ -373,9 +373,9 @@
       part: "amf",
       title: "Préparation à l’examen AMF",
       targetHours: 40,
-      publishedHours: 0,
-      ready: false,
-      status: "brouillon",
+      publishedHours: 2,
+      ready: true,
+      status: "publie",
       note: "Chapitres à caler sur l’annexe 1 DOC-2010-09 en vigueur. Une révision applicable au 1er janvier 2027 doit être revérifiée avant publication.",
       chapters: [
         ch(1, "Cadre institutionnel et réglementaire"),

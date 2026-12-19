@@ -84,7 +84,8 @@
   }
 
   function schemaHtml(index) {
-    var steps = SCHEMAS[index] || [];
+    var custom = state.lesson && state.lesson.schemas && state.lesson.schemas[index];
+    var steps = custom || SCHEMAS[index] || [];
     if (!steps.length) return "";
     return (
       '<div class="pat-schema" aria-label="Schéma du chapitre"><p class="pat-schema-kicker">Schéma</p><div class="pat-schema-row">' +
@@ -248,6 +249,7 @@
       "</ol></section>";
 
     state.steps = lesson.steps || [];
+    state.lesson = lesson;
     state.id = id;
     var start = 0;
     try {

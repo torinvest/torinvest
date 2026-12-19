@@ -43,6 +43,18 @@ JS_FILES=(
   forge-patrimoine.js
   forge-patrimoine-lesson.js
   patrimoine-lessons-m01.js
+  patrimoine-lessons-m02.js
+  patrimoine-lessons-m03.js
+  patrimoine-lessons-m04.js
+  patrimoine-lessons-m05.js
+  patrimoine-lessons-m06.js
+  patrimoine-lessons-m07.js
+  patrimoine-lessons-m08.js
+  patrimoine-lessons-m09.js
+  patrimoine-lessons-m10.js
+  patrimoine-lessons-m11.js
+  patrimoine-lessons-m12.js
+  patrimoine-lessons-m13.js
   quant-course-data.js
   quant-lessons-q1.js
   quant-course-index.js
