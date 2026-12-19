@@ -53,6 +53,17 @@ test("l’espace membre est Premium et le contenu n’est pas public", function 
   assert.ok(js.indexOf("Invalidé") !== -1);
   assert.ok(js.indexOf("probabilité de réussite") !== -1);
   assert.ok(js.indexOf("Aucun trade enregistré") !== -1);
+  assert.ok(js.indexOf("mlf-rail") !== -1);
+  assert.ok(js.indexOf("mlf-flow") !== -1);
+  assert.ok(js.indexOf("mlf-schema") !== -1);
+  assert.ok(js.indexOf("phaseSchema") !== -1);
+  assert.ok(js.indexOf("data-board") !== -1);
+  var css = fs.readFileSync(path.join(root, "la-forge/css/forge-mlf.css"), "utf8");
+  assert.ok(css.indexOf("mlf-rise") !== -1);
+  assert.ok(css.indexOf("mlf-schema") !== -1);
+  assert.ok(css.indexOf("mlf-flowline") !== -1);
+  assert.ok(shell.indexOf("forge-mlf.js?v=3") !== -1);
+  assert.ok(shell.indexOf("forge-mlf.css?v=3") !== -1);
 });
 
 var failed = results.filter(function (r) { return !r.ok; });
