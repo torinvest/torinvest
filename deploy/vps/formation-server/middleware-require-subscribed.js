@@ -54,6 +54,7 @@ const PREMIUM_SHELL_PREFIXES = [
   "/intelligence-economique/",
   "/forge-patrimoine/",
   "/etudes/",
+  "/mlf/",
 ];
 
 /** Curricula / données pédagogiques — ne pas servir en public (401, pas de redirect HTML). */
@@ -77,6 +78,7 @@ const PREMIUM_ASSET_EXACT = new Set([
   "/js/patrimoine-lessons-m13.js",
   "/js/patrimoine-diagrams.js",
   "/js/etudes-data.js",
+  "/js/mlf-content.js",
   "/js/quant-course-data.js",
   "/js/quant-course-index.js",
   "/js/masterclass-data.js",

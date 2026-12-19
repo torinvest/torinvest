@@ -58,6 +58,8 @@ pull_shell "deploy/vps/app-shells/forge-patrimoine/module.html" "public/forge-pa
 mkdir -p "$APP_DIR/public/etudes"
 pull_shell "deploy/vps/app-shells/etudes/index.html" "public/etudes/index.html"
 pull_shell "deploy/vps/app-shells/etudes/etude.html" "public/etudes/etude.html"
+mkdir -p "$APP_DIR/public/mlf"
+pull_shell "deploy/vps/app-shells/mlf/index.html" "public/mlf/index.html"
 
 echo "==> Patches serveur (server-patches/)"
 PATCHES_DIR="$APP_DIR/server-patches"

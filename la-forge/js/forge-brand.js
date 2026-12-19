@@ -493,6 +493,7 @@ function initMemberHeader(active) {
         memberNavLink(base + "/intelligence-economique/index.html", "ie", "Intelligence Éco (~40 h)", "gold", active) +
         memberNavLink(base + "/forge-patrimoine/index.html", "patrimoine", "Forge du Patrimoine (~240 h)", "gold", active) +
         memberNavLink(base + "/etudes/index.html", "etudes", "Études", "gold", active) +
+        memberNavLink(base + "/mlf/index.html", "mlf", "Macro Liquidity Framework", "gold", active) +
         memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental (~13 h)", "aqua", active) +
         memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass (~18 h)", "gold", active)
     ) +

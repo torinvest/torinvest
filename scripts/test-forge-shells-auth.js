@@ -38,6 +38,7 @@ test("premium shells", function () {
   assert.strictEqual(t.isPremiumShell("/live-exercises.html"), true);
   assert.strictEqual(t.isPremiumShell("/etudes/index.html"), true);
   assert.strictEqual(t.isPremiumShell("/etudes/etude.html"), true);
+  assert.strictEqual(t.isPremiumShell("/mlf/index.html"), true);
 });
 
 test("premium curriculum assets", function () {
@@ -48,6 +49,7 @@ test("premium curriculum assets", function () {
   assert.strictEqual(t.isPremiumAsset("/js/etudes-data.js"), true);
   assert.strictEqual(t.isPremiumAsset("/img/etudes/meadows/01-les-limites-a-la-croissance.png"), true);
   assert.strictEqual(t.isPremiumAsset("/img/torinvest-logo-full.png"), false);
+  assert.strictEqual(t.isPremiumAsset("/js/mlf-content.js"), true);
 });
 
 test("public leftovers", function () {
