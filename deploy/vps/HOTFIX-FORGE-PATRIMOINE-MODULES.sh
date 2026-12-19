@@ -24,6 +24,7 @@ pull deploy/vps/app-shells/forge-patrimoine/module.html "$APP_DIR/public/forge-p
 pull deploy/vps/app-shells/dashboard.html "$APP_DIR/public/dashboard.html"
 pull la-forge/js/patrimoine-course-data.js "$APP_DIR/public/js/patrimoine-course-data.js"
 pull la-forge/js/forge-patrimoine-lesson.js "$APP_DIR/public/js/forge-patrimoine-lesson.js"
+pull la-forge/js/patrimoine-diagrams.js "$APP_DIR/public/js/patrimoine-diagrams.js"
 pull la-forge/js/forge-patrimoine.js "$APP_DIR/public/js/forge-patrimoine.js"
 pull la-forge/css/forge-patrimoine.css "$APP_DIR/public/css/forge-patrimoine.css"
 for i in 01 02 03 04 05 06 07 08 09 10 11 12 13; do
