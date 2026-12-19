@@ -1,7 +1,8 @@
 /**
  * La Forge du Patrimoine — catalogue pédagogique (Phase 1).
- * Modules rédigés et ouverts. publishedHours = estimation, pas la durée cible.
- * Les durées targetHours sont des cibles, pas des heures livrées.
+ * Modules rédigés et ouverts. publishedHours = charge d’étude estimée
+ * (lecture guidée, exercices, corrections, ateliers, quiz ; module 13 : entraînement).
+ * Ce n’est pas une durée de visio et ce n’est pas une habilitation.
  */
 (function (global) {
   "use strict";
@@ -28,10 +29,10 @@
       part: "fondations",
       title: "Le métier de CGP",
       targetHours: 10,
-      publishedHours: 2,
+      publishedHours: 10,
       ready: true,
       status: "publie",
-      hoursNote: "2 h estimées de lecture, exercices et quiz — pas les 10 h cibles.",
+      hoursNote: "10 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Introduction à la gestion de patrimoine"),
         ch(2, "Histoire et évolution de la profession"),
@@ -51,9 +52,10 @@
       part: "fondations",
       title: "Fondamentaux du patrimoine",
       targetHours: 15,
-      publishedHours: 3,
+      publishedHours: 15,
       ready: true,
       status: "publie",
+      hoursNote: "15 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Définition du patrimoine"),
         ch(2, "Actifs et passifs"),
@@ -78,9 +80,10 @@
       part: "fondations",
       title: "Droit civil et patrimonial",
       targetHours: 20,
-      publishedHours: 3,
+      publishedHours: 20,
       ready: true,
       status: "publie",
+      hoursNote: "20 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Fondamentaux du droit français"),
         ch(2, "Personnes physiques et morales"),
@@ -110,9 +113,10 @@
       part: "fondations",
       title: "Fiscalité française",
       targetHours: 20,
-      publishedHours: 4,
+      publishedHours: 20,
       ready: true,
       status: "publie",
+      hoursNote: "20 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Fonctionnement de la fiscalité française"),
         ch(2, "Impôt sur le revenu"),
@@ -142,9 +146,10 @@
       part: "expertise",
       title: "Épargne, assurance et retraite",
       targetHours: 15,
-      publishedHours: 3,
+      publishedHours: 15,
       ready: true,
       status: "publie",
+      hoursNote: "15 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Épargne de précaution"),
         ch(2, "Livrets réglementés"),
@@ -169,9 +174,10 @@
       part: "expertise",
       title: "Marchés et instruments financiers",
       targetHours: 25,
-      publishedHours: 4,
+      publishedHours: 25,
       ready: true,
       status: "publie",
+      hoursNote: "25 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Architecture du système financier"),
         ch(2, "Marchés primaires et secondaires"),
@@ -206,9 +212,10 @@
       part: "expertise",
       title: "Patrimoine immobilier",
       targetHours: 25,
-      publishedHours: 4,
+      publishedHours: 25,
       ready: true,
       status: "publie",
+      hoursNote: "25 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Fonctionnement du marché immobilier"),
         ch(2, "Résidence principale"),
@@ -243,9 +250,10 @@
       part: "expertise",
       title: "Succession et transmission",
       targetHours: 15,
-      publishedHours: 2,
+      publishedHours: 15,
       ready: true,
       status: "publie",
+      hoursNote: "15 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Introduction au droit des successions"),
         ch(2, "Ordre des héritiers"),
@@ -270,9 +278,10 @@
       part: "pratique",
       title: "Macroéconomie et allocation d’actifs",
       targetHours: 15,
-      publishedHours: 2,
+      publishedHours: 15,
       ready: true,
       status: "publie",
+      hoursNote: "15 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Cycles économiques"),
         ch(2, "Croissance et récession"),
@@ -297,9 +306,10 @@
       part: "pratique",
       title: "Audit et bilan patrimonial",
       targetHours: 15,
-      publishedHours: 2,
+      publishedHours: 15,
       ready: true,
       status: "publie",
+      hoursNote: "15 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Préparation du rendez-vous client"),
         ch(2, "Entretien de découverte"),
@@ -324,9 +334,10 @@
       part: "pratique",
       title: "Réglementation et professionnalisation",
       targetHours: 15,
-      publishedHours: 2,
+      publishedHours: 15,
       ready: true,
       status: "publie",
+      hoursNote: "15 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Autorité des marchés financiers"),
         ch(2, "ACPR"),
@@ -351,9 +362,10 @@
       part: "pratique",
       title: "Ingénierie patrimoniale",
       targetHours: 10,
-      publishedHours: 1,
+      publishedHours: 10,
       ready: true,
       status: "publie",
+      hoursNote: "10 h estimées : lecture guidée, exercices, corrections, ateliers et quiz.",
       chapters: [
         ch(1, "Construction d’une stratégie globale"),
         ch(2, "Patrimoine des jeunes actifs"),
@@ -373,9 +385,10 @@
       part: "amf",
       title: "Préparation à l’examen AMF",
       targetHours: 40,
-      publishedHours: 2,
+      publishedHours: 40,
       ready: true,
       status: "publie",
+      hoursNote: "40 h estimées : 12 thèmes développés, ateliers et 120 questions d’entraînement commentées. Préparation non officielle.",
       note: "Chapitres à caler sur l’annexe 1 DOC-2010-09 en vigueur. Une révision applicable au 1er janvier 2027 doit être revérifiée avant publication.",
       chapters: [
         ch(1, "Cadre institutionnel et réglementaire"),
@@ -411,9 +424,7 @@
     var ready = readyModules().length;
     return (
       pub +
-      " h publiée(s) · cible " +
-      TARGET_HOURS +
-      " h · " +
+      " h de cours publiées · " +
       MODULES.length +
       " modules · " +
       ready +

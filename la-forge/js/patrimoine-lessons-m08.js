@@ -5,288 +5,532 @@
 (function (global) {
   "use strict";
   var LESSON = {
-  "id": "pat-m08",
-  "verifiedAt": "2026-12-19",
-  "objectives": [
-    "Distinguer réserve et quotité disponible.",
-    "Utiliser les abattements vérifiés.",
-    "Séparer succession et assurance-vie.",
-    "Ne pas inventer les conditions Dutreil."
-  ],
-  "steps": [
-    {
-      "title": "1. Introduction au droit des successions",
-      "body": "A. La succession transmet le patrimoine d’une personne décédée. Elle suit un ordre et des règles de partage.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. La succession transmet le patrimoine d’une personne décédée. Elle suit un ordre et des règles de partage.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Sans testament, la loi désigne les héritiers.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Improviser un partage.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Identifier héritiers, biens, dettes.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "2. Ordre des héritiers",
-      "body": "A. La loi classe les héritiers. Les enfants et le conjoint n’ont pas la même place selon la famille.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. La loi classe les héritiers. Les enfants et le conjoint n’ont pas la même place selon la famille.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. En présence d’enfants, le conjoint a des droits, mais pas automatiquement la totalité dans tous les cas.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Dire que le conjoint reçoit toujours tout.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Regarder la composition familiale.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "3. Réserve héréditaire",
-      "body": "A. La réserve est la part que la loi réserve à certains héritiers.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. La réserve est la part que la loi réserve à certains héritiers.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. On ne peut pas en principe déshériter totalement un héritier réservataire.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Croire qu’un testament permet tout.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Vérifier s’il existe des héritiers réservataires.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "4. Quotité disponible",
-      "body": "A. La quotité disponible est la part dont on peut disposer librement, au-delà de la réserve.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. La quotité disponible est la part dont on peut disposer librement, au-delà de la réserve.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Donner toute la quotité disponible n’autorise pas à entamer la réserve.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Confondre réserve et quotité disponible.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Calculer après avoir identifié les réservataires, avec le notaire.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "5. Droits de succession",
-      "body": "A. Les droits de succession dépendent du lien de parenté et de la part taxable. Le conjoint et le partenaire de PACS sont exonérés selon Service-Public.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Les droits de succession dépendent du lien de parenté et de la part taxable. Le conjoint et le partenaire de PACS sont exonérés selon Service-Public.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Service-Public : le conjoint survivant est exonéré de droits de succession.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Faire payer des droits au conjoint comme à un tiers, sans lire la règle.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Identifier l’héritier, puis l’exonération ou le barème.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "6. Abattements",
-      "body": "A. Un abattement réduit la base taxable. Pour un enfant, Service-Public indique 100 000 €, en tenant compte de certaines donations antérieures.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Un abattement réduit la base taxable. Pour un enfant, Service-Public indique 100 000 €, en tenant compte de certaines donations antérieures.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Part fictive 150 000, abattement enfant 100 000 : base 50 000 avant barème.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Oublier l’abattement ou le compter deux fois.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Appliquer l’abattement du lien de parenté, daté.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "7. Donations",
-      "body": "A. Une donation transmet un bien du vivant. Elle peut consommer l’abattement, rappelé pendant 15 ans selon Service-Public.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Une donation transmet un bien du vivant. Elle peut consommer l’abattement, rappelé pendant 15 ans selon Service-Public.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Une donation de 100 000 € à un enfant peut utiliser l’abattement de 100 000 €, sous réserve des règles.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Croire que toute donation est hors taxe et hors rappel.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Dater la donation et le lien.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "8. Donation-partage",
-      "body": "A. La donation-partage organise de son vivant la répartition entre héritiers.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. La donation-partage organise de son vivant la répartition entre héritiers.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Elle ne supprime pas les règles de réserve.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. La présenter comme un moyen de déshériter.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Lire l’acte et les héritiers concernés.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "9. Transmission par démembrement",
-      "body": "A. On peut transmettre la nue-propriété en conservant l’usufruit.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. On peut transmettre la nue-propriété en conservant l’usufruit.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Les parents restent usufruitiers, les enfants nus-propriétaires.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Oublier les droits de l’usufruitier.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Séparer usufruit et nue-propriété.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "10. Assurance-vie et transmission",
-      "body": "A. Au décès, l’assurance-vie suit des règles propres, selon l’âge au versement des primes.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Au décès, l’assurance-vie suit des règles propres, selon l’âge au versement des primes.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Service-Public : primes versées avant 70 ans, abattement 152 500 € par bénéficiaire, puis 20 % jusqu’à 700 000 € et 31,25 % au-delà. Après 70 ans, abattement global 30 500 € puis droits de succession. Conjoint et partenaire de PACS exonérés.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Appliquer l’abattement de 100 000 € de la succession à l’assurance-vie, ou l’inverse.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Séparer succession et assurance-vie, et regarder l’âge.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "11. Clauses bénéficiaires",
-      "body": "A. La clause bénéficiaire désigne qui reçoit le capital. Une clause imprécise crée des conflits.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. La clause bénéficiaire désigne qui reçoit le capital. Une clause imprécise crée des conflits.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. « Mes héritiers » et un nom précis ne produisent pas le même résultat.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Laisser une clause ancienne sans la relire après un divorce.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Relire la clause à chaque changement familial.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "12. Testament",
-      "body": "A. Le testament permet d’exprimer des volontés, dans la limite de la réserve.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Le testament permet d’exprimer des volontés, dans la limite de la réserve.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Un testament ne peut pas en principe supprimer la réserve des héritiers réservataires.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Croire qu’un testament olographe dispense de toute forme.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Respecter les formes et la réserve.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "13. Transmission d’entreprise",
-      "body": "A. Transmettre une entreprise, c’est transmettre des titres ou un fonds, avec des enjeux de pouvoir et de liquidité.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Transmettre une entreprise, c’est transmettre des titres ou un fonds, avec des enjeux de pouvoir et de liquidité.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Les héritiers peuvent recevoir une entreprise sans savoir la diriger.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Traiter l’entreprise comme un compte bancaire.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Séparer valeur, pouvoir et liquidité.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "14. Pacte Dutreil",
-      "body": "A. Le pacte Dutreil est un dispositif d’exonération partielle des droits, sous conditions strictes d’engagement.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Le pacte Dutreil est un dispositif d’exonération partielle des droits, sous conditions strictes d’engagement.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Les conditions et pourcentages doivent être lus dans le texte en vigueur. Ils ne sont pas inventés ici.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Promettre l’exonération sans vérifier les conditions.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Lire le texte avant tout chiffre.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    },
-    {
-      "title": "15. Construction d’une stratégie successorale",
-      "body": "A. Une stratégie successorale ordonne famille, réserve, donations, assurance-vie et liquidités pour payer les droits.\n\nB. Objectif : Expliquer le mécanisme et sa limite.\n\nC. Définitions. Les termes sont définis dans l’explication. Un chiffre non sourcé ne doit pas être ajouté.\n\nD. Mécanisme. Une stratégie successorale ordonne famille, réserve, donations, assurance-vie et liquidités pour payer les droits.\n\nE. Cadre. Les sources du module font foi. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif. Il faut parfois de la liquidité pour payer des droits sans vendre le logement dans l’urgence.\n\nG. Pas de formule nouvelle dans ce chapitre : on applique seulement les relations déjà posées, sans inventer de seuil.\n\nH. Schéma. Famille → Réserve → Abattement → Liquidité\n\nI. Mise en situation. Sur un cas fictif, séparer faits, calcul pédagogique et point à renvoyer au professionnel compétent.\n\nJ. Erreur fréquente. Commencer par un produit sans regarder la famille.\n\nK–L. Exercice. Quelle est l’idée centrale, et quelle limite faut-il dire ? Correction : Cartographier héritiers, biens et liquidités.\n\nM. Question. Peut-on conclure sans pièce ni source à jour ? Non.\n\nN. Synthèse. Mécanisme, calcul daté, limite.\n\nO. Glossaire. Retenir le terme avec sa limite.\n\nP–Q. Sources. Sources du module, vérifiées ou explicitement à relire. Vérifié le 19/12/2026. Ce cours n’est pas un conseil personnalisé."
-    }
-  ],
-  "schemas": [
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    id: "pat-m08",
+    verifiedAt: "2026-12-19",
+    objectives: [
+        "Distinguer ordre des héritiers, réserve et quotité disponible.",
+        "Calculer des droits en ligne directe avec l’abattement de 100 000 € et le barème autorisé.",
+        "Séparer succession et assurance-vie, avec les abattements vérifiés.",
+        "Lire le pacte Dutreil sans inventer de pourcentage ni de durée."
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    steps: [
+      {
+        title: "1. Introduction au droit des successions",
+        body: "A. Introduction. La succession est la transmission du patrimoine d’une personne décédée. Elle ne commence pas par un calcul d’impôt. Elle commence par l’ouverture de la succession, l’identification des héritiers, l’inventaire des biens et des dettes, et, s’il y a lieu, la liquidation du régime matrimonial. Le notaire liquide la succession : il établit l’actif, le passif, les droits de chacun et la déclaration. Ce cours n’est pas un conseil personnalisé et ne remplace pas cette liquidation. Ce chapitre pose le vocabulaire et l’ordre des opérations, avant l’ordre des héritiers, la réserve et les droits.\n\nB. Objectifs. L’élève doit définir la succession, l’héritier, le légataire et l’actif net. Il doit distinguer dévolution légale et testament. Il doit expliquer pourquoi l’inventaire précède le partage et le calcul des droits. Il doit nommer le rôle du notaire dans la liquidation. Il doit enfin refuser un partage improvisé ou un calcul de droits avant d’avoir identifié la famille, les biens et les dettes.\n\nC. Définitions. La succession est la transmission, au décès, des biens, droits et obligations du défunt. L’héritier est la personne appelée par la loi à recueillir tout ou partie de la succession. Le légataire est la personne gratifiée par testament. L’actif brut est la valeur des biens. Le passif comprend les dettes et charges déductibles selon les règles applicables. L’actif net est l’actif brut moins le passif. La dévolution légale est la désignation des héritiers par la loi, en l’absence de dispositions contraires dans les limites de la réserve. L’indivision successorale est la situation dans laquelle plusieurs héritiers détiennent ensemble les biens avant le partage. La liquidation est l’ensemble des opérations qui établissent les droits et les comptes. Le notaire est l’officier public qui reçoit les actes et liquide la succession, notamment lorsque la loi rend son intervention nécessaire.\n\nD. Mécanisme. Au décès, la succession s’ouvre. On recherche s’il existe un testament, une donation au dernier vivant, un contrat de mariage et des donations antérieures. On identifie le conjoint, le partenaire de Pacs, les descendants et les autres parents. On sépare, si le défunt était marié, les biens propres et les biens communs, car la succession ne comprend pas automatiquement tout ce que le couple détenait. On inventorie les biens et les dettes. On détermine ensuite qui hérite et pour quelle part, selon la loi ou selon le testament dans la limite de la réserve. Les héritiers peuvent accepter, accepter à concurrence de l’actif net, ou renoncer, selon les règles du Code civil. Avant le partage, les biens sont en indivision. Le notaire conduit ces opérations, rédige les actes nécessaires et prépare la déclaration fiscale. Les droits de succession se calculent ensuite, héritier par héritier, selon le lien de parenté. Aucune de ces étapes ne se saute.\n\nE. Cadre juridique. Le Code civil organise l’ouverture de la succession, la dévolution, l’option des héritiers, l’indivision et le partage. Service-Public, fiche F14198, décrit l’évaluation de la succession et le calcul des droits, et rappelle que l’intervention du notaire est obligatoire en présence d’un bien immobilier. La même source indique que l’actif net taxable s’obtient en soustrayant les dettes de l’actif brut. Service-Public F2529, vérifiée le 16 juin 2026, expose les règles pour hériter, avec ou sans testament. Le partenaire de Pacs et le concubin n’ont pas, en l’absence de libéralité, les mêmes droits que l’époux. Ce cours n’invente pas les délais d’option ni les délais de déclaration : ils se lisent dans le texte en vigueur. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un défunt fictif laisse un appartement, un compte bancaire et un emprunt. Deux enfants fictifs pensent pouvoir partager l’appartement dès la semaine du décès, sans notaire, parce qu’ils sont d’accord. L’appartement rend l’intervention du notaire obligatoire. L’emprunt doit être inventorié. Si le défunt était marié, il faut d’abord liquider le régime matrimonial. Le partage improvisé peut être inopposable et fiscalement incomplet. L’exemple ne décrit aucune famille réelle.\n\nG. Calcul. Le calcul préparatoire est : actif net égale actif brut moins passif. Ce résultat n’est pas encore la part de chaque héritier, ni la base des droits. Il faut ensuite appliquer la dévolution, puis, pour chaque héritier, l’abattement et le barème. Sur un exemple fictif, des biens de 200 000 € et des dettes de 40 000 € donnent un actif net de 160 000 €. Cette somme n’est pas la part d’un enfant tant que la famille et le régime matrimonial ne sont pas établis. Aucun droit n’est calculé à ce stade.\n\nH. Schéma. La chaîne est : Décès, Testament ou loi, Famille, Régime matrimonial, Inventaire, Actif net, Dévolution, Partage, Déclaration. Le schéma du chapitre est : Famille, Biens, Dettes, Notaire, Partage, Droits. Le calcul fiscal vient après la liquidation civile.\n\nI. Mise en situation. Une famille fictive demande « combien on paie » avant d’avoir dit s’il y a un conjoint, des enfants, un testament et un bien immobilier. L’élève doit refuser le chiffre. Il demande l’acte de décès, le livret de famille, le contrat de mariage, le testament s’il existe, la liste des biens et des dettes. Il rappelle que le notaire liquide la succession. La mise en situation se conclut par une liste de pièces, pas par un montant de droits.\n\nJ. Erreurs fréquentes. Improviser un partage. Confondre biens communs et biens de la succession. Oublier les dettes. Traiter le partenaire de Pacs comme un époux en l’absence de testament. Calculer les droits avant l’actif net. Croire que l’accord des enfants dispense du notaire lorsqu’il y a un immeuble. Oublier le testament. Confondre héritier et légataire. Ces erreurs faussent la liquidation.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un défunt fictif laisse un immeuble et deux enfants. Les enfants veulent partager sans notaire. Pourquoi cette méthode est-elle insuffisante ? Quelles trois opérations précèdent le calcul des droits ?\n\nL. Correction. La méthode est insuffisante parce que la présence d’un immeuble rend l’intervention du notaire obligatoire, selon Service-Public. Il faut aussi vérifier la situation familiale, l’existence d’un testament et les dettes. Avant le calcul des droits, il faut inventorier les biens et les dettes, déterminer l’actif net, puis établir la part de chaque héritier selon la dévolution. Le notaire liquide la succession. La correction ne calcule aucun droit.\n\nM. Question. Peut-on liquider une succession comportant un immeuble sans notaire ? Non. Service-Public indique que l’intervention du notaire est obligatoire en présence d’un bien immobilier. Le notaire liquide la succession.\n\nN. Synthèse. La succession commence par la famille, les biens et les dettes. Le notaire liquide. L’actif net n’est pas encore la part taxable. La loi ou le testament désigne les héritiers, dans la limite de la réserve. Le chapitre suivant traite l’ordre des héritiers.\n\nO. Glossaire. Succession : transmission au décès. Héritier : personne appelée par la loi. Légataire : personne gratifiée par testament. Actif brut : valeur des biens. Passif : dettes et charges. Actif net : actif brut moins passif. Dévolution légale : désignation des héritiers par la loi. Indivision : détention commune avant partage. Liquidation : établissement des droits et des comptes.\n\nP. Sources. Service-Public F14198, évaluation de la succession et calcul des droits. Service-Public F2529, règles pour hériter, vérifiée le 16 juin 2026. Service-Public F1296, indivision entre héritiers. Code civil, via Légifrance.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Aucun délai d’option ni de déclaration n’a été inventé. Le rôle du notaire dans la liquidation est rappelé. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "2. Ordre des héritiers",
+        body: "A. Introduction. L’ordre des héritiers est le classement légal qui désigne qui hérite lorsque le défunt n’a pas réglé autrement sa succession, et qui encadre aussi les droits en présence d’un testament. Les enfants, le conjoint, les parents et les frères et sœurs n’occupent pas la même place. Le partenaire de Pacs et le concubin n’héritent pas de plein droit. L’époux survivant a une place particulière, qui dépend de la présence d’enfants et du régime matrimonial. Ce chapitre lit cet ordre, en renvoyant les fractions précises à la fiche en vigueur lorsque le cours ne les fige pas comme chiffres de calcul fiscal.\n\nB. Objectifs. L’élève doit réciter les quatre ordres d’héritiers en l’absence de conjoint, tels que Service-Public les présente. Il doit expliquer que chaque ordre exclut les suivants. Il doit décrire la place de l’époux survivant, en distinguant présence ou absence d’enfants. Il doit dire que le partenaire de Pacs et le concubin n’héritent pas sans libéralité. Il doit enfin rappeler que le régime matrimonial se liquide avant le partage successoral.\n\nC. Définitions. La dévolution légale est le classement des héritiers par la loi. Le premier ordre comprend les enfants et leurs descendants. Le deuxième ordre comprend les parents, les frères et sœurs et les descendants de ces derniers. Le troisième ordre comprend les ascendants autres que les parents. Le quatrième ordre comprend les collatéraux autres que les frères et sœurs. La représentation permet aux descendants d’un héritier prédécédé, renonçant ou indigne de venir à sa place, dans les conditions du Code civil. L’époux survivant est le conjoint non divorcé au jour du décès. Le partenaire de Pacs n’est pas un époux. Le concubin n’a pas de vocation légale. Le régime matrimonial détermine ce qui appartient déjà au survivant avant la succession.\n\nD. Mécanisme. En l’absence de testament, la loi désigne les héritiers. S’il y a des enfants, ils sont au premier rang. L’époux hérite dans tous les cas, mais sa part varie selon qu’il y a des enfants, selon que ces enfants sont communs ou non, et selon le régime matrimonial. Service-Public F2529 détaille ces parts ; elles doivent être relues dans la fiche en vigueur au jour du dossier. S’il n’y a pas d’enfant, les parents, les frères et sœurs et l’époux se partagent la succession selon les tableaux de la fiche. Les ordres suivants n’héritent que si les ordres précédents sont vides. La représentation peut faire venir des petits-enfants à la place d’un enfant. Le partenaire de Pacs ou le concubin ne reçoit rien de la loi successorale, sauf donation ou testament, et dans la limite de la réserve s’il existe des héritiers réservataires. Avant tout partage, si le défunt était marié sous un régime de communauté, on partage d’abord la communauté.\n\nE. Cadre juridique. Service-Public F2529, vérifiée le 16 juin 2026, expose l’ordre des héritiers, la place de l’époux, les parts en présence ou en l’absence d’enfants, et l’absence de droit légal du partenaire de Pacs et du concubin. Le Code civil, articles relatifs à la dévolution, est la source normative. Les fractions de parts successorales figurant sur la fiche doivent être relues au jour du dossier ; ce chapitre enseigne l’ordre et le mécanisme, et renvoie le détail des quotes-parts à cette fiche lorsqu’un calcul précis est demandé. L’adoption plénière confère les mêmes droits successoraux qu’une filiation, selon les règles applicables. Ce cours n’est pas un conseil personnalisé. Le notaire liquide la succession.\n\nF. Exemple fictif, explicitement fictif. Un défunt fictif non marié laisse deux enfants et un partenaire de Pacs. En l’absence de testament, les enfants héritent. Le partenaire de Pacs n’hérite pas de plein droit. Si le défunt avait rédigé un testament en faveur du partenaire, ce testament devrait respecter la réserve des enfants. Autre cas fictif : un défunt marié sans enfant laisse un époux et ses deux parents. L’époux n’est pas seul héritier dans tous les cas : la fiche précise les parts selon que les parents sont vivants. Les exemples sont fictifs.\n\nG. Calcul. Il n’y a pas de formule fiscale nouvelle. Le calcul civil consiste à identifier l’ordre appelé, puis à lire la quote-part dans la fiche en vigueur. On ne répartit pas « à parts égales entre tous les proches ». Sur un cas fictif avec enfants et sans testament, on commence par le premier ordre, puis on lit la place de l’époux dans la fiche. Les droits de succession ne se calculent qu’après cette dévolution. L’abattement de 100 000 € de l’enfant, autorisé par le standard, n’intervient qu’au stade fiscal, pas au stade de l’ordre des héritiers.\n\nH. Schéma. La chaîne est : Testament ou non, Enfants, Époux, Parents et frères, Ascendants, Collatéraux, Pacs ou concubin hors ordre légal. Le schéma du chapitre est : Ordre 1, Ordre 2, Ordre 3, Ordre 4, Époux, Libéralité. Chaque ordre exclut les suivants.\n\nI. Mise en situation. Une famille fictive affirme que « le conjoint reçoit toujours tout » et que « le partenaire de Pacs est comme un époux ». L’élève doit corriger les deux phrases. L’époux hérite, mais sa part dépend de la famille et du régime. Le partenaire de Pacs n’hérite pas sans libéralité. Il faut aussi demander s’il existe un testament. La mise en situation se conclut par la lecture de F2529, pas par une quote-part de mémoire si la fiche n’a pas été ouverte.\n\nJ. Erreurs fréquentes. Dire que le conjoint reçoit toujours tout. Assimiler Pacs et mariage pour la succession. Oublier la représentation. Appeler les frères et sœurs alors qu’il y a des enfants. Oublier la liquidation du régime matrimonial. Confondre vocation successorale et exonération fiscale. Le conjoint peut être héritier et exonéré de droits, ce qui sont deux questions. Donner au concubin une part légale. Ces erreurs faussent le partage.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un défunt fictif, non marié, laisse un enfant et un partenaire de Pacs, sans testament. Qui hérite de plein droit ? Le partenaire a-t-il une vocation légale ? Pourquoi faut-il encore demander s’il existe un contrat de mariage si le défunt avait été marié ?\n\nL. Correction. En l’absence de testament, l’enfant hérite. Le partenaire de Pacs n’a pas de vocation légale. Il ne recevrait une part que par libéralité, dans la limite de la réserve. Si le défunt avait été marié, il faudrait liquider le régime matrimonial avant de déterminer la masse successorale, car une partie des biens peut déjà appartenir au survivant. La correction ne chiffre pas la part de l’époux dans les autres configurations : cette part se lit dans F2529.\n\nM. Question. Le partenaire de Pacs hérite-t-il de plein droit, comme l’époux ? Non. Service-Public indique qu’en l’absence de testament ou de donation, le partenaire de Pacs et le concubin n’ont aucun droit sur la succession.\n\nN. Synthèse. La loi classe les héritiers par ordres. L’époux a une place particulière. Le Pacs et le concubinage n’ouvrent pas de vocation légale. Les quotes-parts se lisent dans la fiche en vigueur. Le notaire liquide. Le chapitre suivant traite la réserve héréditaire.\n\nO. Glossaire. Dévolution légale : classement des héritiers par la loi. Ordre : catégorie d’héritiers qui exclut les suivantes. Représentation : venue des descendants à la place d’un héritier. Époux survivant : conjoint non divorcé. Partenaire de Pacs : partenaire sans vocation légale. Concubin : personne sans vocation légale. Régime matrimonial : règles patrimoniales du mariage. Quote-part : fraction de la succession, à lire dans la fiche.\n\nP. Sources. Service-Public F2529, règles pour hériter, vérifiée le 16 juin 2026. Code civil, dévolution successorale, Légifrance. Service-Public F14198 pour la suite de la liquidation.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. L’ordre des héritiers est repris de Service-Public F2529. Les quotes-parts de détail doivent être relues dans la fiche au jour du dossier. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "3. Réserve héréditaire",
+        body: "A. Introduction. La réserve héréditaire est la part de la succession que la loi réserve à certains héritiers, dits réservataires. Elle limite la liberté de donner ou de léguer. En présence d’héritiers réservataires, le défunt ne peut pas disposer de la totalité de son patrimoine au profit de n’importe qui. Les descendants sont réservataires. En l’absence de descendant, l’époux survivant est réservataire. La réserve se calcule sur une masse qui tient compte des biens existants, des dettes et des donations antérieures. Les fractions dépendent du nombre d’enfants et se lisent dans le Code civil et dans Service-Public. Ce chapitre explique le mécanisme et la protection de la réserve.\n\nB. Objectifs. L’élève doit définir la réserve et l’héritier réservataire. Il doit dire qui est réservataire selon la fiche. Il doit expliquer que la réserve se calcule sur une masse reconstituée, pas seulement sur les biens restants au décès. Il doit rappeler que les fractions se lisent dans le texte en vigueur. Il doit enfin distinguer réserve civile et abattement fiscal : l’abattement de 100 000 € ne mesure pas la réserve.\n\nC. Définitions. La réserve héréditaire est la part impérativement dévolue aux héritiers réservataires. L’héritier réservataire est, selon Service-Public, l’enfant ou son descendant, et, à défaut de descendant, l’époux survivant. La quotité disponible est la part dont le défunt peut disposer librement ; elle est le complément de la réserve. La masse de calcul comprend les biens existants au décès, moins les dettes, plus les donations réunies fictivement selon les règles du Code civil. La réduction est l’action qui ramène une libéralité excessive dans la limite de la quotité disponible. La renonciation à la réserve n’est pas présumée. L’ordre public successoral signifie que l’on ne peut pas écarter la réserve par une clause. L’abattement fiscal est une réduction de base imposable, sans rapport avec la fraction de réserve.\n\nD. Mécanisme. On identifie d’abord les héritiers réservataires. On reconstitue ensuite la masse de calcul. On applique la fraction de réserve correspondant à la situation familiale, telle qu’elle figure dans le texte en vigueur. Service-Public F2529 indique les fractions selon le nombre d’enfants et la réserve de l’époux en l’absence d’enfant ; ces fractions doivent être relues dans la fiche au jour du dossier. Si les donations et legs dépassent la quotité disponible, les réservataires peuvent demander la réduction. La réserve se partage entre les réservataires selon les règles de dévolution. Une donation ancienne peut donc encore compter pour la réserve, même si elle n’est plus rappelée fiscalement après le délai de rappel fiscal. Le notaire établit cette masse lors de la liquidation. On ne calcule pas la réserve en appliquant l’abattement de 100 000 €.\n\nE. Cadre juridique. Le Code civil, notamment les articles relatifs à la réserve et à la quotité disponible, fixe le principe. Service-Public F2529, vérifiée le 16 juin 2026, présente les héritiers réservataires et les fractions de réserve selon le nombre d’enfants, ainsi que la réserve de l’époux en l’absence d’enfant. Le standard de ce cours demande de ne pas inventer de seuil. Les fractions de réserve sont des règles civiles publiées par Service-Public ; pour un dossier réel, elles doivent être relues dans la fiche et le Code en vigueur, car une réforme peut les modifier. Le notaire liquide la succession et vérifie la réserve. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un parent fictif a deux enfants et lègue la totalité de ses biens à un ami, par testament. Les enfants sont réservataires. Le legs ne peut pas les priver de leur réserve. L’ami ne peut recevoir que la quotité disponible, dont la fraction se lit dans la fiche. Si le parent avait déjà donné une partie importante de son patrimoine, cette donation entre dans la masse de calcul. L’exemple est fictif. Il ne chiffre pas la réserve.\n\nG. Calcul. Le calcul de principe est : masse de calcul égale biens existants moins dettes plus donations réunies fictivement. Réserve égale masse multipliée par la fraction lue dans le texte. Quotité disponible égale masse moins réserve. Sur un exemple fictif, on peut poser une masse de 200 000 €, mais on n’applique pas une fraction de mémoire si la fiche n’a pas été relue. L’exemple officiel de Service-Public sur une part de 150 000 € et un abattement de 100 000 € concerne les droits, pas la réserve. Les deux calculs ne se mélangent pas.\n\nH. Schéma. La chaîne est : Réservataires, Masse de calcul, Fraction lue, Réserve, Quotité disponible, Réduction éventuelle. Le schéma du chapitre est : Famille, Masse, Réserve, Disponible, Réduction. L’abattement fiscal n’est pas dans cette chaîne.\n\nI. Mise en situation. Un testament fictif attribue tout à un tiers. Les héritiers demandent seulement s’ils paieront des droits. L’élève doit d’abord poser la question civile : existe-t-il des réservataires, et le testament respecte-t-il la réserve ? Les droits se calculent ensuite sur ce que chacun reçoit effectivement après liquidation. Le notaire conduit ce calcul. La mise en situation se conclut par la priorité de la réserve sur le calcul fiscal.\n\nJ. Erreurs fréquentes. Croire qu’un testament permet tout. Confondre réserve et abattement de 100 000 €. Calculer la réserve sur les seuls biens restants, en oubliant les donations. Oublier l’époux réservataire en l’absence d’enfant. Réciter une fraction sans relire la fiche. Croire que la réserve se paie en argent dans tous les cas, sans regarder les règles de partage. Oublier la réduction. Ces erreurs mélangent droit civil et droit fiscal.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un défunt fictif laisse un enfant et un testament qui donne tout à un ami. L’enfant peut-il être entièrement écarté ? La réserve se calcule-t-elle avec l’abattement de 100 000 € ? Qui liquide ce point ?\n\nL. Correction. L’enfant ne peut pas être entièrement écarté, car il est héritier réservataire. Le testament ne peut disposer librement que de la quotité disponible, dont la fraction se lit dans le texte en vigueur. La réserve ne se calcule pas avec l’abattement de 100 000 € : cet abattement est fiscal. Le notaire liquide la succession et vérifie la masse de calcul, y compris les donations. La correction ne chiffre pas la fraction.\n\nM. Question. Un testament peut-il supprimer la réserve des héritiers réservataires ? Non, en principe. La réserve est d’ordre public. Seuls les réservataires peuvent, dans les conditions de la loi, ne pas la revendiquer.\n\nN. Synthèse. La réserve protège certains héritiers. Elle se calcule sur une masse reconstituée. Les fractions se lisent dans le texte en vigueur. Elle ne se confond pas avec l’abattement fiscal. Le notaire liquide. Le chapitre suivant traite la quotité disponible.\n\nO. Glossaire. Réserve héréditaire : part légale des réservataires. Réservataire : héritier protégé par la réserve. Quotité disponible : part libre. Masse de calcul : base civile de la réserve. Réduction : action contre une libéralité excessive. Donation réunie fictivement : donation réintégrée pour le calcul. Ordre public : règle à laquelle on ne déroge pas. Abattement fiscal : réduction de base imposable, distincte.\n\nP. Sources. Service-Public F2529, vérifiée le 16 juin 2026. Code civil, réserve et quotité disponible, Légifrance. Service-Public F14198 pour la liquidation.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Les fractions de réserve doivent être relues dans Service-Public et le Code civil au jour du dossier. L’abattement fiscal de 100 000 € n’est pas utilisé comme mesure de la réserve. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "4. Quotité disponible",
+        body: "A. Introduction. La quotité disponible est la part du patrimoine dont une personne peut disposer librement, par donation ou par testament, sans porter atteinte à la réserve. Elle est le complément de la réserve. Plus la réserve est large, plus la quotité disponible est étroite. En l’absence d’héritier réservataire, la liberté de disposer est en principe entière. Entre époux, une quotité disponible spéciale peut exister ; ses options se lisent dans le Code civil et la fiche. Ce chapitre apprend à calculer la liberté de transmettre, sans confondre cette liberté avec un avantage fiscal.\n\nB. Objectifs. L’élève doit définir la quotité disponible comme le complément de la réserve. Il doit expliquer qu’elle se calcule sur la même masse que la réserve. Il doit dire que les fractions se lisent dans le texte en vigueur. Il doit distinguer quotité disponible ordinaire et quotité disponible spéciale entre époux, en renvoyant le détail au texte. Il doit enfin rappeler qu’une libéralité qui dépasse la quotité disponible peut être réduite.\n\nC. Définitions. La quotité disponible ordinaire est la part librement transmissible à toute personne, dans la limite légale. La quotité disponible spéciale entre époux est la part que le défunt peut laisser à son conjoint, selon des options prévues par le Code civil. La libéralité est une donation ou un legs. L’imputation est le rattachement d’une libéralité à la réserve ou à la quotité disponible, selon les règles civiles. Le legs universel attribue tout ou une quote-part de la succession, dans la limite de la réserve. Le legs particulier porte sur un bien déterminé. La réduction en valeur ou en nature suit les règles du Code civil. La masse de calcul est la même que pour la réserve.\n\nD. Mécanisme. On reconstitue la masse. On détermine la réserve selon la famille et le texte en vigueur. La quotité disponible est ce qui reste. Le défunt peut attribuer cette quotité à un enfant, au conjoint, à un partenaire, à un tiers ou à une association. Il ne peut pas, par ce moyen, entamer la réserve. Si plusieurs libéralités existent, on les impute dans l’ordre prévu par la loi, puis on réduit celles qui excèdent. Entre époux, le défunt peut, s’il a des enfants, choisir entre plusieurs quotités spéciales ; ces options se lisent dans le texte, elles ne s’inventent pas. Le notaire calcule la quotité disponible lors de la liquidation et, s’il y a lieu, propose la réduction. Une stratégie de transmission commence donc par la mesure de la quotité disponible, pas par le choix d’un produit.\n\nE. Cadre juridique. Service-Public F2529, vérifiée le 16 juin 2026, définit la quotité disponible comme la part restante après la réserve, et donne des exemples de fractions selon le nombre d’enfants. Ces fractions doivent être relues dans la fiche et le Code civil au jour du dossier. Le Code civil organise aussi la quotité disponible spéciale entre époux. Le notaire liquide la succession. Ce cours ne rédige pas de testament. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un défunt fictif a trois enfants. Il veut léguer un appartement à un ami. Il ne peut le faire que dans la limite de la quotité disponible, après reconstitution de la masse. S’il a déjà donné une somme importante à l’un des enfants, cette donation compte. Le legs à l’ami peut être réduit s’il dépasse la quotité disponible. L’exemple est fictif. Il ne chiffre pas la fraction, qui doit être lue dans la fiche.\n\nG. Calcul. Quotité disponible égale masse de calcul moins réserve. La réserve égale masse multipliée par la fraction lue dans le texte. Sur un exemple fictif, masse de 200 000 €, on écrit d’abord la fraction relue, puis on calcule. On n’utilise pas l’exemple fiscal de Service-Public, part de 150 000 € et abattement de 100 000 €, pour mesurer la quotité disponible. Ce sont deux opérations distinctes.\n\nH. Schéma. La chaîne est : Masse, Réserve lue, Quotité disponible, Libéralités, Imputation, Réduction. Le schéma du chapitre est : Masse, Réserve, Disponible, Legs, Réduction. La liberté s’arrête à la réserve.\n\nI. Mise en situation. Un projet fictif de testament donne « la quotité disponible » sans dire à qui, et sans masse de calcul. L’élève doit demander la composition familiale, les donations antérieures et le texte des fractions. Il rappelle qu’entre époux une quotité spéciale peut exister. Il renvoie le calcul au notaire. La mise en situation se conclut par l’impossibilité de chiffrer sans masse et sans fiche relue.\n\nJ. Erreurs fréquentes. Confondre quotité disponible et abattement fiscal. Donner toute la quotité disponible et entamer encore la réserve. Oublier les donations antérieures. Ignorer la quotité spéciale entre époux. Réciter une fraction sans relire la fiche. Croire que la quotité disponible est toujours la moitié. Oublier la réduction. Ces erreurs fragilisent le testament.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un défunt fictif veut avantager son conjoint au-delà de ce que la loi lui donne sans testament. Peut-il utiliser la quotité disponible ? Cette liberté est-elle illimitée s’il a des enfants ? Où lit-on les fractions ?\n\nL. Correction. Il peut utiliser la quotité disponible, et éventuellement la quotité disponible spéciale entre époux, dont les options se lisent dans le Code civil. Cette liberté n’est pas illimitée s’il a des enfants : la réserve des descendants doit être respectée. Les fractions se lisent dans Service-Public F2529 et le Code civil en vigueur. Le notaire liquide. La correction ne chiffre pas la fraction.\n\nM. Question. La quotité disponible est-elle la part réservée aux enfants ? Non. La réserve est la part des réservataires. La quotité disponible est le complément, librement transmissible.\n\nN. Synthèse. La quotité disponible est la part libre, complément de la réserve. Elle se calcule sur la masse reconstituée. Les fractions se lisent dans le texte en vigueur. Une libéralité excessive peut être réduite. Le chapitre suivant passe au calcul fiscal : les droits de succession.\n\nO. Glossaire. Quotité disponible : part librement transmissible. Quotité spéciale entre époux : faculté particulière au profit du conjoint. Libéralité : donation ou legs. Legs universel : legs de tout ou partie de la succession. Legs particulier : legs d’un bien déterminé. Imputation : rattachement d’une libéralité. Réduction : retour dans la limite disponible. Masse de calcul : base commune à la réserve et à la quotité.\n\nP. Sources. Service-Public F2529, vérifiée le 16 juin 2026. Code civil, quotité disponible, Légifrance. Service-Public F14198.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Les fractions de quotité disponible doivent être relues dans le texte en vigueur. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "5. Droits de succession",
+        body: "A. Introduction. Les droits de succession sont l’impôt dû par chaque héritier ou légataire sur la part qu’il reçoit, après abattement et application d’un barème qui dépend du lien avec le défunt. Le calcul se fait personne par personne, pas sur la masse globale. Le conjoint marié et le partenaire de Pacs sont exonérés de droits de succession. On ne leur applique pas l’abattement de l’enfant. Le barème en ligne directe est progressif. Le notaire liquide la succession et prépare la déclaration. Ce chapitre pose la méthode de calcul, avec les chiffres autorisés du standard.\n\nB. Objectifs. L’élève doit décrire les deux temps du calcul : abattement, puis barème. Il doit dire que le conjoint et le partenaire de Pacs sont exonérés. Il doit appliquer le barème en ligne directe sur une base fictive, par tranches. Il doit rappeler que l’exemple officiel d’une part de 150 000 € et d’un abattement de 100 000 € donne une base de 50 000 €. Il doit enfin refuser d’appliquer le barème avant d’avoir identifié l’héritier.\n\nC. Définitions. Les droits de succession sont les droits de mutation par décès. La part taxable est la part de l’héritier après les corrections et abattements applicables. L’abattement est la somme retranchée de la part avant le barème. Le barème progressif applique des taux différents par tranches. La ligne directe comprend notamment les enfants et les ascendants, selon la fiche. L’exonération est la dispense de droits, notamment pour le conjoint survivant et le partenaire de Pacs. La déclaration de succession est le document fiscal, en principe établi avec le notaire. La liquidation fiscale suit la liquidation civile. Le simulateur officiel peut estimer les droits, sans remplacer la déclaration.\n\nD. Mécanisme. On détermine la part civile de chaque héritier. On identifie le lien avec le défunt. Si l’héritier est le conjoint ou le partenaire de Pacs, il est exonéré : on ne calcule pas de droits et on ne lui applique pas l’abattement enfant. Si l’héritier est un enfant, on applique l’abattement de 100 000 €, en tenant compte de certaines donations déjà reçues. On applique ensuite le barème en ligne directe sur la base restante, tranche par tranche. Les autres héritiers ont d’autres abattements et d’autres barèmes, qui ne sont pas recopiés ici sauf à citer la fiche et à dire de la revérifier. Les droits se paient selon les délais du texte en vigueur. Le notaire conduit la déclaration. Un calcul global sur toute la succession, sans répartition, est faux.\n\nE. Cadre juridique. Service-Public F35794, vérifiée le 19 août 2026, expose le calcul des droits selon le lien, l’exonération du conjoint et du partenaire de Pacs, l’abattement de 100 000 € de l’enfant au décès de chacun des deux parents, et le barème en ligne directe : jusqu’à 8 072 € à 5 % ; de 8 073 à 12 109 € à 10 % ; de 12 110 à 15 932 € à 15 % ; de 15 933 à 552 324 € à 20 % ; de 552 325 à 902 838 € à 30 % ; de 902 839 à 1 805 677 € à 40 % ; au-delà à 45 %. Service-Public A18843 donne l’exemple d’une part de 150 000 €, d’un abattement de 100 000 € et d’une base de 50 000 €. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. On reprend l’exemple officiel : part de 150 000 €, abattement enfant de 100 000 €, base de 50 000 €. Sur cette base, le barème donne : 8 072 € à 5 % soit 403,60 € ; 4 037 € à 10 % soit 403,70 € ; 3 823 € à 15 % soit 573,45 € ; 34 068 € à 20 % soit 6 813,60 €. Le total fictif des droits est 8 194,35 €. Ce calcul pédagogique applique le barème autorisé. Il ne décrit aucune succession réelle et ne tient pas compte des donations antérieures, qui pourraient réduire l’abattement disponible. Un conjoint fictif, dans une autre succession, est exonéré : on ne lui applique pas ce calcul.\n\nG. Calcul. Base égale part moins abattement, si l’abattement est disponible. Droits égaux somme des tranches. Sur la base de 50 000 €, le calcul par tranches donne 8 194,35 €. On ne multiplie pas 50 000 € par 20 %, car le barème est progressif. On n’applique pas ce barème au conjoint exonéré. On ne calcule pas les droits d’un frère avec ce barème : le barème des collatéraux se lit dans la fiche, et il n’est pas recopié ici.\n\nH. Schéma. La chaîne est : Part civile, Lien, Exonération ou abattement, Base, Barème par tranches, Droits. Le schéma du chapitre est : Héritier, Lien, Abattement, Barème, Droits. Le conjoint exonéré sort avant le barème.\n\nI. Mise en situation. Un calcul fictif applique 20 % à toute la part d’un enfant, sans abattement, et applique le même taux au conjoint. L’élève doit corriger les deux erreurs. L’enfant bénéficie de l’abattement de 100 000 € s’il est disponible, puis du barème progressif. Le conjoint est exonéré. Le notaire liquide. La mise en situation se conclut par un calcul par tranches, daté.\n\nJ. Erreurs fréquentes. Appliquer l’abattement enfant au conjoint. Taxer le conjoint. Multiplier la base par le taux marginal. Oublier les donations antérieures. Calculer les droits sur la masse globale. Utiliser le barème de ligne directe pour un frère. Oublier que l’abattement s’applique au décès de chacun des deux parents, séparément. Confondre part civile et base fiscale. Ces erreurs faussent les droits.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Part d’un enfant : 150 000 €. Abattement disponible : 100 000 €. Quelle est la base ? Pourquoi ne faut-il pas appliquer 20 % à 50 000 € ? Le conjoint survivant paie-t-il des droits sur sa part ?\n\nL. Correction. La base est 150 000 − 100 000 = 50 000 €, conformément à l’exemple officiel. On n’applique pas 20 % à toute la base, car les premières tranches sont à 5 %, 10 % et 15 %. Le calcul par tranches donne 8 194,35 € sur cette base fictive. Le conjoint survivant est exonéré de droits de succession. Le notaire liquide. La correction suppose l’abattement entièrement disponible.\n\nM. Question. Le conjoint survivant est-il exonéré de droits de succession ? Oui. Service-Public l’indique. On ne lui applique pas l’abattement de l’enfant.\n\nN. Synthèse. Les droits se calculent par héritier, après abattement, par tranches. Le conjoint et le partenaire de Pacs sont exonérés. L’enfant a un abattement de 100 000 € s’il est disponible. Le barème en ligne directe est progressif. Le chapitre suivant détaille les abattements.\n\nO. Glossaire. Droits de succession : impôt de mutation par décès. Part taxable : part après abattement. Abattement : somme retranchée avant le barème. Barème progressif : taux par tranches. Ligne directe : enfants et ascendants, selon la fiche. Exonération : dispense de droits. Déclaration de succession : document fiscal. Tranche : fraction de base soumise à un taux.\n\nP. Sources. Service-Public F35794, vérifiée le 19 août 2026. Service-Public A18843, 16 mars 2026. Service-Public F14198 et F32272. Le notaire pour la déclaration.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. L’abattement de 100 000 €, l’exonération du conjoint et du partenaire de Pacs, et le barème en ligne directe sont ceux du standard. Le calcul de 8 194,35 € est un calcul pédagogique sur la base officielle de 50 000 €. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "6. Abattements",
+        body: "A. Introduction. Un abattement réduit la base taxable avant l’application du barème. En succession, l’abattement dépend du lien de parenté. Le standard de ce cours autorise l’abattement de 100 000 € pour un enfant, applicable au décès de chacun des deux parents, en tenant compte de certaines donations déjà reçues. Le conjoint survivant et le partenaire de Pacs sont exonérés : on ne leur applique pas cet abattement. Les autres abattements, frère, handicap ou autres, ne sont pas ajoutés ici, sauf à citer la fiche et à dire de la revérifier. Le rappel fiscal des donations des quinze années précédentes peut réduire l’abattement encore disponible.\n\nB. Objectifs. L’élève doit définir l’abattement et le distinguer de l’exonération. Il doit citer l’abattement de 100 000 € de l’enfant et ses conditions de principe. Il doit expliquer le rappel fiscal de quinze ans. Il doit refuser d’appliquer l’abattement enfant au conjoint. Il doit enfin renvoyer les autres abattements à la fiche, avec obligation de revérification.\n\nC. Définitions. L’abattement est la somme retranchée de la part avant le barème. L’abattement disponible est ce qui reste après prise en compte des donations rappelées. L’exonération est l’absence de droits, distincte d’un abattement. Le rappel fiscal est la réintégration, pour le calcul des droits, des donations des quinze années précédentes. Les donations de plus de quinze ans, déclarées, sont exclues du rappel. L’abattement de 100 000 € est propre à chaque enfant et s’applique au décès de chacun des parents. Le rapport civil, distinct du rappel fiscal, vise l’égalité entre héritiers. La fiche est la source à revérifier pour tout abattement non listé dans le standard.\n\nD. Mécanisme. Pour un enfant, on part de sa part. On vérifie les donations reçues du même parent dans les quinze années précédentes. Ces donations peuvent avoir déjà consommé tout ou partie de l’abattement et des tranches basses. On applique l’abattement encore disponible, puis le barème. Si une donation récente a déjà utilisé les 100 000 €, la part successorale peut être taxée dès le premier euro, selon l’exemple de Service-Public F32272. L’abattement se reconstitue selon le délai de quinze ans, dans les conditions de la fiche. Pour le conjoint et le partenaire de Pacs, on s’arrête à l’exonération. Pour un frère ou un autre héritier, on ouvre la fiche et on revérifie l’abattement avant tout chiffre. Le notaire applique ces règles lors de la liquidation.\n\nE. Cadre juridique. Service-Public F35794, F14198 et F32272, ainsi que l’actualité A18843, fondent l’abattement de 100 000 €, le rappel de quinze ans et l’exonération du conjoint et du partenaire de Pacs. F32272, vérifiée le 19 novembre 2026, explique que les donations de plus de quinze ans, déclarées, sont exclues du rappel, et que les donations plus récentes sont prises en compte. Le standard interdit d’ajouter d’autres abattements sans citer la fiche et sans dire de la revérifier. Ce cours n’ajoute donc pas ici l’abattement des frères, ni celui du handicap. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un enfant fictif reçoit une part de 150 000 €. Aucune donation n’a été reçue dans les quinze années précédentes. L’abattement de 100 000 € s’applique, la base est 50 000 €. Autre cas fictif : le même enfant a reçu, moins de quinze ans avant le décès, une donation qui a déjà utilisé l’abattement. Il ne peut pas bénéficier une seconde fois des 100 000 €. Sa part peut alors être taxée dès le premier euro, selon le mécanisme de la fiche. Un conjoint fictif n’entre pas dans ce calcul : il est exonéré. Les exemples sont fictifs.\n\nG. Calcul. Abattement encore disponible égale 100 000 € moins la partie déjà utilisée par les donations rappelées, sans descendre sous zéro. Base égale part moins abattement disponible. Sur l’exemple officiel, 150 000 − 100 000 = 50 000 €. Si l’abattement a déjà été entièrement utilisé, la base égale la part. On n’ajoute pas un second abattement non listé. On ne retranche pas 100 000 € de la part du conjoint.\n\nH. Schéma. La chaîne est : Part, Donations des quinze ans, Abattement disponible, Base, Barème. Le schéma du chapitre est : Lien, Rappel, Abattement, Base, Droits. L’exonération du conjoint précède cette chaîne.\n\nI. Mise en situation. Un calcul fictif retire 100 000 € à chaque héritier, y compris au conjoint et à un frère. L’élève doit corriger. Le conjoint est exonéré. Le frère n’a pas l’abattement de l’enfant ; sa fiche doit être relue. Seul l’enfant a l’abattement de 100 000 € autorisé ici, sous réserve des donations rappelées. La mise en situation se conclut par un calcul limité aux chiffres autorisés.\n\nJ. Erreurs fréquentes. Appliquer 100 000 € au conjoint. Appliquer 100 000 € à un frère. Oublier le rappel de quinze ans. Compter deux fois l’abattement pour une même donation. Croire que toute donation ancienne reste rappelée. Confondre rappel fiscal et rapport civil. Ajouter un abattement de handicap sans revérifier la fiche. Oublier que l’abattement vaut au décès de chacun des parents. Ces erreurs faussent la base.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un enfant fictif a une part de 150 000 € et n’a reçu aucune donation rappelée. Quelle est la base avant barème ? Une donation de plus de quinze ans, déclarée, est-elle rappelée ? Le conjoint bénéficie-t-il de l’abattement de 100 000 € ?\n\nL. Correction. La base est 150 000 − 100 000 = 50 000 €. Une donation de plus de quinze ans, déclarée, est exclue du rappel fiscal. Le conjoint ne bénéficie pas de l’abattement de 100 000 € : il est exonéré de droits de succession. Le notaire liquide et vérifie les donations. La correction n’ajoute aucun autre abattement.\n\nM. Question. L’abattement successoral vérifié pour un enfant est-il de 100 000 € ? Oui. Il s’applique au décès de chacun des deux parents, en tenant compte de certaines donations déjà reçues.\n\nN. Synthèse. L’abattement réduit la base. L’enfant a 100 000 €, sous réserve du rappel de quinze ans. Le conjoint et le partenaire de Pacs sont exonérés. Les autres abattements se lisent dans la fiche, avec revérification. Le chapitre suivant traite les donations.\n\nO. Glossaire. Abattement : somme retranchée avant le barème. Abattement disponible : reste après donations rappelées. Rappel fiscal : réintégration des donations de moins de quinze ans. Délai de quinze ans : durée du rappel fiscal. Exonération : dispense de droits. Rapport civil : règle d’égalité entre héritiers. Donation déclarée : donation portée à la connaissance de l’administration. Fiche à revérifier : source des abattements non listés.\n\nP. Sources. Service-Public F35794, vérifiée le 19 août 2026. Service-Public F32272, vérifiée le 19 novembre 2026. Service-Public F14198. Actualité A18843.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Seul l’abattement enfant de 100 000 € est utilisé comme chiffre de cours. Les autres abattements ne sont pas ajoutés. Le rappel de quinze ans est celui du standard. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "7. Donations",
+        body: "A. Introduction. Une donation transmet un bien du vivant du donateur. Elle est un acte de disposition, pas une simple intention. Elle peut consommer l’abattement, être rappelée pendant quinze ans, et compter pour la réserve. Elle peut porter sur une somme, un meuble ou un immeuble. La donation immobilière exige un acte notarié. Le don manuel doit être déclaré selon les règles applicables. Ce chapitre distingue donation, présent d’usage et succession, et rappelle que le notaire intervient lorsque la loi l’exige.\n\nB. Objectifs. L’élève doit définir la donation et le donateur. Il doit expliquer que la donation peut utiliser l’abattement de 100 000 € entre parent et enfant. Il doit dater la donation pour le rappel fiscal de quinze ans. Il doit distinguer don manuel et donation notariée. Il doit enfin rappeler que la donation entre dans la masse de calcul de la réserve.\n\nC. Définitions. La donation est le contrat par lequel le donateur se dépouille actuellement et irrévocablement d’un bien au profit du donataire qui l’accepte. Le donateur est celui qui donne. Le donataire est celui qui reçoit. Le don manuel est la remise matérielle d’un bien mobilier ou d’une somme. La donation notariée est reçue par un notaire, notamment pour un immeuble. Le présent d’usage est un cadeau proportionné, qui n’est pas une donation rapportable dans les conditions du texte. L’irrévocabilité signifie que le donateur ne reprend pas librement le bien, sous réserve des cas légaux de révocation. L’abattement de donation entre parent et enfant est de 100 000 €, selon Service-Public, sur une période de quinze ans. Les droits de donation en ligne directe suivent le même barème que les droits de succession en ligne directe, selon la fiche.\n\nD. Mécanisme. Le donateur choisit le bien et le bénéficiaire, dans la limite de la réserve s’il a des héritiers réservataires. Il fait évaluer le bien s’il ne s’agit pas d’une somme. Il déclare la donation. L’abattement de 100 000 € s’applique si le lien est parent-enfant et s’il n’a pas déjà été utilisé dans les quinze ans. Au-delà, le barème en ligne directe s’applique. Quinze ans plus tard, une nouvelle donation peut, selon la fiche, retrouver l’abattement, sous réserve des règles de délai. Au décès, les donations de moins de quinze ans sont rappelées pour le calcul des droits. Les donations de plus de quinze ans, déclarées, sont exclues du rappel fiscal, mais elles peuvent encore compter pour la réserve civile. Le notaire reçoit les donations immobilières et liquide plus tard la succession.\n\nE. Cadre juridique. Service-Public F14203 et F14205 exposent les droits de donation, l’abattement de 100 000 € entre parent et enfant, et le barème en ligne directe. F32272 expose le rappel fiscal de quinze ans. Le Code civil organise la donation, l’irrévocabilité et le rapport. L’intervention du notaire est obligatoire pour la donation immobilière, selon Service-Public. Les autres abattements de donation ne sont pas recopiés ici, sauf à citer la fiche et à dire de la revérifier. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un parent fictif donne 100 000 € à un enfant fictif, sans donation antérieure dans les quinze ans. L’abattement de 100 000 € peut couvrir la donation, sous réserve des règles. Si le parent donne ensuite, dans le même délai, une nouvelle somme, l’abattement n’est plus disponible. Si le parent décède moins de quinze ans après la première donation, celle-ci est rappelée. L’exemple est fictif. Service-Public donne aussi un exemple de donation de 120 000 €, avec droits calculés sur 20 000 € après abattement ; cet exemple officiel peut être relu sur la fiche.\n\nG. Calcul. Base de donation égale valeur donnée moins abattement disponible. Droits égaux application du barème en ligne directe, par tranches, si le donataire est un enfant. Sur l’exemple officiel de 120 000 € et d’un abattement de 100 000 €, la base est 20 000 €. Les tranches donnent : 8 072 € à 5 % soit 403,60 € ; 4 037 € à 10 % soit 403,70 € ; 3 823 € à 15 % soit 573,45 € ; 4 068 € à 20 % soit 813,60 €. Total 2 194,35 €, arrondi officiel 2 194 € selon la fiche. Ce calcul est celui de Service-Public, pas un dossier réel.\n\nH. Schéma. La chaîne est : Bien, Donataire, Acte ou déclaration, Abattement, Barème, Rappel au décès, Réserve. Le schéma du chapitre est : Donation, Date, Abattement, Droits, Rappel, Réserve. La date commande le rappel.\n\nI. Mise en situation. Un parent fictif remet une somme importante en espèces et pense que « ce n’est pas une donation parce qu’il n’y a pas d’acte ». L’élève doit rappeler la déclaration du don manuel et le rappel fiscal, y compris pour certains dons non déclarés, selon la fiche. Il rappelle aussi la réserve. La mise en situation se conclut par la nécessité de dater et de déclarer, pas par un montage.\n\nJ. Erreurs fréquentes. Croire que toute donation est hors taxe. Oublier la déclaration du don manuel. Oublier le rappel de quinze ans. Confondre présent d’usage et donation. Donner un immeuble sans notaire. Oublier la réserve. Compter à nouveau l’abattement avant le délai. Confondre rappel fiscal et rapport civil. Ces erreurs exposent à un redressement ou à une réduction.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un parent fictif donne 100 000 € à son enfant, sans donation antérieure dans les quinze ans. L’abattement peut-il couvrir cette donation, sous réserve des règles ? Cette donation sera-t-elle rappelée si le parent décède dix ans plus tard ? Qui reçoit une donation immobilière ?\n\nL. Correction. Oui, l’abattement de 100 000 € peut couvrir la donation si aucune donation antérieure ne l’a consommé, sous réserve des règles de la fiche. Si le parent décède dix ans plus tard, la donation est dans le délai de quinze ans et doit être rappelée pour le calcul des droits. Une donation immobilière est reçue par un notaire. La correction ne traite pas les autres abattements.\n\nM. Question. Les donations de plus de quinze ans, déclarées, sont-elles exclues du rappel fiscal ? Oui. Service-Public F32272 l’indique. Elles peuvent néanmoins compter pour la réserve civile.\n\nN. Synthèse. La donation transmet du vivant. Elle peut utiliser l’abattement de 100 000 € entre parent et enfant. Elle se date pour le rappel de quinze ans. Elle compte pour la réserve. Le chapitre suivant traite la donation-partage.\n\nO. Glossaire. Donation : transmission du vivant, irrévocable. Donateur : celui qui donne. Donataire : celui qui reçoit. Don manuel : remise d’un meuble ou d’une somme. Donation notariée : donation reçue par notaire. Présent d’usage : cadeau proportionné. Irrévocabilité : impossibilité de reprendre librement. Rappel fiscal : réintégration au décès dans le délai.\n\nP. Sources. Service-Public F14203, droits de donation. Service-Public F14205, calcul des droits de donation. Service-Public F32272, rappel fiscal. Code civil, donations.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. L’abattement de 100 000 €, le rappel de quinze ans et le barème en ligne directe sont ceux du standard. Les autres abattements de donation ne sont pas ajoutés. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "8. Donation-partage",
+        body: "A. Introduction. La donation-partage est l’acte par lequel une personne distribue et partage de son vivant tout ou partie de ses biens entre ses héritiers présomptifs. Elle organise la répartition, elle ne permet pas de déshériter un réservataire. Elle est reçue par un notaire. Elle peut réduire les conflits futurs sur la valeur des biens déjà donnés, selon les règles du Code civil. Elle n’efface ni l’abattement, ni le rappel fiscal, ni la réserve. Ce chapitre la distingue de la donation simple et du testament.\n\nB. Objectifs. L’élève doit définir la donation-partage. Il doit dire qu’elle est notariée. Il doit expliquer qu’elle répartit entre héritiers, sans supprimer la réserve. Il doit distinguer donation-partage et donation simple. Il doit enfin rappeler que les droits se calculent selon le lien, avec l’abattement de 100 000 € pour un enfant s’il est disponible.\n\nC. Définitions. La donation-partage est une donation assortie d’un partage entre les donataires héritiers. Les héritiers présomptifs sont ceux qui auraient vocation à hériter. L’allotissement est l’attribution d’un lot à chaque donataire. La soulte est la somme versée pour compenser un lot plus important. Le rapport de la donation-partage suit des règles propres, à lire dans le Code civil. La donation-partage transgénérationnelle permet, dans les conditions légales, d’associer plusieurs générations. Le notaire rédige l’acte, vérifie les consentements et accomplit les formalités. La réserve continue de s’appliquer si un héritier est omis ou lésé au-delà de ce que la loi permet.\n\nD. Mécanisme. Les parents choisissent les biens, les évaluent et les répartissent. Chaque enfant reçoit un lot, parfois avec une soulte. L’acte fixe ce qui est donné et ce qui reste. Au décès, les biens déjà partagés dans la donation-partage ne se rediscutent pas comme une donation simple, sous réserve des règles de réévaluation prévues par le texte. Cela peut limiter les conflits, sans garantir l’égalité absolue si les valeurs ont divergé et si le texte impose une réévaluation. Les droits de donation se calculent sur chaque lot, après abattement disponible. Au décès, le rappel fiscal de quinze ans s’applique. Si un enfant a été omis, ses droits réservataires demeurent. Le notaire conduit l’acte et, plus tard, la succession.\n\nE. Cadre juridique. Le Code civil organise la donation-partage. Service-Public F14205 rappelle que l’intervention du notaire est obligatoire pour la donation-partage. Les droits suivent les fiches de donation. L’abattement de 100 000 € et le barème en ligne directe s’appliquent à un enfant, dans les conditions déjà vues. Les règles de réévaluation au décès se lisent dans le Code civil en vigueur. Ce cours ne rédige pas d’acte. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Deux parents fictifs donnent et partagent deux appartements fictifs entre deux enfants fictifs. Un enfant reçoit l’appartement le plus cher et verse une soulte à l’autre. L’acte est notarié. Des années plus tard, au décès, les enfants ne repartagent pas ces appartements comme s’ils n’avaient jamais été attribués, sous réserve des règles de la donation-partage. Si un troisième enfant fictif a été omis, sa réserve peut être invoquée. L’exemple ne décrit aucune famille réelle.\n\nG. Calcul. Pour chaque enfant, base égale valeur du lot moins abattement disponible. Les droits suivent le barème en ligne directe. La soulte n’est pas un cadeau : elle compense l’inégalité des lots. Sur un exemple fictif, un lot de 150 000 € et un abattement disponible de 100 000 € donnent une base de 50 000 €, puis le barème. Ce calcul est pédagogique. Il ne remplace pas l’acte. Si l’abattement a déjà été utilisé par une donation antérieure dans les quinze ans, la base peut être plus élevée. Le notaire applique le rappel avant de liquider les droits.\n\nH. Schéma. La chaîne est : Héritiers, Évaluation, Lots, Soulte éventuelle, Acte notarié, Droits, Réserve, Décès. Le schéma du chapitre est : Partage anticipé, Lots, Notaire, Droits, Réserve. L’omission d’un réservataire reste un risque.\n\nI. Mise en situation. Un projet fictif de donation-partage exclut un enfant « parce qu’il a déjà réussi ». L’élève doit rappeler que la donation-partage ne sert pas à déshériter. L’enfant omis conserve sa réserve. Il faut aussi évaluer les lots et prévoir les soultes. Le notaire rédige l’acte. La mise en situation se conclut par le refus de l’exclusion.\n\nJ. Erreurs fréquentes. Présenter la donation-partage comme un moyen de déshériter. Oublier le notaire. Oublier l’évaluation. Confondre soulte et donation supplémentaire. Croire que les droits disparaissent. Oublier le rappel de quinze ans. Omettre un héritier. Confondre donation-partage et testament. Ces erreurs créent un contentieux.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Une donation-partage fictive attribue tous les biens à un seul des deux enfants. L’autre enfant est-il privé de sa réserve ? L’acte peut-il être sous seing privé ? Les droits de donation disparaissent-ils ?\n\nL. Correction. L’enfant écarté n’est pas privé de sa réserve. La donation-partage organise un partage, elle ne supprime pas les droits réservataires. L’acte doit être notarié. Les droits de donation se calculent selon le lien et l’abattement disponible. Le notaire intervient. La correction ne rédige pas l’acte.\n\nM. Question. La donation-partage permet-elle de déshériter un enfant ? Non. Elle organise la répartition, dans le respect de la réserve.\n\nN. Synthèse. La donation-partage partage de son vivant, par acte notarié. Elle peut limiter certains conflits de valeur, selon le texte. Elle ne supprime ni la réserve, ni les droits, ni le rappel fiscal. Le chapitre suivant traite la transmission par démembrement.\n\nO. Glossaire. Donation-partage : donation avec partage entre héritiers. Héritier présomptif : héritier ayant vocation. Lot : biens attribués à un donataire. Soulte : compensation d’un lot inégal. Allotissement : attribution des lots. Donation transgénérationnelle : donation-partage associant plusieurs générations, sous conditions. Réévaluation : reprise des valeurs au décès, selon le texte. Acte notarié : acte reçu par notaire.\n\nP. Sources. Code civil, donation-partage, Légifrance. Service-Public F14205, obligation de notaire pour la donation-partage. Service-Public F14203 et F32272.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. L’abattement de 100 000 € et le rappel de quinze ans restent ceux du standard. Le notaire reçoit la donation-partage et liquide ensuite la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "9. Transmission par démembrement",
+        body: "A. Introduction. La transmission par démembrement sépare l’usufruit et la nue-propriété. L’usufruitier utilise le bien et en perçoit les revenus. Le nu-propriétaire détient le droit de disposer, sans l’usage tant que dure l’usufruit. À l’extinction de l’usufruit, en principe au décès de l’usufruitier, le nu-propriétaire devient plein propriétaire, sans nouvelle transmission taxable de ce seul fait, selon les règles applicables. La valeur fiscale de la nue-propriété dépend d’un barème lié à l’âge de l’usufruitier. Ce barème doit être lu dans le texte en vigueur. Ce chapitre explique le mécanisme, sans recopier le barème.\n\nB. Objectifs. L’élève doit définir usufruit et nue-propriété. Il doit expliquer une donation de nue-propriété avec réserve d’usufruit. Il doit dire que la valeur fiscale se lit dans le barème en vigueur. Il doit distinguer droits de l’usufruitier et droits du nu-propriétaire. Il doit enfin rappeler que le démembrement ne supprime ni la réserve ni les droits de donation sur la valeur transmise.\n\nC. Définitions. L’usufruit est le droit d’utiliser le bien et d’en percevoir les fruits, sans en disposer. La nue-propriété est le droit de disposer, grevé de l’usufruit. La pleine propriété réunit les deux. La réserve d’usufruit est la clause par laquelle le donateur donne la nue-propriété et conserve l’usufruit. L’extinction de l’usufruit est la fin de ce droit, notamment par le décès de l’usufruitier. Le quasi-usufruit concerne certains biens consomptibles, selon le Code civil. Le barème fiscal de l’article relatif à l’usufruit fixe la valeur de l’usufruit et de la nue-propriété selon l’âge ; il se lit dans le texte en vigueur. La réunion de l’usufruit et de la nue-propriété reconstitue la pleine propriété.\n\nD. Mécanisme. Le parent donne la nue-propriété et conserve l’usufruit. Il continue d’habiter le logement ou d’en percevoir les loyers, selon l’acte. L’enfant devient nu-propriétaire. La base taxable de la donation est la valeur de la nue-propriété, lue dans le barème selon l’âge du donateur, puis diminuée de l’abattement disponible. Au décès du parent, l’usufruit s’éteint et l’enfant devient plein propriétaire. Cette extinction n’est pas, en principe, une nouvelle donation. Pendant le démembrement, les grosses réparations et l’entretien se répartissent selon le Code civil et l’acte. Une vente exige en principe l’accord de l’usufruitier et du nu-propriétaire, ou une répartition du prix. Le notaire reçoit l’acte et applique le barème en vigueur.\n\nE. Cadre juridique. Le Code civil définit l’usufruit et la nue-propriété. Service-Public F14205 indique que, pour un bien donné en nue-propriété, la valeur fiscale dépend d’un barème lié à l’âge du donateur, et renvoie à un simulateur. Ce barème n’est pas dans la liste des chiffres autorisés du cours : il doit être lu dans le texte en vigueur au jour de la donation. L’abattement de 100 000 € et le barème en ligne directe s’appliquent ensuite, si le donataire est un enfant. Le notaire intervient pour la donation immobilière. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Des parents fictifs donnent la nue-propriété d’un appartement fictif à leurs enfants et conservent l’usufruit. Ils continuent d’y habiter. Les enfants ne peuvent pas les faire partir au seul motif qu’ils sont nus-propriétaires. Au décès du dernier usufruitier, selon l’acte, les enfants deviennent pleins propriétaires. La valeur taxable de la donation dépend du barème de l’âge au jour de la donation, à lire dans le texte. L’exemple est fictif.\n\nG. Calcul. Valeur de la nue-propriété égale valeur du bien multipliée par la fraction de nue-propriété lue dans le barème selon l’âge. Base taxable égale cette valeur moins l’abattement disponible. On n’invente pas la fraction. Sur un exemple fictif, si la fiche en vigueur donnait une fraction, on l’appliquerait ; tant qu’elle n’est pas lue, on écrit « valeur à déterminer selon le barème en vigueur ». L’extinction de l’usufruit ne donne pas lieu, en principe, à un second calcul de donation.\n\nH. Schéma. La chaîne est : Pleine propriété, Donation de nue-propriété, Usufruit conservé, Barème d’âge lu, Droits, Extinction, Pleine propriété réunie. Le schéma du chapitre est : Usufruit, Nue-propriété, Barème, Donation, Extinction. Le barème n’est pas rempli de mémoire.\n\nI. Mise en situation. Un projet fictif de donation de nue-propriété affirme que « les enfants deviennent propriétaires et les parents n’ont plus de droits ». L’élève doit corriger. Les parents usufruitiers conservent l’usage et les revenus. Les enfants ont la nue-propriété. La valeur fiscale dépend du barème. Le notaire rédige l’acte. La mise en situation se conclut par la distinction des deux droits.\n\nJ. Erreurs fréquentes. Oublier les droits de l’usufruitier. Inventer le barème d’âge. Taxer à nouveau l’extinction de l’usufruit comme une donation. Croire que le nu-propriétaire peut vendre seul. Oublier l’abattement. Oublier la réserve. Confondre démembrement et indivision. Négliger la répartition des travaux. Ces erreurs faussent l’acte et le calcul.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un parent fictif donne la nue-propriété et conserve l’usufruit. Qui habite le logement ? La valeur taxable est-elle la pleine propriété ? Où lit-on le barème ?\n\nL. Correction. Le parent usufruitier conserve l’usage et peut habiter le logement, selon l’acte. La valeur taxable est la valeur de la nue-propriété, pas nécessairement la pleine propriété. Le barème se lit dans le texte en vigueur, selon l’âge. L’abattement disponible s’applique ensuite. Le notaire reçoit l’acte. La correction ne chiffre pas le barème.\n\nM. Question. À l’extinction de l’usufruit, le nu-propriétaire devient-il en principe plein propriétaire ? Oui. L’usufruit s’éteint, notamment au décès de l’usufruitier, et la pleine propriété se reconstitue, selon les règles applicables.\n\nN. Synthèse. Le démembrement sépare usage et disposition. La donation de nue-propriété se taxe sur une valeur lue dans le barème en vigueur. L’usufruitier conserve ses droits. L’extinction réunit la pleine propriété. Le chapitre suivant traite l’assurance-vie au décès.\n\nO. Glossaire. Usufruit : droit d’usage et de fruits. Nue-propriété : droit de disposer grevé d’usufruit. Pleine propriété : usufruit et nue-propriété réunis. Réserve d’usufruit : conservation de l’usufruit par le donateur. Extinction : fin de l’usufruit. Barème fiscal : valeur de l’usufruit selon l’âge, à lire. Quasi-usufruit : usufruit de biens consomptibles. Réunion : reconstitution de la pleine propriété.\n\nP. Sources. Code civil, usufruit, Légifrance. Service-Public F14205, valeur de la nue-propriété et simulateur. BOFiP pour le barème, à relire au jour de l’acte.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Aucune fraction du barème d’usufruit n’a été recopiée. Le barème doit être lu dans le texte en vigueur. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "10. Assurance-vie et transmission",
+        body: "A. Introduction. Au décès de l’assuré, les capitaux d’assurance-vie sont versés aux bénéficiaires désignés. Ils suivent des règles fiscales propres, distinctes de la succession civile dans de nombreux cas, et distinctes de l’abattement successoral de 100 000 €. L’imposition dépend de l’âge de l’assuré au moment du versement des primes. Les primes versées jusqu’à 70 ans et les primes versées après 70 ans n’obéissent pas au même abattement. Le conjoint marié et le partenaire de Pacs sont exonérés. Ces règles dépendent aussi de la date de souscription du contrat : la fiche doit être relue. Ce chapitre applique uniquement les chiffres autorisés.\n\nB. Objectifs. L’élève doit séparer assurance-vie et succession. Il doit citer l’abattement de 152 500 € par bénéficiaire pour les primes versées jusqu’à 70 ans, puis les taux de 20 % et 31,25 % et le seuil de 700 000 €. Il doit citer l’abattement global de 30 500 € pour les primes versées après 70 ans. Il doit dire que le conjoint et le partenaire de Pacs sont exonérés. Il doit enfin rappeler que la date de souscription peut modifier le régime, et que la fiche F22414 doit être relue.\n\nC. Définitions. Le capital décès est la somme versée au bénéficiaire au décès de l’assuré. La prime est le versement effectué sur le contrat. Le bénéficiaire est la personne désignée par la clause. L’abattement de 152 500 € s’applique par bénéficiaire pour les primes versées jusqu’à 70 ans. Le seuil de 700 000 € sépare le taux de 20 % et le taux de 31,25 % sur la part recueillie. L’abattement de 30 500 € est global pour l’ensemble des contrats, pour les primes versées après 70 ans, puis les droits de succession s’appliquent sur l’excédent des primes. L’exonération du conjoint et du partenaire de Pacs signifie l’absence d’imposition sur les capitaux, selon la fiche. La date de souscription peut faire varier le régime, ce que le cours signale sans inventer d’autres seuils.\n\nD. Mécanisme. Au décès, l’assureur verse le capital au bénéficiaire désigné, si la clause est valable. On distingue les primes selon l’âge au versement. Pour les primes versées jusqu’à 70 ans, chaque bénéficiaire bénéficie d’une exonération jusqu’à 152 500 €. De 152 500 € à 700 000 €, un prélèvement de 20 % s’applique sur la part recueillie. Au-delà de 700 000 €, le prélèvement est de 31,25 %. Pour les primes versées après 70 ans, un abattement global de 30 500 € s’applique à l’ensemble des contrats, puis les droits de succession frappent l’excédent des primes. Les produits peuvent suivre un traitement distinct des primes, à lire dans la fiche. Le conjoint et le partenaire de Pacs sont exonérés, quel que soit l’âge des primes, selon Service-Public. Ces règles dépendent aussi de la date de souscription. Le notaire liquide la succession ; l’assurance-vie se traite avec l’assureur et selon sa fiscalité propre.\n\nE. Cadre juridique. Service-Public F22414, vérifiée le 15 avril 2026, expose la fiscalité de l’assurance-vie au décès, les seuils de 152 500 €, 700 000 €, 20 %, 31,25 % et 30 500 €, l’exonération du conjoint et du partenaire de Pacs, et le fait que l’imposition des rachats dépend de la date de souscription. Le standard reprend ces chiffres et demande de dire que les règles dépendent aussi de la date de souscription, avec renvoi à la fiche. L’abattement successoral de 100 000 € ne s’applique pas à l’assurance-vie avant 70 ans. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un bénéficiaire fictif, qui n’est ni conjoint ni partenaire de Pacs, reçoit un capital correspondant à des primes versées avant 70 ans. La part recueillie est de 152 500 €. Elle est exonérée. Si la part fictive est plus élevée, la fraction entre 152 500 € et 700 000 € est taxée à 20 %, et la fraction au-delà à 31,25 %. Autre cas fictif : des primes versées après 70 ans. L’abattement de 30 500 € est global, puis les droits de succession s’appliquent sur l’excédent des primes. Un conjoint fictif est exonéré. Les exemples ne décrivent aucun contrat réel.\n\nG. Calcul. Avant 70 ans, part taxable de principe égale part recueillie moins 152 500 €, si le bénéficiaire n’est pas exonéré. De 152 500 € à 700 000 €, prélèvement de 20 %. Au-delà, 31,25 %. Après 70 ans, on additionne les primes de l’ensemble des contrats, on retranche 30 500 €, puis on applique les droits de succession sur l’excédent des primes. On ne mélange pas les deux régimes. On ne retranche pas 100 000 € à la place de 152 500 €. On ne taxe pas le conjoint exonéré.\n\nH. Schéma. La chaîne est : Décès, Clause, Âge des primes, Abattement selon l’âge, Taux ou droits, Exonération du conjoint. Le schéma du chapitre est : Primes, 70 ans, Bénéficiaire, Abattement, Prélèvement, Exonération. La date de souscription reste une case à relire.\n\nI. Mise en situation. Un calcul fictif applique l’abattement successoral de 100 000 € à un capital d’assurance-vie versé pour des primes d’avant 70 ans. L’élève doit corriger. Le régime est celui de F22414 : 152 500 € par bénéficiaire, puis 20 % et 31,25 %. Il faut aussi vérifier l’âge des primes, la clause et la date de souscription. Le conjoint est exonéré. La mise en situation se conclut par la séparation des deux régimes.\n\nJ. Erreurs fréquentes. Appliquer 100 000 € à l’assurance-vie. Appliquer 152 500 € aux primes d’après 70 ans. Oublier que 30 500 € est global. Taxer le conjoint. Oublier la date de souscription. Confondre rachat du vivant et capital décès. Oublier la clause bénéficiaire. Mélanger primes et produits sans lire la fiche. Ces erreurs faussent l’imposition.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un bénéficiaire fictif, ni conjoint ni partenaire de Pacs, reçoit un capital lié à des primes versées jusqu’à 70 ans. Quel abattement s’applique par bénéficiaire ? Quels taux viennent ensuite, et à partir de quel seuil ? Le conjoint est-il exonéré ?\n\nL. Correction. L’abattement est de 152 500 € par bénéficiaire. De 152 500 € à 700 000 €, le prélèvement est de 20 %. Au-delà de 700 000 €, il est de 31,25 %. Le conjoint marié et le partenaire de Pacs sont exonérés. Il faut encore relire la fiche, car les règles dépendent aussi de la date de souscription. La correction ne décrit aucun contrat réel.\n\nM. Question. L’abattement successoral de 100 000 € s’applique-t-il au capital d’assurance-vie pour des primes versées jusqu’à 70 ans ? Non. Ce capital suit le régime de F22414, avec 152 500 € par bénéficiaire, sous réserve de la fiche.\n\nN. Synthèse. L’assurance-vie au décès a ses propres abattements, selon l’âge des primes. Avant 70 ans : 152 500 € par bénéficiaire, puis 20 % et 31,25 %. Après 70 ans : 30 500 € global, puis droits de succession sur l’excédent des primes. Le conjoint et le partenaire de Pacs sont exonérés. La date de souscription se relit. Le chapitre suivant traite les clauses bénéficiaires.\n\nO. Glossaire. Capital décès : somme versée au bénéficiaire. Prime : versement sur le contrat. Bénéficiaire : personne désignée. Abattement 152 500 € : exonération par bénéficiaire avant 70 ans. Seuil 700 000 € : passage de 20 % à 31,25 %. Abattement 30 500 € : abattement global après 70 ans. Exonération du conjoint : absence d’imposition des capitaux. Date de souscription : élément pouvant modifier le régime.\n\nP. Sources. Service-Public F22414, vérifiée le 15 avril 2026. Service-Public F35794 pour ne pas confondre avec les droits de succession. Le contrat et la clause bénéficiaire.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Les chiffres 152 500 €, 700 000 €, 20 %, 31,25 % et 30 500 € sont ceux du standard. Les règles dépendent aussi de la date de souscription : la fiche doit être relue. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "11. Clauses bénéficiaires",
+        body: "A. Introduction. La clause bénéficiaire désigne qui reçoit le capital d’assurance-vie au décès de l’assuré. Elle peut être standard ou particulière. Une clause imprécise, ancienne ou contradictoire crée des conflits. « Mes héritiers » et un nom précis ne produisent pas le même résultat. La clause se relit à chaque changement familial : mariage, Pacs, divorce, naissance, décès d’un bénéficiaire. Elle n’est pas un testament, mais elle oriente le capital hors du partage successoral dans de nombreux cas. Ce chapitre apprend à lire une clause, sans en rédiger une pour un client réel.\n\nB. Objectifs. L’élève doit définir la clause bénéficiaire. Il doit distinguer clause nominative et clause par qualité. Il doit expliquer le rang et la représentation dans une clause. Il doit rappeler la nécessité de relire la clause après un changement familial. Il doit enfin dire que l’assureur verse selon la clause, et que le notaire liquide la succession.\n\nC. Définitions. La clause bénéficiaire est la stipulation qui désigne le bénéficiaire du capital. La clause nominative nomme une personne. La clause par qualité désigne une catégorie, par exemple le conjoint ou les enfants. Le bénéficiaire de premier rang est celui qui reçoit en priorité. Le bénéficiaire de second rang reçoit si le premier ne peut ou ne veut pas recevoir. La représentation, dans une clause, permet aux descendants de venir à la place d’un bénéficiaire prédécédé, si la clause le prévoit. L’acceptation du bénéficiaire, dans les conditions du Code des assurances, peut limiter la faculté de modification. La clause démembrée attribue l’usufruit à l’un et la nue-propriété à l’autre. La clause imprécise est une désignation qui ne permet pas d’identifier le bénéficiaire avec certitude.\n\nD. Mécanisme. À la souscription, l’assuré rédige la clause. Il peut la modifier tant que le bénéficiaire n’a pas accepté dans les formes. Au décès, l’assureur recherche le bénéficiaire. Si la clause nomme une personne décédée sans rang suivant, le capital peut tomber dans la succession, selon les règles applicables. Si la clause dit « mon conjoint », il faut vérifier qui est le conjoint au jour du décès, ce qui peut poser question après un divorce. Si la clause dit « mes enfants nés ou à naître, vivants ou représentés », le résultat diffère d’une clause qui nomme un seul enfant. Une clause ancienne désignant un ex-conjoint peut produire un effet non voulu. La relecture est donc une opération de transmission, pas une formalité. Le capital versé suit ensuite la fiscalité de F22414. Le notaire n’est pas le rédacteur de la clause, mais il doit en connaître l’existence pour la liquidation.\n\nE. Cadre juridique. Le Code des assurances organise la désignation et l’acceptation du bénéficiaire. Service-Public F22414 traite de la fiscalité au décès, pas de la rédaction de la clause. Le notaire liquide la succession et peut être consulté pour la cohérence entre clause, testament et régime matrimonial. Ce cours ne rédige pas de clause personnalisée. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Un assuré fictif a désigné son conjoint. Il divorce et ne modifie pas la clause. Au décès, la clause peut encore désigner l’ex-conjoint, selon sa rédaction et les règles applicables. Autre cas fictif : la clause dit seulement « mes héritiers ». L’assureur et le notaire doivent alors identifier qui sont les héritiers, ce qui peut retarder le versement. Les exemples sont fictifs. Ils montrent qu’une clause se relit.\n\nG. Calcul. Il n’y a pas de formule nouvelle. On peut seulement rappeler que la fiscalité s’applique à la part effectivement recueillie par chaque bénéficiaire. Si deux enfants fictifs se partagent le capital, chacun a son propre abattement de 152 500 € pour les primes d’avant 70 ans, sous réserve de la fiche. La clause détermine donc aussi le nombre de bénéficiaires et le calcul. On ne calcule pas la fiscalité avant d’avoir lu la clause.\n\nH. Schéma. La chaîne est : Rédaction, Événement familial, Relecture, Décès, Identification, Versement, Fiscalité. Le schéma du chapitre est : Clause, Rang, Relecture, Bénéficiaire, Versement. Une clause ancienne est un risque.\n\nI. Mise en situation. Un dossier fictif contient un contrat dont la clause n’a pas été relue depuis un divorce. Les enfants pensent recevoir le capital. L’élève doit demander la clause, pas seulement le montant du contrat. Il rappelle que le capital suit la clause, pas l’intention non écrite. Il renvoie la fiscalité à F22414. La mise en situation se conclut par la demande de la clause à jour.\n\nJ. Erreurs fréquentes. Laisser une clause ancienne après un divorce. Écrire une clause imprécise. Oublier le second rang. Confondre clause et testament. Croire que le capital revient toujours aux héritiers. Oublier l’acceptation du bénéficiaire. Ne pas informer le notaire. Désigner une personne sans prévoir son prédécès. Ces erreurs bloquent ou détournent le versement.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Une clause fictive désigne le conjoint. L’assuré divorce et ne change rien. Peut-on affirmer que les enfants recevront le capital ? Pourquoi faut-il relire la clause ? Qui verse le capital ?\n\nL. Correction. On ne peut pas affirmer que les enfants recevront le capital. La clause désigne encore le conjoint, et il faut vérifier qui cette désignation vise au jour du décès, selon sa rédaction et le droit applicable. La clause doit être relue après le divorce. L’assureur verse le capital au bénéficiaire désigné. Le notaire liquide la succession. La correction ne rédige pas une clause pour un cas réel.\n\nM. Question. Une clause bénéficiaire ancienne doit-elle être relue après un divorce ? Oui. La famille a changé, et la clause peut encore produire effet selon sa rédaction.\n\nN. Synthèse. La clause désigne le bénéficiaire. Elle se relit à chaque changement familial. Une clause imprécise crée des conflits. La fiscalité s’applique ensuite à la part recueillie. Le chapitre suivant traite le testament.\n\nO. Glossaire. Clause bénéficiaire : désignation du bénéficiaire. Clause nominative : désignation par le nom. Clause par qualité : désignation par la qualité. Premier rang : bénéficiaire prioritaire. Second rang : bénéficiaire subsidiaire. Acceptation : acte du bénéficiaire limitant la modification. Clause démembrée : usufruit et nue-propriété du capital. Clause imprécise : désignation incertaine.\n\nP. Sources. Code des assurances, Légifrance. Service-Public F22414 pour la fiscalité au décès. Le contrat pour le texte de la clause.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Aucun délai d’acceptation n’a été inventé. La fiscalité citée est celle de F22414. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "12. Testament",
+        body: "A. Introduction. Le testament est l’acte par lequel une personne dispose de tout ou partie de ses biens pour le temps où elle n’existera plus. Il permet d’exprimer des volontés, dans la limite de la réserve. Il peut léguer la quotité disponible, désigner un légataire, ou organiser certaines charges. Il ne peut pas, en principe, supprimer la réserve des héritiers réservataires. Il existe plusieurs formes, dont le testament olographe et le testament authentique. Après le décès, le notaire recherche le testament, notamment via le fichier des dispositions de dernières volontés, et liquide la succession. Ce chapitre pose les formes et les limites.\n\nB. Objectifs. L’élève doit définir le testament et le legs. Il doit distinguer testament olographe et testament authentique, au niveau des principes. Il doit rappeler la limite de la réserve. Il doit expliquer qu’un testament se relit après un changement familial. Il doit enfin dire que le notaire liquide la succession et vérifie la validité du testament.\n\nC. Définitions. Le testament est un acte unilatéral de dernières volontés. Le testateur est celui qui rédige le testament. Le legs est la libéralité faite par testament. Le légataire est le bénéficiaire du legs. Le testament olographe est écrit, daté et signé de la main du testateur. Le testament authentique est reçu par un notaire, dans les formes légales. Le testament mystique est remis clos dans les conditions prévues. La révocation est le retrait du testament par un testament ultérieur ou par un autre mode légal. Le fichier central des dispositions de dernières volontés permet de rechercher un testament enregistré. La réserve limite le testament.\n\nD. Mécanisme. Le testateur rédige ses volontés. S’il choisit la forme olographe, il écrit, date et signe lui-même. S’il choisit la forme authentique, le notaire reçoit l’acte. Au décès, on recherche le testament. On vérifie la forme, la capacité et l’absence de vice. On confronte le testament à la réserve. Si le legs dépasse la quotité disponible, il peut être réduit. Un testament ancien peut désigner une personne qui n’est plus le conjoint. Il faut donc le relire après un divorce ou une naissance. Le testament ne remplace pas la clause bénéficiaire d’assurance-vie, et la clause ne remplace pas le testament. Le notaire liquide la succession, interprète les legs avec les héritiers et, en cas de conflit, le juge tranche.\n\nE. Cadre juridique. Le Code civil organise les formes du testament, la capacité, la révocation et les legs. Service-Public F2529 rappelle que le testament doit réserver une partie du patrimoine aux héritiers réservataires. Le fichier des testaments peut être interrogé après le décès. Les conditions de forme, notamment pour le testament olographe, se lisent dans le Code civil. Un testament non conforme peut être contesté. Ce cours ne rédige pas de testament. Ce cours n’est pas un conseil personnalisé. Le notaire liquide la succession.\n\nF. Exemple fictif, explicitement fictif. Un testateur fictif écrit un testament olographe qui lègue tout à un ami. Il a deux enfants. Le testament ne peut pas supprimer la réserve des enfants. L’ami ne peut recevoir que la quotité disponible, dont la fraction se lit dans le texte. Autre cas fictif : le testament désigne l’épouse, puis le testateur divorce et ne modifie pas le testament. Il faut vérifier si le divorce a révoqué le legs, selon le Code civil en vigueur. Les exemples sont fictifs.\n\nG. Calcul. Il n’y a pas de formule fiscale nouvelle. Le calcul civil consiste à mesurer la quotité disponible après lecture de la fiche, puis à comparer les legs à cette quotité. Si les legs dépassent, la réduction ramène l’excès. Les droits se calculent ensuite sur ce que chaque légataire reçoit, selon son lien avec le défunt. Un ami n’a pas l’abattement de 100 000 € de l’enfant. Son barème se lit dans la fiche et n’est pas recopié ici.\n\nH. Schéma. La chaîne est : Forme, Recherche, Validité, Réserve, Legs, Réduction éventuelle, Droits. Le schéma du chapitre est : Testament, Forme, Réserve, Legs, Notaire. Le testament s’arrête à la réserve.\n\nI. Mise en situation. Un testament fictif olographe n’est pas daté. Les héritiers demandent s’il est valable. L’élève doit rappeler que le testament olographe doit être écrit, daté et signé de la main du testateur, selon le Code civil. Il ne valide pas le document. Il renvoie au notaire et, si besoin, au juge. La mise en situation se conclut par la vérification de la forme, pas par l’exécution du legs.\n\nJ. Erreurs fréquentes. Croire qu’un testament permet tout. Oublier la date ou la signature. Confondre testament et clause bénéficiaire. Laisser un testament ancien après un divorce. Oublier la réserve. Léguer un bien qui n’appartient pas au testateur. Oublier de rechercher le testament. Exécuter un legs avant la liquidation. Ces erreurs fragilisent les volontés.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Un testament fictif lègue la totalité des biens à un ami. Le testateur a un enfant. Le legs peut-il s’exécuter intégralement ? Quelles conditions de forme le testament olographe doit-il respecter ? Qui liquide ?\n\nL. Correction. Le legs ne peut pas s’exécuter intégralement si l’enfant réservataire revendique sa réserve. L’ami ne peut recevoir que la quotité disponible, à lire dans le texte. Le testament olographe doit être écrit, daté et signé de la main du testateur. Le notaire liquide la succession et vérifie le testament. La correction ne chiffre pas la quotité.\n\nM. Question. Un testament peut-il supprimer la réserve des héritiers réservataires ? Non, en principe. Il peut disposer de la quotité disponible.\n\nN. Synthèse. Le testament exprime des volontés dans la limite de la réserve. Ses formes se lisent dans le Code civil. Il se relit après un changement familial. Le notaire liquide la succession. Le chapitre suivant traite la transmission d’entreprise.\n\nO. Glossaire. Testament : acte de dernières volontés. Testateur : auteur du testament. Legs : libéralité testamentaire. Légataire : bénéficiaire du legs. Testament olographe : testament écrit, daté et signé de la main du testateur. Testament authentique : testament reçu par notaire. Révocation : retrait du testament. Fichier des testaments : fichier de recherche des dispositions de dernières volontés.\n\nP. Sources. Code civil, testaments, Légifrance. Service-Public F2529, vérifiée le 16 juin 2026. Service-Public, recherche d’un testament et fichier des dispositions de dernières volontés.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Aucune fraction de réserve n’a été utilisée sans renvoi au texte. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "13. Transmission d’entreprise",
+        body: "A. Introduction. Transmettre une entreprise, c’est transmettre des titres, un fonds ou des biens affectés à l’exploitation. Ce n’est pas transmettre un compte bancaire. L’entreprise a une valeur, un pouvoir de décision, des salariés, des dettes et une liquidité souvent faible. Les héritiers peuvent recevoir une entreprise sans savoir la diriger, ou sans pouvoir payer les droits sans céder l’outil. La transmission peut se préparer par donation, pacte, mandat ou cession, mais chaque voie a des conditions. Ce chapitre sépare valeur, pouvoir et liquidité. Le pacte Dutreil est traité au chapitre suivant, sans pourcentage inventé.\n\nB. Objectifs. L’élève doit distinguer titres de société, entreprise individuelle et fonds. Il doit séparer valeur économique, pouvoir et liquidité. Il doit expliquer pourquoi les droits de succession peuvent créer un besoin de trésorerie. Il doit rappeler que l’évaluation se discute et se justifie. Il doit enfin dire que le notaire liquide la succession, et que l’expert-comptable ou l’avocat peut intervenir sur l’évaluation et les statuts.\n\nC. Définitions. L’entreprise individuelle est l’activité exercée en nom propre, avec des biens affectés. Les titres sont les parts ou actions d’une société. Le fonds comprend la clientèle et les éléments d’exploitation, selon le droit commercial. La valeur vénale est la valeur de marché retenue pour la déclaration, sous le contrôle de l’administration. Le pouvoir est la capacité de diriger, distincte de la valeur des titres. La liquidité est la possibilité de céder ou de financer sans brader l’outil. Le besoin de liquidité successorale est la somme nécessaire pour payer les droits et, le cas échéant, une soulte. La gouvernance est l’organisation des décisions après la transmission. Le pacte d’associés organise les relations entre associés, sans remplacer la loi successorale.\n\nD. Mécanisme. Au décès, les titres ou le fonds entrent dans la succession, sous réserve du régime matrimonial et des statuts. Les statuts peuvent prévoir un agrément, une préemption ou une continuation. Les héritiers deviennent associés ou indivisaires, parfois sans majorité. Si l’un veut reprendre et l’autre sortir, il faut évaluer et financer. Les droits se calculent sur la valeur transmise, après abattement selon le lien. Une entreprise de valeur élevée peut générer des droits que les héritiers ne peuvent payer qu’en vendant ou en empruntant. La préparation consiste à identifier le repreneur, les héritiers non repreneurs, la valeur, les dettes et la trésorerie. Une donation anticipée peut être envisagée, dans le respect de la réserve et des règles fiscales. Le notaire liquide. Aucun dispositif fiscal n’est acquis sans lecture des conditions.\n\nE. Cadre juridique. Le Code civil organise la succession et l’indivision. Le Code de commerce et les statuts organisent les sociétés. Service-Public F14198 rappelle que la valeur vénale est en général retenue et que l’administration peut contrôler. Les droits de succession d’un enfant suivent l’abattement de 100 000 € et le barème en ligne directe, si l’abattement est disponible. Le pacte Dutreil, lorsqu’il est invoqué, se lit dans le BOFiP et le Code général des impôts, sans pourcentage recopié ici. Ce cours n’est pas un conseil personnalisé. Le notaire liquide la succession.\n\nF. Exemple fictif, explicitement fictif. Un entrepreneur fictif décède en laissant une société et deux enfants. L’un travaille dans l’entreprise, l’autre non. Les titres ont une valeur élevée et une liquidité faible. Le paiement des droits peut exiger une cession ou un financement. Les statuts prévoient un agrément. L’enfant non repreneur ne devient pas automatiquement dirigeant. L’exemple ne décrit aucune entreprise réelle et ne chiffre pas la valeur.\n\nG. Calcul. La valeur transmise entre dans la part successorale. Pour un enfant, base égale part moins abattement disponible, puis barème en ligne directe. Le besoin de trésorerie égale droits plus soultes éventuelles moins liquidités disponibles. On n’applique aucun abattement Dutreil tant que les conditions n’ont pas été lues. Sur un exemple fictif, une part d’entreprise ne se traite pas comme un compte d’épargne : sa valeur peut être discutée, et sa cession peut prendre du temps.\n\nH. Schéma. La chaîne est : Forme de l’entreprise, Statuts, Valeur, Pouvoir, Liquidité, Droits, Repreneur. Le schéma du chapitre est : Titres, Valeur, Pouvoir, Liquidité, Droits, Reprise. Le compte bancaire n’est pas le modèle.\n\nI. Mise en situation. Une famille fictive veut partager l’entreprise « à parts égales », sans regarder les statuts ni le financement des droits. L’élève doit demander la forme sociale, les statuts, une évaluation, les dettes et la capacité de payer les droits. Il rappelle que l’égalité civile n’assure pas la continuité de l’exploitation. Le notaire liquide. La mise en situation se conclut par une liste de pièces.\n\nJ. Erreurs fréquentes. Traiter l’entreprise comme un compte bancaire. Oublier les statuts. Confondre valeur et pouvoir. Oublier le besoin de liquidité pour payer les droits. Inventer un avantage Dutreil. Négliger les héritiers non repreneurs. Évaluer sans méthode. Oublier le régime matrimonial. Ces erreurs bloquent la transmission.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Une entreprise fictive a une valeur élevée et peu de liquidités. Les héritiers doivent payer des droits. Pourquoi la valeur ne suffit-elle pas à régler la transmission ? Quelles trois dimensions faut-il séparer ?\n\nL. Correction. La valeur ne suffit pas, car les droits se paient en argent, et l’entreprise peut être difficile à céder rapidement. Il faut séparer la valeur, le pouvoir de décision et la liquidité. Il faut aussi lire les statuts et calculer les droits selon le lien, avec l’abattement disponible. Un dispositif d’exonération partielle, s’il est invoqué, doit être vérifié dans le texte. Le notaire liquide. La correction ne chiffre pas la valeur.\n\nM. Question. Transmettre une entreprise revient-il à transmettre un compte bancaire ? Non. L’entreprise a une valeur, un pouvoir et une liquidité propres, ainsi que des statuts et des dettes.\n\nN. Synthèse. La transmission d’entreprise sépare valeur, pouvoir et liquidité. Les droits peuvent créer un besoin de trésorerie. Les statuts comptent. Le notaire liquide. Le chapitre suivant traite le pacte Dutreil, sans inventer ses pourcentages ni ses durées.\n\nO. Glossaire. Entreprise individuelle : activité en nom propre. Titres : parts ou actions. Fonds : éléments d’exploitation. Valeur vénale : valeur de marché. Pouvoir : capacité de diriger. Liquidité : possibilité de céder ou financer. Agrément : accord requis pour une cession. Besoin de liquidité : somme nécessaire pour payer droits et soultes.\n\nP. Sources. Service-Public F14198, évaluation de la succession. Code civil et Code de commerce, Légifrance. BOFiP, transmission d’entreprise, pour le chapitre suivant. Service-Public F35794 pour les droits en ligne directe.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Aucun pourcentage Dutreil et aucune durée d’engagement n’ont été inventés. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "14. Pacte Dutreil",
+        body: "A. Introduction. Le pacte Dutreil est un dispositif d’exonération partielle des droits de mutation à titre gratuit, applicable à certaines transmissions d’entreprise, sous conditions strictes. Il ne s’applique pas à tout bien, ni à toute société. Il suppose une activité éligible, des engagements de conservation et, selon les cas, une fonction de direction. Les pourcentages d’exonération, les durées d’engagement et les seuils de détention doivent être lus dans le texte en vigueur. Ce cours ne les invente pas. Le notaire liquide la succession et vérifie si les conditions sont réunies.\n\nB. Objectifs. L’élève doit définir le pacte Dutreil comme une exonération partielle conditionnelle. Il doit distinguer transmission de titres et transmission d’entreprise individuelle, sans chiffrer les conditions. Il doit nommer les familles de conditions : activité, engagements, direction, déclarations. Il doit refuser de promettre l’exonération sans lecture du texte. Il doit enfin rappeler que l’exonération partielle, si elle est acquise, ne dispense pas de liquider le reste des droits.\n\nC. Définitions. Le pacte Dutreil est le nom usuel des dispositifs des articles du Code général des impôts relatifs à l’exonération partielle des transmissions d’entreprise. L’exonération partielle signifie qu’une fraction de la valeur peut être exclue de la base, si les conditions sont remplies. L’engagement collectif est un engagement de conservation pris par des associés, dans les conditions du texte. L’engagement individuel est l’engagement pris par les héritiers ou donataires. La fonction de direction est une condition possible, à lire dans le texte. L’activité éligible est une activité industrielle, commerciale, artisanale, agricole ou libérale, à l’exclusion de la gestion de son propre patrimoine, selon le BOFiP. La remise en cause est la perte de l’avantage si un engagement n’est pas respecté. Le BOFiP est la doctrine administrative à relire.\n\nD. Mécanisme. On vérifie d’abord que le bien transmis est une entreprise ou des titres d’une société opérationnelle, et non une société patrimoniale. On lit ensuite les conditions de l’article applicable : engagement collectif s’il est requis, engagement individuel, fonction de direction, délais et seuils. Ces chiffres se lisent dans le texte en vigueur au jour de la transmission. On vérifie les déclarations et les attestations. Si une condition manque, l’exonération partielle ne s’applique pas. Si elle s’applique, la fraction exonérée se lit dans le texte ; le solde reste soumis aux droits, après abattement selon le lien. Pendant la durée des engagements, une cession ou un changement de fonction peut remettre en cause l’avantage. Le notaire et le conseil fiscal vérifient le dossier. Ce cours s’arrête à la méthode de lecture.\n\nE. Cadre juridique. Le Code général des impôts et le BOFiP, notamment BOI-ENR-DMTG-10-20-40, organisent l’exonération partielle des transmissions d’entreprise. Le standard de ce cours classe le barème Dutreil parmi les éléments à ne pas inventer. En conséquence, aucun pourcentage d’exonération, aucune durée d’engagement et aucun seuil de détention ne sont recopiés dans ce chapitre. L’élève lit le texte en vigueur au jour du dossier. Service-Public et impots.gouv.fr peuvent orienter, mais le texte et la doctrine font foi. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé.\n\nF. Exemple fictif, explicitement fictif. Une famille fictive veut transmettre les titres d’une société fictive et affirme que « le Dutreil exonère automatiquement ». Aucun engagement n’est signé, l’activité n’est pas qualifiée, et le texte n’est pas ouvert. L’exonération ne peut pas être promise. Autre cas fictif : la société gère seulement son propre patrimoine immobilier. Le BOFiP exclut en principe la gestion de son propre patrimoine du champ de l’activité éligible. L’exemple est fictif. Il ne cite aucun pourcentage.\n\nG. Calcul. Il n’y a pas de calcul de pourcentage dans ce chapitre. La méthode est : valeur des titres, lecture du texte, application de la fraction exonérée seulement si les conditions sont remplies, puis calcul des droits sur la valeur taxable restante, après abattement disponible. Si le texte n’est pas lu, on écrit « exonération non établie ». On n’applique pas un pourcentage de mémoire. L’abattement de 100 000 € de l’enfant reste un autre mécanisme, qui ne remplace pas le Dutreil.\n\nH. Schéma. La chaîne est : Activité, Texte en vigueur, Engagements, Direction, Déclarations, Fraction lue, Droits sur le solde. Le schéma du chapitre est : Éligibilité, Engagements, Texte, Fraction, Solde, Suivi. Sans texte, pas de fraction.\n\nI. Mise en situation. Un support fictif promet une exonération Dutreil pour une SCI patrimoniale, avec un pourcentage et une durée. L’élève doit refuser la promesse. Il demande l’activité réelle, le texte en vigueur, les engagements et la fonction de direction. Il rappelle que la gestion de son propre patrimoine n’est pas une activité éligible selon le BOFiP. La mise en situation se conclut par la lecture du texte, pas par le pourcentage du support.\n\nJ. Erreurs fréquentes. Promettre l’exonération sans conditions. Appliquer le Dutreil à tout bien. Inventer le pourcentage. Inventer les durées. Oublier les engagements. Appliquer le dispositif à une société patrimoniale. Oublier la remise en cause. Confondre Dutreil et abattement de 100 000 €. Ces erreurs exposent à un redressement.\n\nK. Exercice. Avant de lire la suite, répondre par écrit. Une famille fictive invoque le pacte Dutreil sans avoir lu le texte de l’année. Peut-on annoncer un pourcentage d’exonération ? Quelles familles de conditions faut-il vérifier ? Qui liquide la succession ?\n\nL. Correction. On ne peut pas annoncer un pourcentage. Il doit être lu dans le texte en vigueur. Il faut vérifier l’activité éligible, les engagements de conservation, la fonction de direction lorsqu’elle est requise, les déclarations, et le suivi après la transmission. Le notaire liquide la succession. L’abattement de 100 000 € de l’enfant ne remplace pas ces conditions. La correction ne cite aucun pourcentage ni aucune durée.\n\nM. Question. Le pacte Dutreil s’applique-t-il sans conditions ? Non. C’est une exonération partielle sous conditions strictes, à lire dans le texte en vigueur.\n\nN. Synthèse. Le Dutreil est conditionnel. Ses pourcentages et ses durées se lisent dans le texte en vigueur. Il ne vise pas tout bien. L’avantage peut être remis en cause. Le chapitre suivant construit une stratégie successorale, en commençant par la famille et la liquidité.\n\nO. Glossaire. Pacte Dutreil : dispositif d’exonération partielle des transmissions d’entreprise. Exonération partielle : exclusion d’une fraction de valeur, si les conditions sont remplies. Engagement collectif : engagement de conservation entre associés. Engagement individuel : engagement des héritiers ou donataires. Activité éligible : activité opérationnelle visée par le texte. Société patrimoniale : société de gestion de son propre patrimoine. Remise en cause : perte de l’avantage. BOFiP : doctrine fiscale à relire.\n\nP. Sources. BOFiP BOI-ENR-DMTG-10-20-40 et commentaires des articles 787 B et 787 C. Code général des impôts, Légifrance. impots.gouv.fr, exonérations de la déclaration de succession. Le texte en vigueur au jour du dossier.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Aucun pourcentage Dutreil, aucune durée d’engagement et aucun seuil de détention n’ont été recopiés. Ils doivent être lus dans le texte en vigueur. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      },
+      {
+        title: "15. Construction d’une stratégie successorale",
+        body: "A. Introduction. Une stratégie successorale ordonne la famille, la réserve, les donations, le démembrement, l’assurance-vie, l’entreprise et les liquidités nécessaires pour payer les droits. Elle commence par les personnes, pas par un produit. Elle distingue le droit civil, qui fixe qui reçoit, et le droit fiscal, qui fixe ce qui est dû. Elle date ses sources. Elle renvoie la liquidation au notaire. Ce chapitre assemble les outils du module sur un cas entièrement fictif, sans recommandation personnalisée.\n\nB. Objectifs. L’élève doit ordonner les étapes d’une stratégie successorale. Il doit cartographier héritiers, biens, dettes, donations et contrats. Il doit calculer des droits d’enfant avec les chiffres autorisés, sur un exemple fictif. Il doit séparer assurance-vie et succession. Il doit enfin produire une conclusion conditionnelle, en renvoyant au notaire ce qui relève de la liquidation.\n\nC. Définitions. La stratégie successorale est l’organisation anticipée de la transmission, dans le respect de la loi. La cartographie est la liste datée de la famille, des biens, des dettes et des actes. La liquidité successorale est la somme disponible pour payer les droits sans vente forcée. La donation anticipée est une transmission du vivant, dans la limite de la réserve. La clause bénéficiaire est l’outil de désignation de l’assurance-vie. Le testament organise les legs dans la limite de la quotité disponible. La réserve de compétence est le renvoi au notaire, et le cas échéant à l’avocat ou au conseil fiscal. La conclusion conditionnelle dit ce qui est établi et ce qui manque.\n\nD. Mécanisme. On identifie la famille et le régime matrimonial. On recherche testament, donations et clauses. On inventorie biens et dettes. On mesure la réserve et la quotité disponible en lisant le texte. On calcule les droits par héritier : exonération du conjoint et du partenaire de Pacs, abattement de 100 000 € de l’enfant s’il est disponible, barème en ligne directe. On traite l’assurance-vie à part, selon l’âge des primes. On vérifie la liquidité. On n’invoque le Dutreil qu’après lecture des conditions. On écrit les manques. Le notaire liquide. Une stratégie qui commence par un produit, sans famille ni réserve, est incomplète.\n\nE. Cadre juridique. Les sources du module s’appliquent : F2529 pour l’ordre et la réserve, F35794 pour les droits, F32272 pour le rappel, F22414 pour l’assurance-vie, F14205 pour les donations. Le notaire liquide la succession, et son intervention est obligatoire en présence d’un immeuble. Les fractions de réserve, les autres abattements et le Dutreil se lisent dans le texte en vigueur. Ce cours n’est pas un conseil personnalisé et Torinvest ne délivre ni diplôme RNCP, ni certification AMF, ni habilitation.\n\nF. Exemple fictif, explicitement fictif. Cas fictif, sans famille réelle. Un défunt fictif laisse un conjoint et deux enfants. La masse successorale fictive, après liquidation du régime, est répartie de sorte que chaque enfant reçoit une part de 150 000 €. Aucune donation n’a été rappelée. L’abattement de 100 000 € s’applique, la base est 50 000 €, et le barème donne 8 194,35 € de droits par enfant. Le conjoint est exonéré. Un contrat d’assurance-vie fictif, primes versées jusqu’à 70 ans, désigne les deux enfants à parts égales, pour 100 000 € chacun. Chaque part est inférieure à 152 500 €, donc exonérée dans ce scénario fictif, sous réserve de la fiche et de la date de souscription. La famille doit encore vérifier la liquidité pour payer les droits. Tous ces faits sont fictifs.\n\nG. Calcul. Pour chaque enfant fictif, 150 000 − 100 000 = 50 000 € de base. Droits : 8 194,35 €, par application du barème en ligne directe. Pour le conjoint, droits nuls en raison de l’exonération. Pour l’assurance-vie fictive, 100 000 € par enfant est inférieur à 152 500 €, donc pas de prélèvement dans ce scénario, sous réserve de la fiche. On ne mélange pas les 100 000 € et les 152 500 €. On ne calcule pas la réserve sans lire les fractions. On ne chiffre pas le Dutreil.\n\nH. Schéma. La chaîne est : Famille, Réserve, Biens et dettes, Donations, Assurance-vie, Droits, Liquidité, Notaire. Le schéma du chapitre est : Famille, Réserve, Abattement, Assurance-vie, Liquidité, Notaire. Le produit vient après la famille.\n\nI. Mise en situation. Un projet fictif commence par « ouvrir une assurance-vie pour ne rien payer ». L’élève doit rétablir l’ordre. Il faut la famille, la réserve, les donations antérieures, la clause, l’âge des primes et la liquidité. L’assurance-vie a ses propres abattements, elle ne supprime pas toute question successorale. Le notaire liquide. La mise en situation se conclut par la cartographie, pas par le produit.\n\nJ. Erreurs fréquentes. Commencer par un produit. Oublier la réserve. Appliquer l’abattement enfant au conjoint. Mélanger assurance-vie et succession. Oublier le rappel de quinze ans. Inventer un pourcentage Dutreil. Oublier la liquidité. Conclure sans notaire lorsqu’il y a un immeuble. Ces erreurs ont été vues séparément ; la stratégie les rassemble.\n\nK. Exercice. Avant de lire la suite, répondre par écrit, sur le cas fictif. Chaque enfant reçoit 150 000 €, sans donation rappelée. Quelle est la base ? Quels sont les droits par enfant, selon le calcul par tranches ? Le conjoint paie-t-il des droits ? Le capital d’assurance-vie de 100 000 € par enfant, primes d’avant 70 ans, est-il sous l’abattement de 152 500 € ?\n\nL. Correction. La base est 50 000 €. Les droits par enfant sont 8 194,35 €, par application des tranches à 5 %, 10 %, 15 % et 20 %. Le conjoint est exonéré. Le capital de 100 000 € est inférieur à 152 500 €, donc il est dans l’exonération de principe des primes d’avant 70 ans, sous réserve de la fiche et de la date de souscription. Le notaire liquide la succession civile. Les faits sont fictifs. La correction ne recommande aucune stratégie réelle.\n\nM. Question. Une stratégie successorale peut-elle commencer par le choix d’un produit, sans regarder la famille et la réserve ? Non. Elle commence par la cartographie de la famille, des biens, des dettes et des actes. Le notaire liquide la succession.\n\nN. Synthèse. La stratégie ordonne famille, réserve, donations, assurance-vie, entreprise et liquidité. Les chiffres autorisés sont l’abattement de 100 000 €, le barème en ligne directe et les abattements d’assurance-vie. Le conjoint et le partenaire de Pacs sont exonérés. Le notaire liquide. Ce cours n’est pas un conseil personnalisé.\n\nO. Glossaire. Stratégie successorale : organisation anticipée de la transmission. Cartographie : liste datée de la famille et du patrimoine. Liquidité successorale : somme disponible pour payer les droits. Donation anticipée : transmission du vivant. Clause bénéficiaire : désignation du bénéficiaire d’assurance-vie. Quotité disponible : part libre. Réserve de compétence : renvoi au notaire. Conclusion conditionnelle : conclusion limitée aux pièces.\n\nP. Sources. Service-Public F2529, F35794, F32272, F22414, F14205, F14198. BOFiP pour le Dutreil, sans pourcentage recopié. Le notaire pour la liquidation.\n\nQ. Vérification, datée du 19/12/2026. Relecture du 19 décembre 2026. Le cas chiffré est fictif. Les chiffres utilisés sont ceux du standard. Les fractions de réserve et le Dutreil doivent être lus dans le texte en vigueur. Le notaire liquide la succession. Ce cours n’est pas un conseil personnalisé."
+      }
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    schemas: [
+        [
+            "Famille",
+            "Biens",
+            "Dettes",
+            "Notaire",
+            "Partage",
+            "Droits"
+        ],
+        [
+            "Ordre 1",
+            "Ordre 2",
+            "Ordre 3",
+            "Ordre 4",
+            "Époux",
+            "Libéralité"
+        ],
+        [
+            "Famille",
+            "Masse",
+            "Réserve",
+            "Disponible",
+            "Réduction"
+        ],
+        [
+            "Masse",
+            "Réserve",
+            "Disponible",
+            "Legs",
+            "Réduction"
+        ],
+        [
+            "Héritier",
+            "Lien",
+            "Abattement",
+            "Barème",
+            "Droits"
+        ],
+        [
+            "Lien",
+            "Rappel",
+            "Abattement",
+            "Base",
+            "Droits"
+        ],
+        [
+            "Donation",
+            "Date",
+            "Abattement",
+            "Droits",
+            "Rappel",
+            "Réserve"
+        ],
+        [
+            "Partage anticipé",
+            "Lots",
+            "Notaire",
+            "Droits",
+            "Réserve"
+        ],
+        [
+            "Usufruit",
+            "Nue-propriété",
+            "Barème",
+            "Donation",
+            "Extinction"
+        ],
+        [
+            "Primes",
+            "70 ans",
+            "Bénéficiaire",
+            "Abattement",
+            "Prélèvement",
+            "Exonération"
+        ],
+        [
+            "Clause",
+            "Rang",
+            "Relecture",
+            "Bénéficiaire",
+            "Versement"
+        ],
+        [
+            "Testament",
+            "Forme",
+            "Réserve",
+            "Legs",
+            "Notaire"
+        ],
+        [
+            "Titres",
+            "Valeur",
+            "Pouvoir",
+            "Liquidité",
+            "Droits",
+            "Reprise"
+        ],
+        [
+            "Éligibilité",
+            "Engagements",
+            "Texte",
+            "Fraction",
+            "Solde",
+            "Suivi"
+        ],
+        [
+            "Famille",
+            "Réserve",
+            "Abattement",
+            "Assurance-vie",
+            "Liquidité",
+            "Notaire"
+        ]
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    practice: [
+        {
+            "q": "Part enfant 150 000 €, abattement 100 000 €. Base avant barème ?",
+            "options": [
+                "50 000 €",
+                "150 000 €",
+                "100 000 €"
+            ],
+            "correct": 0,
+            "explain": "150 000 − 100 000 = 50 000 €, exemple officiel."
+        },
+        {
+            "q": "Le conjoint survivant est-il exonéré de droits de succession ?",
+            "options": [
+                "Oui",
+                "Non",
+                "Seulement sans enfant"
+            ],
+            "correct": 0,
+            "explain": "Service-Public F35794. On ne lui applique pas l’abattement enfant."
+        },
+        {
+            "q": "Le partenaire de Pacs hérite-t-il de plein droit sans testament ?",
+            "options": [
+                "Oui",
+                "Non",
+                "Oui comme l’époux"
+            ],
+            "correct": 1,
+            "explain": "Service-Public F2529 : pas de vocation légale sans libéralité."
+        },
+        {
+            "q": "Assurance-vie, primes jusqu’à 70 ans : abattement par bénéficiaire ?",
+            "options": [
+                "152 500 €",
+                "100 000 €",
+                "30 500 €"
+            ],
+            "correct": 0,
+            "explain": "Service-Public F22414."
+        },
+        {
+            "q": "Primes versées après 70 ans : abattement ?",
+            "options": [
+                "30 500 € global",
+                "152 500 € par bénéficiaire",
+                "100 000 €"
+            ],
+            "correct": 0,
+            "explain": "Abattement global, puis droits de succession sur l’excédent des primes."
+        },
+        {
+            "q": "Une donation de plus de 15 ans, déclarée, est-elle rappelée fiscalement ?",
+            "options": [
+                "Oui",
+                "Non",
+                "Oui si elle est immobilière"
+            ],
+            "correct": 1,
+            "explain": "F32272 : elle est exclue du rappel fiscal."
+        },
+        {
+            "q": "Le pacte Dutreil s’applique-t-il sans conditions ?",
+            "options": [
+                "Oui",
+                "Non",
+                "Oui pour tout bien"
+            ],
+            "correct": 1,
+            "explain": "Conditions à lire dans le texte en vigueur, sans pourcentage inventé."
+        },
+        {
+            "q": "Qui liquide la succession ?",
+            "options": [
+                "Le notaire",
+                "L’héritier seul dans tous les cas",
+                "L’assureur"
+            ],
+            "correct": 0,
+            "explain": "Le notaire liquide la succession, notamment en présence d’un immeuble."
+        }
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    quiz: [
+        {
+            "q": "Sans testament, les enfants sont-ils au premier ordre ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement s’ils sont majeurs"
+            ],
+            "correct": 0,
+            "explain": "Service-Public F2529."
+        },
+        {
+            "q": "La réserve se confond-elle avec l’abattement de 100 000 € ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Oui pour un enfant unique"
+            ],
+            "correct": 1,
+            "explain": "La réserve est civile. L’abattement est fiscal."
+        },
+        {
+            "q": "La quotité disponible est-elle le complément de la réserve ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Oui seulement sans enfant"
+            ],
+            "correct": 0,
+            "explain": "Elle est la part librement transmissible."
+        },
+        {
+            "q": "Base de 50 000 € : le barème est-il progressif ?",
+            "a": [
+                "Oui",
+                "Non, 20 % sur toute la base",
+                "Non, 5 % sur toute la base"
+            ],
+            "correct": 0,
+            "explain": "Les tranches de 5 %, 10 %, 15 % puis 20 % s’appliquent."
+        },
+        {
+            "q": "Droits pédagogiques sur une base de 50 000 € en ligne directe ?",
+            "a": [
+                "8 194,35 €",
+                "10 000 €",
+                "2 500 €"
+            ],
+            "correct": 0,
+            "explain": "Calcul par tranches du barème autorisé."
+        },
+        {
+            "q": "L’abattement enfant de 100 000 € s’applique-t-il au décès de chacun des deux parents ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement une fois dans la vie"
+            ],
+            "correct": 0,
+            "explain": "Service-Public le précise, en tenant compte de certaines donations."
+        },
+        {
+            "q": "Le rappel fiscal porte-t-il sur les donations des 15 années précédentes ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement sur les immeubles"
+            ],
+            "correct": 0,
+            "explain": "F32272."
+        },
+        {
+            "q": "La donation-partage permet-elle de déshériter un enfant ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Oui avec une soulte"
+            ],
+            "correct": 1,
+            "explain": "La réserve demeure."
+        },
+        {
+            "q": "Le barème fiscal de la nue-propriété doit-il être lu dans le texte en vigueur ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Oui seulement après 70 ans"
+            ],
+            "correct": 0,
+            "explain": "Le cours ne recopie pas ce barème."
+        },
+        {
+            "q": "Avant 70 ans, de 152 500 € à 700 000 €, le prélèvement est de :",
+            "a": [
+                "20 %",
+                "31,25 %",
+                "5 %"
+            ],
+            "correct": 0,
+            "explain": "F22414."
+        },
+        {
+            "q": "Au-delà de 700 000 €, le prélèvement est de :",
+            "a": [
+                "31,25 %",
+                "20 %",
+                "45 %"
+            ],
+            "correct": 0,
+            "explain": "F22414."
+        },
+        {
+            "q": "Une clause bénéficiaire doit-elle être relue après un divorce ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement si le contrat est récent"
+            ],
+            "correct": 0,
+            "explain": "La famille a changé."
+        },
+        {
+            "q": "Un testament olographe doit-il être écrit, daté et signé de la main du testateur ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement signé"
+            ],
+            "correct": 0,
+            "explain": "Conditions de forme du Code civil."
+        },
+        {
+            "q": "Le pourcentage Dutreil peut-il être inventé ?",
+            "a": [
+                "Oui",
+                "Non, il se lit dans le texte en vigueur",
+                "Oui à 75 %"
+            ],
+            "correct": 1,
+            "explain": "Le standard interdit d’inventer le barème Dutreil."
+        },
+        {
+            "q": "Le notaire liquide-t-il la succession ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement s’il y a un testament"
+            ],
+            "correct": 0,
+            "explain": "La liquidation est notariale, notamment en présence d’un immeuble."
+        },
+        {
+            "q": "Le partenaire de Pacs est-il exonéré de droits de succession ?",
+            "a": [
+                "Oui",
+                "Non",
+                "Seulement s’il a des enfants"
+            ],
+            "correct": 0,
+            "explain": "Service-Public F35794."
+        }
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    atelier: [
+        {
+            "title": "Ordre et réserve",
+            "brief": "Cas fictif. Un défunt non marié laisse un enfant et un partenaire de Pacs. Un testament fictif lègue tout au partenaire.",
+            "task": "Dire qui a une vocation légale, si le testament peut tout attribuer, et qui liquide.",
+            "correction": "En l’absence de libéralité, le partenaire de Pacs n’hérite pas de plein droit. L’enfant est héritier et héritier réservataire. Le testament peut attribuer la quotité disponible, mais il ne peut pas supprimer la réserve de l’enfant. La fraction de réserve doit être lue dans Service-Public F2529 et le Code civil en vigueur, sans être récitée de mémoire si la fiche n’a pas été ouverte. Il faut aussi rechercher les donations antérieures, car elles entrent dans la masse de calcul de la réserve. L’abattement fiscal de 100 000 € ne mesure pas cette réserve. Le notaire liquide la succession, vérifie le testament et établit les parts. Si un immeuble existe, son intervention est obligatoire. Cette correction est pédagogique et ne partage aucune succession réelle."
+        },
+        {
+            "title": "Droits d’un enfant",
+            "brief": "Cas fictif. Part de 150 000 €, aucune donation rappelée. Le conjoint survivant est aussi héritier.",
+            "task": "Calculer la base et les droits de l’enfant par tranches. Dire ce que paie le conjoint. Rappeler le rappel fiscal.",
+            "correction": "La base de l’enfant est 150 000 € moins 100 000 €, soit 50 000 €, conformément à l’exemple officiel. Le barème en ligne directe s’applique par tranches : 8 072 € à 5 % soit 403,60 € ; 4 037 € à 10 % soit 403,70 € ; 3 823 € à 15 % soit 573,45 € ; 34 068 € à 20 % soit 6 813,60 €. Le total est 8 194,35 €. On ne multiplie pas 50 000 € par 20 %. Le conjoint survivant est exonéré de droits de succession : on ne lui applique pas l’abattement de 100 000 €. Si une donation des quinze années précédentes a déjà utilisé l’abattement, la base de l’enfant peut être plus élevée. Les donations de plus de quinze ans, déclarées, sont exclues du rappel fiscal. Le notaire liquide et vérifie les donations. Les montants de part sont ceux de l’exemple pédagogique, pas une succession réelle."
+        },
+        {
+            "title": "Assurance-vie et Dutreil",
+            "brief": "Cas fictif. Un bénéficiaire, ni conjoint ni partenaire de Pacs, reçoit un capital lié à des primes versées jusqu’à 70 ans. La famille invoque aussi un pacte Dutreil sans texte.",
+            "task": "Rappeler les abattements d’assurance-vie autorisés. Dire ce qu’il faut lire pour le Dutreil. Séparer les deux régimes.",
+            "correction": "Pour les primes versées jusqu’à 70 ans, l’abattement est de 152 500 € par bénéficiaire. De 152 500 € à 700 000 €, le prélèvement est de 20 %. Au-delà de 700 000 €, il est de 31,25 %. Le conjoint marié et le partenaire de Pacs sont exonérés. Pour les primes versées après 70 ans, l’abattement est de 30 500 € pour l’ensemble des contrats, puis les droits de succession s’appliquent sur l’excédent des primes. Ces règles dépendent aussi de la date de souscription : la fiche F22414 doit être relue. L’abattement successoral de 100 000 € ne remplace pas ces règles. Le pacte Dutreil est une exonération partielle sous conditions. Son pourcentage, ses durées d’engagement et ses seuils doivent être lus dans le texte en vigueur. On ne les invente pas. Sans activité éligible, engagements et déclarations, l’exonération n’est pas établie. Le notaire liquide la succession. L’assureur verse le capital selon la clause. Les deux régimes ne se mélangent pas."
+        }
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    glossary: [
+        {
+            "term": "Réserve héréditaire",
+            "def": "Part que la loi réserve à certains héritiers."
+        },
+        {
+            "term": "Quotité disponible",
+            "def": "Part dont le défunt peut disposer librement."
+        },
+        {
+            "term": "Abattement",
+            "def": "Somme retranchée de la part avant le barème."
+        },
+        {
+            "term": "Rappel fiscal",
+            "def": "Réintégration des donations des quinze années précédentes."
+        },
+        {
+            "term": "Donation-partage",
+            "def": "Donation avec partage entre héritiers, reçue par notaire."
+        },
+        {
+            "term": "Nue-propriété",
+            "def": "Droit de disposer un bien grevé d’usufruit."
+        },
+        {
+            "term": "Clause bénéficiaire",
+            "def": "Désignation de la personne qui reçoit le capital d’assurance-vie."
+        },
+        {
+            "term": "Pacte Dutreil",
+            "def": "Exonération partielle conditionnelle des transmissions d’entreprise."
+        },
+        {
+            "term": "Dévolution légale",
+            "def": "Désignation des héritiers par la loi."
+        }
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
+    sources: [
+        {
+            "label": "Service-Public — règles pour hériter",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F2529"
+        },
+        {
+            "label": "Service-Public — droits de succession",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F35794"
+        },
+        {
+            "label": "Service-Public — évaluation et calcul",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F14198"
+        },
+        {
+            "label": "Service-Public — rappel fiscal",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F32272"
+        },
+        {
+            "label": "Service-Public — droits de donation",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F14203"
+        },
+        {
+            "label": "Service-Public — calcul des donations",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F14205"
+        },
+        {
+            "label": "Service-Public — assurance-vie",
+            "url": "https://www.service-public.fr/particuliers/vosdroits/F22414"
+        },
+        {
+            "label": "BOFiP — Dutreil",
+            "url": "https://bofip.impots.gouv.fr/bofip/2326-PGP.html/identifiant=BOI-ENR-DMTG-10-20-40-20240530"
+        },
+        {
+            "label": "Légifrance",
+            "url": "https://www.legifrance.gouv.fr/"
+        }
     ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ],
-    [
-      "Famille",
-      "Réserve",
-      "Abattement",
-      "Liquidité"
-    ]
-  ],
-  "practice": [
-    {
-      "q": "Part enfant 150 000, abattement 100 000. Base avant barème ?",
-      "options": [
-        "50 000",
-        "150 000",
-        "100 000"
-      ],
-      "correct": 0,
-      "explain": "150 000 − 100 000."
-    },
-    {
-      "q": "Assurance-vie et succession utilisent-elles le même abattement ?",
-      "options": [
-        "Oui",
-        "Non",
-        "Oui après 70 ans"
-      ],
-      "correct": 1,
-      "explain": "Régimes distincts."
-    },
-    {
-      "q": "Faut-il relire une clause bénéficiaire après un divorce ?",
-      "options": [
-        "Oui",
-        "Non",
-        "Seulement si le contrat est récent"
-      ],
-      "correct": 0,
-      "explain": "La famille a changé."
-    }
-  ],
-  "quiz": [
-    {
-      "q": "L’abattement successoral d’un enfant vérifié est :",
-      "a": [
-        "100 000 €",
-        "152 500 €",
-        "1 300 000 €"
-      ],
-      "correct": 0,
-      "explain": "Service-Public."
-    },
-    {
-      "q": "Le conjoint est-il exonéré de droits de succession ?",
-      "a": [
-        "Oui",
-        "Non",
-        "Seulement sans enfant"
-      ],
-      "correct": 0,
-      "explain": "Service-Public F35794."
-    },
-    {
-      "q": "Avant 70 ans, l’abattement assurance-vie vérifié est :",
-      "a": [
-        "152 500 € par bénéficiaire",
-        "100 000 €",
-        "30 500 €"
-      ],
-      "correct": 0,
-      "explain": "F22414."
-    },
-    {
-      "q": "La réserve héréditaire peut-elle être ignorée par testament ?",
-      "a": [
-        "Oui",
-        "Non, en principe",
-        "Oui pour un concubin"
-      ],
-      "correct": 1,
-      "explain": "La réserve protège certains héritiers."
-    },
-    {
-      "q": "Après 70 ans, l’abattement assurance-vie vérifié est :",
-      "a": [
-        "30 500 € pour l’ensemble des contrats",
-        "152 500 € par bénéficiaire",
-        "100 000 €"
-      ],
-      "correct": 0,
-      "explain": "F22414."
-    },
-    {
-      "q": "Le pacte Dutreil s’applique-t-il sans conditions ?",
-      "a": [
-        "Oui",
-        "Non",
-        "Oui pour tout bien"
-      ],
-      "correct": 1,
-      "explain": "Conditions strictes à lire dans le texte."
-    }
-  ],
-  "review": "Enfant : abattement 100 000 € vérifié. Conjoint exonéré de droits. Assurance-vie avant 70 ans : 152 500 € par bénéficiaire, selon Service-Public. Le notaire liquide la succession.",
-  "glossary": [
-    {
-      "term": "Cas fictif",
-      "def": "Exemple pédagogique. Il ne décrit pas un client réel."
-    }
-  ],
-  "sources": [
-    {
-      "label": "Service-Public — succession",
-      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35794"
-    },
-    {
-      "label": "Service-Public — donation",
-      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14205"
-    },
-    {
-      "label": "Service-Public — assurance-vie",
-      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F22414"
-    },
-    {
-      "label": "Légifrance",
-      "url": "https://www.legifrance.gouv.fr/"
-    }
-  ]
-};
+    review: "Enfant : abattement 100 000 €. Conjoint et partenaire de Pacs exonérés. Assurance-vie avant 70 ans : 152 500 € par bénéficiaire. Dutreil : texte en vigueur. Le notaire liquide la succession."
+  };
   global.PATRIMOINE_LESSONS = global.PATRIMOINE_LESSONS || {};
   global.PATRIMOINE_LESSONS["pat-m08"] = LESSON;
 })(typeof window !== "undefined" ? window : globalThis);
