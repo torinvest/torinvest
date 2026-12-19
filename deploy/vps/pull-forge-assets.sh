@@ -42,6 +42,7 @@ JS_FILES=(
   patrimoine-matrix.js
   forge-patrimoine.js
   forge-patrimoine-lesson.js
+  patrimoine-diagrams.js
   patrimoine-lessons-m01.js
   patrimoine-lessons-m02.js
   patrimoine-lessons-m03.js

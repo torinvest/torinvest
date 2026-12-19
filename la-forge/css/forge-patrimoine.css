@@ -305,6 +305,15 @@ body.pat-shell {
   animation: pat-flow 1.4s ease-in-out infinite;
 }
 .pat-visuals { display: grid; gap: 0.7rem; margin: 0.7rem 0 0.9rem; }
+.pat-diagram {
+  padding: 0.8rem 0.85rem 0.9rem;
+  border-radius: 10px;
+  background: #0e1016;
+  border: 1px solid var(--pat-line);
+}
+.pat-diagram h3 { margin: 0 0 0.45rem; color: var(--pat-gold); font-size: 1rem; }
+.pat-diagram svg { width: 100%; height: auto; display: block; }
+.pat-diagram-explain { margin: 0.55rem 0 0; color: #e6e1d6; line-height: 1.45; }
 .pat-mech, .pat-caseboard, .pat-chrono {
   padding: 0.75rem 0.8rem;
   border-radius: 10px;

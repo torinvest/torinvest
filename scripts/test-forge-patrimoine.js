@@ -97,6 +97,14 @@ test("hub ouvre seulement les modules prêts et porte les mentions", function ()
   assert.ok(lessonJs.indexOf("Cas d’étude") !== -1);
   assert.ok(lessonJs.indexOf("Chronologie du module") !== -1);
   assert.ok(lessonJs.indexOf("pat-caseboard") !== -1);
+  assert.ok(lessonJs.indexOf("Schéma du mécanisme") !== -1);
+  assert.ok(mod.indexOf("patrimoine-diagrams.js") !== -1);
+  var diagrams = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, "la-forge/js/patrimoine-diagrams.js"), "utf8"), { window: diagrams, globalThis: diagrams });
+  var cat2 = load("la-forge/js/patrimoine-course-data.js");
+  cat2.PATRIMOINE_MODULES.forEach(function (m) {
+    assert.strictEqual((diagrams.PATRIMOINE_DIAGRAMS[m.id] || []).length, m.chapters.length, m.id);
+  });
 });
 
 test("gate serveur Premium", function () {
@@ -106,6 +114,7 @@ test("gate serveur Premium", function () {
   assert.ok(mw.indexOf('"/js/patrimoine-matrix.js"') !== -1);
   assert.ok(mw.indexOf('"/js/patrimoine-lessons-m01.js"') !== -1);
   assert.ok(mw.indexOf('"/js/patrimoine-lessons-m13.js"') !== -1);
+  assert.ok(mw.indexOf('"/js/patrimoine-diagrams.js"') !== -1);
   var prog = fs.readFileSync(path.join(root, "deploy/vps/formation-server/routes-progress.js"), "utf8");
   assert.ok(prog.indexOf("patrimoine-module-order.json") !== -1);
 });
