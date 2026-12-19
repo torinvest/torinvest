@@ -33,7 +33,7 @@ Les 13 modules ont un cours développé, des exercices, des ateliers, un quiz et
 | 12 Ingénierie patrimoniale | 10 h | 10 h | Publié |
 | 13 Préparation AMF | 40 h | 40 h | Publié |
 
-Cible catalogue : 240 h (200 + 40). Le total écosystème affiché (~300 h) **n’inclut pas** ces 240 h : le compteur historique des autres parcours n’a pas été modifié.
+Cible catalogue : 240 h (200 + 40). Ces 240 h sont publiées et entrent dans le total écosystème : 538 h exactes, affichées ~540 h.
 
 ## Questions originales
 

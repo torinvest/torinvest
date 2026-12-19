@@ -24,7 +24,7 @@ Logo officiel réutilisé : `/img/torinvest-logo-full.png`. Direction : noir, an
 - Catalogue, matrice, mentions.
 - Navigation et dashboard.
 - Permissions Premium serveur.
-- Total horaire écosystème inchangé (~300 h) : les 240 h cibles ne sont pas comptées comme livrées.
+- Les 240 h publiées sont comptées dans le total écosystème (~540 h).
 
 ## Hors Phase 1
 

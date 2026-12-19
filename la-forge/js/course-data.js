@@ -1,6 +1,6 @@
 /**
  * La Forge ICT-SMC-PRICE ACTION — ÉLITE (~57 h) + Fondamental (~13 h) = package ~70 h.
- * Total écosystème (~300 h) : voir forge-ecosystem-hours.js.
+ * Total écosystème (~540 h) : voir forge-ecosystem-hours.js.
  * torinvest-trading.com — La force d'un esprit libre
  */
 const FORGE_TITLE = "La Forge ICT-SMC-PRICE ACTION — ÉLITE";

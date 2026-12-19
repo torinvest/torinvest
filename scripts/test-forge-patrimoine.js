@@ -128,10 +128,14 @@ test("nav et dashboard", function () {
   assert.ok(dash.indexOf("240 h de cours") !== -1);
 });
 
-test("heures écosystème inchangées", function () {
+test("heures écosystème incluent les 240 h patrimoine", function () {
   var hours = fs.readFileSync(path.join(root, "la-forge/js/forge-ecosystem-hours.js"), "utf8");
-  assert.ok(hours.indexOf("FORGE_ECOSYSTEM_HOURS_EXACT = 298") !== -1);
-  assert.ok(hours.indexOf("patrimoine") === -1);
+  var brand = fs.readFileSync(path.join(root, "la-forge/js/forge-brand.js"), "utf8");
+  assert.ok(hours.indexOf("FORGE_ECOSYSTEM_HOURS_EXACT = 538") !== -1);
+  assert.ok(hours.indexOf("FORGE_ECOSYSTEM_HOURS = 540") !== -1);
+  assert.ok(hours.indexOf("hours: 240") !== -1);
+  assert.ok(brand.indexOf("Forge du Patrimoine (~240 h)") !== -1);
+  assert.ok(brand.indexOf("~540 h") !== -1);
 });
 
 var failed = results.filter(function (r) { return !r.ok; });
