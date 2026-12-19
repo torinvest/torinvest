@@ -477,13 +477,13 @@ function initMemberHeader(active) {
   const drawerBody =
     memberNavCol(
       "Parcours",
-      "~300 h · formations & démarrage",
+      "~540 h · formations & démarrage",
       memberNavLink(base + "/start.html", "start", "Premiers pas", "amber", active) +
         memberNavLink(base + "/course/index.html", "course", "Formation ÉLITE (~57 h)", "ember", active) +
         memberNavLink(base + "/crypto/index.html", "crypto", "Crypto (~36 h)", "teal", active) +
         memberNavLink(base + "/quant-academy/index.html", "quant", "Quant Academy (~134 h)", "gold", active) +
         memberNavLink(base + "/intelligence-economique/index.html", "ie", "Intelligence Éco (~40 h)", "gold", active) +
-        memberNavLink(base + "/forge-patrimoine/index.html", "patrimoine", "Forge du Patrimoine", "gold", active) +
+        memberNavLink(base + "/forge-patrimoine/index.html", "patrimoine", "Forge du Patrimoine (~240 h)", "gold", active) +
         memberNavLink(base + "/etudes/index.html", "etudes", "Études", "gold", active) +
         memberNavLink(base + "/fondamental.html", "fondamental", "Fondamental (~13 h)", "aqua", active) +
         memberNavLink(base + "/masterclass.html", "masterclass", "Masterclass (~18 h)", "gold", active)

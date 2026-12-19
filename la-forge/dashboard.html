@@ -25,7 +25,7 @@
       </div>
     </div>
     <div data-forge-market-legend style="margin-bottom:0.85rem"></div>
-    <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~300 h de formations · ÉLITE, Crypto, Quant, IE, Fondamental, Masterclass · d’autres programmes à venir</p>
+    <p id="dash-meta" style="color:var(--muted);margin-bottom:1.25rem">~540 h de formations · ÉLITE, Crypto, Quant, IE, Patrimoine, Fondamental, Masterclass · d’autres programmes à venir</p>
 
     <p class="dash-nav-hint">
       Accès rapide en haut : <strong>Menu</strong> (toutes les rubriques) ·
@@ -156,7 +156,7 @@
           <p style="color:var(--muted);font-size:0.88rem;margin-bottom:0.75rem">Complétez la formation par le terrain — sessions live chart.</p>
           <div id="dash-live-pills" style="display:flex;flex-wrap:wrap;gap:0.4rem"></div>
           <p style="margin-top:1rem;font-size:0.85rem;color:var(--muted)">
-            Volume total : <strong style="color:var(--gold)" id="dash-hours">~300 h</strong> <span>de formations · d’autres programmes à venir</span>
+            Volume total : <strong style="color:var(--gold)" id="dash-hours">~540 h</strong> <span>de formations · d’autres programmes à venir</span>
           </p>
           <p id="plan-text" style="color:var(--muted);margin-top:0.5rem">Chargement…</p>
         </div>
@@ -166,14 +166,14 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/la-forge/js/forge-brand.js?v=krmpromo1"></script>
+  <script src="/la-forge/js/forge-brand.js?v=heures540"></script>
   <script src="/la-forge/js/auth.js"></script>
   <script src="/la-forge/js/forge-gate.js"></script>
   <script src="/la-forge/js/progress.js"></script>
   <script src="/la-forge/js/course-data.js?v=71"></script>
   <script src="/la-forge/js/crypto-course-data.js?v=1"></script>
   <script src="/la-forge/js/fondamental-data.js?v=1"></script>
-  <script src="/la-forge/js/forge-ecosystem-hours.js?v=1"></script>
+  <script src="/la-forge/js/forge-ecosystem-hours.js?v=2"></script>
   <script src="/la-forge/js/forge-unlock.js"></script>
   <script src="/la-forge/js/forge-onboarding.js?v=4"></script>
   <script src="/la-forge/js/forge-ecosystem-guide.js?v=2"></script>
@@ -187,11 +187,11 @@
     document.getElementById("dash-hours").textContent =
       typeof getForgeEcosystemHoursLabel === "function"
         ? getForgeEcosystemHoursLabel()
-        : "~300 h";
+        : "~540 h";
     document.getElementById("dash-meta").textContent =
       typeof getForgeEcosystemMetaLabel === "function"
         ? getForgeEcosystemMetaLabel()
-        : "~300 h de formations · d’autres programmes à venir";
+        : "~540 h de formations · d’autres programmes à venir";
     const fondaMeta = document.getElementById("fonda-dash-meta");
     if (fondaMeta && typeof getFondaMetaLabel === "function") {
       fondaMeta.textContent = getFondaMetaLabel();
