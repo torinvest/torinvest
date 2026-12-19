@@ -888,8 +888,8 @@
         </div>
       </div>
       <p class="hint" style="margin-top:8px;max-width:36rem;">
-        TORINVEST reste utilisable gratuitement. Les produits principaux se paient en euros.
-        Les KRM détenus débloquent TorPass ; certains services ponctuels se paient en KRM.
+        Les KRM servent au coaching, à Fondamental à partir de 25&nbsp;000 KRM détenus, et aux produits qui arriveront.
+        La formation et le robot se paient en euros.
       </p>
       <div class="status-chip">
         <span class="dot"></span>
@@ -905,25 +905,24 @@
         <li>
           <div>
             <div class="how-step-title">ACHÈTE OU DÉTIENS DES KRM</div>
-            <div class="how-step-body">Les KRM peuvent être obtenus sur Raydium avec un wallet Solana.</div>
+            <div class="how-step-body">Les KRM s’achètent auprès de la Trésorerie TORINVEST, en USDC. Le marché secondaire n’est pas utilisé pour le moment.</div>
           </div>
         </li>
         <li>
           <div>
             <div class="how-step-title">DÉBLOQUE TON TORPASS</div>
-            <div class="how-step-body">100 KRM → Discord privé · 250 KRM → Academy · 500 KRM → Pro. Les KRM nécessaires au niveau restent dans ton wallet. Ils ne sont pas consommés.</div>
+            <div class="how-step-body">100 KRM → Discord privé. 25&nbsp;000 KRM → Fondamental. Les KRM du niveau restent dans ton wallet. La formation et le robot se paient en euros.</div>
           </div>
         </li>
         <li>
           <div>
             <div class="how-step-title">UTILISE DES KRM</div>
-            <div class="how-step-body">Prochainement : coaching 1&nbsp;h — 25&nbsp;€ fiat ou 20&nbsp;000 KRM (~20&nbsp;€). Phase lancement d’abord (offres 1&nbsp;&amp;&nbsp;2). Achats KRM treasury → une part en LP Raydium ; marché secondaire ensuite.</div>
+            <div class="how-step-body">Coaching 1&nbsp;h : 25&nbsp;€ ou 20&nbsp;000 KRM. D’autres produits KRM arriveront. Les KRM ne paient ni la formation ni le robot.</div>
           </div>
         </li>
       </ol>
       <p class="disclaimer" style="margin-top:12px" id="torpassDisclaimer">
-        Les niveaux TorPass donnent des droits et avantages dans l’écosystème TORINVEST.
-        Ils ne remplacent pas l’achat des produits payants.
+        Les KRM ne remplacent pas le paiement en euros de la formation et du robot.
       </p>
       <p class="beta-note" id="krmBetaNote">
         KRM Economy est actuellement en phase BETA. La liquidité du marché est limitée et le prix peut varier fortement lors d’un achat ou d’une vente.
@@ -946,16 +945,10 @@
           <div class="level-perks">Discord privé</div>
           <div class="level-active-badge">Niveau actif</div>
         </article>
-        <article class="level-tile" data-level="ACADEMY">
-          <div class="level-name">ACADEMY</div>
-          <div class="level-threshold">250 KRM</div>
-          <div class="level-perks">Discord privé · Statut Academy · Avantages membres liés à la Formation</div>
-          <div class="level-active-badge">Niveau actif</div>
-        </article>
-        <article class="level-tile" data-level="PRO">
-          <div class="level-name">PRO</div>
-          <div class="level-threshold">500 KRM</div>
-          <div class="level-perks">Discord · Statut Academy · Statut Pro · Avantages membres Robot Access · Accompagnement / avantages Pro</div>
+        <article class="level-tile" data-level="FONDAMENTAL">
+          <div class="level-name">FONDAMENTAL</div>
+          <div class="level-threshold">25 000 KRM</div>
+          <div class="level-perks">Discord privé · Accès à l’appli Fondamental tant que le solde reste à 25 000 KRM</div>
           <div class="level-active-badge">Niveau actif</div>
         </article>
       </div>
@@ -967,37 +960,23 @@
 
     <!-- Offres € -->
     <section class="panel" aria-labelledby="offersTitle">
-      <div class="panel-title" id="offersTitle">Produits TORINVEST (euros)</div>
+      <div class="panel-title" id="offersTitle">Usages des KRM</div>
       <p class="subtitle" style="margin-bottom:14px;font-size:13px;">
-        Robot Access et Formation Trading sont deux produits distincts, payés en euros.
-        KRM = statut membre / avantages — pas un remplacement du paiement €.
+        Les KRM paient le coaching. Fondamental s’ouvre à partir de 25&nbsp;000 KRM détenus.
+        La formation et le robot restent des produits en euros.
       </p>
       <div class="levels-grid" id="euroOffersGrid">
-        <article class="level-tile" data-offer="ROBOT">
-          <div class="level-name">ROBOT ACCESS</div>
-          <div class="level-threshold" id="offerRobotPrice">79€/mois</div>
-          <div class="level-perks" id="offerRobotCompare">149€/mois barré</div>
-          <div class="torpass-zone" id="offerRobotAdvantage">
-            <strong>TORPASS</strong>
-            Offre de lancement : aucun KRM requis.<br />
-            <span style="color:var(--muted)">Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.</span>
-          </div>
-          <a id="offerRobotLink" class="btn-buy" href="https://buy.stripe.com/eVq14nclt5XV3ka0zFd7q02" target="_blank" rel="noopener" style="margin-top:10px;display:inline-flex">
-            Voir l’offre Robot
-          </a>
+        <article class="level-tile">
+          <div class="level-name">COACHING 1 H</div>
+          <div class="level-threshold">20 000 KRM</div>
+          <div class="level-perks">ou 25 €. Les KRM sont envoyés au wallet Coaching.</div>
+          <a class="btn-buy" href="/espace-krm.html" style="margin-top:10px;display:inline-flex">Ouvrir le coaching KRM</a>
         </article>
-        <article class="level-tile" data-offer="FORMATION">
-          <div class="level-name">FORMATION TRADING</div>
-          <div class="level-threshold" id="offerFormationPrice">349€/an</div>
-          <div class="level-perks" id="offerFormationCompare">499€/an barré</div>
-          <div class="torpass-zone" id="offerFormationAdvantage">
-            <strong>TORPASS</strong>
-            Offre de lancement : aucun KRM requis.<br />
-            <span style="color:var(--muted)">Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.</span>
-          </div>
-          <a id="offerFormationLink" class="btn-buy" href="https://buy.stripe.com/aFabJ10CLeurf2S827d7q01" target="_blank" rel="noopener" style="margin-top:10px;display:inline-flex">
-            Voir l’offre Formation
-          </a>
+        <article class="level-tile">
+          <div class="level-name">FONDAMENTAL</div>
+          <div class="level-threshold">25 000 KRM</div>
+          <div class="level-perks">Solde détenu, vérifié sur la page Fondamental. Les KRM ne sont pas consommés.</div>
+          <a class="btn-buy" href="/applifonda/" style="margin-top:10px;display:inline-flex">Ouvrir Fondamental</a>
         </article>
       </div>
     </section>
@@ -1040,21 +1019,8 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
           </div>
           <div class="sub-section-label">Statuts TorPass (KRM détenus)</div>
           <div class="stat-row">
-            <span class="stat-label">Academy</span>
+            <span class="stat-label">Fondamental</span>
             <span class="stat-value" id="statAcademy">—</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">Pro</span>
-            <span class="stat-value" id="statPro">—</span>
-          </div>
-          <div class="sub-section-label">Abonnements payés (€)</div>
-          <div class="stat-row">
-            <span class="stat-label">Formation</span>
-            <span class="stat-value" id="statFormationSub">—</span>
-          </div>
-          <div class="stat-row">
-            <span class="stat-label">Robot Access</span>
-            <span class="stat-value" id="statRobotSub">—</span>
           </div>
           <div id="licenseLinkBox" class="next-box" style="margin-top:12px;">
             Lie ta licence € à ce wallet pour afficher ABONNEMENT ACTIF.
@@ -1087,8 +1053,7 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         <div class="espace-item"><div class="k">KRM</div><div class="v" id="espaceKrm">—</div></div>
         <div class="espace-item"><div class="k">TorPass</div><div class="v" id="espaceLevel">—</div></div>
         <div class="espace-item"><div class="k">Discord</div><div class="v" id="espaceDiscord">—</div></div>
-        <div class="espace-item"><div class="k">Formation</div><div class="v" id="espaceFormation">—</div></div>
-        <div class="espace-item"><div class="k">Robot Access</div><div class="v" id="espaceRobot">—</div></div>
+        <div class="espace-item"><div class="k">Fondamental</div><div class="v" id="espaceFormation">—</div></div>
         <div class="espace-item"><div class="k">Services KRM</div><div class="v"><a href="#servicesTitle" class="btn-buy" style="padding:6px 12px;font-size:12px;">Accéder</a></div></div>
       </div>
     </section>
@@ -1169,17 +1134,20 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         <span>Mint officiel</span>
         <strong class="mint-mono" id="buyModalMint">Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA</strong>
       </div>
-      <div class="modal-row"><span>Marché</span><strong id="buyModalMarket">Raydium KRM / USDC</strong></div>
+      <div class="modal-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+        <span>Trésorerie KRM</span>
+        <strong class="mint-mono" id="buyModalTreasury">BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu</strong>
+      </div>
       <p class="hint" style="margin-top:12px;">
-        Vérifie toujours l’adresse du mint avant d’acheter.
+        Envoie des USDC Solana à cette adresse de trésorerie. Le marché secondaire n’est pas utilisé pour le moment.
         TORINVEST ne demande jamais de seed phrase ni de clé privée.
       </p>
       <p class="beta-note" id="buyModalBeta" style="margin-top:10px;">
-        KRM Economy est actuellement en phase BETA. La liquidité du marché est limitée et le prix peut varier fortement lors d’un achat ou d’une vente.
+        Packs : 5 000, 10 000, 15 000 ou 20 000 KRM. 1 000 KRM = 1 USDC.
       </p>
       <div class="modal-actions">
         <button type="button" class="btn-ghost" id="buyModalCancel">ANNULER</button>
-        <button type="button" class="btn-main" id="buyModalOpen">OUVRIR RAYDIUM</button>
+        <button type="button" class="btn-main" id="buyModalOpen">VOIR LE PARCOURS TRÉSORERIE</button>
       </div>
     </div>
   </div>
@@ -1188,10 +1156,10 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
 
   <script src="/assets/torinvest-php.js"></script>
   <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
-  <script src="/assets/torinvest-offers-config.js?v=2"></script>
-  <script src="/assets/torinvest-krm-config.js?v=8"></script>
+  <script src="/assets/torinvest-offers-config.js?v=4"></script>
+  <script src="/assets/torinvest-krm-config.js?v=9"></script>
   <script src="/assets/torinvest-solana-rpc.js?v=6"></script>
-  <script src="/assets/torinvest-torpass.js?v=10"></script>
+  <script src="/assets/torinvest-torpass.js?v=11"></script>
   <script src="/assets/torinvest-krm-pay.js?v=3"></script>
   <script>
     (function () {
@@ -1205,6 +1173,7 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
       var connectInProgress = false;
       var currentKrm = null;
       var currentWallet = null;
+      var currentStatus = null;
       var pendingServiceId = null;
       var lastPayment = null;
       var payBusy = false;
@@ -1249,11 +1218,9 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
             : "NON ABONNÉ";
           robotSubEl.className = ynClass(!!clientSubs.robotActive);
         }
-        if (ef) {
-          ef.textContent = clientSubs.formationActive ? "actif" : "non abonné";
-        }
-        if (er) {
-          er.textContent = clientSubs.robotActive ? "actif" : "non abonné";
+        if (ef && currentStatus) {
+          var fondaOk = !!(currentStatus.access && currentStatus.access.fondamental);
+          ef.textContent = fondaOk ? "ouvert" : "25 000 KRM";
         }
         var linkBtn = document.getElementById("licenseLinkBtn");
         if (linkBtn) linkBtn.disabled = !currentWallet;
@@ -1318,10 +1285,10 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
       }
 
       function highlightLevel(levelKey) {
-        var key = levelKey === "COACHING" ? "PRO" : levelKey;
+        var key = levelKey === "COACHING" || levelKey === "PRO" || levelKey === "ACADEMY" ? "FONDAMENTAL" : levelKey;
         document.querySelectorAll(".level-tile[data-level]").forEach(function (tile) {
           var t = tile.getAttribute("data-level");
-          tile.classList.toggle("active", t === key || (key === "PRO" && t === "COACHING"));
+          tile.classList.toggle("active", t === key);
         });
       }
 
@@ -1387,13 +1354,17 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         var rc = KRM.RAYDIUM_CONFIG || {};
         var mintEl = document.getElementById("buyModalMint");
         var netEl = document.getElementById("buyModalNetwork");
-        var mktEl = document.getElementById("buyModalMarket");
+        var treasuryEl = document.getElementById("buyModalTreasury");
         if (mintEl) mintEl.textContent = rc.krmMint || KRM.KRM_MINT;
         if (netEl) {
           netEl.textContent =
             rc.network === "mainnet" ? "Solana" : rc.network || "Solana";
         }
-        if (mktEl) mktEl.textContent = rc.marketLabel || "Raydium KRM / USDC";
+        if (treasuryEl) {
+          treasuryEl.textContent =
+            (KRM.KRM_WALLETS && KRM.KRM_WALLETS.treasury) ||
+            "BibPz3JdqhK8APV2zMMVX9H98scLiKmXJGNAgk3AtCwu";
+        }
         document.getElementById("buyKrmModal").classList.add("open");
       }
 
@@ -1401,14 +1372,8 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         document.getElementById("buyKrmModal").classList.remove("open");
       }
 
-      function openRaydium() {
-        var url =
-          (typeof KRM.getRaydiumSwapUrl === "function" && KRM.getRaydiumSwapUrl()) ||
-          KRM.KRM_BUY_PRIMARY_URL ||
-          KRM.KRM_POOL_URL ||
-          "https://raydium.io/swap/";
-        window.open(url, "_blank", "noopener,noreferrer");
-        closeBuyKrmModal();
+      function openTreasuryBuy() {
+        window.location.href = "/achat-krm.html";
       }
 
       function renderServices(krmBalance) {
@@ -1519,8 +1484,8 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         var proEl = document.getElementById("statPro");
         var discordWrap = document.getElementById("discordActivateWrap");
 
-        var academyOk = !!(status.access.memberFormation || status.access.formations);
-        var proOk = !!(status.access.memberRobot || status.access.coaching || status.access.accompagnement);
+        currentStatus = status;
+        var academyOk = !!(status.access && status.access.fondamental);
 
         if (status.access.discord) {
           discordEl.textContent = "ÉLIGIBLE";
@@ -1533,12 +1498,8 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         }
 
         if (academyEl) {
-          academyEl.textContent = academyOk ? "ACADEMY ACTIF" : "NON";
+          academyEl.textContent = academyOk ? "OUVERT" : "25 000 KRM";
           academyEl.className = ynClass(academyOk);
-        }
-        if (proEl) {
-          proEl.textContent = proOk ? "PRO ACTIF" : "NON";
-          proEl.className = ynClass(proOk);
         }
 
         applySubscriptionUi();
@@ -1972,7 +1933,7 @@ Connecte ton wallet Phantom pour déterminer ton niveau TorPass.</div>
         buyBtn.addEventListener("click", openBuyKrmModal);
       }
       document.getElementById("buyModalCancel").addEventListener("click", closeBuyKrmModal);
-      document.getElementById("buyModalOpen").addEventListener("click", openRaydium);
+      document.getElementById("buyModalOpen").addEventListener("click", openTreasuryBuy);
       document.getElementById("buyKrmModal").addEventListener("click", function (e) {
         if (e.target === e.currentTarget) closeBuyKrmModal();
       });

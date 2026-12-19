@@ -24,8 +24,6 @@ function rolesForLevel(level, roleIds) {
   var rank = CFG.levelRank(level);
   var out = [];
   if (rank >= 1 && roleIds.COMMUNITY) out.push(roleIds.COMMUNITY);
-  if (rank >= 2 && roleIds.ACADEMY) out.push(roleIds.ACADEMY);
-  if (rank >= 3 && roleIds.PRO) out.push(roleIds.PRO);
   return out;
 }
 
@@ -39,12 +37,13 @@ test("100 COMMUNITY → community only", function () {
   assert.deepStrictEqual(rolesForLevel("COMMUNITY", IDS), ["c1"]);
 });
 
-test("250 ACADEMY → community + academy", function () {
-  assert.deepStrictEqual(rolesForLevel("ACADEMY", IDS), ["c1", "a1"]);
+test("FONDAMENTAL → community seulement", function () {
+  assert.deepStrictEqual(rolesForLevel("FONDAMENTAL", IDS), ["c1"]);
 });
 
-test("500 PRO → trois rôles", function () {
-  assert.deepStrictEqual(rolesForLevel("PRO", IDS), ["c1", "a1", "p1"]);
+test("les anciens paliers Academy et Pro ne donnent plus de rôle dédié", function () {
+  assert.deepStrictEqual(rolesForLevel("ACADEMY", IDS), ["c1"]);
+  assert.deepStrictEqual(rolesForLevel("PRO", IDS), ["c1"]);
 });
 
 test("fichiers API présents", function () {

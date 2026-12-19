@@ -153,12 +153,6 @@ function discordTorpassRolesForLevel(string $level): array
     if ($rank >= 1 && !empty($ids['COMMUNITY'])) {
         $out[] = $ids['COMMUNITY'];
     }
-    if ($rank >= 2 && !empty($ids['ACADEMY'])) {
-        $out[] = $ids['ACADEMY'];
-    }
-    if ($rank >= 3 && !empty($ids['PRO'])) {
-        $out[] = $ids['PRO'];
-    }
     return array_values(array_unique($out));
 }
 

@@ -65,7 +65,7 @@ if (!$sessionOk) {
         echo json_encode([
             'ok' => false,
             'error' => 'FONDA_UNAUTHORIZED',
-            'message' => 'Détention KRM ACADEMY (≥ seuil) requise',
+            'message' => 'Détention de 25 000 KRM requise',
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
@@ -110,13 +110,18 @@ function fondaServeGatePage(string $root): void
     $gateFile = $root . '/index.html';
     if (!is_file($gateFile)) {
         echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fondamental</title></head><body>';
-        echo '<p>Connecte Phantom (≥ 250 KRM) pour accéder à Fondamental.</p>';
+        echo '<p>Connecte Phantom (≥ 25 000 KRM) pour accéder à Fondamental.</p>';
         echo '<p><a href="/torpass">TorPass</a> · <a href="/">Accueil</a></p>';
         echo '</body></html>';
         exit;
     }
 
     $html = (string) file_get_contents($gateFile);
+    $html = str_replace(
+        ['TorPass ACADEMY', 'ACADEMY · ≥ 250 KRM', '≥ 250 KRM', 'ACADEMY', 'torinvest-fondamental-gate.js?v=fonda4'],
+        ['25 000 KRM', '≥ 25 000 KRM', '≥ 25 000 KRM', 'Fondamental', 'torinvest-fondamental-gate.js?v=fonda5'],
+        $html
+    );
     // Sans session : ne pas embarquer les bundles / CSS de l'app (évite fuites + 401 en rafale).
     $html = preg_replace('#<link[^>]+href=["\']/applifonda/assets/[^"\']+["\'][^>]*>#i', '', $html) ?? $html;
     $html = preg_replace('#<script[^>]+src=["\']/applifonda/assets/[^"\']+["\'][^>]*>\s*</script>#i', '', $html) ?? $html;

@@ -23,14 +23,15 @@
   var TORPASS_LEVELS = {
     PUBLIC: 0,
     COMMUNITY: 100,
-    ACADEMY: 250,
-    PRO: 500,
+    FONDAMENTAL: 25000,
   };
 
-  /** Alias rétrocompat (ancien nom COACHING = PRO). */
-  TORPASS_LEVELS.COACHING = TORPASS_LEVELS.PRO;
+  /** Alias : l’ancien palier Academy ouvre désormais Fondamental. Pro et Coaching ne sont plus des niveaux KRM. */
+  TORPASS_LEVELS.ACADEMY = TORPASS_LEVELS.FONDAMENTAL;
+  TORPASS_LEVELS.PRO = TORPASS_LEVELS.FONDAMENTAL;
+  TORPASS_LEVELS.COACHING = TORPASS_LEVELS.FONDAMENTAL;
 
-  var LEVEL_ORDER = ["PUBLIC", "COMMUNITY", "ACADEMY", "PRO"];
+  var LEVEL_ORDER = ["PUBLIC", "COMMUNITY", "FONDAMENTAL"];
 
   var LEVEL_META = {
     PUBLIC: {
@@ -44,6 +45,7 @@
         // aliases legacy (éligibilité, PAS accès gratuit produit)
         formations: false,
         coaching: false,
+        fondamental: false,
       },
       perks: ["Contenu public"],
     },
@@ -57,47 +59,31 @@
         accompagnement: false,
         formations: false,
         coaching: false,
+        fondamental: false,
       },
       perks: ["Discord privé"],
     },
-    ACADEMY: {
-      label: "ACADEMY",
+    FONDAMENTAL: {
+      label: "FONDAMENTAL",
       access: {
         public: true,
         discord: true,
-        memberFormation: true,
+        memberFormation: false,
         memberRobot: false,
         accompagnement: false,
-        formations: true,
+        formations: false,
         coaching: false,
+        fondamental: true,
       },
       perks: [
         "Discord privé",
-        "Statut Academy",
-        "Avantages membres liés à la Formation",
-      ],
-    },
-    PRO: {
-      label: "PRO",
-      access: {
-        public: true,
-        discord: true,
-        memberFormation: true,
-        memberRobot: true,
-        accompagnement: true,
-        formations: true,
-        coaching: true,
-      },
-      perks: [
-        "Discord privé",
-        "Statut Academy",
-        "Statut Pro",
-        "Avantages membres Robot Access",
-        "Accompagnement / avantages Pro",
+        "Accès Fondamental tant que le solde reste à 25 000 KRM",
       ],
     },
   };
-  LEVEL_META.COACHING = LEVEL_META.PRO;
+  LEVEL_META.ACADEMY = LEVEL_META.FONDAMENTAL;
+  LEVEL_META.PRO = LEVEL_META.FONDAMENTAL;
+  LEVEL_META.COACHING = LEVEL_META.FONDAMENTAL;
 
   var TORINVEST_OFFERS = {
     ROBOT: {
@@ -107,8 +93,8 @@
       regularPrice: 149,
       promoPrice: 79,
       memberPrice: 79,
-      requiredKrmLevel: "PRO",
-      requiredKrm: TORPASS_LEVELS.PRO,
+      requiredKrmLevel: "PUBLIC",
+      requiredKrm: 0,
       stripePaymentLink: "https://buy.stripe.com/eVq14nclt5XV3ka0zFd7q02",
       /** Paiement Stripe temporairement fermé — le bloc offre reste visible. */
       checkoutPaused: true,
@@ -123,15 +109,15 @@
       regularPrice: 499,
       promoPrice: 349,
       memberPrice: 349,
-      requiredKrmLevel: "ACADEMY",
-      requiredKrm: TORPASS_LEVELS.ACADEMY,
+      requiredKrmLevel: "PUBLIC",
+      requiredKrm: 0,
       stripePaymentLink: "https://buy.stripe.com/aFabJ10CLeurf2S827d7q01",
       currency: "EUR",
       unitLabel: "/an",
     },
   };
 
-  var LEVEL_RANK = { PUBLIC: 0, COMMUNITY: 1, ACADEMY: 2, PRO: 3, COACHING: 3 };
+  var LEVEL_RANK = { PUBLIC: 0, COMMUNITY: 1, FONDAMENTAL: 2, ACADEMY: 2, PRO: 2, COACHING: 2 };
 
   function levelRank(key) {
     var r = LEVEL_RANK[key];
@@ -140,8 +126,7 @@
 
   function getLevelFromBalance(krmBalance) {
     var bal = Number(krmBalance) || 0;
-    if (bal >= TORPASS_LEVELS.PRO) return "PRO";
-    if (bal >= TORPASS_LEVELS.ACADEMY) return "ACADEMY";
+    if (bal >= TORPASS_LEVELS.FONDAMENTAL) return "FONDAMENTAL";
     if (bal >= TORPASS_LEVELS.COMMUNITY) return "COMMUNITY";
     return "PUBLIC";
   }
@@ -406,7 +391,7 @@
     canUseMemberPriceAtCheckout: canUseMemberPriceAtCheckout,
     getClientSubscriptions: getClientSubscriptions,
     DISCLAIMER:
-      "Les niveaux TorPass donnent des droits et avantages dans l’écosystème TORINVEST. Ils ne remplacent pas l’achat des produits payants.",
+      "Les KRM servent au coaching, à Fondamental à partir de 25 000 KRM détenus, et aux produits qui arriveront. Ils ne paient ni la formation ni le robot.",
     HOLD_VS_SPEND: {
       holdTitle: "DÉTENIR DES KRM",
       holdSubtitle: "= niveau TorPass",
@@ -416,24 +401,24 @@
     HOW_KRM_WORKS_STEPS: [
       {
         title: "ACHÈTE OU DÉTIENS DES KRM",
-        body: "Les KRM peuvent être obtenus sur Raydium avec un wallet Solana.",
+        body: "Les KRM s’achètent auprès de la Trésorerie TORINVEST, en USDC. Le marché secondaire n’est pas utilisé pour le moment.",
       },
       {
         title: "DÉBLOQUE TON TORPASS",
         body:
-          "100 KRM → Discord privé · 250 KRM → Academy · 500 KRM → Pro. Les KRM nécessaires au niveau restent dans ton wallet. Ils ne sont pas consommés.",
+          "100 KRM → Discord privé. 25 000 KRM → accès Fondamental. Les KRM du niveau restent dans ton wallet. Ils ne sont pas consommés. La formation et le robot se paient en euros.",
       },
       {
         title: "UTILISE DES KRM",
         body:
-          "Certains services ponctuels peuvent être payés directement en KRM. 50 KRM → revue pédagogique d’une idée de trade · 100 KRM → débrief pédagogique d’un trade.",
+          "Le coaching 1 h se paie 20 000 KRM, ou 25 €. D’autres produits KRM arriveront. La formation et le robot ne se paient pas en KRM.",
       },
     ],
     /** Compat affichage liste simple. */
     HOW_KRM_WORKS: [
-      "Achète ou détiens des KRM (Raydium / wallet Solana)",
-      "Débloque ton TorPass (100 / 250 / 500) — KRM non consommés",
-      "Utilise des KRM pour des services ponctuels (50 / 100)",
+      "Achète des KRM auprès de la Trésorerie, en USDC",
+      "Débloque Discord à 100 KRM et Fondamental à 25 000 KRM",
+      "Paie le coaching en KRM. Formation et robot restent en euros",
     ],
   };
 })(typeof window !== "undefined" ? window : global);

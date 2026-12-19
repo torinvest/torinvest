@@ -51,7 +51,7 @@ CFG="${API_DIR}/config.local.php"
 if [[ -f "$CFG" ]] && ! sudo grep -q "fondamental_app_dir" "$CFG"; then
   echo "==> Ajoute dans config.local.php :"
   echo "    'fondamental_app_dir' => '${APP_DIR}',"
-  echo "    'fondamental_min_krm' => 250,"
+  echo "    'fondamental_min_krm' => 25000,"
 fi
 
 echo "==> Syntaxe PHP"

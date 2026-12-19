@@ -102,7 +102,7 @@ try {
                 'ok' => true,
                 'minKrm' => fondaMinKrm(),
                 'mint' => FONDA_KRM_MINT,
-                'level' => 'ACADEMY',
+                'level' => 'FONDAMENTAL',
             ]);
 
         default:

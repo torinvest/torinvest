@@ -22,14 +22,15 @@
     : {
         PUBLIC: 0,
         COMMUNITY: 100,
-        ACADEMY: 250,
-        PRO: 500,
-        COACHING: 500,
+        FONDAMENTAL: 25000,
+        ACADEMY: 25000,
+        PRO: 25000,
+        COACHING: 25000,
       };
 
   var LEVEL_ORDER = OFFERS
     ? OFFERS.LEVEL_ORDER.slice()
-    : ["PUBLIC", "COMMUNITY", "ACADEMY", "PRO"];
+    : ["PUBLIC", "COMMUNITY", "FONDAMENTAL"];
 
   var LEVEL_META = OFFERS
     ? OFFERS.LEVEL_META
@@ -60,46 +61,27 @@
           },
           perks: ["Discord privé"],
         },
-        ACADEMY: {
-          label: "ACADEMY",
+        FONDAMENTAL: {
+          label: "FONDAMENTAL",
           access: {
             public: true,
             discord: true,
-            memberFormation: true,
+            memberFormation: false,
             memberRobot: false,
             accompagnement: false,
-            formations: true,
+            formations: false,
             coaching: false,
+            fondamental: true,
           },
-          perks: [
-            "Discord privé",
-            "Statut Academy",
-            "Avantages membres liés à la Formation",
-          ],
-        },
-        PRO: {
-          label: "PRO",
-          access: {
-            public: true,
-            discord: true,
-            memberFormation: true,
-            memberRobot: true,
-            accompagnement: true,
-            formations: true,
-            coaching: true,
-          },
-          perks: [
-            "Discord privé",
-            "Statut Academy",
-            "Statut Pro",
-            "Avantages membres Robot Access",
-            "Accompagnement / avantages Pro",
-          ],
+          perks: ["Discord privé", "Accès Fondamental"],
         },
       };
-  if (!LEVEL_META.COACHING && LEVEL_META.PRO) {
-    LEVEL_META.COACHING = LEVEL_META.PRO;
+  if (!LEVEL_META.FONDAMENTAL && LEVEL_META.ACADEMY) {
+    LEVEL_META.FONDAMENTAL = LEVEL_META.ACADEMY;
   }
+  LEVEL_META.ACADEMY = LEVEL_META.FONDAMENTAL || LEVEL_META.ACADEMY;
+  LEVEL_META.PRO = LEVEL_META.FONDAMENTAL || LEVEL_META.PRO;
+  LEVEL_META.COACHING = LEVEL_META.FONDAMENTAL || LEVEL_META.COACHING;
 
   /**
    * Services ponctuels — montants centralisés dans TORINVEST_KRM.KRM_SERVICES
@@ -260,9 +242,8 @@
       }
       var bal = Number(krmBalance) || 0;
       var levels = this.TORPASS_LEVELS;
-      var pro = levels.PRO != null ? levels.PRO : levels.COACHING;
-      if (bal >= pro) return "PRO";
-      if (bal >= levels.ACADEMY) return "ACADEMY";
+      var fonda = levels.FONDAMENTAL != null ? levels.FONDAMENTAL : 25000;
+      if (bal >= fonda) return "FONDAMENTAL";
       if (bal >= levels.COMMUNITY) return "COMMUNITY";
       return "PUBLIC";
     },
@@ -283,7 +264,7 @@
     getNextLevelInfo: function (krmBalance) {
       var bal = Number(krmBalance) || 0;
       var current = this.getLevelFromBalance(bal);
-      if (current === "COACHING") current = "PRO";
+      if (current === "COACHING" || current === "PRO" || current === "ACADEMY") current = "FONDAMENTAL";
       var idx = this.LEVEL_ORDER.indexOf(current);
       if (idx < 0 || idx >= this.LEVEL_ORDER.length - 1) {
         return null;
@@ -305,7 +286,7 @@
 
     isMaxLevel: function (krmBalance) {
       var lvl = this.getLevelFromBalance(krmBalance);
-      return lvl === "PRO" || lvl === "COACHING";
+      return lvl === "FONDAMENTAL" || lvl === "PRO" || lvl === "COACHING" || lvl === "ACADEMY";
     },
 
     getServiceById: function (serviceId) {
