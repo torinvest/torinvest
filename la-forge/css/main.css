@@ -507,8 +507,8 @@ body.forge-nav-lock {
 .forge-footer {
   padding: 2rem 1.5rem;
   text-align: center;
-  border-top: 1px solid var(--border);
-  background: var(--panel);
+  border-top: none;
+  background: transparent;
 }
 .footer-brand {
   display: flex;
@@ -520,6 +520,11 @@ body.forge-nav-lock {
 }
 .footer-brand em { color: var(--aqua); font-size: 0.85rem; }
 .footer-anvil { opacity: 0.9; }
+.footer-brand .forge-logo-emblem,
+.footer-brand .footer-emblem {
+  width: 52px;
+  height: 52px;
+}
 .footer-social {
   display: flex;
   flex-wrap: wrap;
