@@ -593,12 +593,20 @@ function brevoSendCoachingLiveReminder(array $context): array
     $html .= '<p style="font-size:12px;color:#888;">Tu reçois aussi une alerte sur la page Calendrier si tu es connecté.</p>';
     $html .= '</div></div>';
 
-    return brevoApiRequest('POST', '/smtp/email', [
+    $sent = brevoApiRequest('POST', '/smtp/email', [
         'sender' => ['name' => $senderName, 'email' => $senderEmail],
         'to' => [['email' => $email]],
         'subject' => $subject,
         'htmlContent' => $html,
     ]);
+
+    // Brevo renvoie messageId, pas ok. Sans ce drapeau l'API répond 502
+    // alors que le mail est parti, et le VPS renvoie le rappel à chaque tick.
+    return [
+        'ok' => true,
+        'messageId' => (string) ($sent['messageId'] ?? ''),
+        'brevo' => $sent,
+    ];
 }
 
 /**

@@ -107,6 +107,24 @@ async function main() {
   });
   assert.strictEqual(sent.length, 2, "rien après start");
 
+  assert.strictEqual(
+    lib.reminderResponseAccepted({ ok: false, brevo: { messageId: "<abc@brevo>" } }),
+    true,
+    "un messageId Brevo compte comme envoyé"
+  );
+  assert.strictEqual(lib.reminderResponseAccepted({ ok: false, error: "brevo_failed" }), false);
+
+  const originalFetch = global.fetch;
+  global.fetch = async () => ({
+    ok: false,
+    status: 502,
+    json: async () => ({ ok: false, error: "brevo_failed", brevo: { messageId: "<sent@brevo>" } }),
+  });
+  process.env.FORGE_FORMATION_PROVISION_SECRET = "test-secret";
+  const accepted = await lib.sendReminderEmail({ email: "eleve@example.com", hoursBefore: 4 });
+  global.fetch = originalFetch;
+  assert.strictEqual(accepted.ok, true, "502 avec messageId ne doit pas relancer le mail");
+
   const stored = JSON.parse(fs.readFileSync(storePath, "utf8"));
   const s = stored.sessions.find((x) => x.id === "cl_test1");
   assert.ok(s.reminders && s.reminders["4h"] && s.reminders["1h"], "reminders persisted");
