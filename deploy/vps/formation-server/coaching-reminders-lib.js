@@ -84,6 +84,16 @@ function writeStore(storePath, sessions) {
   return payload;
 }
 
+function reminderResponseAccepted(json) {
+  if (!json || typeof json !== "object") return false;
+  if (json.ok === true) return true;
+  const brevo = json.brevo && typeof json.brevo === "object" ? json.brevo : null;
+  if (!brevo) return false;
+  if (brevo.messageId) return true;
+  if (brevo.brevo && brevo.brevo.messageId) return true;
+  return false;
+}
+
 async function sendReminderEmail(payload) {
   if (String(process.env.FORGE_SKIP_COACHING_BREVO || "").trim() === "1") {
     return { ok: true, skipped: true, reason: "FORGE_SKIP_COACHING_BREVO" };
@@ -112,9 +122,9 @@ async function sendReminderEmail(payload) {
     });
     const json = await res.json().catch(() => ({}));
     return {
-      ok: res.ok && json && json.ok === true,
-      status: res.status,
       ...(json && typeof json === "object" ? json : {}),
+      status: res.status,
+      ok: reminderResponseAccepted(json),
     };
   } catch (err) {
     return {
@@ -127,7 +137,19 @@ async function sendReminderEmail(payload) {
 /**
  * Pour chaque live confirmé : si now >= start - Nh et now < start, et pas encore envoyé → mail.
  */
+let _tickRunning = false;
+
 async function tickCoachingReminders(options) {
+  if (_tickRunning) return { ok: true, skipped: true, reason: "tick_in_progress" };
+  _tickRunning = true;
+  try {
+    return await tickCoachingRemindersUnlocked(options);
+  } finally {
+    _tickRunning = false;
+  }
+}
+
+async function tickCoachingRemindersUnlocked(options) {
   const dataDir = options.dataDir;
   const storePath =
     options.storePath || path.join(dataDir, "coaching-lives", "sessions.json");
@@ -239,4 +261,5 @@ module.exports = {
   tickCoachingReminders,
   startCoachingReminders,
   sendReminderEmail,
+  reminderResponseAccepted,
 };
