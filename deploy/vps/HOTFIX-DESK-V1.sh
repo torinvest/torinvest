@@ -33,3 +33,5 @@ grep -q 'TORINVEST DESK' "$APP_DIR/public/js/forge-brand.js" && echo "OK nav Des
 grep -q 'createDeskRouter' "$APP_DIR/server.js" && echo "OK server.js Desk" || echo "WARN wire Desk — vérifier server.js"
 test -f "$APP_DIR/public/desk.html" && echo "OK desk.html"
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
+echo "IA : poser FORGE_WORKER_AI_SECRET sur le VPS (= AI_CHAT_SECRET du Worker), puis pm2 restart la-forge --update-env"
+

@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("assert");
+const http = require("http");
+const { aiStatus, synthesizeWithAi, extractResearchText } = require("../formation-server/desk/ai");
+
+async function main() {
+  delete process.env.FORGE_WORKER_AI_SECRET;
+  delete process.env.AI_CHAT_SECRET;
+  delete process.env.AI_DECISION_SECRET;
+  delete process.env.OPENAI_API_KEY;
+  const off = aiStatus();
+  assert.strictEqual(off.available, false);
+
+  const extracted = extractResearchText({
+    choices: [{ message: { content: "Synthèse factuelle US10Y 4.99" } }],
+  });
+  assert.ok(extracted.includes("4.99"));
+
+  const server = http.createServer((req, res) => {
+    if (req.method === "POST" && req.url === "/ai/research") {
+      const auth = String(req.headers.authorization || "");
+      if (auth !== "Bearer test-secret") {
+        res.writeHead(401, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "AI_CHAT_SECRET invalide" }));
+        return;
+      }
+      let raw = "";
+      req.on("data", (c) => (raw += c));
+      req.on("end", () => {
+        const body = JSON.parse(raw || "{}");
+        assert.ok(String(body.prompt || "").includes("Morning Intelligence Report"));
+        assert.ok(!/\/ai\/decision/.test(req.url));
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content:
+                    "Fait observé : US 10Y 4.99. Donnée indisponible pour le chômage. Aucune recommandation d'achat.",
+                },
+              },
+            ],
+          })
+        );
+      });
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+
+  await new Promise((resolve) => server.listen(0, resolve));
+  const port = server.address().port;
+  process.env.FORGE_WORKER_URL = "http://127.0.0.1:" + port;
+  process.env.FORGE_WORKER_AI_SECRET = "test-secret";
+
+  const on = aiStatus();
+  assert.strictEqual(on.available, true);
+  assert.strictEqual(on.provider, "worker-mistral");
+
+  const snapshot = {
+    generatedAt: new Date().toISOString(),
+    sessions: {},
+    macro: [{ id: "us10y", ok: true, value: 4.99 }],
+    quotes: {},
+    news: [],
+    missing: [{ id: "unrate" }],
+    providers: [],
+  };
+  const ai = await synthesizeWithAi(snapshot, { markdown: "annexe" });
+  assert.ok(ai.ok, ai.error || "ai failed");
+  assert.ok(ai.text.includes("4.99"));
+  assert.strictEqual(ai.provider, "worker-mistral");
+
+  process.env.FORGE_WORKER_AI_SECRET = "wrong";
+  const bad = await synthesizeWithAi(snapshot, { markdown: "annexe" });
+  assert.strictEqual(bad.ok, false);
+
+  server.close();
+  console.log("OK desk-worker-ai");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
