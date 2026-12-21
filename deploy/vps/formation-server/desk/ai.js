@@ -191,12 +191,28 @@ function inventedNumberGuard(text, snapshot) {
 }
 
 function contentToText(content) {
+  if (content == null) return "";
   if (typeof content === "string") return content.trim();
   if (Array.isArray(content)) {
-    return content
-      .map((part) => (typeof part === "string" ? part : part && (part.text || part.content) ? part.text || part.content : ""))
-      .join("\n")
-      .trim();
+    const texts = [];
+    for (const part of content) {
+      if (typeof part === "string") {
+        texts.push(part);
+        continue;
+      }
+      if (!part || typeof part !== "object") continue;
+      // Mistral Large 4 renvoie le raisonnement dans un bloc thinking.
+      // Le rapport élève ne garde que le texte final.
+      if (part.type === "thinking" || part.thinking) continue;
+      if (typeof part.text === "string" && part.text.trim()) texts.push(part.text);
+      else if (part.content) texts.push(contentToText(part.content));
+    }
+    return texts.join("\n").trim();
+  }
+  if (typeof content === "object") {
+    if (content.type === "thinking" || content.thinking) return "";
+    if (typeof content.text === "string") return content.text.trim();
+    if (content.content) return contentToText(content.content);
   }
   return "";
 }
@@ -238,11 +254,17 @@ function extractResearchText(payload) {
 }
 
 function describeAiPayload(raw, payload) {
-  const keys = payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12).join(",") : typeof payload;
-  const preview = String(raw || "")
-    .replace(/\s+/g, " ")
-    .slice(0, 160);
-  return "keys=" + keys + " preview=" + preview;
+  const choice = payload && payload.choices && payload.choices[0];
+  const usage = payload && payload.usage;
+  const bits = [];
+  if (payload && payload.model) bits.push("modèle " + payload.model);
+  if (choice && choice.finish_reason) bits.push("fin " + choice.finish_reason);
+  if (usage && usage.completion_tokens != null) bits.push("tokens réponse " + usage.completion_tokens);
+  if (!bits.length) {
+    const kind = payload && typeof payload === "object" ? "json" : typeof (payload || raw);
+    bits.push("réponse " + kind);
+  }
+  return "texte IA illisible · " + bits.join(" · ");
 }
 
 function buildResearchPrompt(snapshot, deterministic) {
@@ -279,54 +301,76 @@ function buildResearchPrompt(snapshot, deterministic) {
   );
 }
 
+async function callWorkerResearch(prompt, secret, effort) {
+  const url = workerBase() + "/ai/research";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: "Bearer " + secret,
+    },
+    body: JSON.stringify({
+      prompt,
+      symbol: "XAUUSD",
+      mode: "normal",
+      temperature: 0.2,
+      max_tokens: 8000,
+      reasoning_effort: effort,
+    }),
+    signal: AbortSignal.timeout(120000),
+  });
+  const raw = await res.text();
+  let json = null;
+  try {
+    json = JSON.parse(raw);
+  } catch (_) {
+    json = null;
+  }
+  const text = extractResearchText(json || raw);
+  return { res, raw, json, text };
+}
+
+function workerFailure(res, raw, json) {
+  const apiError =
+    json && typeof json.error === "string" && json.error.trim()
+      ? json.error.trim()
+      : json && typeof json.message === "string" && json.message.trim()
+        ? json.message.trim()
+        : "";
+  return {
+    ok: false,
+    error: "worker_ai_http_" + res.status,
+    detail: apiError || describeAiPayload(raw, json),
+  };
+}
+
 async function synthesizeWithAi(snapshot, deterministic) {
   const status = aiStatus();
   if (!status.available) {
     return { ok: false, skipped: true, reason: status.reason };
   }
   const secret = workerAiSecret();
-  const url = workerBase() + "/ai/research";
+  const prompt = buildResearchPrompt(snapshot, deterministic);
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: "Bearer " + secret,
-      },
-      body: JSON.stringify({
-        prompt: buildResearchPrompt(snapshot, deterministic),
-        symbol: "XAUUSD",
-        mode: "normal",
-        temperature: 0.2,
-        max_tokens: 4500,
-      }),
-      signal: AbortSignal.timeout(90000),
-    });
-    const raw = await res.text();
-    let json = null;
-    try {
-      json = JSON.parse(raw);
-    } catch (_) {
-      json = null;
+    let attempt = await callWorkerResearch(prompt, secret, "low");
+    // Large 4 raisonne toujours. Si le premier essai n'a laissé que le
+    // raisonnement, on redemande une fois avec le même effort bas.
+    if (attempt.res.ok && !attempt.text) {
+      attempt = await callWorkerResearch(prompt, secret, "low");
     }
-    const text = extractResearchText(json || raw);
-    if (!res.ok || !text) {
-      return {
-        ok: false,
-        error: "worker_ai_http_" + res.status,
-        detail: (json && (json.error || json.message)) || describeAiPayload(raw, json),
-      };
+    if (!attempt.res.ok || !attempt.text) {
+      return workerFailure(attempt.res, attempt.raw, attempt.json);
     }
-    const suspicious = inventedNumberGuard(text, snapshot);
+    const suspicious = inventedNumberGuard(attempt.text, snapshot);
     // Le Worker injecte aussi son propre contexte marché : des chiffres
     // légitimes peuvent être absents du snapshot Desk. On conserve le texte
     // et on marque la revue humaine au lieu de jeter tout le rapport IA.
     return {
       ok: true,
-      text,
+      text: attempt.text,
       provider: "worker-mistral",
-      model: json.model || status.model,
+      model: (attempt.json && attempt.json.model) || status.model,
       suspicious,
       needsReview: suspicious.length > 0,
     };

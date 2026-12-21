@@ -49,6 +49,14 @@ grep -q 'renderReportHtml' "$APP_DIR/public/js/forge-desk.js" && echo "OK lectur
   echo "FAIL forge-desk.js sans rendu markdown"
   exit 1
 }
+grep -q 'reasoning_effort' "$APP_DIR/server-patches/desk/ai.js" && echo "OK lecture Mistral Large" || {
+  echo "FAIL ai.js sans lecture des blocs Mistral"
+  exit 1
+}
+grep -q 'studentAiError' "$APP_DIR/public/js/forge-desk.js" && echo "OK erreur IA lisible" || {
+  echo "FAIL forge-desk.js affiche encore la réponse brute"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"

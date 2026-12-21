@@ -6,6 +6,15 @@
 
   var state = { view: "overview", data: null, me: null };
 
+  function studentAiError(err) {
+    var s = String(err || "");
+    if (!s) return "";
+    if (/preview=|keys=|worker_ai_http_|texte IA illisible/.test(s)) {
+      return "L’IA a répondu, mais le texte du rapport n’a pas pu être lu. Régénère le rapport.";
+    }
+    return s;
+  }
+
   function studentReportMarkdown(md) {
     var text = String(md || "");
     var cut = text.search(/(?:^|\n)## Annexe déterministe/);
@@ -237,7 +246,7 @@
       esc(latest.title || latest.dateKey) +
       " · " +
       esc(latest.mode || "") +
-      (latest.aiError ? " · IA: " + esc(latest.aiError) : "") +
+      (latest.aiError ? " · IA: " + esc(studentAiError(latest.aiError)) : "") +
       '</p><p><button type="button" class="desk-open-report" data-date="' +
       esc(latest.dateKey) +
       '">Ouvrir le rapport</button></p><div id="desk-report-body" class="desk-report"></div></div>';
@@ -416,7 +425,7 @@
               var err = data && data.report && data.report.ai && data.report.ai.error;
               if (mode === "deterministic" && err) {
                 var box = document.getElementById("desk-report-body");
-                if (box) box.textContent = "Rapport déterministe — IA: " + err;
+                if (box) box.textContent = "Rapport de secours. " + studentAiError(err);
               }
             });
           })
