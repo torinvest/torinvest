@@ -1,0 +1,267 @@
+/**
+ * Morning Intelligence Report — déterministe + IA optionnelle.
+ * Un rapport principal par date Europe/Paris.
+ */
+"use strict";
+
+const { parisParts, marketSessions } = require("./sessions");
+const { PHILOSOPHY } = require("./config");
+const { synthesizeWithAi, aiStatus } = require("./ai");
+
+function fmt(row) {
+  if (!row || !row.ok || row.value == null) {
+    return "Donnée indisponible" + (row && (row.error || row.reason) ? " — " + (row.error || row.reason) : "");
+  }
+  const unit = row.unit ? " " + row.unit : "";
+  const period = row.period ? " (" + row.period + ")" : "";
+  return String(row.value) + unit + period + " · " + (row.source || "");
+}
+
+function findMacro(snapshot, id) {
+  return (snapshot.macro || []).find((x) => x.id === id) || { ok: false, id, error: "non collecté" };
+}
+
+function quoteLine(snapshot, group, symbol) {
+  const list = (snapshot.quotes && snapshot.quotes[group]) || [];
+  const q = list.find((x) => x.symbol === symbol);
+  if (!q || !q.ok) return symbol + " : Donnée indisponible" + (q && q.reason ? " — " + q.reason : "");
+  const ch =
+    q.changePct != null && Number.isFinite(q.changePct) ? " (" + q.changePct.toFixed(2) + "%)" : "";
+  return symbol + " : " + q.value + ch + " · " + q.source + " · " + q.quoteType;
+}
+
+function section(title, fact, interpretation, missing) {
+  return {
+    title,
+    fact: fact || "Donnée indisponible",
+    interpretation: interpretation || "Pas d'interprétation : faits insuffisants.",
+    hypothesis: "Hypothèse de travail uniquement — à invalider si les faits du jour contredisent le cadre.",
+    missing: missing || [],
+  };
+}
+
+function buildDeterministic(snapshot, previous) {
+  const sessions = snapshot.sessions || marketSessions(new Date());
+  const weekend = !!sessions.weekend;
+  const news = snapshot.news || [];
+  const missing = snapshot.missing || [];
+
+  const sections = [
+    section(
+      "1. Synthèse exécutive",
+      "Session : " +
+        sessions.current +
+        ". Fournisseurs OK : " +
+        (snapshot.providers || []).filter((p) => p.ok).map((p) => p.id).join(", ") +
+        ".",
+      "Lecture de contexte uniquement. Aucune recommandation d'exécution."
+    ),
+    section(
+      "2. Rétrospective 24 h",
+      news
+        .slice(0, 5)
+        .map((n) => n.title + " [" + n.source + "]")
+        .join(" | ") || "Donnée indisponible — aucun titre RSS collecté.",
+      "Les titres officiels ne sont pas encore classés comme choc de marché tant que les prix et taux ne confirment pas."
+    ),
+    section(
+      "3. Session asiatique",
+      weekend
+        ? "Week-end : session asiatique cash inactive."
+        : quoteLine(snapshot, "indices", "NIKKEI") + " · " + quoteLine(snapshot, "forex", "USDJPY"),
+      "La session asiatique sert de contexte, pas de signal isolé."
+    ),
+    section(
+      "4. Contexte macroéconomique",
+      [
+        "CPI : " + fmt(findMacro(snapshot, "cpi")),
+        "PCE : " + fmt(findMacro(snapshot, "pce")),
+        "Chômage : " + fmt(findMacro(snapshot, "unrate")),
+        "Emploi : " + fmt(findMacro(snapshot, "payems")),
+        "PIB : " + fmt(findMacro(snapshot, "gdp")),
+      ].join(" · "),
+      "Les indices de prix FRED sont des niveaux ; l'inflation en glissement doit être recalculée plus tard, pas inventée ici."
+    ),
+    section(
+      "5. Banques centrales",
+      "Fed Funds : " +
+        fmt(findMacro(snapshot, "fedfunds")) +
+        " · titres Fed/BCE dans News Intelligence.",
+      "Une décision de taux n'est retenue que si elle figure dans une source collectée."
+    ),
+    section(
+      "6. Conditions de liquidité",
+      [
+        "SOFR : " + fmt(findMacro(snapshot, "sofr")),
+        "RRP : " + fmt(findMacro(snapshot, "rrp")),
+        "TGA : " + fmt(findMacro(snapshot, "tga")),
+        "Bilan Fed : " + fmt(findMacro(snapshot, "walcl")),
+        "Réserves : " + fmt(findMacro(snapshot, "wresbal")),
+      ].join(" · "),
+      "Liquidité = lecture de stocks officiels, pas un timing d'entrée."
+    ),
+    section(
+      "7. Marché obligataire",
+      [
+        "2Y " + fmt(findMacro(snapshot, "us2y")),
+        "10Y " + fmt(findMacro(snapshot, "us10y")),
+        "Réel 10Y " + fmt(findMacro(snapshot, "real10y")),
+        "Spread 10-2 " + fmt(findMacro(snapshot, "spread10y2y")),
+      ].join(" · "),
+      "Les rendements FRED sont des observations quotidiennes, pas des ticks."
+    ),
+    section(
+      "8. Dollar et devises",
+      quoteLine(snapshot, "forex", "EURUSD") +
+        " · " +
+        quoteLine(snapshot, "forex", "USDJPY") +
+        " · DXY worker si disponible.",
+      "Les taux BCE sont des références 14h15, distincts du flux Worker."
+    ),
+    section(
+      "9. Or et métaux",
+      quoteLine(snapshot, "metals", "XAUUSD") + " · " + quoteLine(snapshot, "metals", "XAGUSD"),
+      "L'or se lit avec taux réels et dollar — voir Macro Edge pour les corrélations."
+    ),
+    section(
+      "10. Indices",
+      ["SPX", "NASDAQ", "DOW", "DAX", "CAC40"]
+        .map((s) => quoteLine(snapshot, "indices", s))
+        .join(" · "),
+      "Les indices cash suivent leurs horaires ; hors séance, le dernier print n'est pas un live."
+    ),
+    section(
+      "11. Énergie",
+      quoteLine(snapshot, "energy", "WTI") + " · " + quoteLine(snapshot, "energy", "BRENT"),
+      "Stocks EIA : connecteur non activé (clé). Ne pas inventer de variation de stocks."
+    ),
+    section(
+      "12. Crypto-actifs",
+      ["BTC", "ETH", "SOL"]
+        .map((s) => quoteLine(snapshot, "crypto", s))
+        .join(" · "),
+      "Crypto 24/7 : le prix agrégé n'est pas un carnet d'ordres unique."
+    ),
+    section(
+      "13. Actualités géopolitiques",
+      news.filter((n) => n.importance === "high").map((n) => n.title).join(" | ") ||
+        "Pas de titre officiel classé high dans le flux collecté.",
+      "Le Desk ne reproduit pas les articles ; il pointe vers la source."
+    ),
+    section(
+      "14. Catalyseurs du jour",
+      (snapshot.calendar || []).length
+        ? "Événements CHRONOS disponibles : " + snapshot.calendar.length
+        : "Donnée indisponible — calendrier économique live non branché (BLS/ICS bloqué). Voir CHRONOS et le calendrier La Forge.",
+      "Sans calendrier officiel live, aucun horaire d'annonce n'est inventé."
+    ),
+    section(
+      "15. Hypothèses et invalidation",
+      "Cadre : contexte avant technique. Invalidation = publication officielle contraire ou cassure du driver suivi (taux réels, dollar, liquidité).",
+      "Toute hypothèse reste pédagogique."
+    ),
+    section(
+      "16. Risques particuliers",
+      weekend ? "Gap de réouverture week-end / liquidité réduite." : "Annonces non capturées faute de calendrier live.",
+      "Le risque opérationnel prime sur le récit."
+    ),
+    section(
+      "17. Changements depuis le précédent rapport",
+      previous
+        ? "Rapport précédent : " + previous.dateKey + " (" + (previous.generatedAt || "") + ")."
+        : "Premier rapport archivé ou précédent absent.",
+      previous ? "Comparer archives Market Memory." : "Pas de comparaison possible."
+    ),
+    section(
+      "18. Sources et limites",
+      (snapshot.providers || [])
+        .map((p) => p.id + "=" + (p.ok ? "ok" : p.disabled ? "off" : "ko"))
+        .join(", "),
+      "Limites : pas de COT, pas d'EIA, pas de BLS direct, Yahoo désactivé, IA seulement si clé."
+    ),
+  ];
+
+  const markdown = sections
+    .map((s) => {
+      return (
+        "## " +
+        s.title +
+        "\n\n**Fait observé.** " +
+        s.fact +
+        "\n\n**Interprétation.** " +
+        s.interpretation +
+        "\n\n**Hypothèse.** " +
+        s.hypothesis +
+        "\n"
+      );
+    })
+    .join("\n");
+
+  return { sections, markdown, missing };
+}
+
+async function generateReport(options) {
+  const store = options.store;
+  const snapshot = options.snapshot || store.loadSnapshot();
+  if (!snapshot) {
+    const err = new Error("snapshot_missing");
+    err.code = "NO_SNAPSHOT";
+    throw err;
+  }
+  const now = options.now || new Date();
+  const paris = parisParts(now);
+  const dateKey = options.dateKey || paris.dateKey;
+  const existing = store.loadReport(dateKey);
+  if (existing && existing.status === "published" && !options.force) {
+    return existing;
+  }
+  const dates = store.listReports().map((r) => r.dateKey).filter((d) => d < dateKey);
+  const previous = dates.length ? store.loadReport(dates[0]) : null;
+  const deterministic = buildDeterministic(snapshot, previous);
+  store.bumpUsage("report");
+
+  let mode = "deterministic";
+  let ai = { skipped: true, reason: aiStatus().reason };
+  let body = deterministic.markdown;
+  if (options.useAi !== false) {
+    ai = await synthesizeWithAi(snapshot, deterministic);
+    if (ai.ok && ai.text) {
+      mode = "ai+" + (ai.provider || "model");
+      store.bumpUsage("ai");
+      body = ai.text + "\n\n---\n\n## Annexe déterministe (faits collectés)\n\n" + deterministic.markdown;
+    } else if (!ai.skipped) {
+      store.pushError({ kind: "ai", message: ai.error || ai.reason, detail: ai.suspicious || null });
+    }
+  }
+
+  const report = {
+    dateKey,
+    title:
+      (paris.weekend ? "Weekend Intelligence Report" : "Morning Intelligence Report") +
+      " — " +
+      dateKey,
+    status: options.publish === false ? "draft" : "published",
+    needsReview: true,
+    weekend: !!paris.weekend,
+    generatedAt: new Date().toISOString(),
+    timezone: "Europe/Paris",
+    mode,
+    philosophy: PHILOSOPHY,
+    sections: deterministic.sections,
+    markdown: body,
+    missing: deterministic.missing,
+    snapshotAt: snapshot.generatedAt,
+    providers: snapshot.providers,
+    ai: {
+      used: mode !== "deterministic",
+      status: aiStatus(),
+      error: ai.ok ? null : ai.error || ai.reason || null,
+    },
+    disclaimer:
+      "Outil d'information, de recherche et de pédagogie. Aucune recommandation personnalisée d'achat ou de vente. Aucune promesse de rentabilité.",
+  };
+  store.saveReport(report);
+  return report;
+}
+
+module.exports = { generateReport, buildDeterministic };

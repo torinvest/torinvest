@@ -58,7 +58,12 @@ for f in \
   server-patches/macro-edge/policyDifferentials.js \
   public/macro-edge.html \
   public/js/forge-macro-edge.js \
-  public/css/forge-macro-edge.css
+  public/css/forge-macro-edge.css \
+  public/desk.html \
+  public/js/forge-desk.js \
+  public/css/forge-desk.css \
+  server-patches/routes-desk.js \
+  server-patches/desk/collect.js
 do
   check_file "$f"
 done
@@ -89,6 +94,7 @@ grep -q 'crypto-ticker' "$APP_DIR/public/crypto/index.html" && echo "  OK crypto
 grep -q 'crypto-coaching-replay1' "$APP_DIR/public/js/crypto-course-index.js" && echo "  OK crypto coaching replay #1" || { echo "  MISSING crypto-coaching-replay1"; FAIL=$((FAIL + 1)); }
 grep -q 'forge-lesson-video.css' "$APP_DIR/public/crypto/index.html" && echo "  OK crypto lesson-video CSS" || { echo "  MISSING forge-lesson-video on crypto index"; FAIL=$((FAIL + 1)); }
 grep -q 'crypto/index.html' "$APP_DIR/public/js/forge-brand.js" && echo "  OK crypto nav" || { echo "  MISSING crypto nav"; FAIL=$((FAIL + 1)); }
+grep -q 'desk.html' "$APP_DIR/public/js/forge-brand.js" && echo "  OK desk nav" || { echo "  MISSING desk nav"; FAIL=$((FAIL + 1)); }
 grep -q 'crypto/index.html' "$APP_DIR/public/dashboard.html" && echo "  OK crypto dashboard tab" || { echo "  MISSING crypto dashboard"; FAIL=$((FAIL + 1)); }
 grep -q 'isModuleUnlocked' "$APP_DIR/public/js/forge-unlock.js" && echo "  OK forge-unlock" || { echo "  MISSING forge-unlock logic"; FAIL=$((FAIL + 1)); }
 grep -q 'login-form' "$APP_DIR/public/login.html" && echo "  OK login form" || { echo "  MISSING login form"; FAIL=$((FAIL + 1)); }
