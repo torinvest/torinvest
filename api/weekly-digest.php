@@ -34,12 +34,24 @@ if (!is_array($input)) {
     weeklyDigestJson(['ok' => false, 'error' => 'invalid_json'], 400);
 }
 
+$recipients = [];
+if (is_array($input['recipients'] ?? null)) {
+    foreach ($input['recipients'] as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+        $recipients[] = $row;
+    }
+}
+
 try {
     $brevo = brevoSendWeeklyDigest([
         'weekKey' => (string) ($input['weekKey'] ?? ''),
         'dateKey' => (string) ($input['dateKey'] ?? ''),
         'nextLive' => (string) ($input['nextLive'] ?? ''),
         'progress' => is_array($input['progress'] ?? null) ? $input['progress'] : [],
+        'mode' => (string) ($input['mode'] ?? ''),
+        'recipients' => $recipients,
         'dashboardUrl' => (string) ($input['dashboardUrl'] ?? 'https://app.torinvest-trading.com/dashboard.html'),
         'cryptoUrl' => (string) ($input['cryptoUrl'] ?? 'https://app.torinvest-trading.com/crypto/index.html'),
         'journalUrl' => (string) ($input['journalUrl'] ?? 'https://app.torinvest-trading.com/journal.html'),
@@ -64,5 +76,6 @@ if (empty($brevo['ok'])) {
 weeklyDigestJson([
     'ok' => true,
     'weekKey' => (string) ($input['weekKey'] ?? ''),
+    'recipientCount' => count($recipients),
     'brevo' => $brevo,
 ]);
