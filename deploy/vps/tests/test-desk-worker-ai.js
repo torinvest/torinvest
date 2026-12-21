@@ -30,6 +30,14 @@ async function main() {
   assert.strictEqual(ai2.workerAiSecret(), "from-radar-config");
   delete process.env.FORGE_RADAR_CONFIG;
 
+  const secretFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "desk-sec-")), "worker-ai.secret");
+  fs.writeFileSync(secretFile, "from-desk-secret-file\n");
+  process.env.FORGE_DESK_SECRET_FILE = secretFile;
+  delete require.cache[require.resolve("../formation-server/desk/ai")];
+  const ai3 = require("../formation-server/desk/ai");
+  assert.strictEqual(ai3.workerAiSecret(), "from-desk-secret-file");
+  delete process.env.FORGE_DESK_SECRET_FILE;
+
   const extracted = extractResearchText({
     choices: [{ message: { content: "Synthèse factuelle US10Y 4.99" } }],
   });
