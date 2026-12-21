@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+"use strict";
+
+const assert = require("assert");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const http = require("http");
+const express = require("express");
+
+const { parisParts, marketSessions } = require("../formation-server/desk/sessions");
+const { createDeskStore } = require("../formation-server/desk/store");
+const { buildDeterministic, generateReport } = require("../formation-server/desk/report");
+const { parseFredCsv, parseRss, parseEcbCsv } = require("../formation-server/desk/connectors");
+const { collectMissing } = require("../formation-server/desk/collect");
+const createDeskRouter = require("../formation-server/routes-desk");
+
+async function main() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "desk-v1-"));
+  const store = createDeskStore(tmp);
+
+  const paris = parisParts(new Date("2026-12-21T08:00:00Z"));
+  assert.ok(paris.dateKey);
+  assert.strictEqual(paris.hour >= 0, true);
+  const sess = marketSessions(new Date("2026-12-21T08:00:00Z"));
+  assert.ok(sess.current);
+
+  const fred = parseFredCsv("DATE,DGS10\n2026-12-16,4.90\n2026-12-17,4.99\n");
+  assert.strictEqual(fred[fred.length - 1].value, 4.99);
+
+  const ecb = parseEcbCsv(
+    'KEY,TIME_PERIOD,OBS_VALUE,TITLE_COMPL\nEXR,2026-12-18,1.0704,"ECB reference exchange rate, US dollar/Euro"\n'
+  );
+  assert.strictEqual(ecb.value, 1.0704);
+  assert.strictEqual(ecb.period, "2026-12-18");
+
+  const rss = parseRss(
+    "<rss><item><title>Fed decision</title><link>https://example.test/a</link></item></rss>",
+    "fed",
+    5
+  );
+  assert.strictEqual(rss[0].title, "Fed decision");
+
+  const snapshot = {
+    generatedAt: new Date().toISOString(),
+    sessions: sess,
+    quotes: {
+      forex: [{ symbol: "EURUSD", ok: true, value: 1.07, source: "worker", quoteType: "flux" }],
+      metals: [{ symbol: "XAUUSD", ok: false, reason: "test missing" }],
+      indices: [],
+      energy: [],
+      crypto: [],
+      rates: [],
+    },
+    macro: [
+      { id: "us10y", label: "US 10Y", ok: true, value: 4.99, unit: "%", period: "2026-12-17", source: "fred-csv" },
+      { id: "unrate", label: "Chômage", ok: false, error: "FRED 403" },
+    ],
+    news: [{ title: "ECB decision", source: "ecb", importance: "high" }],
+    calendar: [],
+    providers: [{ id: "fred", ok: true }],
+    missing: [],
+  };
+  snapshot.missing = collectMissing(snapshot);
+  assert.ok(snapshot.missing.some((m) => m.id === "XAUUSD" || m.label === "XAUUSD" || m.id === "unrate"));
+
+  store.saveSnapshot(snapshot);
+  const det = buildDeterministic(snapshot, null);
+  assert.ok(det.markdown.includes("Fait observé"));
+  assert.ok(det.markdown.includes("Donnée indisponible"));
+  assert.ok(!/acheter|vendre maintenant/i.test(det.markdown));
+
+  const report = await generateReport({ store, snapshot, useAi: false, force: true });
+  assert.strictEqual(report.status, "published");
+  assert.ok(store.loadReport(report.dateKey));
+  const again = await generateReport({ store, snapshot, useAi: false });
+  assert.strictEqual(again.dateKey, report.dateKey);
+
+  store.savePlan("a@test.com", { hypotheses: "secret-a" });
+  store.savePlan("b@test.com", { hypotheses: "secret-b" });
+  assert.strictEqual(store.loadPlan("a@test.com").hypotheses, "secret-a");
+  assert.notStrictEqual(store.loadPlan("a@test.com").hypotheses, store.loadPlan("b@test.com").hypotheses);
+
+  const app = express();
+  app.use(express.json());
+  const users = {
+    anon: null,
+    free: { email: "free@test.com", subscribed: false },
+    prem: { email: "prem@test.com", subscribed: true },
+    admin: { email: "admin@test.com", subscribed: true, isAdmin: true },
+  };
+  app.use((req, _res, next) => {
+    const role = req.headers["x-test-user"];
+    req.session = { user: users[role] || null };
+    next();
+  });
+  function requireAuth(req, res, next) {
+    if (!req.session.user) return res.status(401).json({ error: "auth" });
+    return next();
+  }
+  process.env.FORGE_DESK = "0";
+  app.use(createDeskRouter({ dataDir: tmp, requireAuth }));
+
+  const server = app.listen(0);
+  const port = server.address().port;
+
+  function req(pathname, role, method, body) {
+    return new Promise((resolve, reject) => {
+      const r = http.request(
+        {
+          hostname: "127.0.0.1",
+          port,
+          path: pathname,
+          method: method || "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "x-test-user": role || "anon",
+          },
+        },
+        (res) => {
+          let raw = "";
+          res.on("data", (c) => (raw += c));
+          res.on("end", () => resolve({ status: res.statusCode, json: JSON.parse(raw || "{}") }));
+        }
+      );
+      r.on("error", reject);
+      if (body) r.write(JSON.stringify(body));
+      r.end();
+    });
+  }
+
+  const u1 = await req("/api/desk/cockpit", "anon");
+  assert.strictEqual(u1.status, 401);
+  const u2 = await req("/api/desk/cockpit", "free");
+  assert.strictEqual(u2.status, 403);
+  const u3 = await req("/api/desk/cockpit", "prem");
+  assert.strictEqual(u3.status, 200);
+  const u4 = await req("/api/desk/admin/status", "prem");
+  assert.strictEqual(u4.status, 403);
+  const u5 = await req("/api/desk/admin/status", "admin");
+  assert.strictEqual(u5.status, 200);
+  const planA = await req("/api/desk/plan", "prem");
+  assert.strictEqual(planA.status, 200);
+
+  server.close();
+  console.log("OK desk-v1", report.dateKey, "missing=", snapshot.missing.length);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

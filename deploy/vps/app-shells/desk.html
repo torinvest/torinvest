@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TORINVEST DESK — Market Intelligence Center</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="icon" href="/img/torinvest-emblem-64.png" type="image/png" />
+  <link rel="stylesheet" href="/css/main.css?v=desk1" />
+  <link rel="stylesheet" href="/css/forge-desk.css?v=1" />
+</head>
+<body class="desk-shell">
+  <header class="site-header" data-forge-member-header="desk"></header>
+  <div class="desk-layout">
+    <aside class="desk-side">
+      <div class="desk-brand">
+        <img src="/img/torinvest-emblem.png?v=20261219" alt="TORINVEST" />
+        <div>
+          <strong>TORINVEST DESK</strong>
+          <span>Market Intelligence Center</span>
+        </div>
+      </div>
+      <p id="desk-clock" class="desk-muted" style="padding:0 0.5rem 0.75rem"></p>
+      <nav id="desk-nav" class="desk-nav" aria-label="Départements Desk"></nav>
+    </aside>
+    <main class="desk-main">
+      <div class="desk-top">
+        <div>
+          <div class="desk-kicker">Espace membre Premium</div>
+          <h1 style="margin:0.2rem 0;font-size:1.35rem">Cockpit d’intelligence de marché</h1>
+          <p class="desk-muted">Données réelles uniquement. Si une source échoue : « Donnée indisponible ».</p>
+        </div>
+      </div>
+      <div id="desk-main"><p class="desk-muted">Chargement…</p></div>
+    </main>
+  </div>
+  <script src="/js/forge-brand.js?v=desk1"></script>
+  <script src="/js/auth.js?v=8"></script>
+  <script src="/js/forge-gate.js"></script>
+  <script src="/js/forge-desk.js?v=1"></script>
+  <script>
+    initForgeGate({ requirePremium: true }).then(function (me) {
+      if (!me) return;
+      initTorinvestDesk(me);
+    });
+  </script>
+</body>
+</html>

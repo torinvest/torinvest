@@ -79,6 +79,9 @@ function hasJournalTrades() {
 function hasMacroEdge() {
   return /createMacroEdgeRouter|routes-macro-edge/.test(content);
 }
+function hasDesk() {
+  return /createDeskRouter|routes-desk/.test(content);
+}
 function hasMasterclass() {
   return /createMasterclassRouter|routes-masterclass/.test(content);
 }
@@ -114,6 +117,7 @@ function managedBlock(dataDirExpr) {
     "const createLiveExercisesRouter = require(\"./server-patches/routes-live-exercises\");",
     "const createJournalTradesRouter = require(\"./server-patches/routes-journal-trades\");",
     "const createMacroEdgeRouter = require(\"./server-patches/routes-macro-edge\");",
+    "const createDeskRouter = require(\"./server-patches/routes-desk\");",
     "const createMasterclassRouter = require(\"./server-patches/routes-masterclass\");",
     "const createChronosRouter = require(\"./server-patches/routes-chronos\");",
     "const requireSubscribedForCourse = require(\"./server-patches/middleware-require-subscribed\");",
@@ -183,6 +187,12 @@ function managedBlock(dataDirExpr) {
     ");",
     "app.use(",
     "  createMacroEdgeRouter({",
+    "    dataDir: " + dataDirExpr + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+    "app.use(",
+    "  createDeskRouter({",
     "    dataDir: " + dataDirExpr + ",",
     "    requireAuth,",
     "  })",
@@ -362,6 +372,7 @@ ensureChartExercisesMounted();
 ensureLiveExercisesMounted();
 ensureJournalTradesMounted();
 ensureMacroEdgeMounted();
+ensureDeskMounted();
 ensureMasterclassMounted();
 ensureChronosMounted();
 ensureQuantAcademyMounted();
@@ -496,6 +507,69 @@ function ensureMasterclassMounted() {
   ].join("\n");
   content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
   console.log("Masterclass router ajouté.");
+}
+
+function ensureDeskMounted() {
+  if (hasDesk() && /app\.use\(\s*createDeskRouter\(/.test(content)) {
+    console.log("OK — desk déjà monté.");
+    return;
+  }
+  if (!/createDeskRouter/.test(content)) {
+    const reqPatterns = [
+      /(const createChronosRouter = require\(["']\.\/server-patches\/routes-chronos["']\);)/,
+      /(const createMacroEdgeRouter = require\(["']\.\/server-patches\/routes-macro-edge["']\);)/,
+      /(const createMasterclassRouter = require\(["']\.\/server-patches\/routes-masterclass["']\);)/,
+      /(const createProgressRouter = require\(["']\.\/server-patches\/routes-progress["']\);)/,
+    ];
+    let injected = false;
+    for (const re of reqPatterns) {
+      const replaced = content.replace(
+        re,
+        '$1\nconst createDeskRouter = require("./server-patches/routes-desk");'
+      );
+      if (replaced !== content) {
+        content = replaced;
+        injected = true;
+        break;
+      }
+    }
+    if (!injected) {
+      console.warn("WARN — require Desk : ancre introuvable.");
+      return;
+    }
+  }
+  if (/app\.use\(\s*createDeskRouter\(/.test(content)) {
+    console.log("OK — desk use déjà présent (require ajouté).");
+    return;
+  }
+  const usePatterns = [
+    /app\.use\(\s*createChronosRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createMacroEdgeRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createMasterclassRouter\(\{[\s\S]*?\}\)\s*\);/m,
+    /app\.use\(\s*createProgressRouter\(\{[\s\S]*?\}\)\s*\);/m,
+  ];
+  let anchorMatch = null;
+  for (const re of usePatterns) {
+    anchorMatch = content.match(re);
+    if (anchorMatch) break;
+  }
+  if (!anchorMatch) {
+    console.warn("WARN — point d'insertion desk introuvable.");
+    return;
+  }
+  const dataDirExpr =
+    (anchorMatch[0].match(/dataDir:\s*([\s\S]*?),\s*requireAuth/) || [])[1] ||
+    'path.join(__dirname, "data")';
+  const use = [
+    "app.use(",
+    "  createDeskRouter({",
+    "    dataDir: " + dataDirExpr.trim() + ",",
+    "    requireAuth,",
+    "  })",
+    ");",
+  ].join("\n");
+  content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
+  console.log("DESK router ajouté.");
 }
 
 function ensureChronosMounted() {

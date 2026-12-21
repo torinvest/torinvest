@@ -1,0 +1,252 @@
+/**
+ * TORINVEST DESK — Market Intelligence Center
+ *
+ *   const createDeskRouter = require("./server-patches/routes-desk");
+ *   app.use(createDeskRouter({ dataDir, requireAuth }));
+ */
+"use strict";
+
+const express = require("express");
+const path = require("path");
+
+let createDeskStore;
+let runCollect;
+let generateReport;
+let startDeskScheduler;
+let tickDesk;
+let DEPARTMENTS;
+let aiStatus;
+let deskLoadError = null;
+try {
+  createDeskStore = require("./desk/store").createDeskStore;
+  runCollect = require("./desk/collect").runCollect;
+  generateReport = require("./desk/report").generateReport;
+  startDeskScheduler = require("./desk/scheduler").startDeskScheduler;
+  tickDesk = require("./desk/scheduler").tickDesk;
+  DEPARTMENTS = require("./desk/config").DEPARTMENTS;
+  aiStatus = require("./desk/ai").aiStatus;
+} catch (e) {
+  deskLoadError = e;
+  console.error("[desk] load failed — router dégradé:", e && e.message ? e.message : e);
+}
+
+function normalizeEmail(email) {
+  return String(email || "")
+    .trim()
+    .toLowerCase();
+}
+
+function parseAdminEmails() {
+  const raw = String(process.env.FORGE_ADMIN_EMAILS || process.env.ADMIN_EMAILS || "").trim();
+  if (!raw) return [];
+  return raw
+    .split(/[,;\s]+/)
+    .map(normalizeEmail)
+    .filter(Boolean);
+}
+
+function sessionUser(req) {
+  return req.session?.user || req.user || {};
+}
+
+function isAdmin(req) {
+  const u = sessionUser(req);
+  if (u.isAdmin === true || u.admin === true || u.role === "admin") return true;
+  return parseAdminEmails().includes(normalizeEmail(u.email));
+}
+
+function isSubscribed(req) {
+  const u = sessionUser(req);
+  if (isAdmin(req)) return true;
+  if (u.subscribed === true || u.subscribed === 1 || u.subscribed === "true") return true;
+  const plan = String(u.plan || "").toLowerCase();
+  return plan === "premium" || plan === "subscribed";
+}
+
+function createDeskRouter(options) {
+  const opts = options || {};
+  const requireAuth = opts.requireAuth;
+  const router = express.Router();
+
+  if (deskLoadError) {
+    router.use("/api/desk", (req, res) => {
+      res.status(503).json({ error: "desk_unavailable", message: String(deskLoadError.message || deskLoadError) });
+    });
+    return router;
+  }
+  if (typeof requireAuth !== "function") {
+    router.use("/api/desk", (req, res) => {
+      res.status(503).json({ error: "desk_misconfigured", message: "requireAuth middleware required" });
+    });
+    return router;
+  }
+
+  const dataDir = opts.dataDir || path.join(__dirname, "..", "data");
+  const store = createDeskStore(dataDir);
+
+  try {
+    startDeskScheduler({ dataDir, store });
+  } catch (err) {
+    console.warn("[desk] scheduler non démarré:", err && err.message ? err.message : err);
+  }
+
+  function requirePremium(req, res, next) {
+    if (!isSubscribed(req)) {
+      return res.status(403).json({
+        error: "premium_required",
+        message: "TORINVEST DESK est réservé aux membres Premium La Forge.",
+      });
+    }
+    return next();
+  }
+
+  function requireAdmin(req, res, next) {
+    if (!isAdmin(req)) return res.status(403).json({ error: "admin_required" });
+    return next();
+  }
+
+  router.get("/api/desk/health", requireAuth, requirePremium, (req, res) => {
+    res.json({
+      ok: true,
+      module: "torinvest-desk",
+      version: "1.0.0",
+      ai: aiStatus(),
+      fredKey: !!String(process.env.FRED_API_KEY || "").trim(),
+    });
+  });
+
+  router.get("/api/desk/cockpit", requireAuth, requirePremium, (req, res) => {
+    const snapshot = store.loadSnapshot();
+    const reports = store.listReports();
+    const today = reports.find((r) => r.status === "published") || null;
+    res.json({
+      ok: true,
+      departments: DEPARTMENTS,
+      snapshot,
+      latestReport: today,
+      reports: reports.slice(0, 14),
+      ai: aiStatus(),
+      news: store.loadNews(),
+      philosophy:
+        "Comprendre avant d'intervenir. Contexte avant technique. Processus avant résultat.",
+    });
+  });
+
+  router.get("/api/desk/reports", requireAuth, requirePremium, (req, res) => {
+    res.json({ ok: true, reports: store.listReports() });
+  });
+
+  router.get("/api/desk/reports/:date", requireAuth, requirePremium, (req, res) => {
+    const date = String(req.params.date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return res.status(400).json({ error: "invalid_date" });
+    }
+    const report = store.loadReport(date);
+    if (!report || report.status === "retracted") {
+      return res.status(404).json({ error: "report_not_found" });
+    }
+    if (report.status !== "published" && !isAdmin(req)) {
+      return res.status(404).json({ error: "report_not_found" });
+    }
+    res.json({ ok: true, report });
+  });
+
+  router.get("/api/desk/memory/:id", requireAuth, requirePremium, (req, res) => {
+    const id = String(req.params.id || "");
+    if (!/^[a-z0-9._-]{1,64}$/i.test(id)) return res.status(400).json({ error: "invalid_id" });
+    const obs = store.loadObservation(id);
+    if (!obs) return res.status(404).json({ error: "not_found" });
+    res.json({ ok: true, observation: obs });
+  });
+
+  router.get("/api/desk/plan", requireAuth, requirePremium, (req, res) => {
+    const email = normalizeEmail(sessionUser(req).email);
+    res.json({ ok: true, plan: store.loadPlan(email) });
+  });
+
+  router.put("/api/desk/plan", requireAuth, requirePremium, (req, res) => {
+    const email = normalizeEmail(sessionUser(req).email);
+    if (!email) return res.status(401).json({ error: "unauthenticated" });
+    const saved = store.savePlan(email, req.body || {});
+    res.json({ ok: true, plan: saved });
+  });
+
+  router.get("/api/desk/admin/status", requireAuth, requireAdmin, (req, res) => {
+    const cfg = store.loadConfig();
+    res.json({
+      ok: true,
+      config: cfg,
+      snapshot: store.loadSnapshot(),
+      errors: store.loadErrors(),
+      usage: store.loadUsage(),
+      jobs: store.loadJob(),
+      reports: store.listReports(),
+      ai: aiStatus(),
+      keys: {
+        fred: !!String(process.env.FRED_API_KEY || "").trim(),
+        openai: !!String(process.env.OPENAI_API_KEY || "").trim(),
+        deskAi: !!String(process.env.FORGE_DESK_AI_KEY || "").trim(),
+        eia: !!String(process.env.EIA_API_KEY || "").trim(),
+      },
+    });
+  });
+
+  router.post("/api/desk/admin/collect", requireAuth, requireAdmin, async (req, res) => {
+    try {
+      const snapshot = await runCollect({ dataDir, store });
+      res.json({ ok: true, snapshot });
+    } catch (e) {
+      store.pushError({ kind: "admin-collect", message: e.message });
+      res.status(500).json({ ok: false, error: e.message });
+    }
+  });
+
+  router.post("/api/desk/admin/report", requireAuth, requireAdmin, async (req, res) => {
+    try {
+      if (!store.loadSnapshot() || req.body?.collect) {
+        await runCollect({ dataDir, store });
+      }
+      const report = await generateReport({
+        store,
+        force: true,
+        publish: req.body?.publish !== false,
+        useAi: req.body?.useAi !== false,
+      });
+      res.json({ ok: true, report });
+    } catch (e) {
+      store.pushError({ kind: "admin-report", message: e.message });
+      res.status(500).json({ ok: false, error: e.message });
+    }
+  });
+
+  router.post("/api/desk/admin/reports/:date/retract", requireAuth, requireAdmin, (req, res) => {
+    const date = String(req.params.date || "");
+    const report = store.loadReport(date);
+    if (!report) return res.status(404).json({ error: "report_not_found" });
+    report.status = "retracted";
+    report.retractedAt = new Date().toISOString();
+    report.retractReason = String((req.body && req.body.reason) || "admin").slice(0, 400);
+    store.saveReport(report);
+    res.json({ ok: true, report: { dateKey: date, status: report.status } });
+  });
+
+  router.put("/api/desk/admin/config", requireAuth, requireAdmin, (req, res) => {
+    const body = req.body || {};
+    const saved = store.saveConfig({
+      watchlist: body.watchlist,
+      providers: body.providers,
+      extraCrypto: body.extraCrypto,
+    });
+    res.json({ ok: true, config: saved });
+  });
+
+  router.post("/api/desk/admin/tick", requireAuth, requireAdmin, async (req, res) => {
+    const result = await tickDesk({ dataDir, store, now: new Date() });
+    res.json({ ok: true, result });
+  });
+
+  return router;
+}
+
+module.exports = createDeskRouter;
+module.exports.createDeskRouter = createDeskRouter;
