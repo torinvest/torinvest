@@ -2,16 +2,33 @@
 "use strict";
 
 const assert = require("assert");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
 const http = require("http");
-const { aiStatus, synthesizeWithAi, extractResearchText } = require("../formation-server/desk/ai");
+const ai = require("../formation-server/desk/ai");
+const { aiStatus, synthesizeWithAi, extractResearchText } = ai;
 
 async function main() {
   delete process.env.FORGE_WORKER_AI_SECRET;
   delete process.env.AI_CHAT_SECRET;
   delete process.env.AI_DECISION_SECRET;
   delete process.env.OPENAI_API_KEY;
+  delete process.env.FORGE_RADAR_CONFIG;
   const off = aiStatus();
   assert.strictEqual(off.available, false);
+
+  const tmpCfg = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "desk-ai-")), "config.local.php");
+  fs.writeFileSync(
+    tmpCfg,
+    "<?php\nreturn ['ai_chat_secret' => 'from-radar-config'];\n"
+  );
+  process.env.FORGE_RADAR_CONFIG = tmpCfg;
+  // reset module cache by re-require after env path set — secretFromExistingFiles caches empty first
+  delete require.cache[require.resolve("../formation-server/desk/ai")];
+  const ai2 = require("../formation-server/desk/ai");
+  assert.strictEqual(ai2.workerAiSecret(), "from-radar-config");
+  delete process.env.FORGE_RADAR_CONFIG;
 
   const extracted = extractResearchText({
     choices: [{ message: { content: "Synthèse factuelle US10Y 4.99" } }],

@@ -33,5 +33,6 @@ grep -q 'TORINVEST DESK' "$APP_DIR/public/js/forge-brand.js" && echo "OK nav Des
 grep -q 'createDeskRouter' "$APP_DIR/server.js" && echo "OK server.js Desk" || echo "WARN wire Desk — vérifier server.js"
 test -f "$APP_DIR/public/desk.html" && echo "OK desk.html"
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
-echo "IA : poser FORGE_WORKER_AI_SECRET sur le VPS (= AI_CHAT_SECRET du Worker), puis pm2 restart la-forge --update-env"
+echo "IA : le Desk lit ai_chat_secret dans /var/www/torinvest/api/config.local.php si présent"
+php -r '$f="/var/www/torinvest/api/config.local.php"; if (!is_file($f)) { echo "WARN config.local.php absent\n"; exit(0);} $c=require $f; echo !empty($c["ai_chat_secret"]) ? "OK ai_chat_secret présent (non affiché)\n" : "WARN ai_chat_secret vide\n";' 2>/dev/null || true
 

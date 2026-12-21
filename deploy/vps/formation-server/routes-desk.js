@@ -184,12 +184,7 @@ function createDeskRouter(options) {
       ai: aiStatus(),
       keys: {
         fred: !!String(process.env.FRED_API_KEY || "").trim(),
-        workerAi: !!String(
-          process.env.FORGE_WORKER_AI_SECRET ||
-            process.env.AI_CHAT_SECRET ||
-            process.env.AI_DECISION_SECRET ||
-            ""
-        ).trim(),
+        workerAi: !!require("./desk/ai").workerAiSecret(),
         eia: !!String(process.env.EIA_API_KEY || "").trim(),
       },
     });

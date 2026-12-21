@@ -10,9 +10,19 @@
  *   AI_DECISION_SECRET       (alias, le Worker l'accepte aussi)
  *   FORGE_WORKER_URL / WORKER_URL
  *
+ * Repli : lit ai_chat_secret déjà présent dans
+ *   /var/www/torinvest/api/config.local.php
+ *   (même fichier que AITORINVEST / radar)
+ *
  * /ai/decision n'est PAS appelé : c'est le moteur de signaux MT5.
  */
 "use strict";
+
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+let cachedFileSecret = null;
 
 function workerBase() {
   return String(
@@ -24,13 +34,65 @@ function workerBase() {
     .replace(/\/$/, "");
 }
 
+function configLocalCandidates() {
+  const extra = String(process.env.FORGE_RADAR_CONFIG || "").trim();
+  return [
+    extra,
+    "/var/www/torinvest/api/config.local.php",
+    "/var/www/torinvest/crypto-radar/config.local.php",
+    path.join(process.cwd(), "api", "config.local.php"),
+    path.join(__dirname, "..", "..", "..", "api", "config.local.php"),
+  ].filter(Boolean);
+}
+
+function readSecretFromPhpConfig(file) {
+  if (!file || !fs.existsSync(file)) return "";
+  try {
+    const raw = execFileSync(
+      "php",
+      [
+        "-r",
+        '$cfg = require $argv[1]; if (!is_array($cfg)) exit(0); $s = trim((string)($cfg["ai_chat_secret"] ?? "")); if ($s === "") $s = trim((string)($cfg["ai_decision_secret"] ?? "")); echo $s;',
+        file,
+      ],
+      { encoding: "utf8", timeout: 4000, stdio: ["ignore", "pipe", "ignore"] }
+    );
+    return String(raw || "").trim();
+  } catch (_) {
+    try {
+      const txt = fs.readFileSync(file, "utf8");
+      const m =
+        txt.match(/['"]ai_chat_secret['"]\s*=>\s*['"]([^'"]+)['"]/) ||
+        txt.match(/['"]ai_decision_secret['"]\s*=>\s*['"]([^'"]+)['"]/);
+      return m ? String(m[1] || "").trim() : "";
+    } catch (e) {
+      return "";
+    }
+  }
+}
+
+function secretFromExistingFiles() {
+  if (cachedFileSecret !== null) return cachedFileSecret;
+  for (const file of configLocalCandidates()) {
+    const secret = readSecretFromPhpConfig(file);
+    if (secret && secret !== "CHANGEZ_MOI_LONG_RANDOM") {
+      cachedFileSecret = secret;
+      return cachedFileSecret;
+    }
+  }
+  cachedFileSecret = "";
+  return "";
+}
+
 function workerAiSecret() {
-  return String(
+  const fromEnv = String(
     process.env.FORGE_WORKER_AI_SECRET ||
       process.env.AI_CHAT_SECRET ||
       process.env.AI_DECISION_SECRET ||
       ""
   ).trim();
+  if (fromEnv) return fromEnv;
+  return secretFromExistingFiles();
 }
 
 function aiStatus() {
@@ -47,7 +109,7 @@ function aiStatus() {
     available: false,
     provider: null,
     reason:
-      "Secret Worker IA absent côté VPS (FORGE_WORKER_AI_SECRET = AI_CHAT_SECRET du Worker). Rapport déterministe.",
+      "Secret Worker IA introuvable (env VPS ou api/config.local.php → ai_chat_secret). Rapport déterministe.",
   };
 }
 
@@ -181,4 +243,5 @@ module.exports = {
   workerAiSecret,
   workerBase,
   extractResearchText,
+  secretFromExistingFiles,
 };
