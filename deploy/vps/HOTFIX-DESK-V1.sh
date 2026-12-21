@@ -3,26 +3,30 @@
 # Ne pas lancer en production sans accord explicite.
 #
 # Sur le VPS formation :
-#   SHA=<branch|sha> bash <("${CURL[@]}" https://raw.githubusercontent.com/torinvest/torinvest/$SHA/deploy/vps/HOTFIX-DESK-V1.sh)
+#   SHA=<branch|sha> bash <(curl -fsSL "https://raw.githubusercontent.com/torinvest/torinvest/$SHA/deploy/vps/HOTFIX-DESK-V1.sh?v=$(date +%s)")
 set -euo pipefail
 SHA="${SHA:-main}"
 APP_DIR="${1:-$HOME/torinvest-formation}"
 RAW="https://raw.githubusercontent.com/torinvest/torinvest/${SHA}"
-CURL=("${CURL[@]}" -H "Cache-Control: no-cache" -H "Pragma: no-cache")
+BUST="v=$(date +%s)"
+
+fetch() {
+  curl -fsSL -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$1?${BUST}" -o "$2"
+}
 
 echo "==> DESK V1 → $APP_DIR (SHA=$SHA)"
 mkdir -p "$APP_DIR/public/js" "$APP_DIR/public/css" "$APP_DIR/server-patches/desk"
 
-"${CURL[@]}" "$RAW/deploy/vps/app-shells/desk.html" -o "$APP_DIR/public/desk.html"
-"${CURL[@]}" "$RAW/deploy/vps/app-shells/dashboard.html" -o "$APP_DIR/public/dashboard.html"
-"${CURL[@]}" "$RAW/la-forge/js/forge-brand.js" -o "$APP_DIR/public/js/forge-brand.js"
-"${CURL[@]}" "$RAW/la-forge/js/forge-desk.js" -o "$APP_DIR/public/js/forge-desk.js"
-"${CURL[@]}" "$RAW/la-forge/css/forge-desk.css" -o "$APP_DIR/public/css/forge-desk.css"
-"${CURL[@]}" "$RAW/deploy/vps/formation-server/routes-desk.js" -o "$APP_DIR/server-patches/routes-desk.js"
+fetch "$RAW/deploy/vps/app-shells/desk.html" "$APP_DIR/public/desk.html"
+fetch "$RAW/deploy/vps/app-shells/dashboard.html" "$APP_DIR/public/dashboard.html"
+fetch "$RAW/la-forge/js/forge-brand.js" "$APP_DIR/public/js/forge-brand.js"
+fetch "$RAW/la-forge/js/forge-desk.js" "$APP_DIR/public/js/forge-desk.js"
+fetch "$RAW/la-forge/css/forge-desk.css" "$APP_DIR/public/css/forge-desk.css"
+fetch "$RAW/deploy/vps/formation-server/routes-desk.js" "$APP_DIR/server-patches/routes-desk.js"
 for f in config.js http.js store.js sessions.js connectors.js collect.js report.js ai.js scheduler.js; do
-  "${CURL[@]}" "$RAW/deploy/vps/formation-server/desk/$f" -o "$APP_DIR/server-patches/desk/$f"
+  fetch "$RAW/deploy/vps/formation-server/desk/$f" "$APP_DIR/server-patches/desk/$f"
 done
-"${CURL[@]}" "$RAW/deploy/vps/wire-formation-server-patches.js" -o "$APP_DIR/wire-formation-server-patches.js"
+fetch "$RAW/deploy/vps/wire-formation-server-patches.js" "$APP_DIR/wire-formation-server-patches.js"
 
 node "$APP_DIR/wire-formation-server-patches.js" "$APP_DIR"
 
@@ -33,6 +37,10 @@ fi
 grep -q 'TORINVEST DESK' "$APP_DIR/public/js/forge-brand.js" && echo "OK nav Desk"
 grep -q 'createDeskRouter' "$APP_DIR/server.js" && echo "OK server.js Desk" || echo "WARN wire Desk — vérifier server.js"
 test -f "$APP_DIR/public/desk.html" && echo "OK desk.html"
+grep -q 'describeAiPayload' "$APP_DIR/server-patches/desk/ai.js" && echo "OK ai.js parse 200" || {
+  echo "FAIL ai.js encore ancien — GitHub raw a servi un cache"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"
@@ -56,4 +64,3 @@ rm -f /tmp/desk-secret.err
 if command -v pm2 >/dev/null 2>&1; then
   pm2 restart la-forge --update-env || true
 fi
-
