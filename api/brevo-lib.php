@@ -693,52 +693,86 @@ function brevoSendCollectiveLiveReminder(array $context): array
 }
 
 /**
- * Bilan hebdo dimanche — campagne Brevo liste accompagnement.
+ * HTML bilan hebdo — chiffres perso + prochaines actions concrètes.
+ *
+ * @param array<string,mixed> $person
+ * @param array<string,mixed> $shared
  */
-function brevoSendWeeklyDigest(array $context): array
+function brevoWeeklyDigestHtml(array $person, array $shared): string
 {
-    if (!brevoIsConfigured()) {
-        return ['ok' => false, 'skipped' => true, 'reason' => 'brevo_not_configured'];
-    }
+    $weekKey = trim((string) ($shared['weekKey'] ?? ''));
+    $firstName = trim((string) ($person['firstName'] ?? ''));
+    $formationDone = (int) ($person['formationDone'] ?? 0);
+    $formationTotal = (int) ($person['formationTotal'] ?? 0);
+    $formationNext = trim((string) ($person['formationNext'] ?? ''));
+    $formationInProgress = trim((string) ($person['formationInProgress'] ?? ''));
+    $cryptoDone = (int) ($person['cryptoDone'] ?? 0);
+    $cryptoTotal = (int) ($person['cryptoTotal'] ?? 0);
+    $cryptoNext = trim((string) ($person['cryptoNext'] ?? ''));
+    $journalWeek = (int) ($person['journalWeek'] ?? 0);
+    $journalTotal = (int) ($person['journalTotal'] ?? 0);
+    $nextCoaching = trim((string) ($person['nextCoaching'] ?? ''));
+    $nextLive = trim((string) ($person['nextLive'] ?? ($shared['nextLive'] ?? '')));
+    $actions = is_array($person['actions'] ?? null) ? $person['actions'] : [];
 
-    $listIds = [];
-    $acc = brevoListId('accompagnement');
-    if ($acc > 0) {
-        $listIds[] = $acc;
-    }
-    $listIds = array_values(array_unique(array_filter($listIds)));
-    if ($listIds === []) {
-        return ['ok' => false, 'skipped' => true, 'reason' => 'no_list_ids', 'listIds' => []];
-    }
+    $dashboardUrl = trim((string) ($shared['dashboardUrl'] ?? 'https://app.torinvest-trading.com/dashboard.html'));
+    $cryptoUrl = trim((string) ($shared['cryptoUrl'] ?? 'https://app.torinvest-trading.com/crypto/index.html'));
+    $journalUrl = trim((string) ($shared['journalUrl'] ?? 'https://app.torinvest-trading.com/journal.html'));
+    $calendarUrl = trim((string) ($shared['calendarUrl'] ?? 'https://app.torinvest-trading.com/calendar.html'));
+    $courseUrl = trim((string) ($shared['courseUrl'] ?? 'https://app.torinvest-trading.com/course/index.html'));
 
-    $weekKey = trim((string) ($context['weekKey'] ?? ''));
-    $nextLive = trim((string) ($context['nextLive'] ?? ''));
-    $dashboardUrl = trim((string) ($context['dashboardUrl'] ?? 'https://app.torinvest-trading.com/dashboard.html'));
-    $cryptoUrl = trim((string) ($context['cryptoUrl'] ?? 'https://app.torinvest-trading.com/crypto/index.html'));
-    $journalUrl = trim((string) ($context['journalUrl'] ?? 'https://app.torinvest-trading.com/journal.html'));
-    $calendarUrl = trim((string) ($context['calendarUrl'] ?? 'https://app.torinvest-trading.com/calendar.html'));
-    $courseUrl = trim((string) ($context['courseUrl'] ?? 'https://app.torinvest-trading.com/course/index.html'));
-
-    $senderEmail = trim((string) brevoConfigValue('brevo_sender_email', 'contact@torinvest-trading.com'));
-    $senderName = trim((string) brevoConfigValue('brevo_sender_name', 'TORINVEST'));
-
-    $subject = 'TORINVEST — Ton bilan hebdo La Forge';
     $html = '<div style="font-family:system-ui,sans-serif;color:#1a1a1a;max-width:560px;margin:0 auto;">';
     $html .= '<div style="background:linear-gradient(135deg,#ffb400,#7c3aed);padding:18px 22px;border-radius:12px 12px 0 0;">';
     $html .= '<strong style="color:#1a1200;font-size:18px;">TORINVEST — Bilan de la semaine</strong></div>';
     $html .= '<div style="border:1px solid #eee;border-top:none;padding:22px;border-radius:0 0 12px 12px;">';
-    $html .= '<p>Bonjour,</p>';
-    $html .= '<p>Voici ton <strong>bilan hebdomadaire</strong> La Forge' . ($weekKey !== '' ? ' (' . htmlspecialchars($weekKey, ENT_QUOTES, 'UTF-8') . ')' : '') . '.</p>';
-    $html .= '<ol style="line-height:1.7;padding-left:1.2rem;">';
-    $html .= '<li>Valide ton prochain <strong>lot de modules</strong> Formation.</li>';
-    $html .= '<li>Avance dans la <strong>Formation Crypto</strong> (lots de 3).</li>';
-    $html .= '<li>Journalise au moins <strong>1 trade</strong> (ou une revue) cette semaine.</li>';
-    $html .= '<li>Vérifie ton <strong>calendrier</strong> (coaching 1:1 + lives collectifs).</li>';
-    $html .= '</ol>';
-    if ($nextLive !== '') {
-        $html .= '<p style="background:#fff8e8;border:1px solid #ffd27a;border-radius:10px;padding:14px;line-height:1.55;">';
-        $html .= '<strong>Prochain live collectif</strong><br>' . htmlspecialchars($nextLive, ENT_QUOTES, 'UTF-8') . '</p>';
+    $html .= '<p>Bonjour' . ($firstName !== '' ? ' <strong>' . htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8') . '</strong>' : '') . ',</p>';
+    $html .= '<p>Voici ton <strong>bilan La Forge</strong>' . ($weekKey !== '' ? ' (' . htmlspecialchars($weekKey, ENT_QUOTES, 'UTF-8') . ')' : '') . ' — chiffres réels de ton compte.</p>';
+
+    $html .= '<table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">';
+    $html .= '<tr><td style="padding:10px 12px;border:1px solid #eee;background:#fffaf0;"><strong>Formation</strong><br>';
+    $html .= htmlspecialchars((string) $formationDone, ENT_QUOTES, 'UTF-8') . ' / ' . htmlspecialchars((string) $formationTotal, ENT_QUOTES, 'UTF-8') . ' modules validés';
+    if ($formationInProgress !== '') {
+        $html .= '<br><span style="color:#555;">En cours : ' . htmlspecialchars($formationInProgress, ENT_QUOTES, 'UTF-8') . '</span>';
+    } elseif ($formationNext !== '') {
+        $html .= '<br><span style="color:#555;">Prochain : ' . htmlspecialchars($formationNext, ENT_QUOTES, 'UTF-8') . '</span>';
     }
+    $html .= '</td></tr>';
+    $html .= '<tr><td style="padding:10px 12px;border:1px solid #eee;background:#f0fdfa;"><strong>Crypto</strong><br>';
+    $html .= htmlspecialchars((string) $cryptoDone, ENT_QUOTES, 'UTF-8') . ' / ' . htmlspecialchars((string) $cryptoTotal, ENT_QUOTES, 'UTF-8') . ' modules validés';
+    if ($cryptoNext !== '') {
+        $html .= '<br><span style="color:#555;">Prochain ouvert : ' . htmlspecialchars($cryptoNext, ENT_QUOTES, 'UTF-8') . '</span>';
+    }
+    $html .= '</td></tr>';
+    $html .= '<tr><td style="padding:10px 12px;border:1px solid #eee;background:#f8fafc;"><strong>Journal</strong><br>';
+    $html .= htmlspecialchars((string) $journalWeek, ENT_QUOTES, 'UTF-8') . ' entrée(s) sur 7 jours · ' . htmlspecialchars((string) $journalTotal, ENT_QUOTES, 'UTF-8') . ' au total</td></tr>';
+    $html .= '</table>';
+
+    if ($nextCoaching !== '' || $nextLive !== '') {
+        $html .= '<p style="background:#fff8e8;border:1px solid #ffd27a;border-radius:10px;padding:14px;line-height:1.55;">';
+        if ($nextCoaching !== '') {
+            $html .= '<strong>Prochain coaching 1:1</strong><br>' . htmlspecialchars($nextCoaching, ENT_QUOTES, 'UTF-8');
+        }
+        if ($nextLive !== '') {
+            if ($nextCoaching !== '') {
+                $html .= '<br><br>';
+            }
+            $html .= '<strong>Prochain live collectif</strong><br>' . htmlspecialchars($nextLive, ENT_QUOTES, 'UTF-8');
+        }
+        $html .= '</p>';
+    }
+
+    if ($actions !== []) {
+        $html .= '<p style="margin-bottom:6px;"><strong>Priorités cette semaine</strong></p><ol style="line-height:1.7;padding-left:1.2rem;margin-top:0;">';
+        foreach ($actions as $action) {
+            $line = trim((string) $action);
+            if ($line === '') {
+                continue;
+            }
+            $html .= '<li>' . htmlspecialchars($line, ENT_QUOTES, 'UTF-8') . '</li>';
+        }
+        $html .= '</ol>';
+    }
+
     $html .= '<p>';
     $html .= '<a href="' . htmlspecialchars($dashboardUrl, ENT_QUOTES, 'UTF-8') . '" style="display:inline-block;background:#ffb400;color:#1a1200;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;margin:4px;">Dashboard</a> ';
     $html .= '<a href="' . htmlspecialchars($courseUrl, ENT_QUOTES, 'UTF-8') . '" style="display:inline-block;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;margin:4px;">Formation</a> ';
@@ -746,9 +780,122 @@ function brevoSendWeeklyDigest(array $context): array
     $html .= '<a href="' . htmlspecialchars($journalUrl, ENT_QUOTES, 'UTF-8') . '" style="display:inline-block;background:#334155;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;margin:4px;">Journal</a> ';
     $html .= '<a href="' . htmlspecialchars($calendarUrl, ENT_QUOTES, 'UTF-8') . '" style="display:inline-block;background:#7c3aed;color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;margin:4px;">Calendrier</a>';
     $html .= '</p>';
-    $html .= '<p style="font-size:12px;color:#888;">Contenu pédagogique — une étape claire vaut mieux que dix onglets ouverts.</p>';
+    $html .= '<p style="font-size:12px;color:#888;">Bilan calculé depuis ta progression La Forge — une étape claire vaut mieux que dix onglets ouverts.</p>';
     $html .= '</div></div>';
 
+    return $html;
+}
+
+/**
+ * Bilan hebdo dimanche — mails transactionnels personnalisés (sinon campagne liste).
+ */
+function brevoSendWeeklyDigest(array $context): array
+{
+    if (!brevoIsConfigured()) {
+        return ['ok' => false, 'skipped' => true, 'reason' => 'brevo_not_configured'];
+    }
+
+    $weekKey = trim((string) ($context['weekKey'] ?? ''));
+    $nextLive = trim((string) ($context['nextLive'] ?? ''));
+    $shared = [
+        'weekKey' => $weekKey,
+        'nextLive' => $nextLive,
+        'dashboardUrl' => trim((string) ($context['dashboardUrl'] ?? 'https://app.torinvest-trading.com/dashboard.html')),
+        'cryptoUrl' => trim((string) ($context['cryptoUrl'] ?? 'https://app.torinvest-trading.com/crypto/index.html')),
+        'journalUrl' => trim((string) ($context['journalUrl'] ?? 'https://app.torinvest-trading.com/journal.html')),
+        'calendarUrl' => trim((string) ($context['calendarUrl'] ?? 'https://app.torinvest-trading.com/calendar.html')),
+        'courseUrl' => trim((string) ($context['courseUrl'] ?? 'https://app.torinvest-trading.com/course/index.html')),
+    ];
+
+    $senderEmail = trim((string) brevoConfigValue('brevo_sender_email', 'contact@torinvest-trading.com'));
+    $senderName = trim((string) brevoConfigValue('brevo_sender_name', 'TORINVEST'));
+    $subject = 'TORINVEST — Ton bilan hebdo La Forge';
+
+    $recipients = is_array($context['recipients'] ?? null) ? $context['recipients'] : [];
+    $personal = [];
+    foreach ($recipients as $row) {
+        if (!is_array($row)) {
+            continue;
+        }
+        $email = strtolower(trim((string) ($row['email'] ?? '')));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            continue;
+        }
+        $row['email'] = $email;
+        $personal[] = $row;
+    }
+
+    // Cap sécurité anti-boucle / rate limit
+    if (count($personal) > 400) {
+        $personal = array_slice($personal, 0, 400);
+    }
+
+    if ($personal !== []) {
+        $sent = 0;
+        $failed = 0;
+        $errors = [];
+        $messageIds = [];
+        foreach ($personal as $person) {
+            $email = (string) $person['email'];
+            $html = brevoWeeklyDigestHtml($person, $shared);
+            try {
+                $resp = brevoApiRequest('POST', '/smtp/email', [
+                    'sender' => ['name' => $senderName, 'email' => $senderEmail],
+                    'to' => [['email' => $email, 'name' => trim((string) ($person['firstName'] ?? '')) ?: $email]],
+                    'subject' => $subject,
+                    'htmlContent' => $html,
+                ]);
+                $mid = (string) ($resp['messageId'] ?? '');
+                if ($mid !== '') {
+                    $messageIds[] = $mid;
+                }
+                $sent++;
+            } catch (Throwable $e) {
+                $failed++;
+                if (count($errors) < 8) {
+                    $errors[] = $email . ': ' . $e->getMessage();
+                }
+            }
+        }
+
+        return [
+            'ok' => $sent > 0,
+            'mode' => 'personal',
+            'sent' => $sent,
+            'failed' => $failed,
+            'errors' => $errors,
+            'messageIds' => array_slice($messageIds, 0, 5),
+            'weekKey' => $weekKey,
+        ];
+    }
+
+    // Fallback campagne liste (si aucun destinataire perso côté VPS)
+    $listIds = [];
+    $acc = brevoListId('accompagnement');
+    if ($acc > 0) {
+        $listIds[] = $acc;
+    }
+    $listIds = array_values(array_unique(array_filter($listIds)));
+    if ($listIds === []) {
+        return ['ok' => false, 'skipped' => true, 'reason' => 'no_recipients', 'listIds' => []];
+    }
+
+    $fallbackPerson = [
+        'firstName' => '',
+        'formationDone' => 0,
+        'formationTotal' => 0,
+        'cryptoDone' => 0,
+        'cryptoTotal' => 0,
+        'journalWeek' => 0,
+        'journalTotal' => 0,
+        'nextLive' => $nextLive,
+        'actions' => [
+            'Ouvre ton Dashboard pour voir ta progression réelle.',
+            'Valide ton prochain lot Formation / Crypto.',
+            'Journalise au moins 1 trade cette semaine.',
+        ],
+    ];
+    $html = brevoWeeklyDigestHtml($fallbackPerson, $shared);
     $campaignName = 'Weekly digest ' . ($weekKey !== '' ? $weekKey : gmdate('Y-m-d'));
     try {
         $create = brevoApiRequest('POST', '/emailCampaigns', [
@@ -765,6 +912,7 @@ function brevoSendWeeklyDigest(array $context): array
         $send = brevoApiRequest('POST', '/emailCampaigns/' . $campaignId . '/sendNow');
         return [
             'ok' => true,
+            'mode' => 'campaign',
             'campaignId' => $campaignId,
             'create' => $create,
             'send' => $send,

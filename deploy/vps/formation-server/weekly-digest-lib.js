@@ -1,5 +1,5 @@
 /**
- * Bilan hebdomadaire La Forge — mail Brevo (liste accompagnement) le dimanche.
+ * Bilan hebdomadaire La Forge — mails Brevo personnalisés (dimanche).
  *
  * Env :
  *   FORGE_WEEKLY_DIGEST=0
@@ -14,6 +14,37 @@
 const fs = require("fs");
 const path = require("path");
 const coaching = require("./coaching-reminders-lib");
+const rules = require("./forge-progress-rules");
+const unlock = require("./forge-unlock-server");
+const usersLib = require("./formation-users-lib");
+
+const CRYPTO_IDS = [
+  "c01-intro-crypto",
+  "c02-bitcoin",
+  "c03-ethereum",
+  "c04-tokens",
+  "c05-cex-dex",
+  "c06-stablecoins",
+  "c07-onchain",
+  "c08-cycles",
+  "c09-wallets",
+  "c10-securite",
+  "c11-defi",
+  "c12-nft-rw",
+  "c13-metriques",
+  "c14-correlations",
+  "c15-volatilite",
+  "c16-price-action",
+  "c17-regulation",
+  "c18-narratifs",
+  "c19-portfolio",
+  "c20-psycho",
+  "c21-infra",
+  "c22-macro",
+  "c23-journal",
+  "c24-capstone",
+];
+const BATCH = 3;
 
 function isoWeekKey(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -33,16 +64,20 @@ function isoWeekKey(date, timeZone) {
   const y = Number(get("year"));
   const m = Number(get("month"));
   const d = Number(get("day"));
-  const weekday = get("weekday"); // Sun, Mon…
+  const weekday = get("weekday");
   const hour = Number(get("hour"));
-  // ISO week: Thursday-based
   const utc = new Date(Date.UTC(y, m - 1, d));
   const dayNum = utc.getUTCDay() || 7;
   utc.setUTCDate(utc.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
   const weekNo = Math.ceil(((utc - yearStart) / 86400000 + 1) / 7);
   const weekKey = utc.getUTCFullYear() + "-W" + String(weekNo).padStart(2, "0");
-  return { weekKey, weekday, hour, dateKey: y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0") };
+  return {
+    weekKey,
+    weekday,
+    hour,
+    dateKey: y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"),
+  };
 }
 
 function readJson(file, fallback) {
@@ -56,6 +91,145 @@ function readJson(file, fallback) {
 function writeJson(file, payload) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(payload, null, 2));
+}
+
+function normalizeEmail(email) {
+  return String(email || "")
+    .trim()
+    .toLowerCase();
+}
+
+function safeEmailFile(email) {
+  return String(email || "guest").replace(/[^a-z0-9@._-]/gi, "_");
+}
+
+function labelModule(id) {
+  const raw = String(id || "");
+  if (/^f\d+/i.test(raw)) return raw.toUpperCase();
+  if (/^mac\d+/i.test(raw)) return raw.toUpperCase();
+  if (/^c\d+/i.test(raw)) {
+    const num = raw.match(/^c(\d+)/i);
+    return num ? "C" + num[1] : raw;
+  }
+  return raw;
+}
+
+function isDone(p) {
+  return rules.computeModuleCompleted(p);
+}
+
+function trackStats(ids, modules) {
+  let done = 0;
+  let inProgressId = "";
+  let inProgressMeta = "";
+  let nextId = "";
+  for (const id of ids) {
+    const p = modules[id];
+    if (isDone(p)) {
+      done += 1;
+      continue;
+    }
+    if (!nextId) nextId = id;
+    const stepsDone = Number(p && p.stepsDone) || 0;
+    const quizScore = Number(p && p.quizScore) || 0;
+    if ((stepsDone > 0 || quizScore > 0) && !inProgressId) {
+      inProgressId = id;
+      const totalSteps = Number(p && p.totalSteps) || 12;
+      inProgressMeta =
+        labelModule(id) +
+        " (" +
+        stepsDone +
+        "/" +
+        totalSteps +
+        " étapes" +
+        (Number(p && p.quizTotal) > 0
+          ? " · quiz " + quizScore + "/" + (Number(p.quizTotal) || 0)
+          : "") +
+        ")";
+    }
+  }
+  return {
+    done,
+    total: ids.length,
+    nextId,
+    nextLabel: nextId ? labelModule(nextId) : "",
+    inProgressId,
+    inProgressMeta,
+  };
+}
+
+function cryptoMaxUnlocked(modules) {
+  if (!CRYPTO_IDS.length) return -1;
+  let maxIdx = Math.min(BATCH - 1, CRYPTO_IDS.length - 1);
+  let batchStart = 0;
+  while (batchStart + BATCH <= CRYPTO_IDS.length) {
+    const batch = CRYPTO_IDS.slice(batchStart, batchStart + BATCH);
+    const allDone = batch.every((id) => isDone(modules[id]));
+    if (!allDone) break;
+    batchStart += BATCH;
+    maxIdx = Math.min(batchStart + BATCH - 1, CRYPTO_IDS.length - 1);
+  }
+  return maxIdx;
+}
+
+function readModulesForEmail(dataDir, email) {
+  const file = path.join(dataDir, "progress", safeEmailFile(email) + ".json");
+  const raw = readJson(file, null);
+  if (!raw) return {};
+  const modules = raw.modules || raw;
+  const out = {};
+  if (!modules || typeof modules !== "object") return out;
+  for (const id of Object.keys(modules)) {
+    const clean = rules.sanitizeModuleProgress(modules[id]);
+    if (clean) out[id] = clean;
+  }
+  return out;
+}
+
+function journalStats(dataDir, email, nowMs) {
+  const file = path.join(dataDir, "journal-trades", safeEmailFile(email), "trades.json");
+  const raw = readJson(file, null);
+  const trades = raw && Array.isArray(raw.trades) ? raw.trades : Array.isArray(raw) ? raw : [];
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  let week = 0;
+  for (const t of trades) {
+    if (!t || typeof t !== "object") continue;
+    const stamp = String(t.updatedAt || t.createdAt || t.openedAt || "");
+    const ms = Date.parse(stamp);
+    if (Number.isFinite(ms) && nowMs - ms <= weekMs) week += 1;
+  }
+  return { total: trades.length, week };
+}
+
+function nextCoachingForEmail(dataDir, email, timeZone, nowMs) {
+  const storePath = path.join(dataDir, "coaching-lives", "sessions.json");
+  const store = readJson(storePath, { sessions: [] });
+  const sessions = Array.isArray(store.sessions) ? store.sessions : [];
+  const norm = normalizeEmail(email);
+  let best = null;
+  let bestMs = Infinity;
+  for (const s of sessions) {
+    if (!s) continue;
+    const status = String(s.status || "");
+    if (status !== "confirmed" && status !== "scheduled") continue;
+    const who = normalizeEmail(s.studentEmail || s.confirmedBy || "");
+    if (!who || who !== norm) continue;
+    const startMs = coaching.zonedWallTimeToUtcMs(s.date, s.start, timeZone);
+    if (!Number.isFinite(startMs) || startMs < nowMs) continue;
+    if (startMs < bestMs) {
+      bestMs = startMs;
+      best = s;
+    }
+  }
+  if (!best) return "";
+  return (
+    (best.label || "Coaching 1:1") +
+    " — " +
+    best.date +
+    " · " +
+    best.start +
+    (best.end ? "–" + best.end : "")
+  );
 }
 
 function nextCollectiveBlurb(dataDir, timeZone, nowMs) {
@@ -84,27 +258,171 @@ function nextCollectiveBlurb(dataDir, timeZone, nowMs) {
   );
 }
 
-function progressSnapshot(dataDir) {
-  const dir = path.join(dataDir, "progress");
-  let files = [];
+function collectRecipientEmails(dataDir) {
+  const set = new Set();
   try {
-    files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+    const store = usersLib.readStore(dataDir);
+    for (const u of store.users || []) {
+      const e = normalizeEmail(u && u.email);
+      if (e && e.includes("@")) set.add(e);
+    }
+  } catch (_) {}
+  try {
+    const dir = path.join(dataDir, "progress");
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith(".json")) continue;
+      const slug = f.slice(0, -5);
+      if (slug.includes("@")) set.add(normalizeEmail(slug));
+    }
+  } catch (_) {}
+  try {
+    const store = readJson(path.join(dataDir, "coaching-lives", "sessions.json"), { sessions: [] });
+    for (const s of store.sessions || []) {
+      const e = normalizeEmail(s && (s.studentEmail || s.confirmedBy));
+      if (e && e.includes("@")) set.add(e);
+    }
+  } catch (_) {}
+  return Array.from(set).sort();
+}
+
+function firstNameFor(dataDir, email) {
+  try {
+    const store = usersLib.readStore(dataDir);
+    const u = usersLib.findUser(store, email);
+    if (!u) return "";
+    return String(u.firstName || u.first_name || u.prenom || "").trim();
   } catch (_) {
-    return { studentsWithProgress: 0, modulesCompletedSum: 0 };
+    return "";
   }
-  let modulesCompletedSum = 0;
-  for (const f of files) {
-    try {
-      const raw = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-      const modules = (raw && raw.modules) || {};
-      for (const id of Object.keys(modules)) {
-        if (modules[id] && (modules[id].completed || modules[id].done)) {
-          modulesCompletedSum += 1;
+}
+
+function buildActions(report) {
+  const actions = [];
+  if (report.formationInProgress) {
+    actions.push("Termine et valide " + report.formationInProgress + ".");
+  } else if (report.formationNext) {
+    actions.push(
+      "Enchaîne sur " +
+        report.formationNext +
+        " (" +
+        report.formationDone +
+        "/" +
+        report.formationTotal +
+        " modules Formation validés)."
+    );
+  }
+  if (report.cryptoNext) {
+    actions.push(
+      "Avance Crypto : " +
+        report.cryptoNext +
+        " (" +
+        report.cryptoDone +
+        "/" +
+        report.cryptoTotal +
+        " validés)."
+    );
+  }
+  if (report.journalWeek < 1) {
+    actions.push("Journalise au moins 1 trade (ou une revue) cette semaine.");
+  } else {
+    actions.push(
+      "Tu as " +
+        report.journalWeek +
+        " entrée(s) journal sur 7 jours — continue le rythme."
+    );
+  }
+  if (report.nextCoaching) {
+    actions.push("Prépare ton coaching : " + report.nextCoaching + ".");
+  }
+  if (report.nextLive) {
+    actions.push("Prochain live collectif : " + report.nextLive + ".");
+  }
+  return actions.slice(0, 5);
+}
+
+function buildStudentReport(dataDir, email, timeZone, nowMs, nextLive) {
+  const modules = readModulesForEmail(dataDir, email);
+  const formationIds = unlock.moduleOrder.map((m) => m.id);
+  const formation = trackStats(formationIds, modules);
+  const crypto = trackStats(CRYPTO_IDS, modules);
+  // Ne propose comme "next" crypto que si le module est dans le lot ouvert
+  const cryptoMax = cryptoMaxUnlocked(modules);
+  let cryptoNext = "";
+  if (crypto.nextId) {
+    const idx = CRYPTO_IDS.indexOf(crypto.nextId);
+    if (idx >= 0 && idx <= cryptoMax) cryptoNext = crypto.nextLabel || labelModule(crypto.nextId);
+    else if (cryptoMax >= 0 && cryptoMax < CRYPTO_IDS.length - 1) {
+      // lot bloqué : pointer le premier du lot courant non validé
+      const batchStart = Math.floor(cryptoMax / BATCH) * BATCH;
+      for (let i = batchStart; i <= cryptoMax; i++) {
+        if (!isDone(modules[CRYPTO_IDS[i]])) {
+          cryptoNext = labelModule(CRYPTO_IDS[i]);
+          break;
         }
       }
-    } catch (_) {}
+    }
   }
-  return { studentsWithProgress: files.length, modulesCompletedSum };
+  const journal = journalStats(dataDir, email, nowMs);
+  const nextCoaching = nextCoachingForEmail(dataDir, email, timeZone, nowMs);
+  const report = {
+    email: normalizeEmail(email),
+    firstName: firstNameFor(dataDir, email),
+    formationDone: formation.done,
+    formationTotal: formation.total,
+    formationNext: formation.nextLabel,
+    formationInProgress: formation.inProgressMeta,
+    cryptoDone: crypto.done,
+    cryptoTotal: crypto.total,
+    cryptoNext,
+    journalWeek: journal.week,
+    journalTotal: journal.total,
+    nextCoaching,
+    nextLive: nextLive || "",
+  };
+  report.actions = buildActions(report);
+  return report;
+}
+
+function progressSnapshot(dataDir) {
+  const emails = collectRecipientEmails(dataDir);
+  let modulesCompletedSum = 0;
+  let withProgress = 0;
+  for (const email of emails) {
+    const modules = readModulesForEmail(dataDir, email);
+    const keys = Object.keys(modules);
+    if (!keys.length) continue;
+    withProgress += 1;
+    for (const id of keys) {
+      if (isDone(modules[id])) modulesCompletedSum += 1;
+    }
+  }
+  return {
+    studentsWithProgress: withProgress,
+    modulesCompletedSum,
+    recipientCount: emails.length,
+  };
+}
+
+function buildDigestPayload(dataDir, timeZone, nowMs, meta) {
+  const nextLive = nextCollectiveBlurb(dataDir, timeZone, nowMs);
+  const emails = collectRecipientEmails(dataDir);
+  const recipients = emails.map((email) =>
+    buildStudentReport(dataDir, email, timeZone, nowMs, nextLive)
+  );
+  const progress = progressSnapshot(dataDir);
+  return {
+    weekKey: meta.weekKey,
+    dateKey: meta.dateKey,
+    nextLive,
+    progress,
+    recipients,
+    mode: "personal",
+    dashboardUrl: "https://app.torinvest-trading.com/dashboard.html",
+    cryptoUrl: "https://app.torinvest-trading.com/crypto/index.html",
+    journalUrl: "https://app.torinvest-trading.com/journal.html",
+    calendarUrl: "https://app.torinvest-trading.com/calendar.html",
+    courseUrl: "https://app.torinvest-trading.com/course/index.html",
+  };
 }
 
 async function sendWeeklyDigest(payload) {
@@ -131,7 +449,7 @@ async function sendWeeklyDigest(payload) {
         "X-Formation-Provision-Key": secret,
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(45000),
+      signal: AbortSignal.timeout(120000),
     });
     const json = await res.json().catch(() => ({}));
     return {
@@ -168,30 +486,22 @@ async function tickWeeklyDigest(options) {
     return { ok: true, skipped: true, reason: "already_sent", weekKey: meta.weekKey };
   }
 
-  const nextLive = nextCollectiveBlurb(dataDir, timeZone, now);
-  const progress = progressSnapshot(dataDir);
-  const payload = {
-    weekKey: meta.weekKey,
-    dateKey: meta.dateKey,
-    nextLive,
-    progress,
-    dashboardUrl: "https://app.torinvest-trading.com/dashboard.html",
-    cryptoUrl: "https://app.torinvest-trading.com/crypto/index.html",
-    journalUrl: "https://app.torinvest-trading.com/journal.html",
-    calendarUrl: "https://app.torinvest-trading.com/calendar.html",
-    courseUrl: "https://app.torinvest-trading.com/course/index.html",
-  };
-
+  const payload = buildDigestPayload(dataDir, timeZone, now, meta);
   const sent = await sendFn(payload);
   if (sent && sent.ok) {
     job.sent = job.sent || {};
     job.sent[meta.weekKey] = new Date(now).toISOString();
-    job.updated = new Date(now).toISOString();
+    job.updated = new Date().toISOString();
     writeJson(jobPath, job);
   } else {
     console.warn("[weekly-digest] envoi échoué", sent && (sent.error || sent.status));
   }
-  return { ok: !!(sent && sent.ok), weekKey: meta.weekKey, detail: sent };
+  return {
+    ok: !!(sent && sent.ok),
+    weekKey: meta.weekKey,
+    recipientCount: (payload.recipients || []).length,
+    detail: sent,
+  };
 }
 
 let _timer = null;
@@ -242,4 +552,8 @@ module.exports = {
   startWeeklyDigest,
   sendWeeklyDigest,
   nextCollectiveBlurb,
+  buildDigestPayload,
+  buildStudentReport,
+  collectRecipientEmails,
+  progressSnapshot,
 };
