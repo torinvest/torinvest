@@ -260,17 +260,22 @@ function buildResearchPrompt(snapshot, deterministic) {
     providers: snapshot.providers,
   };
   return (
-    "Tu rédiges le Morning Intelligence Report TORINVEST DESK.\n" +
-    "Utilise UNIQUEMENT les faits JSON ci-dessous et le contexte marché/news déjà fourni par le Worker.\n" +
+    "Tu écris le Morning Report TORINVEST pour un ÉLÈVE de La Forge, pas pour un trader MT5.\n" +
+    "Français simple, phrases courtes, comme un professeur qui explique le contexte du jour.\n" +
+    "Ignore le jargon d'exécution du Worker : pas de CHOCH, FVG, OB, sweep, WATCHLIST, Smart Money, score de confiance, taille de position, BUY ou SELL.\n" +
+    "Si un terme technique est indispensable (CPI, SOFR, TGA, rendement réel), explique-le en une demi-phrase.\n" +
+    "Utilise UNIQUEMENT les faits JSON ci-dessous. Tu peux t'aider du contexte Worker seulement s'il confirme ces faits.\n" +
     "Interdiction d'inventer un prix, une news, une statistique ou une citation.\n" +
-    "Si une donnée manque, écris « Donnée indisponible ».\n" +
-    "Distingue toujours : fait observé / interprétation / hypothèse / contradiction / manquant.\n" +
-    "Aucune recommandation d'achat ou de vente, aucune promesse de rentabilité.\n" +
-    "Structure en 18 rubriques : synthèse, 24h, Asie, macro, banques centrales, liquidité, taux, FX, or, indices, énergie, crypto, géopolitique, catalyseurs, hypothèses/invalidation, risques, changements vs rapport précédent, sources et limites.\n\n" +
+    "Si une donnée manque, écris « Donnée indisponible » et dis pourquoi en langage simple.\n" +
+    "Pour chaque rubrique : 1) Ce qui s'est passé. 2) Pourquoi ça compte pour comprendre le marché. 3) Ce qu'il ne faut pas en conclure.\n" +
+    "Termine chaque rubrique, ne coupe pas le rapport au milieu.\n" +
+    "Aucun ordre de marché, aucune promesse de rentabilité.\n" +
+    "Structure obligatoire, titres markdown ## :\n" +
+    "## En 5 lignes\n## Ce qui a bougé\n## Macro et banques centrales\n## Taux, dollar, or\n## Indices, énergie, crypto\n## News à connaître\n## Ce qui manque\n## À retenir pour un élève\n\n" +
     "FAITS DESK:\n" +
     JSON.stringify(facts).slice(0, 20000) +
-    "\n\nRAPPORT DETERMINISTE DE SECOURS:\n" +
-    String((deterministic && deterministic.markdown) || "").slice(0, 8000)
+    "\n\nFAITS DE SECOURS:\n" +
+    String((deterministic && deterministic.markdown) || "").slice(0, 6000)
   );
 }
 
@@ -294,7 +299,7 @@ async function synthesizeWithAi(snapshot, deterministic) {
         symbol: "XAUUSD",
         mode: "normal",
         temperature: 0.2,
-        max_tokens: 2500,
+        max_tokens: 4500,
       }),
       signal: AbortSignal.timeout(90000),
     });

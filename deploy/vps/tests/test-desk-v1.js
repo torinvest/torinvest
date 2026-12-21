@@ -66,9 +66,11 @@ async function main() {
 
   store.saveSnapshot(snapshot);
   const det = buildDeterministic(snapshot, null);
-  assert.ok(det.markdown.includes("Fait observé"));
+  assert.ok(det.markdown.includes("Ce qui s'est passé"));
+  assert.ok(det.markdown.includes("À retenir pour un élève"));
   assert.ok(det.markdown.includes("Donnée indisponible"));
   assert.ok(!/acheter|vendre maintenant/i.test(det.markdown));
+  assert.ok(!/CHOCH|WATCHLIST|Fait observé/.test(det.markdown));
 
   const report = await generateReport({ store, snapshot, useAi: false, force: true });
   assert.strictEqual(report.status, "published");

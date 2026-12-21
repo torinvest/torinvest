@@ -30,6 +30,26 @@ function quoteLine(snapshot, group, symbol) {
   return symbol + " : " + q.value + ch + " · " + q.source + " · " + q.quoteType;
 }
 
+function studentFmt(row, label) {
+  if (!row || !row.ok || row.value == null) return label + " : Donnée indisponible";
+  const unit = !row.unit || row.unit === "index" ? "" : " " + row.unit;
+  const period = row.period ? " (" + row.period + ")" : "";
+  return label + " : " + row.value + unit + period;
+}
+
+function studentQuote(snapshot, group, symbol) {
+  const list = (snapshot.quotes && snapshot.quotes[group]) || [];
+  const q = list.find((x) => x.symbol === symbol);
+  if (!q || !q.ok) return symbol + " : Donnée indisponible";
+  const ch =
+    q.changePct != null && Number.isFinite(q.changePct) ? " (" + q.changePct.toFixed(2) + " %)" : "";
+  return symbol + " : " + q.value + ch;
+}
+
+function joinFacts(parts) {
+  return parts.filter(Boolean).join(". ") + ".";
+}
+
 function section(title, fact, interpretation, missing) {
   return {
     title,
@@ -181,21 +201,110 @@ function buildDeterministic(snapshot, previous) {
     ),
   ];
 
-  const markdown = sections
-    .map((s) => {
-      return (
-        "## " +
-        s.title +
-        "\n\n**Fait observé.** " +
-        s.fact +
-        "\n\n**Interprétation.** " +
-        s.interpretation +
-        "\n\n**Hypothèse.** " +
-        s.hypothesis +
-        "\n"
-      );
-    })
-    .join("\n");
+  function block(title, happened, why, not) {
+    return (
+      "## " +
+      title +
+      "\n\n**Ce qui s'est passé.** " +
+      happened +
+      "\n\n**Pourquoi ça compte.** " +
+      why +
+      "\n\n**Ce qu'il ne faut pas en conclure.** " +
+      not +
+      "\n"
+    );
+  }
+
+  const markdown = [
+    "Ce rapport sert à comprendre le contexte du jour. Les chiffres viennent des sources collectées. Un chiffre absent est marqué « Donnée indisponible ». C'est une lecture pédagogique, sans ordre de marché.",
+    block(
+      "En 5 lignes",
+      joinFacts([
+        "Séance en cours : " + (sessions.current || "Donnée indisponible"),
+        "Sources qui ont répondu : " +
+          ((snapshot.providers || []).filter((p) => p.ok).map((p) => p.id).join(", ") || "aucune"),
+      ]),
+      "On commence par la séance en cours et par les sources qui ont vraiment répondu.",
+      "Une séance ouverte ne donne pas un signal d'entrée."
+    ),
+    block(
+      "Ce qui a bougé",
+      joinFacts([
+        news
+          .slice(0, 4)
+          .map((n) => n.title)
+          .join(". ") || "Aucun titre officiel collecté",
+        weekend
+          ? "Week-end : la session asiatique cash est fermée"
+          : studentQuote(snapshot, "indices", "NIKKEI") + ". " + studentQuote(snapshot, "forex", "USDJPY"),
+      ]),
+      "Les titres officiels et la session asiatique donnent le décor. Ils se lisent ensemble.",
+      "Un titre de la Fed ou de la BCE n'est pas encore un choc de marché tant que les prix et les taux ne le confirment pas."
+    ),
+    block(
+      "Macro et banques centrales",
+      joinFacts([
+        studentFmt(findMacro(snapshot, "cpi"), "CPI, indice des prix"),
+        studentFmt(findMacro(snapshot, "pce"), "PCE, autre mesure des prix"),
+        studentFmt(findMacro(snapshot, "unrate"), "Chômage"),
+        studentFmt(findMacro(snapshot, "payems"), "Emploi"),
+        studentFmt(findMacro(snapshot, "gdp"), "PIB"),
+        studentFmt(findMacro(snapshot, "fedfunds"), "Taux directeur de la Fed"),
+      ]),
+      "Le CPI et le PCE mesurent les prix. Le chômage et l'emploi décrivent le marché du travail. Le taux Fed Funds est le taux directeur américain.",
+      "Un niveau d'indice n'est pas encore l'inflation en pourcentage. On ne calcule pas ce pourcentage ici s'il n'a pas été collecté."
+    ),
+    block(
+      "Taux, dollar, or",
+      joinFacts([
+        studentFmt(findMacro(snapshot, "sofr"), "SOFR, taux du dollar au jour le jour"),
+        studentFmt(findMacro(snapshot, "rrp"), "RRP, liquidité placée à la Fed"),
+        studentFmt(findMacro(snapshot, "tga"), "TGA, compte du Trésor à la Fed"),
+        studentFmt(findMacro(snapshot, "us2y"), "Taux US à 2 ans"),
+        studentFmt(findMacro(snapshot, "us10y"), "Taux US à 10 ans"),
+        studentFmt(findMacro(snapshot, "real10y"), "Taux réel US à 10 ans"),
+        studentQuote(snapshot, "forex", "EURUSD"),
+        studentQuote(snapshot, "forex", "USDJPY"),
+        studentQuote(snapshot, "metals", "XAUUSD"),
+      ]),
+      "Le SOFR est le taux au jour le jour du dollar. Le 2 ans et le 10 ans sont des rendements d'État US. Le taux réel 10 ans est le 10 ans moins l'inflation attendue. L'or se lit avec ces taux et avec le dollar.",
+      "Ces niveaux décrivent le climat. Ils ne disent pas où entrer."
+    ),
+    block(
+      "Indices, énergie, crypto",
+      joinFacts(
+        ["SPX", "NASDAQ", "DOW", "DAX", "CAC40"]
+          .map((s) => studentQuote(snapshot, "indices", s))
+          .concat(["WTI", "BRENT"].map((s) => studentQuote(snapshot, "energy", s)))
+          .concat(["BTC", "ETH", "SOL"].map((s) => studentQuote(snapshot, "crypto", s)))
+      ),
+      "Les indices suivent les horaires de bourse. Hors séance, le dernier cours n'est pas un prix en direct. Le pétrole et la crypto se lisent comme contexte.",
+      "Un prix crypto agrégé ne vient pas d'une seule plateforme. Les stocks de pétrole ne sont pas branchés : on n'invente pas leur variation."
+    ),
+    block(
+      "News à connaître",
+      news.filter((n) => n.importance === "high").map((n) => n.title).join(". ") ||
+        "Pas de titre officiel classé important dans le flux collecté.",
+      "Le Desk donne le titre et la source. Il ne recopie pas l'article.",
+      "Une news importante n'est pas automatiquement un mouvement de prix."
+    ),
+    block(
+      "Ce qui manque",
+      (snapshot.calendar || []).length
+        ? "Le calendrier interne contient " + snapshot.calendar.length + " événement(s)."
+        : "Le calendrier des annonces du jour n'est pas branché. Aucun horaire n'est inventé. Donnée indisponible.",
+      "Sans calendrier officiel, aucun horaire d'annonce n'est inventé. Une source éteinte reste éteinte.",
+      "Une donnée manquante n'est pas un signal caché. On attend la publication officielle."
+    ),
+    block(
+      "À retenir pour un élève",
+      previous
+        ? "Le rapport précédent date du " + previous.dateKey + ". On compare seulement ce qui a vraiment changé dans les faits."
+        : "C'est le premier rapport archivé, ou le précédent est absent. Pas de comparaison possible.",
+      "On lit d'abord le contexte, ensuite la technique. Une idée de travail tombe si une publication officielle la contredit, ou si le taux réel, le dollar ou la liquidité cassent.",
+      "Ce texte est pédagogique. Il ne remplace pas le cours, et il ne donne aucun ordre de marché."
+    ),
+  ].join("\n");
 
   return { sections, markdown, missing };
 }
@@ -228,7 +337,7 @@ async function generateReport(options) {
     if (ai.ok && ai.text) {
       mode = "ai+" + (ai.provider || "model");
       store.bumpUsage("ai");
-      body = ai.text + "\n\n---\n\n## Annexe déterministe (faits collectés)\n\n" + deterministic.markdown;
+      body = ai.text;
     } else if (!ai.skipped) {
       store.pushError({ kind: "ai", message: ai.error || ai.reason, detail: ai.suspicious || null });
     }
@@ -249,6 +358,7 @@ async function generateReport(options) {
     philosophy: PHILOSOPHY,
     sections: deterministic.sections,
     markdown: body,
+    annexMarkdown: deterministic.markdown,
     missing: deterministic.missing,
     snapshotAt: snapshot.generatedAt,
     providers: snapshot.providers,
