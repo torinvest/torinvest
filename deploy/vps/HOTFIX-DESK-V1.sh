@@ -33,6 +33,26 @@ grep -q 'TORINVEST DESK' "$APP_DIR/public/js/forge-brand.js" && echo "OK nav Des
 grep -q 'createDeskRouter' "$APP_DIR/server.js" && echo "OK server.js Desk" || echo "WARN wire Desk — vérifier server.js"
 test -f "$APP_DIR/public/desk.html" && echo "OK desk.html"
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
-echo "IA : le Desk lit ai_chat_secret dans /var/www/torinvest/api/config.local.php si présent"
-php -r '$f="/var/www/torinvest/api/config.local.php"; if (!is_file($f)) { echo "WARN config.local.php absent\n"; exit(0);} $c=require $f; echo !empty($c["ai_chat_secret"]) ? "OK ai_chat_secret présent (non affiché)\n" : "WARN ai_chat_secret vide\n";' 2>/dev/null || true
+echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
+SECRET_DIR="$APP_DIR/data/desk"
+SECRET_FILE="$SECRET_DIR/worker-ai.secret"
+mkdir -p "$SECRET_DIR"
+CFG="/var/www/torinvest/api/config.local.php"
+PHP_READ='$f=$argv[1]; if (!is_file($f)) { fwrite(STDERR, "absent\n"); exit(2);} $c=require $f; $s=trim((string)($c["ai_chat_secret"] ?? "")); if ($s==="") $s=trim((string)($c["ai_decision_secret"] ?? "")); if ($s==="") { fwrite(STDERR, "vide\n"); exit(3);} echo $s;'
+if sudo -n php -r "$PHP_READ" "$CFG" > "$SECRET_FILE" 2>/tmp/desk-secret.err; then
+  chmod 600 "$SECRET_FILE"
+  chown "$(id -un):$(id -gn)" "$SECRET_FILE" 2>/dev/null || true
+  echo "OK ai_chat_secret copié pour le Desk (non affiché)"
+elif php -r "$PHP_READ" "$CFG" > "$SECRET_FILE" 2>/tmp/desk-secret.err; then
+  chmod 600 "$SECRET_FILE"
+  echo "OK ai_chat_secret copié pour le Desk (non affiché)"
+else
+  rm -f "$SECRET_FILE"
+  echo "WARN secret IA illisible — la-forge tourne sans droit sur config.local.php"
+  echo "  détail : $(tr '\n' ' ' < /tmp/desk-secret.err 2>/dev/null)"
+fi
+rm -f /tmp/desk-secret.err
+if command -v pm2 >/dev/null 2>&1; then
+  pm2 restart la-forge --update-env || true
+fi
 

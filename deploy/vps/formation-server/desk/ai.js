@@ -34,6 +34,16 @@ function workerBase() {
     .replace(/\/$/, "");
 }
 
+function deskSecretFileCandidates() {
+  const extra = String(process.env.FORGE_DESK_SECRET_FILE || "").trim();
+  const home = process.env.HOME || "/home/ubuntu";
+  return [
+    extra,
+    path.join(home, "torinvest-formation", "data", "desk", "worker-ai.secret"),
+    "/home/ubuntu/torinvest-formation/data/desk/worker-ai.secret",
+  ].filter(Boolean);
+}
+
 function configLocalCandidates() {
   const extra = String(process.env.FORGE_RADAR_CONFIG || "").trim();
   return [
@@ -45,34 +55,70 @@ function configLocalCandidates() {
   ].filter(Boolean);
 }
 
+function extractSecretFromPhpText(txt) {
+  const m =
+    String(txt || "").match(/['"]ai_chat_secret['"]\s*=>\s*['"]([^'"]+)['"]/) ||
+    String(txt || "").match(/['"]ai_decision_secret['"]\s*=>\s*['"]([^'"]+)['"]/);
+  return m ? String(m[1] || "").trim() : "";
+}
+
+function phpReadSecret(file, useSudo) {
+  const phpArgs = [
+    "-r",
+    '$cfg = require $argv[1]; if (!is_array($cfg)) exit(0); $s = trim((string)($cfg["ai_chat_secret"] ?? "")); if ($s === "") $s = trim((string)($cfg["ai_decision_secret"] ?? "")); echo $s;',
+    file,
+  ];
+  const cmd = useSudo ? "sudo" : "php";
+  const args = useSudo ? ["-n", "php"].concat(phpArgs) : phpArgs;
+  const raw = execFileSync(cmd, args, {
+    encoding: "utf8",
+    timeout: 5000,
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+  return String(raw || "").trim();
+}
+
 function readSecretFromPhpConfig(file) {
-  if (!file || !fs.existsSync(file)) return "";
+  if (!file) return "";
   try {
-    const raw = execFileSync(
-      "php",
-      [
-        "-r",
-        '$cfg = require $argv[1]; if (!is_array($cfg)) exit(0); $s = trim((string)($cfg["ai_chat_secret"] ?? "")); if ($s === "") $s = trim((string)($cfg["ai_decision_secret"] ?? "")); echo $s;',
-        file,
-      ],
-      { encoding: "utf8", timeout: 4000, stdio: ["ignore", "pipe", "ignore"] }
-    );
-    return String(raw || "").trim();
+    return phpReadSecret(file, false);
+  } catch (_) {}
+  try {
+    return phpReadSecret(file, true);
+  } catch (_) {}
+  try {
+    return extractSecretFromPhpText(fs.readFileSync(file, "utf8"));
+  } catch (_) {}
+  try {
+    const txt = execFileSync("sudo", ["-n", "cat", file], {
+      encoding: "utf8",
+      timeout: 4000,
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return extractSecretFromPhpText(txt);
+  } catch (e) {
+    return "";
+  }
+}
+
+function readSecretFromPlainFile(file) {
+  if (!file) return "";
+  try {
+    return String(fs.readFileSync(file, "utf8") || "").trim();
   } catch (_) {
-    try {
-      const txt = fs.readFileSync(file, "utf8");
-      const m =
-        txt.match(/['"]ai_chat_secret['"]\s*=>\s*['"]([^'"]+)['"]/) ||
-        txt.match(/['"]ai_decision_secret['"]\s*=>\s*['"]([^'"]+)['"]/);
-      return m ? String(m[1] || "").trim() : "";
-    } catch (e) {
-      return "";
-    }
+    return "";
   }
 }
 
 function secretFromExistingFiles() {
   if (cachedFileSecret !== null) return cachedFileSecret;
+  for (const file of deskSecretFileCandidates()) {
+    const secret = readSecretFromPlainFile(file);
+    if (secret && secret !== "CHANGEZ_MOI_LONG_RANDOM") {
+      cachedFileSecret = secret;
+      return cachedFileSecret;
+    }
+  }
   for (const file of configLocalCandidates()) {
     const secret = readSecretFromPhpConfig(file);
     if (secret && secret !== "CHANGEZ_MOI_LONG_RANDOM") {
