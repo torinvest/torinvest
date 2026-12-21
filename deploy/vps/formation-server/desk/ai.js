@@ -190,24 +190,59 @@ function inventedNumberGuard(text, snapshot) {
   return suspicious.slice(0, 12);
 }
 
-function extractResearchText(payload) {
-  if (!payload || typeof payload !== "object") return "";
-  if (typeof payload.content === "string" && payload.content.trim()) return payload.content;
-  const choice =
-    payload.choices &&
-    payload.choices[0] &&
-    payload.choices[0].message &&
-    payload.choices[0].message.content;
-  if (typeof choice === "string") return choice;
-  if (Array.isArray(choice)) {
-    return choice
-      .map((part) => (typeof part === "string" ? part : part && part.text ? part.text : ""))
+function contentToText(content) {
+  if (typeof content === "string") return content.trim();
+  if (Array.isArray(content)) {
+    return content
+      .map((part) => (typeof part === "string" ? part : part && (part.text || part.content) ? part.text || part.content : ""))
       .join("\n")
       .trim();
   }
-  if (typeof payload.reply === "string") return payload.reply;
-  if (typeof payload.text === "string") return payload.text;
   return "";
+}
+
+function extractResearchText(payload) {
+  if (!payload) return "";
+  if (typeof payload === "string") {
+    const trimmed = payload.trim();
+    if (!trimmed) return "";
+    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+      try {
+        return extractResearchText(JSON.parse(trimmed));
+      } catch (_) {
+        return trimmed;
+      }
+    }
+    return trimmed;
+  }
+  if (typeof payload !== "object") return "";
+  const direct =
+    contentToText(payload.content) ||
+    contentToText(payload.reply) ||
+    contentToText(payload.text) ||
+    contentToText(payload.output) ||
+    contentToText(payload.answer) ||
+    contentToText(payload.message);
+  if (direct) return direct;
+  const choice = payload.choices && payload.choices[0];
+  if (choice) {
+    const fromChoice =
+      contentToText(choice.message && choice.message.content) ||
+      contentToText(choice.text) ||
+      contentToText(choice.delta && choice.delta.content);
+    if (fromChoice) return fromChoice;
+  }
+  if (payload.data) return extractResearchText(payload.data);
+  if (payload.result) return extractResearchText(payload.result);
+  return "";
+}
+
+function describeAiPayload(raw, payload) {
+  const keys = payload && typeof payload === "object" ? Object.keys(payload).slice(0, 12).join(",") : typeof payload;
+  const preview = String(raw || "")
+    .replace(/\s+/g, " ")
+    .slice(0, 160);
+  return "keys=" + keys + " preview=" + preview;
 }
 
 function buildResearchPrompt(snapshot, deterministic) {
@@ -263,13 +298,19 @@ async function synthesizeWithAi(snapshot, deterministic) {
       }),
       signal: AbortSignal.timeout(90000),
     });
-    const json = await res.json().catch(() => ({}));
-    const text = extractResearchText(json);
+    const raw = await res.text();
+    let json = null;
+    try {
+      json = JSON.parse(raw);
+    } catch (_) {
+      json = null;
+    }
+    const text = extractResearchText(json || raw);
     if (!res.ok || !text) {
       return {
         ok: false,
         error: "worker_ai_http_" + res.status,
-        detail: json.error || json.message || null,
+        detail: (json && (json.error || json.message)) || describeAiPayload(raw, json),
       };
     }
     const suspicious = inventedNumberGuard(text, snapshot);

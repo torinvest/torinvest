@@ -255,7 +255,7 @@ async function generateReport(options) {
     ai: {
       used: mode !== "deterministic",
       status: aiStatus(),
-      error: ai.ok ? null : ai.error || ai.reason || null,
+      error: ai.ok ? null : [ai.error || ai.reason, ai.detail].filter(Boolean).join(" · ") || null,
     },
     disclaimer:
       "Outil d'information, de recherche et de pédagogie. Aucune recommandation personnalisée d'achat ou de vente. Aucune promesse de rentabilité.",
