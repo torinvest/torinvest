@@ -199,6 +199,12 @@ function extractResearchText(payload) {
     payload.choices[0].message &&
     payload.choices[0].message.content;
   if (typeof choice === "string") return choice;
+  if (Array.isArray(choice)) {
+    return choice
+      .map((part) => (typeof part === "string" ? part : part && part.text ? part.text : ""))
+      .join("\n")
+      .trim();
+  }
   if (typeof payload.reply === "string") return payload.reply;
   if (typeof payload.text === "string") return payload.text;
   return "";
@@ -255,7 +261,7 @@ async function synthesizeWithAi(snapshot, deterministic) {
         temperature: 0.2,
         max_tokens: 2500,
       }),
-      signal: AbortSignal.timeout(55000),
+      signal: AbortSignal.timeout(90000),
     });
     const json = await res.json().catch(() => ({}));
     const text = extractResearchText(json);
@@ -267,15 +273,16 @@ async function synthesizeWithAi(snapshot, deterministic) {
       };
     }
     const suspicious = inventedNumberGuard(text, snapshot);
-    if (suspicious.length >= 4) {
-      return { ok: false, error: "ai_invented_numbers", suspicious };
-    }
+    // Le Worker injecte aussi son propre contexte marché : des chiffres
+    // légitimes peuvent être absents du snapshot Desk. On conserve le texte
+    // et on marque la revue humaine au lieu de jeter tout le rapport IA.
     return {
       ok: true,
       text,
       provider: "worker-mistral",
       model: json.model || status.model,
       suspicious,
+      needsReview: suspicious.length > 0,
     };
   } catch (e) {
     return { ok: false, error: String(e && e.message ? e.message : e) };

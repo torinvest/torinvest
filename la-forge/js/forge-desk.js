@@ -183,6 +183,7 @@
       esc(latest.title || latest.dateKey) +
       " · " +
       esc(latest.mode || "") +
+      (latest.aiError ? " · IA: " + esc(latest.aiError) : "") +
       '</p><p><button type="button" class="desk-open-report" data-date="' +
       esc(latest.dateKey) +
       '">Ouvrir le rapport</button></p><div id="desk-report-body" class="desk-report"></div></div>';
@@ -352,11 +353,18 @@
     if (reportBtn) {
       reportBtn.addEventListener("click", function () {
         reportBtn.textContent = "Génération…";
-        api("/api/desk/admin/report", { method: "POST", body: JSON.stringify({ collect: true }) })
-          .then(function () {
+        api("/api/desk/admin/report", { method: "POST", body: JSON.stringify({ collect: false }) })
+          .then(function (data) {
             state.data = null;
             state.view = "morning";
-            return paint();
+            return paint().then(function () {
+              var mode = data && data.report && data.report.mode;
+              var err = data && data.report && data.report.ai && data.report.ai.error;
+              if (mode === "deterministic" && err) {
+                var box = document.getElementById("desk-report-body");
+                if (box) box.textContent = "Rapport déterministe — IA: " + err;
+              }
+            });
           })
           .catch(fail);
       });

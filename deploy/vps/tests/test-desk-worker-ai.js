@@ -7,7 +7,7 @@ const os = require("os");
 const path = require("path");
 const http = require("http");
 const ai = require("../formation-server/desk/ai");
-const { aiStatus, synthesizeWithAi, extractResearchText } = ai;
+const { aiStatus, synthesizeWithAi, extractResearchText, inventedNumberGuard } = ai;
 
 async function main() {
   delete process.env.FORGE_WORKER_AI_SECRET;
@@ -99,6 +99,12 @@ async function main() {
   assert.ok(ai.ok, ai.error || "ai failed");
   assert.ok(ai.text.includes("4.99"));
   assert.strictEqual(ai.provider, "worker-mistral");
+
+  const manyNums = inventedNumberGuard(
+    "Niveaux 111.11 222.22 333.33 444.44 hors snapshot.",
+    snapshot
+  );
+  assert.ok(manyNums.length >= 4);
 
   process.env.FORGE_WORKER_AI_SECRET = "wrong";
   const bad = await synthesizeWithAi(snapshot, { markdown: "annexe" });

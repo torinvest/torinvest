@@ -142,6 +142,7 @@ function createDeskStore(dataDir) {
           generatedAt: r.generatedAt,
           mode: r.mode,
           needsReview: !!r.needsReview,
+          aiError: (r.ai && r.ai.error) || null,
         };
       });
   }
