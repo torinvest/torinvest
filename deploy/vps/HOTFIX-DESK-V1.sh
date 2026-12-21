@@ -41,6 +41,14 @@ grep -q 'describeAiPayload' "$APP_DIR/server-patches/desk/ai.js" && echo "OK ai.
   echo "FAIL ai.js encore ancien — GitHub raw a servi un cache"
   exit 1
 }
+grep -q 'ÉLÈVE de La Forge' "$APP_DIR/server-patches/desk/ai.js" && echo "OK rapport élève" || {
+  echo "FAIL ai.js sans consigne élève — GitHub raw a servi un cache"
+  exit 1
+}
+grep -q 'renderReportHtml' "$APP_DIR/public/js/forge-desk.js" && echo "OK lecture rapport" || {
+  echo "FAIL forge-desk.js sans rendu markdown"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"

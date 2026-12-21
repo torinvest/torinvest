@@ -61,7 +61,9 @@ async function main() {
       req.on("data", (c) => (raw += c));
       req.on("end", () => {
         const body = JSON.parse(raw || "{}");
-        assert.ok(String(body.prompt || "").includes("Morning Intelligence Report"));
+        assert.ok(String(body.prompt || "").includes("ÉLÈVE de La Forge"));
+        assert.ok(String(body.prompt || "").includes("pas de CHOCH"));
+        assert.equal(body.max_tokens, 4500);
         assert.ok(!/\/ai\/decision/.test(req.url));
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(

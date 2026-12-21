@@ -6,6 +6,59 @@
 
   var state = { view: "overview", data: null, me: null };
 
+  function studentReportMarkdown(md) {
+    var text = String(md || "");
+    var cut = text.search(/(?:^|\n)## Annexe déterministe/);
+    if (cut >= 0) text = text.slice(0, cut);
+    return text.trim() || "Donnée indisponible";
+  }
+
+  function renderReportHtml(md) {
+    var lines = String(md || "").split(/\n/);
+    var html = "";
+    var inList = false;
+    function closeList() {
+      if (inList) {
+        html += "</ul>";
+        inList = false;
+      }
+    }
+    function inline(s) {
+      return esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    }
+    lines.forEach(function (line) {
+      var t = line.trim();
+      if (!t) {
+        closeList();
+        return;
+      }
+      if (/^---+$/.test(t)) {
+        closeList();
+        html += "<hr>";
+        return;
+      }
+      if (/^###\s+/.test(t) || /^##\s+/.test(t)) {
+        closeList();
+        html += "<h3>" + inline(t.replace(/^#+\s+/, "")) + "</h3>";
+        return;
+      }
+      if (/^[-*]\s+/.test(t)) {
+        if (!inList) {
+          html += "<ul>";
+          inList = true;
+        }
+        html += "<li>" + inline(t.replace(/^[-*]\s+/, "")) + "</li>";
+        return;
+      }
+      closeList();
+      html += "<p>" + inline(t) + "</p>";
+    });
+    closeList();
+    return html || "<p>Donnée indisponible</p>";
+  }
+
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -173,7 +226,8 @@
 
   function renderMorning(payload) {
     var latest = payload.latestReport;
-    var html = '<div class="desk-card desk-span-12"><h2>Morning Intelligence Report</h2>';
+    var html = '<div class="desk-card desk-span-12"><h2>Rapport du matin</h2>';
+    html += '<p class="desk-muted">Lecture pour un élève : ce qui s’est passé, pourquoi ça compte, et ce qu’il ne faut pas en conclure. Pas un signal de trading.</p>';
     if (!latest) {
       html += "<p>Donnée indisponible — aucun rapport publié. Génération auto à 7h Europe/Paris.</p></div>";
       return html;
@@ -265,7 +319,7 @@
     box.textContent = "Chargement…";
     try {
       var data = await api("/api/desk/reports/" + date);
-      box.textContent = (data.report && data.report.markdown) || "Donnée indisponible";
+      box.innerHTML = renderReportHtml(studentReportMarkdown((data.report && data.report.markdown) || "Donnée indisponible"));
     } catch (e) {
       box.textContent = "Donnée indisponible — " + e.message;
     }

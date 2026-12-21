@@ -181,21 +181,82 @@ function buildDeterministic(snapshot, previous) {
     ),
   ];
 
-  const markdown = sections
-    .map((s) => {
-      return (
-        "## " +
-        s.title +
-        "\n\n**Fait observé.** " +
-        s.fact +
-        "\n\n**Interprétation.** " +
-        s.interpretation +
-        "\n\n**Hypothèse.** " +
-        s.hypothesis +
-        "\n"
-      );
-    })
-    .join("\n");
+  function fact(title) {
+    const row = sections.find((s) => s.title === title);
+    return row ? row.fact : "Donnée indisponible";
+  }
+
+  function block(title, happened, why, not) {
+    return (
+      "## " +
+      title +
+      "\n\n**Ce qui s'est passé.** " +
+      happened +
+      "\n\n**Pourquoi ça compte.** " +
+      why +
+      "\n\n**Ce qu'il ne faut pas en conclure.** " +
+      not +
+      "\n"
+    );
+  }
+
+  const markdown = [
+    "Ce rapport sert à comprendre le contexte du jour. Les chiffres viennent des sources collectées. Un chiffre absent est marqué « Donnée indisponible ». C'est une lecture pédagogique, sans ordre de marché.",
+    block(
+      "En 5 lignes",
+      fact("1. Synthèse exécutive"),
+      "On commence par la séance en cours et par les sources qui ont vraiment répondu.",
+      "Une séance ouverte ne donne pas un signal d'entrée."
+    ),
+    block(
+      "Ce qui a bougé",
+      fact("2. Rétrospective 24 h") + " · " + fact("3. Session asiatique"),
+      "Les titres officiels et la session asiatique donnent le décor. Ils se lisent ensemble, pas comme un trade isolé.",
+      "Un titre de la Fed ou de la BCE n'est pas encore un choc de marché tant que les prix et les taux ne le confirment pas."
+    ),
+    block(
+      "Macro et banques centrales",
+      fact("4. Contexte macroéconomique") + " · " + fact("5. Banques centrales"),
+      "Le CPI et le PCE mesurent les prix. Le chômage et l'emploi décrivent le marché du travail. Le taux Fed Funds est le taux directeur américain.",
+      "Un niveau d'indice n'est pas encore l'inflation en pourcentage. On ne calcule pas ce pourcentage ici s'il n'a pas été collecté."
+    ),
+    block(
+      "Taux, dollar, or",
+      fact("6. Conditions de liquidité") +
+        " · " +
+        fact("7. Marché obligataire") +
+        " · " +
+        fact("8. Dollar et devises") +
+        " · " +
+        fact("9. Or et métaux"),
+      "Le SOFR est le taux au jour le jour du dollar. Le 2 ans et le 10 ans sont des rendements d'État US. Le rendement réel 10 ans est le 10 ans moins l'inflation attendue. L'or se lit avec ces taux et avec le dollar.",
+      "Ces niveaux décrivent le climat. Ils ne disent pas où entrer."
+    ),
+    block(
+      "Indices, énergie, crypto",
+      fact("10. Indices") + " · " + fact("11. Énergie") + " · " + fact("12. Crypto-actifs"),
+      "Les indices cash suivent les horaires de bourse. Hors séance, le dernier cours n'est pas un prix live. Le pétrole et la crypto se lisent comme contexte.",
+      "Un prix agrégé crypto n'est pas le carnet d'un seul exchange. Les stocks de pétrole EIA ne sont pas branchés : on n'invente pas leur variation."
+    ),
+    block(
+      "News à connaître",
+      fact("13. Actualités géopolitiques"),
+      "Le Desk pointe vers la source officielle. Il ne recopie pas l'article.",
+      "Une news importante n'est pas automatiquement un mouvement de prix."
+    ),
+    block(
+      "Ce qui manque",
+      fact("14. Catalyseurs du jour") + " · " + fact("16. Risques particuliers") + " · " + fact("18. Sources et limites"),
+      "Sans calendrier économique live, aucun horaire d'annonce n'est inventé. Les sources éteintes restent éteintes.",
+      "Une donnée manquante n'est pas un signal caché. On attend la publication officielle."
+    ),
+    block(
+      "À retenir pour un élève",
+      fact("15. Hypothèses et invalidation") + " · " + fact("17. Changements depuis le précédent rapport"),
+      "On lit d'abord le contexte, ensuite la technique. Une idée de travail tombe si une publication officielle la contredit, ou si le driver suivi casse (taux réels, dollar, liquidité).",
+      "Ce texte est pédagogique. Il ne remplace pas le cours, et il ne donne aucun ordre de marché."
+    ),
+  ].join("\n");
 
   return { sections, markdown, missing };
 }
@@ -228,7 +289,7 @@ async function generateReport(options) {
     if (ai.ok && ai.text) {
       mode = "ai+" + (ai.provider || "model");
       store.bumpUsage("ai");
-      body = ai.text + "\n\n---\n\n## Annexe déterministe (faits collectés)\n\n" + deterministic.markdown;
+      body = ai.text;
     } else if (!ai.skipped) {
       store.pushError({ kind: "ai", message: ai.error || ai.reason, detail: ai.suspicious || null });
     }
@@ -249,6 +310,7 @@ async function generateReport(options) {
     philosophy: PHILOSOPHY,
     sections: deterministic.sections,
     markdown: body,
+    annexMarkdown: deterministic.markdown,
     missing: deterministic.missing,
     snapshotAt: snapshot.generatedAt,
     providers: snapshot.providers,
