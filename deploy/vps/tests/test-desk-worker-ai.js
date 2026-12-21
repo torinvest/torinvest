@@ -42,6 +42,12 @@ async function main() {
     choices: [{ message: { content: "Synthèse factuelle US10Y 4.99" } }],
   });
   assert.ok(extracted.includes("4.99"));
+  assert.ok(
+    extractResearchText({
+      choices: [{ message: { content: [{ type: "text", text: "Bloc A" }, { type: "text", text: "Bloc B" }] } }],
+    }).includes("Bloc B")
+  );
+  assert.strictEqual(extractResearchText("Rapport brut suffisamment long pour être lu."), "Rapport brut suffisamment long pour être lu.");
 
   const server = http.createServer((req, res) => {
     if (req.method === "POST" && req.url === "/ai/research") {
