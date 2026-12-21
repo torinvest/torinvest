@@ -115,8 +115,8 @@
     });
     html += "</tbody></table></div>";
 
-    html += '<div class="desk-card desk-span-6"><h3>IA</h3><p>' + esc((payload.ai && payload.ai.available) ? payload.ai.provider : (payload.ai && payload.ai.reason) || "IA indisponible") + "</p>";
-    html += '<p class="desk-muted">Les calculs restent côté serveur. L’IA ne doit pas inventer de chiffres.</p></div>';
+    html += '<div class="desk-card desk-span-6"><h3>IA</h3><p>' + esc((payload.ai && payload.ai.available) ? ("Worker Cloudflare · " + (payload.ai.provider || "mistral")) : (payload.ai && payload.ai.reason) || "IA indisponible") + "</p>";
+    html += '<p class="desk-muted">Le Desk appelle /ai/research du Worker existant. Les calculs restent côté serveur.</p></div>';
 
     html += '<div class="desk-card desk-span-6"><h3>Macro essentielle</h3><table class="desk-table"><tbody>';
     (snap.macro || []).slice(0, 12).forEach(function (m) {
@@ -209,7 +209,7 @@
     html += '<button type="button" id="desk-collect">Collecter maintenant</button>';
     html += '<button type="button" id="desk-report">Générer le rapport</button>';
     html += "</div>";
-    html += "<h3>Clés serveur</h3><p class=\"desk-muted\">FRED " + (admin.keys.fred ? "présente" : "absente") + " · OpenAI " + (admin.keys.openai ? "présente" : "absente") + " · EIA " + (admin.keys.eia ? "présente" : "absente") + "</p>";
+    html += "<h3>Clés serveur</h3><p class=\"desk-muted\">FRED " + (admin.keys.fred ? "présente" : "absente") + " · Worker IA " + (admin.keys.workerAi ? "présente" : "absente") + " · EIA " + (admin.keys.eia ? "présente" : "absente") + "</p>";
     html += "<h3>Erreurs récentes</h3><ul>";
     ((admin.errors && admin.errors.items) || []).slice(0, 12).forEach(function (e) {
       html += "<li>" + esc(e.at) + " · " + esc(e.kind) + " · " + esc(e.message) + "</li>";
