@@ -202,7 +202,7 @@ function createDeskRouter(options) {
 
   router.post("/api/desk/admin/report", requireAuth, requireAdmin, async (req, res) => {
     try {
-      if (!store.loadSnapshot() || req.body?.collect) {
+      if (!store.loadSnapshot() || req.body?.collect === true) {
         await runCollect({ dataDir, store });
       }
       const report = await generateReport({
