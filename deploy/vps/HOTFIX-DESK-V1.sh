@@ -3,25 +3,26 @@
 # Ne pas lancer en production sans accord explicite.
 #
 # Sur le VPS formation :
-#   SHA=<branch|sha> bash <(curl -fsSL https://raw.githubusercontent.com/torinvest/torinvest/$SHA/deploy/vps/HOTFIX-DESK-V1.sh)
+#   SHA=<branch|sha> bash <("${CURL[@]}" https://raw.githubusercontent.com/torinvest/torinvest/$SHA/deploy/vps/HOTFIX-DESK-V1.sh)
 set -euo pipefail
 SHA="${SHA:-main}"
 APP_DIR="${1:-$HOME/torinvest-formation}"
 RAW="https://raw.githubusercontent.com/torinvest/torinvest/${SHA}"
+CURL=("${CURL[@]}" -H "Cache-Control: no-cache" -H "Pragma: no-cache")
 
 echo "==> DESK V1 → $APP_DIR (SHA=$SHA)"
 mkdir -p "$APP_DIR/public/js" "$APP_DIR/public/css" "$APP_DIR/server-patches/desk"
 
-curl -fsSL "$RAW/deploy/vps/app-shells/desk.html" -o "$APP_DIR/public/desk.html"
-curl -fsSL "$RAW/deploy/vps/app-shells/dashboard.html" -o "$APP_DIR/public/dashboard.html"
-curl -fsSL "$RAW/la-forge/js/forge-brand.js" -o "$APP_DIR/public/js/forge-brand.js"
-curl -fsSL "$RAW/la-forge/js/forge-desk.js" -o "$APP_DIR/public/js/forge-desk.js"
-curl -fsSL "$RAW/la-forge/css/forge-desk.css" -o "$APP_DIR/public/css/forge-desk.css"
-curl -fsSL "$RAW/deploy/vps/formation-server/routes-desk.js" -o "$APP_DIR/server-patches/routes-desk.js"
+"${CURL[@]}" "$RAW/deploy/vps/app-shells/desk.html" -o "$APP_DIR/public/desk.html"
+"${CURL[@]}" "$RAW/deploy/vps/app-shells/dashboard.html" -o "$APP_DIR/public/dashboard.html"
+"${CURL[@]}" "$RAW/la-forge/js/forge-brand.js" -o "$APP_DIR/public/js/forge-brand.js"
+"${CURL[@]}" "$RAW/la-forge/js/forge-desk.js" -o "$APP_DIR/public/js/forge-desk.js"
+"${CURL[@]}" "$RAW/la-forge/css/forge-desk.css" -o "$APP_DIR/public/css/forge-desk.css"
+"${CURL[@]}" "$RAW/deploy/vps/formation-server/routes-desk.js" -o "$APP_DIR/server-patches/routes-desk.js"
 for f in config.js http.js store.js sessions.js connectors.js collect.js report.js ai.js scheduler.js; do
-  curl -fsSL "$RAW/deploy/vps/formation-server/desk/$f" -o "$APP_DIR/server-patches/desk/$f"
+  "${CURL[@]}" "$RAW/deploy/vps/formation-server/desk/$f" -o "$APP_DIR/server-patches/desk/$f"
 done
-curl -fsSL "$RAW/deploy/vps/wire-formation-server-patches.js" -o "$APP_DIR/wire-formation-server-patches.js"
+"${CURL[@]}" "$RAW/deploy/vps/wire-formation-server-patches.js" -o "$APP_DIR/wire-formation-server-patches.js"
 
 node "$APP_DIR/wire-formation-server-patches.js" "$APP_DIR"
 
