@@ -18,6 +18,7 @@ echo "==> HOTFIX crypto assets → $APP_DIR (SHA=$SHA)"
 mkdir -p "$APP_DIR/public/css" "$APP_DIR/public/js" "$APP_DIR/public/crypto"
 
 curl -fsSL "${RAW}/css/forge-crypto.css" -o "$APP_DIR/public/css/forge-crypto.css"
+curl -fsSL "${RAW}/css/forge-lesson-video.css" -o "$APP_DIR/public/css/forge-lesson-video.css"
 curl -fsSL "${RAW}/js/crypto-schemas.js" -o "$APP_DIR/public/js/crypto-schemas.js"
 curl -fsSL "${RAW}/js/crypto-course-data.js" -o "$APP_DIR/public/js/crypto-course-data.js"
 curl -fsSL "${RAW}/js/crypto-course-index.js" -o "$APP_DIR/public/js/crypto-course-index.js"
@@ -38,6 +39,8 @@ grep -q 'crypto-ticker' "$APP_DIR/public/crypto/index.html" && echo "OK HTML tic
   echo "FAIL HTML sans ticker"
   exit 1
 }
+grep -q 'forge-lesson-video.css' "$APP_DIR/public/crypto/index.html" && echo "OK HTML lesson-video CSS" || echo "WARN HTML sans forge-lesson-video.css (SHA trop vieux ?)"
+grep -q 'crypto-coaching-replay1' "$APP_DIR/public/js/crypto-course-index.js" && echo "OK JS coaching replay #1" || echo "WARN JS sans crypto-coaching-replay1 (SHA trop vieux ?)"
 grep -q 'HYPE\|f7931a\|Univers tickers' "$APP_DIR/public/js/crypto-schemas.js" && echo "OK schemas tickers" || echo "WARN schemas sans marqueur HYPE (SHA trop vieux ?)"
 
 echo ""

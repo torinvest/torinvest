@@ -158,6 +158,48 @@
       list.appendChild(lock2);
     }
 
+    // Premier replay coaching Crypto — tout en haut, avant les modules.
+    (function appendCryptoCoachingReplay1() {
+      var bridge = document.createElement("li");
+      bridge.className = "course-coaching-bridge-item";
+      bridge.id = "crypto-coaching-replay1";
+      bridge.setAttribute("data-video-id", "crypto-coaching-replay1");
+      bridge.setAttribute("aria-label", "Premier replay coaching Crypto");
+      if (!subscribed) {
+        bridge.classList.add("locked");
+        bridge.innerHTML =
+          '<div class="mod-info">' +
+          '<strong><span class="mod-num">COACH</span>Replay coaching Crypto #1</strong>' +
+          '<div class="mod-meta">Premier live coaching des modules Crypto · 20 déc. 2026</div>' +
+          "</div>" +
+          '<span class="badge badge-progress">Coaching</span>' +
+          '<a class="btn btn-secondary" href="' +
+          (typeof forgePricingUrl === "function" ? forgePricingUrl() : "/la-forge/pricing.html") +
+          '">Premium</a>';
+      } else {
+        bridge.innerHTML =
+          '<div class="course-coaching-bridge-row">' +
+          '<div class="mod-info">' +
+          '<strong><span class="mod-num">COACH</span>Replay coaching Crypto #1</strong>' +
+          '<div class="mod-meta">Premier live coaching des modules Crypto · 20 déc. 2026 · avant le parcours</div>' +
+          "</div>" +
+          '<span class="badge badge-progress">Coaching</span>' +
+          "</div>" +
+          '<details class="course-coaching-bridge-details">' +
+          '<summary class="btn btn-secondary course-coaching-bridge-toggle">Voir la vidéo</summary>' +
+          '<div class="course-coaching-bridge-stage">' +
+          '<figure class="forge-lesson-video forge-lesson-video--protected" id="crypto-coaching-replay1-video">' +
+          '<video controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false">' +
+          '<source src="/course/videos/crypto-coaching-replay1.mp4" type="video/mp4" />' +
+          "Votre navigateur ne lit pas la vidéo HTML5." +
+          "</video>" +
+          "</figure>" +
+          "</div>" +
+          "</details>";
+      }
+      list.appendChild(bridge);
+    })();
+
     CRYPTO_COURSE_PARTS.forEach(function (part) {
       var partMods = CRYPTO_MODULES.filter(function (m) {
         return m.part === part.id;
