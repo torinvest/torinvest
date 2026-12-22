@@ -102,7 +102,7 @@ const PROVIDERS = {
   rss: { enabled: true, label: "RSS Fed / BCE / BEA", license: "Titres + liens uniquement" },
   yahoo: { enabled: false, label: "Yahoo Finance chart", license: "ToS restrictifs — désactivé par défaut" },
   stooq: { enabled: false, label: "Stooq CSV", license: "Souvent bloqué anti-bot — désactivé" },
-  eia: { enabled: false, label: "EIA API", license: "Clé gratuite requise — non activée" },
+  eia: { enabled: true, label: "EIA API stocks pétroliers", license: "Clé gratuite EIA — données publiques" },
   cftc: { enabled: false, label: "CFTC COT", license: "Fichier public, souvent challenge Cloudflare" },
   bls: { enabled: false, label: "BLS", license: "Accès souvent 403 depuis datacenter" },
 };
@@ -116,6 +116,7 @@ const CACHE_TTL_MS = {
   frankfurter: 60 * 60 * 1000,
   coingecko: 5 * 60 * 1000,
   rss: 20 * 60 * 1000,
+  eia: 6 * 60 * 60 * 1000,
 };
 
 const PHILOSOPHY =

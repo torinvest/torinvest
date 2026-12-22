@@ -11,7 +11,7 @@ const express = require("express");
 const { parisParts, marketSessions } = require("../formation-server/desk/sessions");
 const { createDeskStore } = require("../formation-server/desk/store");
 const { buildDeterministic, generateReport } = require("../formation-server/desk/report");
-const { parseFredCsv, parseRss, parseEcbCsv } = require("../formation-server/desk/connectors");
+const { parseFredCsv, parseRss, parseEcbCsv, parseEiaRows, fetchEia } = require("../formation-server/desk/connectors");
 const { collectMissing } = require("../formation-server/desk/collect");
 const createDeskRouter = require("../formation-server/routes-desk");
 
@@ -27,6 +27,54 @@ async function main() {
 
   const fred = parseFredCsv("DATE,DGS10\n2026-12-16,4.90\n2026-12-17,4.99\n");
   assert.strictEqual(fred[fred.length - 1].value, 4.99);
+
+  const eiaRows = parseEiaRows({
+    response: {
+      data: [
+        { period: "2026-12-11", series: "WCESTUS1", value: "422481", units: "MBBL" },
+        { period: "2026-12-04", series: "WCESTUS1", value: "424555", units: "MBBL" },
+      ],
+    },
+  });
+  assert.strictEqual(eiaRows.WCESTUS1[eiaRows.WCESTUS1.length - 1].value, 422481);
+  const prevEiaKey = process.env.EIA_API_KEY;
+  delete process.env.EIA_API_KEY;
+  const eiaOff = await fetchEia(null, true);
+  assert.strictEqual(eiaOff.disabled, true);
+
+  const eiaServer = http.createServer((req, res) => {
+    if (!String(req.url || "").includes("api_key=test-eia-key")) {
+      res.writeHead(401, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ error: "bad key" }));
+      return;
+    }
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(
+      JSON.stringify({
+        response: {
+          data: [
+            { period: "2026-12-11", series: "WCESTUS1", value: "422481", units: "MBBL" },
+            { period: "2026-12-04", series: "WCESTUS1", value: "424555", units: "MBBL" },
+            { period: "2026-12-11", series: "WGTSTUS1", value: "220100", units: "MBBL" },
+            { period: "2026-12-11", series: "WDISTUS1", value: "110200", units: "MBBL" },
+            { period: "2026-12-11", series: "W_EPC0_SAX_YCUOK_MBBL", value: "25000", units: "MBBL" },
+          ],
+        },
+      })
+    );
+  });
+  await new Promise((resolve) => eiaServer.listen(0, resolve));
+  process.env.EIA_API_KEY = "test-eia-key";
+  process.env.FORGE_EIA_API_URL = "http://127.0.0.1:" + eiaServer.address().port + "/";
+  const eiaLive = await fetchEia(fs.mkdtempSync(path.join(os.tmpdir(), "desk-eia-")), true);
+  assert.strictEqual(eiaLive.ok, true);
+  const crude = eiaLive.items.find((x) => x.id === "eiaCrude");
+  assert.strictEqual(crude.value, 422481);
+  assert.strictEqual(crude.change, -2074);
+  eiaServer.close();
+  delete process.env.FORGE_EIA_API_URL;
+  if (prevEiaKey) process.env.EIA_API_KEY = prevEiaKey;
+  else delete process.env.EIA_API_KEY;
 
   const ecb = parseEcbCsv(
     'KEY,TIME_PERIOD,OBS_VALUE,TITLE_COMPL\nEXR,2026-12-18,1.0704,"ECB reference exchange rate, US dollar/Euro"\n'

@@ -653,6 +653,100 @@ function classifyTheme(title) {
   return "macro";
 }
 
+const EIA_SERIES = [
+  { id: "eiaCrude", series: "WCESTUS1", label: "Stocks commerciaux de brut US", theme: "energy" },
+  { id: "eiaGasoline", series: "WGTSTUS1", label: "Stocks d'essence US", theme: "energy" },
+  { id: "eiaDistillate", series: "WDISTUS1", label: "Stocks de distillats US", theme: "energy" },
+  { id: "eiaCushing", series: "W_EPC0_SAX_YCUOK_MBBL", label: "Stocks de brut à Cushing", theme: "energy" },
+];
+
+function eiaApiBase() {
+  return String(process.env.FORGE_EIA_API_URL || "https://api.eia.gov/v2/petroleum/stoc/wstk/data/")
+    .trim()
+    .replace(/\/?$/, "/");
+}
+
+function safeEiaError(err) {
+  return String((err && err.message) || err || "EIA indisponible")
+    .replace(/api_key=[^&\s]+/gi, "api_key=redacted")
+    .slice(0, 180);
+}
+
+function parseEiaRows(payload) {
+  const rows = payload && payload.response && Array.isArray(payload.response.data) ? payload.response.data : [];
+  const bySeries = {};
+  for (const row of rows) {
+    const series = String((row && row.series) || "");
+    const value = Number(row && row.value);
+    const period = String((row && row.period) || "");
+    if (!series || !period || !Number.isFinite(value)) continue;
+    if (!bySeries[series]) bySeries[series] = [];
+    bySeries[series].push({ period, value, units: row.units || row.unit || "MBBL" });
+  }
+  for (const series of Object.keys(bySeries)) {
+    bySeries[series].sort((a, b) => String(a.period).localeCompare(String(b.period)));
+  }
+  return bySeries;
+}
+
+async function fetchEia(dataDir, enabled) {
+  if (!enabled) return { ok: false, disabled: true, items: [], error: "provider disabled" };
+  const apiKey = String(process.env.EIA_API_KEY || "").trim();
+  if (!apiKey) return { ok: false, disabled: true, items: [], error: "clé EIA non configurée" };
+  const ttl = CACHE_TTL_MS.eia || 6 * 60 * 60 * 1000;
+  const cached = getCache(dataDir, "eia-stocks", ttl);
+  if (cached) return cached;
+  const params = new URLSearchParams();
+  params.set("api_key", apiKey);
+  params.set("frequency", "weekly");
+  params.set("data[0]", "value");
+  for (const meta of EIA_SERIES) params.append("facets[series][]", meta.series);
+  params.set("sort[0][column]", "period");
+  params.set("sort[0][direction]", "desc");
+  params.set("length", "16");
+  try {
+    const payload = await getJson(eiaApiBase() + "?" + params.toString());
+    const bySeries = parseEiaRows(payload);
+    const items = EIA_SERIES.map((meta) => {
+      const rows = bySeries[meta.series] || [];
+      const last = rows[rows.length - 1];
+      const prev = rows.length > 1 ? rows[rows.length - 2] : null;
+      if (!last) {
+        return { ok: false, id: meta.id, label: meta.label, series: meta.series, error: "série absente de la réponse EIA" };
+      }
+      return obs({
+        id: meta.id,
+        label: meta.label,
+        series: meta.series,
+        value: last.value,
+        previous: prev ? prev.value : null,
+        change: prev ? last.value - prev.value : null,
+        unit: "milliers de barils",
+        period: last.period,
+        publishedAt: last.period,
+        source: "eia-api",
+        sourceUrl: "https://www.eia.gov/petroleum/supply/weekly/",
+        quoteType: "stock hebdomadaire EIA, semaine close le vendredi",
+        theme: meta.theme,
+      });
+    });
+    const okCount = items.filter((x) => x.ok).length;
+    const out = {
+      ok: okCount > 0,
+      source: "eia",
+      items,
+      okCount,
+      total: items.length,
+      error: okCount ? null : "aucune série EIA lisible",
+      retrievedAt: new Date().toISOString(),
+    };
+    if (out.ok) setCache(dataDir, "eia-stocks", out);
+    return out;
+  } catch (e) {
+    return { ok: false, items: [], error: safeEiaError(e) };
+  }
+}
+
 function classifyImportance(title) {
   const t = String(title || "").toLowerCase();
   if (/fomc|monetary policy decision|governing council|cpi|payroll|gdp/.test(t)) return "high";
@@ -672,6 +766,8 @@ module.exports = {
   fetchFrankfurter,
   fetchCoinGecko,
   fetchRss,
+  fetchEia,
+  parseEiaRows,
   parseFredCsv,
   parseEcbCsv,
   parseRss,

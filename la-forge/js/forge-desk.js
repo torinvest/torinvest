@@ -181,7 +181,7 @@
     html += '<p class="desk-muted">Le Desk appelle /ai/research du Worker existant. Les calculs restent côté serveur.</p></div>';
 
     html += '<div class="desk-card desk-span-6"><h3>Macro essentielle</h3><table class="desk-table"><tbody>';
-    (snap.macro || []).slice(0, 12).forEach(function (m) {
+    (snap.macro || []).slice(0, 20).forEach(function (m) {
       html +=
         "<tr><td>" +
         esc(m.label || m.id) +
