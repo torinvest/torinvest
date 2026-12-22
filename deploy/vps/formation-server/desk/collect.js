@@ -174,6 +174,11 @@ async function runCollect(options) {
   );
   const rss = await connectors.fetchRss(dataDir, !providers.rss || providers.rss.enabled !== false);
   const chronos = await collectChronosEvents(dataDir);
+  const eiaKey = String(process.env.EIA_API_KEY || "").trim();
+  const eia = await connectors.fetchEia(
+    dataDir,
+    !!eiaKey || !providers.eia || providers.eia.enabled !== false
+  );
 
   const macro = [];
   for (const row of fred.items || []) macro.push(row);
@@ -188,6 +193,7 @@ async function runCollect(options) {
     }
   }
   for (const row of ecb.items || []) macro.push(row);
+  for (const row of eia.items || []) macro.push(row);
 
   for (const row of macro) {
     if (row && row.ok && row.id) store.appendObservation(row.id, row);
@@ -208,7 +214,14 @@ async function runCollect(options) {
     { id: "rss", ok: !!rss.ok, error: rss.error || null, feeds: rss.feeds || [] },
     { id: "chronos", ok: !!chronos.ok, error: chronos.error || null },
     { id: "yahoo", ok: false, disabled: true, error: "désactivé (ToS)" },
-    { id: "eia", ok: false, disabled: true, error: "clé EIA non configurée" },
+    {
+      id: "eia",
+      ok: !!eia.ok,
+      disabled: !!eia.disabled,
+      error: eia.error || null,
+      okCount: eia.okCount,
+      total: eia.total,
+    },
     { id: "cftc", ok: false, disabled: true, error: "COT non activé (challenge / licence)" },
     { id: "bls", ok: false, disabled: true, error: "BLS souvent 403 — CPI via FRED" },
   ];

@@ -152,8 +152,12 @@ function buildDeterministic(snapshot, previous) {
     ),
     section(
       "11. Énergie",
-      quoteLine(snapshot, "energy", "WTI") + " · " + quoteLine(snapshot, "energy", "BRENT"),
-      "Stocks EIA : connecteur non activé (clé). Ne pas inventer de variation de stocks."
+      quoteLine(snapshot, "energy", "WTI") +
+        " · " +
+        quoteLine(snapshot, "energy", "BRENT") +
+        " · " +
+        fmt(findMacro(snapshot, "eiaCrude")),
+      "Les stocks EIA sont une publication hebdomadaire. Une variation absente n'est pas inventée."
     ),
     section(
       "12. Crypto-actifs",
@@ -276,10 +280,14 @@ function buildDeterministic(snapshot, previous) {
         ["SPX", "NASDAQ", "DOW", "DAX", "CAC40"]
           .map((s) => studentQuote(snapshot, "indices", s))
           .concat(["WTI", "BRENT"].map((s) => studentQuote(snapshot, "energy", s)))
+          .concat([
+            studentFmt(findMacro(snapshot, "eiaCrude"), "Stocks commerciaux de brut US"),
+            studentFmt(findMacro(snapshot, "eiaCushing"), "Stocks de brut à Cushing"),
+          ])
           .concat(["BTC", "ETH", "SOL"].map((s) => studentQuote(snapshot, "crypto", s)))
       ),
-      "Les indices suivent les horaires de bourse. Hors séance, le dernier cours n'est pas un prix en direct. Le pétrole et la crypto se lisent comme contexte.",
-      "Un prix crypto agrégé ne vient pas d'une seule plateforme. Les stocks de pétrole ne sont pas branchés : on n'invente pas leur variation."
+      "Les indices suivent les horaires de bourse. Hors séance, le dernier cours n'est pas un prix en direct. Les stocks EIA disent si le brut commercial monte ou baisse d'une semaine à l'autre.",
+      "Un prix crypto agrégé ne vient pas d'une seule plateforme. Un stock absent reste marqué indisponible : sa variation n'est pas inventée."
     ),
     block(
       "News à connaître",

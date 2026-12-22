@@ -57,6 +57,10 @@ grep -q 'studentAiError' "$APP_DIR/public/js/forge-desk.js" && echo "OK erreur I
   echo "FAIL forge-desk.js affiche encore la réponse brute"
   exit 1
 }
+grep -q 'fetchEia' "$APP_DIR/server-patches/desk/connectors.js" && echo "OK connecteur EIA" || {
+  echo "FAIL connectors.js sans lecture EIA"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"
