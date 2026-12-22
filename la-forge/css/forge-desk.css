@@ -12,7 +12,7 @@
 .desk-shell .site-header { margin-bottom: 0; }
 .desk-layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 280px 1fr;
   min-height: calc(100vh - 64px);
 }
 .desk-side {
@@ -30,6 +30,14 @@
 .desk-brand img { width: 36px; height: 36px; }
 .desk-brand strong { display: block; color: var(--desk-gold); font-size: 0.82rem; letter-spacing: 0.04em; }
 .desk-brand span { color: var(--desk-muted); font-size: 0.72rem; }
+.desk-nav-group { margin: 0 0 0.85rem; }
+.desk-nav-group p {
+  margin: 0 0.45rem 0.25rem;
+  color: var(--desk-gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 .desk-nav button {
   display: block;
   width: 100%;
@@ -37,10 +45,10 @@
   background: transparent;
   border: 0;
   color: #d8d8e6;
-  padding: 0.42rem 0.55rem;
+  padding: 0.5rem 0.6rem;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
 }
 .desk-nav button:hover,
 .desk-nav button.active {
@@ -50,7 +58,8 @@
 .desk-nav small {
   display: block;
   color: var(--desk-muted);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 .desk-main { padding: 1rem 1.15rem 2.5rem; min-width: 0; }
 .desk-top {
@@ -78,14 +87,14 @@
   padding: 0.85rem 0.95rem;
   min-width: 0;
 }
-.desk-card h2, .desk-card h3 { margin: 0 0 0.5rem; font-size: 0.92rem; color: var(--desk-gold); }
+.desk-card h2, .desk-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: var(--desk-gold); }
 .desk-span-3 { grid-column: span 3; }
 .desk-span-4 { grid-column: span 4; }
 .desk-span-6 { grid-column: span 6; }
 .desk-span-8 { grid-column: span 8; }
 .desk-span-12 { grid-column: span 12; }
-.desk-muted { color: var(--desk-muted); font-size: 0.8rem; }
-.desk-kpi { font-size: 1.15rem; font-weight: 700; }
+.desk-muted { color: #b7b7c9; font-size: 0.9rem; line-height: 1.45; }
+.desk-kpi { font-size: 1.35rem; font-weight: 700; }
 .desk-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
 .desk-table th, .desk-table td { padding: 0.35rem 0.3rem; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: left; }
 .desk-table th { color: var(--desk-muted); font-weight: 600; }
@@ -114,14 +123,15 @@
   border-radius: 999px;
 }
 .desk-report {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: #e4e4ee;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #f0f0f6;
+  max-width: 46rem;
 }
 .desk-report h3 {
   color: var(--desk-gold);
-  margin: 1rem 0 0.4rem;
-  font-size: 1rem;
+  margin: 1.15rem 0 0.45rem;
+  font-size: 1.12rem;
 }
 .desk-report p, .desk-report li { margin: 0.25rem 0; }
 .desk-report ul { padding-left: 1.15rem; }
@@ -242,6 +252,42 @@
 .desk-chip.is-ko { border-color: rgba(248, 113, 113, 0.4); }
 .desk-chip.is-off { opacity: 0.72; }
 .desk-scenario-card.is-dead { opacity: 0.62; }
+.desk-lesson p { font-size: 1.02rem; line-height: 1.6; max-width: 46rem; }
+.desk-today-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+.desk-today-meta span { display: block; color: #b7b7c9; font-size: 0.82rem; }
+.desk-today-meta b { display: block; margin-top: 0.15rem; font-size: 1rem; }
+.desk-section-title { color: var(--desk-gold); font-size: 1.05rem; margin: 0.2rem 0 0.6rem; }
+.desk-read-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+.desk-read-card {
+  background: var(--desk-panel);
+  border: 1px solid var(--desk-line);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+}
+.desk-read-card h3 { margin: 0; font-size: 1rem; color: var(--desk-gold); }
+.desk-read-card p { margin: 0.35rem 0 0; line-height: 1.45; }
+.desk-read-code { color: #b7b7c9; font-size: 0.78rem; }
+.desk-goto, a.desk-goto {
+  display: inline-block;
+  background: var(--desk-gold);
+  color: #111;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.desk-archive a { color: var(--desk-gold); }
 .desk-chart-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -282,5 +328,5 @@
   .desk-side { border-right: 0; border-bottom: 1px solid var(--desk-line); }
   .desk-nav { display: grid; grid-template-columns: 1fr 1fr; }
   .desk-span-3, .desk-span-4, .desk-span-6, .desk-span-8 { grid-column: span 12; }
-  .desk-chart-grid { grid-template-columns: 1fr; }
+  .desk-chart-grid, .desk-read-grid, .desk-today-meta { grid-template-columns: 1fr; }
 }
