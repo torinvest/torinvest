@@ -7,6 +7,7 @@
 const { parisParts, marketSessions } = require("./sessions");
 const { PHILOSOPHY } = require("./config");
 const { synthesizeWithAi, aiStatus } = require("./ai");
+const { buildReportCharts, recordChartQuotes } = require("./charts");
 
 function fmt(row) {
   if (!row || !row.ok || row.value == null) {
@@ -335,6 +336,8 @@ async function generateReport(options) {
   const dates = store.listReports().map((r) => r.dateKey).filter((d) => d < dateKey);
   const previous = dates.length ? store.loadReport(dates[0]) : null;
   const deterministic = buildDeterministic(snapshot, previous);
+  recordChartQuotes(store, snapshot, null);
+  const charts = buildReportCharts({ store, snapshot });
   store.bumpUsage("report");
 
   let mode = "deterministic";
@@ -368,6 +371,7 @@ async function generateReport(options) {
     markdown: body,
     annexMarkdown: deterministic.markdown,
     missing: deterministic.missing,
+    charts,
     snapshotAt: snapshot.generatedAt,
     providers: snapshot.providers,
     ai: {

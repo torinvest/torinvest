@@ -72,6 +72,7 @@ function findWorkerQuote(blocksPayload, symbol) {
           ? Number(g[want].previousPrice)
           : null,
         changePct: Number.isFinite(Number(g[want].changePct)) ? Number(g[want].changePct) : null,
+        receivedAt: g[want].receivedAt || null,
         group,
       };
     }

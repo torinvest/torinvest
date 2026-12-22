@@ -63,7 +63,8 @@ for f in \
   public/js/forge-desk.js \
   public/css/forge-desk.css \
   server-patches/routes-desk.js \
-  server-patches/desk/collect.js
+  server-patches/desk/collect.js \
+  server-patches/desk/charts.js
 do
   check_file "$f"
 done

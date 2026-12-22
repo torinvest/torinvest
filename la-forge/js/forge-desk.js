@@ -22,6 +22,92 @@
     return text.trim() || "Donnée indisponible";
   }
 
+  function chartNumber(n, digits) {
+    var x = Number(n);
+    if (!isFinite(x)) return "Donnée indisponible";
+    return x.toLocaleString("fr-FR", { maximumFractionDigits: digits == null ? 2 : digits });
+  }
+
+  function renderChartSvg(chart) {
+    var pts = (chart && chart.points) || [];
+    if (pts.length < 2) return "";
+    var w = 640;
+    var h = 210;
+    var padL = 8;
+    var padR = 16;
+    var padT = 16;
+    var padB = 28;
+    var values = pts.map(function (p) { return Number(p.value); }).filter(function (v) { return isFinite(v); });
+    if (values.length < 2) return "";
+    var min = Math.min.apply(null, values);
+    var max = Math.max.apply(null, values);
+    if (min === max) {
+      min -= 1;
+      max += 1;
+    }
+    var span = max - min;
+    function xAt(i) {
+      return padL + (i * (w - padL - padR)) / (pts.length - 1);
+    }
+    function yAt(v) {
+      return padT + ((max - v) / span) * (h - padT - padB);
+    }
+    var line = pts.map(function (p, i) {
+      return xAt(i).toFixed(1) + "," + yAt(Number(p.value)).toFixed(1);
+    }).join(" ");
+    var area = padL + "," + (h - padB) + " " + line + " " + xAt(pts.length - 1).toFixed(1) + "," + (h - padB);
+    var first = pts[0];
+    var last = pts[pts.length - 1];
+    var stroke = chart.id === "XAUUSD" ? "#ffd700" : "#7dd3fc";
+    return (
+      '<svg class="desk-chart-svg" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + esc(chart.title + " " + chart.symbol) + '">' +
+      '<polyline class="desk-chart-area" fill="' + stroke + '" points="' + area + '"></polyline>' +
+      '<polyline fill="none" stroke="' + stroke + '" stroke-width="2.4" points="' + line + '"></polyline>' +
+      '<text x="' + padL + '" y="' + (h - 8) + '">' + esc(first.day || "") + "</text>" +
+      '<text x="' + (w - padR) + '" y="' + (h - 8) + '" text-anchor="end">' + esc(last.day || "") + "</text>" +
+      "</svg>"
+    );
+  }
+
+  function renderReportCharts(charts) {
+    if (!charts || !charts.length) {
+      return '<p class="desk-muted">Graphiques or et dollar absents de ce rapport archivé.</p>';
+    }
+    var html = '<div class="desk-chart-grid">';
+    charts.forEach(function (chart) {
+      var ch = chart.changePct != null && isFinite(chart.changePct)
+        ? (chart.changePct > 0 ? "+" : "") + chart.changePct.toFixed(2) + " %"
+        : "";
+      var tone = chart.changePct > 0 ? "is-up" : chart.changePct < 0 ? "is-down" : "";
+      html += '<article class="desk-chart-card ' + tone + '">';
+      html += '<div class="desk-chart-top"><span>' + esc(chart.title || "") + "</span><b>" + esc(chart.symbol || "") + "</b></div>";
+      if (chart.ok && chart.value != null) {
+        html += '<div class="desk-chart-price">' + esc(chartNumber(chart.value, chart.id === "DXY" ? 3 : 2)) + "</div>";
+        html += '<div class="desk-chart-ch">' + esc(ch || "variation indisponible") + "</div>";
+      } else {
+        html += '<div class="desk-chart-price desk-ko">Donnée indisponible</div>';
+      }
+      html += renderChartSvg(chart);
+      if (chart.drawable && chart.points && chart.points.length >= 2) {
+        var vals = chart.points.map(function (p) { return Number(p.value); }).filter(function (v) { return isFinite(v); });
+        var digits = chart.id === "DXY" ? 3 : 2;
+        if (vals.length >= 2) {
+          html += '<p class="desk-muted">Plus bas ' + esc(chartNumber(Math.min.apply(null, vals), digits)) +
+            " · plus haut " + esc(chartNumber(Math.max.apply(null, vals), digits)) + "</p>";
+        }
+      }
+      if (chart.reason) html += '<p class="desk-muted">' + esc(chart.reason) + "</p>";
+      html += '<p class="desk-muted">' + esc(chart.seriesLabel || "") + "</p>";
+      html += '<p class="desk-muted">Source : ' + esc(chart.source || "indisponible");
+      if (chart.asOf) html += " · " + esc(shortDate(chart.asOf));
+      html += "</p>";
+      if (chart.note) html += '<p class="desk-muted">' + esc(chart.note) + "</p>";
+      html += "</article>";
+    });
+    html += "</div>";
+    return html;
+  }
+
   function renderReportHtml(md) {
     var lines = String(md || "").split(/\n/);
     var html = "";
@@ -491,7 +577,10 @@
     box.textContent = "Chargement…";
     try {
       var data = await api("/api/desk/reports/" + date);
-      box.innerHTML = renderReportHtml(studentReportMarkdown((data.report && data.report.markdown) || "Donnée indisponible"));
+      var report = data.report || {};
+      box.innerHTML =
+        renderReportCharts(report.charts) +
+        renderReportHtml(studentReportMarkdown(report.markdown || "Donnée indisponible"));
     } catch (e) {
       box.textContent = "Donnée indisponible — " + e.message;
     }
@@ -542,6 +631,9 @@
     }
     main.innerHTML = html;
     bind();
+    if (dep.id === "morning" && state.data && state.data.latestReport && document.getElementById("desk-report-body")) {
+      await openReport(state.data.latestReport.dateKey);
+    }
   }
 
   function bind() {

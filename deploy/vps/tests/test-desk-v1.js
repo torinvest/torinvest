@@ -13,6 +13,7 @@ const { createDeskStore } = require("../formation-server/desk/store");
 const { buildDeterministic, generateReport } = require("../formation-server/desk/report");
 const { parseFredCsv, parseRss, parseEcbCsv, parseEiaRows, fetchEia } = require("../formation-server/desk/connectors");
 const { collectMissing } = require("../formation-server/desk/collect");
+const { buildReportCharts, recordChartQuotes, mergePoints } = require("../formation-server/desk/charts");
 const createDeskRouter = require("../formation-server/routes-desk");
 
 async function main() {
@@ -120,8 +121,58 @@ async function main() {
   assert.ok(!/acheter|vendre maintenant/i.test(det.markdown));
   assert.ok(!/CHOCH|WATCHLIST|Fait observé/.test(det.markdown));
 
+  const chartDir = fs.mkdtempSync(path.join(os.tmpdir(), "desk-charts-"));
+  const chartStore = createDeskStore(chartDir);
+  chartStore.appendQuote("XAUUSD", { day: "2026-12-16", value: 3600, source: "worker" });
+  chartStore.appendQuote("XAUUSD", { day: "2026-12-17", value: 3625, source: "worker" });
+  chartStore.appendQuote("DXY", { day: "2026-12-16", value: 106.1, source: "worker" });
+  chartStore.appendQuote("DXY", { day: "2026-12-17", value: 106.4, source: "worker" });
+  const chartSnap = {
+    generatedAt: "2026-12-17T06:00:00.000Z",
+    quotes: {
+      metals: [{ symbol: "XAUUSD", ok: true, value: 3625, changePct: 0.4, source: "worker", quoteType: "flux", retrievedAt: "2026-12-17T06:00:00.000Z" }],
+    },
+    chartQuotes: {
+      DXY: { symbol: "DXY", ok: true, value: 106.4, changePct: 0.2, source: "worker", quoteType: "flux", retrievedAt: "2026-12-17T06:00:00.000Z" },
+    },
+    macro: [],
+  };
+  recordChartQuotes(chartStore, chartSnap, null);
+  const built = buildReportCharts({ store: chartStore, snapshot: chartSnap, dataDir: chartDir });
+  assert.strictEqual(built.length, 2);
+  assert.strictEqual(built[0].id, "XAUUSD");
+  assert.strictEqual(built[0].drawable, true);
+  assert.ok(built[0].points.length >= 2);
+  assert.strictEqual(built[1].id, "DXY");
+  assert.strictEqual(built[1].value, 106.4);
+  assert.strictEqual(built[1].drawable, true);
+  assert.ok(!/CHOCH|FVG|WATCHLIST/.test(JSON.stringify(built)));
+
+  const shortStore = createDeskStore(fs.mkdtempSync(path.join(os.tmpdir(), "desk-charts-short-")));
+  const shortCharts = buildReportCharts({
+    store: shortStore,
+    snapshot: {
+      quotes: { metals: [{ symbol: "XAUUSD", ok: false, reason: "absent" }] },
+      chartQuotes: { DXY: { symbol: "DXY", ok: false, reason: "absent" } },
+      macro: [{ id: "dxyFred", ok: true, source: "fred-csv", history: [{ date: "2026-12-16", value: 125.7 }, { date: "2026-12-17", value: 125.8 }] }],
+    },
+  });
+  assert.strictEqual(shortCharts[0].ok, false);
+  assert.strictEqual(shortCharts[0].reason, "absent");
+  assert.strictEqual(shortCharts[1].drawable, true);
+  assert.ok(/distinct du DXY/.test(shortCharts[1].seriesLabel));
+
+  const merged = mergePoints(
+    [{ day: "2026-12-16", value: 10, source: "macro-edge" }],
+    [{ day: "2026-12-16", value: 11, source: "worker" }, { day: "2026-12-17", value: 12, source: "worker" }]
+  );
+  assert.strictEqual(merged[0].value, 11);
+  assert.strictEqual(merged.length, 2);
+
   const report = await generateReport({ store, snapshot, useAi: false, force: true });
   assert.strictEqual(report.status, "published");
+  assert.ok(Array.isArray(report.charts));
+  assert.strictEqual(report.charts.length, 2);
   assert.ok(store.loadReport(report.dateKey));
   const again = await generateReport({ store, snapshot, useAi: false });
   assert.strictEqual(again.dateKey, report.dateKey);
