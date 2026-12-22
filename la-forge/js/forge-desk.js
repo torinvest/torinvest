@@ -408,14 +408,56 @@
     return html;
   }
 
+  function parisClock(date) {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Paris",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(date || new Date());
+    var get = function (type) {
+      var hit = parts.find(function (p) { return p.type === type; });
+      return hit ? hit.value : "";
+    };
+    return {
+      weekday: get("weekday"),
+      hour: Number(get("hour")),
+      minute: Number(get("minute")),
+      label: (date || new Date()).toLocaleString("fr-FR", { timeZone: "Europe/Paris" }),
+    };
+  }
+
+  function liveSessions(date) {
+    var p = parisClock(date);
+    var m = p.hour * 60 + p.minute;
+    var weekend = p.weekday === "Sat" || p.weekday === "Sun";
+    var defs = [
+      { id: "sydney", label: "Sydney", start: 23 * 60, end: 8 * 60, wrap: true },
+      { id: "asia", label: "Asie", start: 0, end: 10 * 60, wrap: false },
+      { id: "london", label: "Londres", start: 9 * 60, end: 17 * 60 + 30, wrap: false },
+      { id: "newyork", label: "New York", start: 14 * 60 + 30, end: 21 * 60, wrap: false },
+    ];
+    function inSession(s) {
+      if (weekend && s.id !== "sydney") return false;
+      if (s.wrap) return m >= s.start || m < s.end;
+      return m >= s.start && m < s.end;
+    }
+    var active = defs.filter(inSession).map(function (s) { return s.label; });
+    var current = "Hors séance principale";
+    if (weekend) current = "Week-end — marchés cash fermés";
+    else if (active.length) current = active.join(" + ");
+    return { parisLabel: p.label, active: active, current: current, places: defs.map(function (s) { return s.label; }) };
+  }
+
   function renderToday(payload) {
     var snap = payload.snapshot;
     if (!snap) {
       return '<div class="desk-card desk-span-12"><h2>Aujourd’hui</h2><p>Donnée indisponible — aucune collecte n’a encore réussi.</p></div>';
     }
-    var sess = snap.sessions || {};
+    var sess = liveSessions();
     var active = sess.active || [];
-    var places = ["Tokyo / Asie", "Londres", "New York"];
+    var places = sess.places;
     var html = '<div class="desk-span-12 desk-path">';
     html += '<div class="desk-path-step is-on"><b>1</b><span>Séance</span></div>';
     html += '<div class="desk-path-step' + (payload.latestReport ? " is-on" : "") + '"><b>2</b><span>Rapport</span></div>';
@@ -425,15 +467,16 @@
     html += '<div class="desk-card desk-span-12 desk-lesson desk-hero-read">';
     html += "<h2>Aujourd’hui</h2>";
     html += "<p>Suis le parcours : la séance, le rapport, les repères, puis les titres. Un cours dit ce qui a bougé. Il ne dit pas quoi faire.</p>";
-    html += '<div class="desk-session-row">';
+    html += '<div class="desk-session-row" id="desk-session-row">';
     places.forEach(function (place) {
-      var on = active.indexOf(place) >= 0 || String(sess.current || "").indexOf(place) >= 0;
+      var on = active.indexOf(place) >= 0;
       html += '<div class="desk-session' + (on ? " is-on" : "") + '"><i></i><b>' + esc(place) + "</b><span>" + (on ? "ouverte" : "fermée") + "</span></div>";
     });
     html += "</div>";
+    html += '<p class="desk-muted">Horaires indicatifs, heure de Paris : Sydney dès 23h, Asie dès 00h, Londres 9h–17h30, New York 14h30–21h.</p>';
     html += '<div class="desk-today-meta">';
-    html += "<div><span>Heure de Paris</span><b>" + esc((sess.paris && sess.paris.label) || "indisponible") + "</b></div>";
-    html += "<div><span>Séance en cours</span><b>" + esc(sess.current || "indisponible") + "</b></div>";
+    html += "<div><span>Heure de Paris</span><b id=\"desk-live-paris\">" + esc(sess.parisLabel || "indisponible") + "</b></div>";
+    html += "<div><span>Séance en cours</span><b id=\"desk-live-session\">" + esc(sess.current || "indisponible") + "</b></div>";
     html += "<div><span>Dernière collecte</span><b>" + esc(shortDate(snap.generatedAt)) + "</b></div>";
     html += "</div>";
     if (payload.latestReport) {
@@ -1104,6 +1147,17 @@
         if (clock) {
           clock.textContent = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" }) + " Paris";
         }
+        var liveParis = document.getElementById("desk-live-paris");
+        var liveSession = document.getElementById("desk-live-session");
+        var row = document.getElementById("desk-session-row");
+        if (!liveParis || !liveSession || !row) return;
+        var sess = liveSessions();
+        liveParis.textContent = sess.parisLabel;
+        liveSession.textContent = sess.current;
+        row.innerHTML = sess.places.map(function (place) {
+          var on = sess.active.indexOf(place) >= 0;
+          return '<div class="desk-session' + (on ? " is-on" : "") + '"><i></i><b>' + esc(place) + "</b><span>" + (on ? "ouverte" : "fermée") + "</span></div>";
+        }).join("");
       }, 1000);
     } catch (e) {
       fail(e);

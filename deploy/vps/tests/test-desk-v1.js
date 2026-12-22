@@ -25,6 +25,16 @@ async function main() {
   assert.strictEqual(paris.hour >= 0, true);
   const sess = marketSessions(new Date("2026-12-21T08:00:00Z"));
   assert.ok(sess.current);
+  const sydneyNight = marketSessions(new Date("2026-12-22T22:11:00Z"));
+  assert.ok(sydneyNight.active.includes("Sydney"));
+  assert.ok(!sydneyNight.active.includes("Londres"));
+  assert.ok(!sydneyNight.active.includes("Asie"));
+  const asiaOpen = marketSessions(new Date("2026-12-22T23:30:00Z"));
+  assert.ok(asiaOpen.active.includes("Asie"));
+  assert.ok(asiaOpen.active.includes("Sydney"));
+  const londonAfternoon = marketSessions(new Date("2026-12-22T13:00:00Z"));
+  assert.ok(londonAfternoon.active.includes("Londres"));
+  assert.ok(!londonAfternoon.active.includes("Sydney"));
 
   const fred = parseFredCsv("DATE,DGS10\n2026-12-16,4.90\n2026-12-17,4.99\n");
   assert.strictEqual(fred[fred.length - 1].value, 4.99);

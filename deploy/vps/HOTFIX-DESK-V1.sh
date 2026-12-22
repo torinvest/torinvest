@@ -89,6 +89,14 @@ grep -q 'desk-path' "$APP_DIR/public/css/forge-desk.css" && echo "OK parcours vi
   echo "FAIL forge-desk.css sans parcours de lecture"
   exit 1
 }
+grep -q 'liveSessions' "$APP_DIR/public/js/forge-desk.js" && echo "OK séances en direct" || {
+  echo "FAIL forge-desk.js fige encore la séance de la collecte"
+  exit 1
+}
+grep -q 'Asie' "$APP_DIR/server-patches/desk/sessions.js" && echo "OK horaires Sydney et Asie" || {
+  echo "FAIL sessions.js sans séance Asie"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"

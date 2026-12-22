@@ -53,7 +53,7 @@ function isWeekend(p) {
 
 /**
  * Sessions indicatives FX/cash (pas un calendrier d'exchange officiel).
- * Sydney 23:00-08:00, Tokyo 01:00-10:00, Londres 09:00-17:30, New York 14:30-21:00 Paris (approx hiver/été via horloge locale).
+ * Sydney 23:00-08:00, Asie 00:00-10:00, Londres 09:00-17:30, New York 14:30-21:00 Paris.
  */
 function marketSessions(now) {
   const p = parisParts(now);
@@ -61,7 +61,7 @@ function marketSessions(now) {
   const weekend = isWeekend(p);
   const defs = [
     { id: "sydney", label: "Sydney", start: 23 * 60, end: 8 * 60, wrap: true },
-    { id: "tokyo", label: "Tokyo / Asie", start: 1 * 60, end: 10 * 60, wrap: false },
+    { id: "asia", label: "Asie", start: 0, end: 10 * 60, wrap: false },
     { id: "london", label: "Londres", start: 9 * 60, end: 17 * 60 + 30, wrap: false },
     { id: "newyork", label: "New York", start: 14 * 60 + 30, end: 21 * 60, wrap: false },
   ];
