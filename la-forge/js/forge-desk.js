@@ -123,6 +123,7 @@
         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
         .replace(/\*([^*]+)\*/g, "<em>$1</em>");
     }
+    var openBlock = false;
     lines.forEach(function (line) {
       var t = line.trim();
       if (!t) {
@@ -136,7 +137,9 @@
       }
       if (/^###\s+/.test(t) || /^##\s+/.test(t)) {
         closeList();
-        html += "<h3>" + inline(t.replace(/^#+\s+/, "")) + "</h3>";
+        if (openBlock) html += "</section>";
+        openBlock = true;
+        html += '<section class="desk-report-block"><h3>' + inline(t.replace(/^#+\s+/, "")) + "</h3>";
         return;
       }
       if (/^[-*]\s+/.test(t)) {
@@ -148,9 +151,16 @@
         return;
       }
       closeList();
+      var step = t.match(/^\*\*(Ce qui s['’]est passé|Pourquoi ça compte|Ce qu['’]il ne faut pas en conclure)\.\*\*\s*(.*)$/);
+      if (step) {
+        var kind = /passé/.test(step[1]) ? "is-fact" : /Pourquoi/.test(step[1]) ? "is-why" : "is-limit";
+        html += '<div class="desk-step ' + kind + '"><b>' + esc(step[1]) + "</b><p>" + inline(step[2] || "") + "</p></div>";
+        return;
+      }
       html += "<p>" + inline(t) + "</p>";
     });
     closeList();
+    if (openBlock) html += "</section>";
     return html || "<p>Donnée indisponible</p>";
   }
 
@@ -363,13 +373,14 @@
     var q = findQuote(snapshot, symbol);
     var ch = q && q.ok && q.changePct != null ? Number(q.changePct) : null;
     var tone = ch > 0 ? "is-up" : ch < 0 ? "is-down" : "";
+    var width = ch == null ? 0 : Math.max(10, Math.min(100, Math.round(Math.abs(ch) * 36)));
     var html = '<article class="desk-read-card ' + tone + '">';
-    html += "<h3>" + esc(symbolName(symbol)) + "</h3>";
-    html += '<p class="desk-read-code">' + esc(symbol) + "</p>";
+    html += '<div class="desk-read-top"><h3>' + esc(symbolName(symbol)) + "</h3><span>" + esc(symbol) + "</span></div>";
     if (q && q.ok) {
       html += '<div class="desk-kpi">' + esc(chartNumber(q.value, symbol === "DXY" || symbol.indexOf("USD") >= 0 ? 3 : 2)) + "</div>";
-      html += '<p class="' + (ch > 0 ? "desk-up" : ch < 0 ? "desk-down" : "desk-muted") + '">' +
-        (ch == null ? "Variation indisponible" : (ch > 0 ? "+" : "") + ch.toFixed(2) + " %") +
+      html += '<div class="desk-move"><i style="width:' + width + '%"></i></div>';
+      html += '<p class="desk-move-label ' + (ch > 0 ? "desk-up" : ch < 0 ? "desk-down" : "desk-muted") + '">' +
+        (ch == null ? "Variation indisponible" : (ch > 0 ? "En hausse · +" : ch < 0 ? "En baisse · " : "Stable · ") + (ch == null ? "" : ch.toFixed(2) + " %")) +
         "</p>";
       html += '<p class="desk-muted">' + esc(sourceName(q.source)) + "</p>";
     } else {
@@ -403,12 +414,26 @@
       return '<div class="desk-card desk-span-12"><h2>Aujourd’hui</h2><p>Donnée indisponible — aucune collecte n’a encore réussi.</p></div>';
     }
     var sess = snap.sessions || {};
-    var html = '<div class="desk-card desk-span-12 desk-lesson">';
+    var active = sess.active || [];
+    var places = ["Tokyo / Asie", "Londres", "New York"];
+    var html = '<div class="desk-span-12 desk-path">';
+    html += '<div class="desk-path-step is-on"><b>1</b><span>Séance</span></div>';
+    html += '<div class="desk-path-step' + (payload.latestReport ? " is-on" : "") + '"><b>2</b><span>Rapport</span></div>';
+    html += '<div class="desk-path-step is-on"><b>3</b><span>Repères</span></div>';
+    html += '<div class="desk-path-step is-on"><b>4</b><span>À lire</span></div>';
+    html += "</div>";
+    html += '<div class="desk-card desk-span-12 desk-lesson desk-hero-read">';
     html += "<h2>Aujourd’hui</h2>";
-    html += "<p>Commence par la séance, puis le rapport du matin. Les cours disent ce qui a bougé. Ils ne disent pas quoi faire.</p>";
+    html += "<p>Suis le parcours : la séance, le rapport, les repères, puis les titres. Un cours dit ce qui a bougé. Il ne dit pas quoi faire.</p>";
+    html += '<div class="desk-session-row">';
+    places.forEach(function (place) {
+      var on = active.indexOf(place) >= 0 || String(sess.current || "").indexOf(place) >= 0;
+      html += '<div class="desk-session' + (on ? " is-on" : "") + '"><i></i><b>' + esc(place) + "</b><span>" + (on ? "ouverte" : "fermée") + "</span></div>";
+    });
+    html += "</div>";
     html += '<div class="desk-today-meta">';
     html += "<div><span>Heure de Paris</span><b>" + esc((sess.paris && sess.paris.label) || "indisponible") + "</b></div>";
-    html += "<div><span>Séance</span><b>" + esc(sess.current || "indisponible") + "</b></div>";
+    html += "<div><span>Séance en cours</span><b>" + esc(sess.current || "indisponible") + "</b></div>";
     html += "<div><span>Dernière collecte</span><b>" + esc(shortDate(snap.generatedAt)) + "</b></div>";
     html += "</div>";
     if (payload.latestReport) {
@@ -422,17 +447,18 @@
       html += quoteCard(snap, symbol);
     });
     html += "</div></div>";
-    html += '<div class="desk-card desk-span-12"><h3>À lire</h3>';
+    html += '<div class="desk-card desk-span-12"><h3>À lire</h3><div class="desk-news-list">';
     var news = ((payload.news && payload.news.items) || snap.news || []).slice(0, 5);
     if (!news.length) html += "<p>Donnée indisponible — aucun titre officiel collecté.</p>";
     news.forEach(function (n) {
       var href = safeUrl(n.url);
-      html += "<p>";
+      html += '<article class="desk-news-card">';
+      html += '<span class="desk-pill">' + esc(sourceLabel(n.source)) + "</span>";
       if (href) html += '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>";
-      else html += esc(n.title || "Donnée indisponible");
-      html += '<br><span class="desk-muted">' + esc(sourceLabel(n.source)) + "</span></p>";
+      else html += "<strong>" + esc(n.title || "Donnée indisponible") + "</strong>";
+      html += "</article>";
     });
-    html += "</div>";
+    html += "</div></div>";
     return html;
   }
 
@@ -446,7 +472,9 @@
       html += '<div class="desk-span-12 desk-read-grid">';
       html += quoteCard(snap, "XAUUSD") + quoteCard(snap, "XAGUSD") + quoteCard(snap, "DXY");
       html += macroCard(snap, "real10y", "Taux réel US à 10 ans");
-      html += '</div><div class="desk-card desk-span-12"><p>L’or se lit avec le dollar et les taux réels. Une hausse de l’or, seule, ne dit pas pourquoi le prix a bougé.</p></div>';
+      html += "</div>";
+      html += '<div class="desk-card desk-span-12"><div class="desk-trio"><div>Or</div><span>se lit avec</span><div>Dollar</div><span>et</span><div>Taux réel</div></div>';
+      html += "<p>Une hausse de l’or, seule, ne dit pas pourquoi le prix a bougé. Regarde aussi le dollar et le taux réel.</p></div>";
       return html;
     }
     if (dep.id === "forex") {
