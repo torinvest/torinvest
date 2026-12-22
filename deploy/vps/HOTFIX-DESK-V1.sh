@@ -61,6 +61,10 @@ grep -q 'fetchEia' "$APP_DIR/server-patches/desk/connectors.js" && echo "OK conn
   echo "FAIL connectors.js sans lecture EIA"
   exit 1
 }
+grep -q 'renderCatalyst' "$APP_DIR/public/js/forge-desk.js" && echo "OK départements alimentés" || {
+  echo "FAIL forge-desk.js sans départements alimentés"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"

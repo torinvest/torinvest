@@ -35,7 +35,8 @@ function createDeskStore(dataDir) {
   ensureDir(root);
   ensureDir(path.join(root, "observations"));
   ensureDir(path.join(root, "reports"));
-  ensureDir(path.join(root, "plans"));
+    ensureDir(path.join(root, "plans"));
+    ensureDir(path.join(root, "scenarios"));
   ensureDir(path.join(root, "cache"));
 
   function loadConfig() {
@@ -183,6 +184,43 @@ function createDeskStore(dataDir) {
     return readJson(path.join(root, "usage.json"), { days: {} });
   }
 
+  function scenarioFile(email) {
+    return path.join(root, "scenarios", safeEmail(email) + ".json");
+  }
+
+  function cleanScenario(item, email) {
+    const status = item && item.status === "invalidated" ? "invalidated" : "open";
+    return {
+      id: String((item && item.id) || "").replace(/[^a-z0-9_-]/gi, "").slice(0, 40),
+      email: String(email || "").toLowerCase(),
+      title: String((item && item.title) || "").slice(0, 180),
+      facts: String((item && item.facts) || "").slice(0, 2000),
+      invalidation: String((item && item.invalidation) || "").slice(0, 1000),
+      status,
+      createdAt: (item && item.createdAt) || new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
+  function loadScenarios(email) {
+    const raw = readJson(scenarioFile(email), { items: [] });
+    return { items: Array.isArray(raw.items) ? raw.items : [] };
+  }
+
+  function saveScenarios(email, items) {
+    const cleaned = (Array.isArray(items) ? items : [])
+      .map((item) => cleanScenario(item, email))
+      .filter((item) => item.id && item.title)
+      .slice(0, 20);
+    const payload = {
+      email: String(email || "").toLowerCase(),
+      items: cleaned,
+      updatedAt: new Date().toISOString(),
+    };
+    writeJson(scenarioFile(email), payload);
+    return payload;
+  }
+
   function loadPlan(email) {
     return readJson(path.join(root, "plans", safeEmail(email) + ".json"), {
       email: String(email || "").toLowerCase(),
@@ -229,6 +267,8 @@ function createDeskStore(dataDir) {
     loadUsage,
     loadPlan,
     savePlan,
+    loadScenarios,
+    saveScenarios,
   };
 }
 

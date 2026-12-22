@@ -101,6 +101,9 @@
   margin-right: 0.25rem;
 }
 .desk-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.desk-scenario-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.desk-up { color: #4ade80; }
+.desk-down { color: #f87171; }
 .desk-links a {
   color: #111;
   background: var(--desk-gold);
@@ -128,7 +131,7 @@
   margin: 0.9rem 0;
 }
 .desk-admin-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0; }
-.desk-admin-actions button, .desk-plan button {
+.desk-admin-actions button, .desk-plan button, .desk-scenario-form button, .desk-scenario-actions button {
   background: #1a1a24;
   color: var(--desk-gold);
   border: 1px solid var(--desk-line);
@@ -136,6 +139,7 @@
   padding: 0.4rem 0.7rem;
   cursor: pointer;
 }
+.desk-scenario-form textarea, .desk-scenario-form input,
 .desk-plan textarea, .desk-plan input {
   width: 100%;
   background: #0a0a10;
