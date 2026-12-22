@@ -126,6 +126,11 @@ async function main() {
   const again = await generateReport({ store, snapshot, useAi: false });
   assert.strictEqual(again.dateKey, report.dateKey);
 
+  store.saveScenarios("a@test.com", [{ id: "s1", title: "Dollar stable", facts: "fait-a", invalidation: "cassure", status: "open" }]);
+  store.saveScenarios("b@test.com", [{ id: "s2", title: "Or calme", facts: "fait-b", invalidation: "cassure", status: "open" }]);
+  assert.strictEqual(store.loadScenarios("a@test.com").items[0].facts, "fait-a");
+  assert.notStrictEqual(store.loadScenarios("a@test.com").items[0].facts, store.loadScenarios("b@test.com").items[0].facts);
+
   store.savePlan("a@test.com", { hypotheses: "secret-a" });
   store.savePlan("b@test.com", { hypotheses: "secret-b" });
   assert.strictEqual(store.loadPlan("a@test.com").hypotheses, "secret-a");
@@ -185,6 +190,10 @@ async function main() {
   assert.strictEqual(u2.status, 403);
   const u3 = await req("/api/desk/cockpit", "prem");
   assert.strictEqual(u3.status, 200);
+  const planned = (u3.json.departments || []).filter((d) => d.status === "planned");
+  assert.strictEqual(planned.length, 0);
+  const scA = await req("/api/desk/scenarios", "prem");
+  assert.strictEqual(scA.status, 200);
   const u4 = await req("/api/desk/admin/status", "prem");
   assert.strictEqual(u4.status, 403);
   const u5 = await req("/api/desk/admin/status", "admin");

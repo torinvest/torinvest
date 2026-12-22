@@ -223,6 +223,115 @@
     return html;
   }
 
+  function safeUrl(url) {
+    var s = String(url || "");
+    return /^https?:\/\//i.test(s) ? s : "";
+  }
+
+  function snapshotOrEmpty(payload) {
+    return (payload && payload.snapshot) || null;
+  }
+
+  function renderCatalyst(payload) {
+    var snap = snapshotOrEmpty(payload);
+    var news = ((payload.news && payload.news.items) || (snap && snap.news) || []).slice(0, 16);
+    var events = ((snap && snap.calendar) || []).slice(0, 12);
+    var html = '<div class="desk-card desk-span-12"><h2>Catalyst Radar</h2>';
+    html += '<p class="desk-muted">Publications déjà collectées. Le calendrier économique live n’est pas branché : aucune heure d’annonce future n’est inventée.</p></div>';
+    html += '<div class="desk-card desk-span-8"><h3>Titres officiels</h3>';
+    if (!news.length) html += "<p>Donnée indisponible — aucun titre RSS collecté.</p>";
+    news.forEach(function (n) {
+      var href = safeUrl(n.url);
+      html += "<p>";
+      if (href) html += '<a href="' + esc(href) + '" target="_blank" rel="noopener" style="color:#ffd700">' + esc(n.title) + "</a>";
+      else html += esc(n.title || "Donnée indisponible");
+      html += '<br><span class="desk-muted">' + esc(n.source || "") + " · " + esc(n.publishedAt || "date indisponible") + " · " + esc(n.importance || "") + "</span></p>";
+    });
+    html += '</div><div class="desk-card desk-span-4"><h3>CHRONOS</h3>';
+    if (!events.length) html += "<p>Donnée indisponible — aucun événement CHRONOS dans la dernière collecte.</p>";
+    events.forEach(function (ev) {
+      html += "<p>" + esc(ev.title || ev.name || ev.label || "Événement") + '<br><span class="desk-muted">' + esc(ev.date || ev.start || ev.when || "date indisponible") + "</span></p>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function renderScanner(payload) {
+    var snap = snapshotOrEmpty(payload);
+    var rows = [];
+    var quotes = (snap && snap.quotes) || {};
+    Object.keys(quotes).forEach(function (group) {
+      (quotes[group] || []).forEach(function (q) {
+        rows.push({ group: group, q: q });
+      });
+    });
+    rows.sort(function (a, b) {
+      var av = a.q && a.q.ok && a.q.changePct != null ? Math.abs(Number(a.q.changePct)) : -1;
+      var bv = b.q && b.q.ok && b.q.changePct != null ? Math.abs(Number(b.q.changePct)) : -1;
+      return bv - av;
+    });
+    var html = '<div class="desk-card desk-span-12"><h2>Market Scanner</h2>';
+    html += '<p class="desk-muted">Classement des cotations déjà collectées, par amplitude de variation. Ce n’est pas un signal d’achat ou de vente.</p>';
+    if (!snap) return html + "<p>Donnée indisponible — aucune collecte.</p></div>";
+    html += '<table class="desk-table"><thead><tr><th>Actif</th><th>Groupe</th><th>Prix</th><th>Variation</th><th>Source</th></tr></thead><tbody>';
+    rows.forEach(function (row) {
+      var q = row.q || {};
+      var ch = q.ok && q.changePct != null ? Number(q.changePct) : null;
+      var cls = ch == null ? "" : ch > 0 ? "desk-up" : ch < 0 ? "desk-down" : "";
+      html += "<tr><td>" + esc(q.symbol || "") + "</td><td>" + esc(row.group) + "</td><td>" + (q.ok ? esc(q.value) : '<span class="desk-ko">Donnée indisponible</span>') + '</td><td class="' + cls + '">' + (ch == null ? "—" : ch.toFixed(2) + " %") + "</td><td class=\"desk-muted\">" + esc(q.ok ? q.source || "" : q.reason || "") + "</td></tr>";
+    });
+    html += "</tbody></table></div>";
+    return html;
+  }
+
+  function renderRisk(payload) {
+    var snap = snapshotOrEmpty(payload);
+    var html = '<div class="desk-card desk-span-12"><h2>Risk Intelligence</h2>';
+    html += '<p class="desk-muted">Faits de collecte uniquement. Aucun score de risque n’est inventé.</p></div>';
+    if (!snap) return html + '<div class="desk-card desk-span-12"><p>Donnée indisponible — aucune collecte.</p></div>';
+    var ageMin = snap.generatedAt ? Math.round((Date.now() - Date.parse(snap.generatedAt)) / 60000) : null;
+    var sess = snap.sessions || {};
+    html += '<div class="desk-card desk-span-4"><h3>Collecte</h3><div class="desk-kpi">' + esc(ageMin == null ? "—" : ageMin + " min") + '</div><p class="desk-muted">' + esc(snap.generatedAt || "Donnée indisponible") + "</p></div>";
+    html += '<div class="desk-card desk-span-4"><h3>Séance</h3><div class="desk-kpi">' + esc(sess.current || "Donnée indisponible") + '</div><p class="desk-muted">' + esc(sess.weekend ? "Week-end" : "Séance calculée à la collecte") + "</p></div>";
+    html += '<div class="desk-card desk-span-4"><h3>Rapport du jour</h3><div class="desk-kpi">' + esc((payload.latestReport && payload.latestReport.mode) || "Donnée indisponible") + "</div></div>";
+    html += '<div class="desk-card desk-span-6"><h3>Sources</h3><table class="desk-table"><tbody>';
+    (snap.providers || []).forEach(function (p) {
+      var label = p.disabled ? "désactivé" : p.ok ? "ok" : "indisponible";
+      html += "<tr><td>" + esc(p.id) + '</td><td class="' + statusClass(p) + '">' + esc(label) + '</td><td class="desk-muted">' + esc(p.error || "") + "</td></tr>";
+    });
+    html += '</tbody></table></div><div class="desk-card desk-span-6"><h3>Données manquantes</h3>';
+    var missing = snap.missing || [];
+    if (!missing.length) html += "<p>Aucune donnée manquante dans la dernière collecte.</p>";
+    missing.slice(0, 16).forEach(function (m) {
+      html += "<p>" + esc(m.label || m.id) + '<br><span class="desk-muted">' + esc(m.reason || "Donnée indisponible") + "</span></p>";
+    });
+    if (missing.length > 16) html += '<p class="desk-muted">' + (missing.length - 16) + " autres éléments manquants.</p>";
+    html += "</div>";
+    return html;
+  }
+
+  function renderScenarios(payload) {
+    var items = (payload && payload.items) || [];
+    var html = '<div class="desk-card desk-span-12 desk-scenario-form"><h2>Scenario Tracker</h2>';
+    html += '<p class="desk-muted">Scénarios privés, isolés par compte. Un scénario reste une hypothèse pédagogique, avec une condition d’invalidation.</p>';
+    html += '<label>Titre<input id="sc-title" maxlength="180"></label>';
+    html += '<label>Faits observés<textarea id="sc-facts" rows="3"></textarea></label>';
+    html += '<label>Invalidation<textarea id="sc-inv" rows="2"></textarea></label>';
+    html += '<button type="button" id="sc-save">Enregistrer le scénario</button></div>';
+    html += '<div class="desk-card desk-span-12"><h3>Scénarios enregistrés</h3>';
+    if (!items.length) html += "<p>Aucun scénario enregistré.</p>";
+    items.forEach(function (item) {
+      html += "<p><strong>" + esc(item.title) + "</strong> · " + esc(item.status === "invalidated" ? "invalidé" : "ouvert");
+      html += '<br><span class="desk-muted">' + esc(item.facts || "Faits non renseignés") + "</span>";
+      html += "<br>Invalidation : " + esc(item.invalidation || "Donnée indisponible");
+      html += '</p><div class="desk-scenario-actions">';
+      if (item.status !== "invalidated") html += '<button type="button" class="sc-invalidate" data-id="' + esc(item.id) + '">Marquer invalidé</button>';
+      html += '<button type="button" class="sc-delete" data-id="' + esc(item.id) + '">Retirer</button></div>';
+    });
+    html += "</div>";
+    return html;
+  }
+
   function renderPlanned(dep) {
     return (
       '<div class="desk-card desk-span-12"><h2>' +
@@ -353,6 +462,15 @@
       }
     } else if (dep.id === "morning") {
       html = '<div class="desk-grid">' + renderMorning(state.data) + "</div>";
+    } else if (dep.id === "catalysts") {
+      html = '<div class="desk-grid">' + renderCatalyst(state.data) + "</div>";
+    } else if (dep.id === "scanner") {
+      html = '<div class="desk-grid">' + renderScanner(state.data) + "</div>";
+    } else if (dep.id === "risk") {
+      html = '<div class="desk-grid">' + renderRisk(state.data) + "</div>";
+    } else if (dep.id === "scenarios") {
+      var scenarios = await api("/api/desk/scenarios");
+      html = '<div class="desk-grid">' + renderScenarios(scenarios.scenarios) + "</div>";
     } else if (dep.id === "review") {
       var plan = await api("/api/desk/plan");
       html = '<div class="desk-grid">' + renderPlan(plan.plan) + "</div>";
@@ -400,6 +518,50 @@
         });
       });
     }
+    var scenarioSave = document.getElementById("sc-save");
+    if (scenarioSave) {
+      scenarioSave.addEventListener("click", function () {
+        var title = (document.getElementById("sc-title").value || "").trim();
+        if (!title) return;
+        api("/api/desk/scenarios")
+          .then(function (data) {
+            var items = ((data.scenarios && data.scenarios.items) || []).slice();
+            items.unshift({
+              id: "s" + Date.now().toString(36),
+              title: title,
+              facts: document.getElementById("sc-facts").value,
+              invalidation: document.getElementById("sc-inv").value,
+              status: "open",
+              createdAt: new Date().toISOString(),
+            });
+            return api("/api/desk/scenarios", { method: "PUT", body: JSON.stringify({ items: items }) });
+          })
+          .then(function () {
+            return paint();
+          })
+          .catch(fail);
+      });
+    }
+    document.querySelectorAll(".sc-invalidate, .sc-delete").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-id");
+        var remove = btn.classList.contains("sc-delete");
+        api("/api/desk/scenarios")
+          .then(function (data) {
+            var items = ((data.scenarios && data.scenarios.items) || []).filter(function (item) {
+              return !(remove && item.id === id);
+            }).map(function (item) {
+              if (!remove && item.id === id) item.status = "invalidated";
+              return item;
+            });
+            return api("/api/desk/scenarios", { method: "PUT", body: JSON.stringify({ items: items }) });
+          })
+          .then(function () {
+            return paint();
+          })
+          .catch(fail);
+      });
+    });
     var collect = document.getElementById("desk-collect");
     if (collect) {
       collect.addEventListener("click", function () {

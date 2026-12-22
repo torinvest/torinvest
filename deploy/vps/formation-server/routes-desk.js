@@ -159,6 +159,18 @@ function createDeskRouter(options) {
     res.json({ ok: true, observation: obs });
   });
 
+  router.get("/api/desk/scenarios", requireAuth, requirePremium, (req, res) => {
+    const email = normalizeEmail(sessionUser(req).email);
+    res.json({ ok: true, scenarios: store.loadScenarios(email) });
+  });
+
+  router.put("/api/desk/scenarios", requireAuth, requirePremium, (req, res) => {
+    const email = normalizeEmail(sessionUser(req).email);
+    if (!email) return res.status(401).json({ error: "unauthenticated" });
+    const saved = store.saveScenarios(email, req.body && req.body.items);
+    res.json({ ok: true, scenarios: saved });
+  });
+
   router.get("/api/desk/plan", requireAuth, requirePremium, (req, res) => {
     const email = normalizeEmail(sessionUser(req).email);
     res.json({ ok: true, plan: store.loadPlan(email) });
