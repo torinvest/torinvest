@@ -10,6 +10,7 @@ const {
 } = require("./config");
 const { marketSessions } = require("./sessions");
 const connectors = require("./connectors");
+const { dxyQuote, recordChartQuotes } = require("./charts");
 
 function missingQuote(symbol, reason) {
   return {
@@ -202,6 +203,11 @@ async function runCollect(options) {
   if (rss.ok) store.saveNews(rss.items || []);
 
   const quotes = buildWatchlist(cfg, worker, gecko, macro);
+  const goldQuote = (quotes.metals || []).find((q) => q && q.symbol === "XAUUSD") || null;
+  const chartQuotes = {
+    XAUUSD: goldQuote,
+    DXY: worker && worker.ok ? dxyQuote(worker, worker.retrievedAt) : dxyQuote(null),
+  };
   const providerStatus = [
     { id: "worker", ok: !!worker.ok, error: worker.error || null, updatedAt: worker.updatedAt || worker.retrievedAt },
     { id: "fred", ok: !!fred.ok, error: fred.error || null, okCount: fred.okCount, total: fred.total },
@@ -232,6 +238,7 @@ async function runCollect(options) {
     philosophy: PHILOSOPHY,
     sessions,
     quotes,
+    chartQuotes,
     macro,
     news: rss.items || [],
     calendar: chronos.items || [],
@@ -245,6 +252,7 @@ async function runCollect(options) {
   };
   snapshot.missing = collectMissing(snapshot);
   snapshot.ok = providerStatus.some((p) => p.ok);
+  recordChartQuotes(store, snapshot, worker);
   store.saveSnapshot(snapshot);
   if (!snapshot.ok) {
     store.pushError({ kind: "collect", message: "Aucun fournisseur OK", providers: providerStatus });

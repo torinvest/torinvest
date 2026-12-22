@@ -37,6 +37,7 @@ function createDeskStore(dataDir) {
   ensureDir(path.join(root, "reports"));
     ensureDir(path.join(root, "plans"));
     ensureDir(path.join(root, "scenarios"));
+  ensureDir(path.join(root, "quotes"));
   ensureDir(path.join(root, "cache"));
 
   function loadConfig() {
@@ -99,6 +100,43 @@ function createDeskStore(dataDir) {
       path.join(root, "observations", String(id).replace(/[^a-z0-9._-]/gi, "_") + ".json"),
       null
     );
+  }
+
+  function quoteFile(symbol) {
+    return path.join(root, "quotes", String(symbol || "").replace(/[^a-z0-9._-]/gi, "_") + ".json");
+  }
+
+  function appendQuote(symbol, point) {
+    const id = String(symbol || "").toUpperCase();
+    const value = Number(point && point.value);
+    const day = String((point && point.day) || "").slice(0, 10);
+    if (!id || !day || !Number.isFinite(value) || value <= 0) return null;
+    const prev = readJson(quoteFile(id), { symbol: id, history: [] });
+    const history = Array.isArray(prev.history) ? prev.history.slice() : [];
+    const row = {
+      day,
+      value,
+      changePct: Number.isFinite(Number(point.changePct)) ? Number(point.changePct) : null,
+      source: point.source || null,
+      retrievedAt: point.retrievedAt || new Date().toISOString(),
+      receivedAt: point.receivedAt || null,
+    };
+    const idx = history.findIndex((item) => item && item.day === day);
+    if (idx >= 0) history[idx] = row;
+    else history.push(row);
+    history.sort((a, b) => String(a.day).localeCompare(String(b.day)));
+    const trimmed = history.slice(-180);
+    writeJson(quoteFile(id), {
+      symbol: id,
+      history: trimmed,
+      updatedAt: new Date().toISOString(),
+    });
+    return trimmed;
+  }
+
+  function loadQuoteHistory(symbol) {
+    const raw = readJson(quoteFile(symbol), { history: [] });
+    return Array.isArray(raw.history) ? raw.history : [];
   }
 
   function saveNews(items) {
@@ -254,6 +292,8 @@ function createDeskStore(dataDir) {
     loadSnapshot,
     appendObservation,
     loadObservation,
+    appendQuote,
+    loadQuoteHistory,
     saveNews,
     loadNews,
     saveReport,

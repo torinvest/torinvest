@@ -92,7 +92,7 @@ done
 echo "==> Desk lib (server-patches/desk/)"
 DESK_DIR="$PATCHES_DIR/desk"
 mkdir -p "$DESK_DIR"
-for f in config.js http.js store.js sessions.js connectors.js collect.js report.js ai.js scheduler.js; do
+for f in config.js http.js store.js sessions.js connectors.js collect.js charts.js report.js ai.js scheduler.js; do
   echo "  server-patches/desk/$f"
   curl -fsSL "${RAW_ROOT}/deploy/vps/formation-server/desk/${f}" -o "$DESK_DIR/${f}"
 done
