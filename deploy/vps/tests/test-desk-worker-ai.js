@@ -48,6 +48,29 @@ async function main() {
     }).includes("Bloc B")
   );
   assert.strictEqual(extractResearchText("Rapport brut suffisamment long pour être lu."), "Rapport brut suffisamment long pour être lu.");
+  const chunked = extractResearchText({
+    model: "mistral-large-latest",
+    choices: [
+      {
+        finish_reason: "stop",
+        message: {
+          role: "assistant",
+          content: [
+            { type: "thinking", thinking: [{ type: "text", text: "trace interne à ne pas publier" }] },
+            { type: "text", text: "Rapport élève US10Y 4.99" },
+          ],
+        },
+      },
+    ],
+  });
+  assert.ok(chunked.includes("Rapport élève"));
+  assert.ok(!chunked.includes("trace interne"));
+  assert.strictEqual(
+    extractResearchText({
+      choices: [{ message: { content: [{ type: "thinking", thinking: [{ type: "text", text: "seulement le raisonnement" }] }] } }],
+    }),
+    ""
+  );
 
   const server = http.createServer((req, res) => {
     if (req.method === "POST" && req.url === "/ai/research") {
@@ -63,7 +86,8 @@ async function main() {
         const body = JSON.parse(raw || "{}");
         assert.ok(String(body.prompt || "").includes("ÉLÈVE de La Forge"));
         assert.ok(String(body.prompt || "").includes("pas de CHOCH"));
-        assert.equal(body.max_tokens, 4500);
+        assert.equal(body.max_tokens, 8000);
+        assert.equal(body.reasoning_effort, "low");
         assert.ok(!/\/ai\/decision/.test(req.url));
         res.writeHead(200, { "Content-Type": "application/json" });
         res.end(
@@ -71,8 +95,13 @@ async function main() {
             choices: [
               {
                 message: {
-                  content:
-                    "Fait observé : US 10Y 4.99. Donnée indisponible pour le chômage. Aucune recommandation d'achat.",
+                  content: [
+                    { type: "thinking", thinking: [{ type: "text", text: "trace interne" }] },
+                    {
+                      type: "text",
+                      text: "US 10Y 4.99. Donnée indisponible pour le chômage. Lecture pédagogique.",
+                    },
+                  ],
                 },
               },
             ],
