@@ -77,6 +77,14 @@ grep -q 'renderReportCharts' "$APP_DIR/public/js/forge-desk.js" && echo "OK affi
   echo "FAIL forge-desk.js sans graphiques or et dollar"
   exit 1
 }
+grep -q 'Rapport du matin' "$APP_DIR/server-patches/desk/config.js" && echo "OK menus élève" || {
+  echo "FAIL config.js encore en anglais"
+  exit 1
+}
+grep -q 'renderToday' "$APP_DIR/public/js/forge-desk.js" && echo "OK lecture élève" || {
+  echo "FAIL forge-desk.js sans page Aujourd’hui"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"

@@ -71,7 +71,7 @@
 
   function renderReportCharts(charts) {
     if (!charts || !charts.length) {
-      return '<p class="desk-muted">Graphiques or et dollar absents de ce rapport archivé.</p>';
+      return '<p class="desk-muted">Ce rapport n’a pas de graphique de l’or et du dollar.</p>';
     }
     var html = '<div class="desk-chart-grid">';
     charts.forEach(function (chart) {
@@ -180,27 +180,161 @@
     return p.ok ? "desk-ok" : "desk-ko";
   }
 
+  var SYMBOL_NAMES = {
+    XAUUSD: "Or",
+    XAGUSD: "Argent",
+    COPPER: "Cuivre",
+    DXY: "Dollar",
+    EURUSD: "Euro / dollar",
+    GBPUSD: "Livre / dollar",
+    USDJPY: "Dollar / yen",
+    USDCHF: "Dollar / franc suisse",
+    USDCAD: "Dollar / dollar canadien",
+    AUDUSD: "Dollar australien / dollar",
+    NZDUSD: "Dollar néo-zélandais / dollar",
+    EURJPY: "Euro / yen",
+    GBPJPY: "Livre / yen",
+    AUDJPY: "Dollar australien / yen",
+    SPX: "S&P 500",
+    NASDAQ: "Nasdaq",
+    DOW: "Dow Jones",
+    RUSSELL: "Russell 2000",
+    DAX: "DAX",
+    CAC40: "CAC 40",
+    NIKKEI: "Nikkei",
+    WTI: "Pétrole WTI",
+    BRENT: "Pétrole Brent",
+    NATGAS: "Gaz naturel",
+    TTF: "Gaz européen",
+    BTC: "Bitcoin",
+    ETH: "Ether",
+    SOL: "Solana",
+    US02Y: "Taux US à 2 ans",
+    US05Y: "Taux US à 5 ans",
+    US10Y: "Taux US à 10 ans",
+    US30Y: "Taux US à 30 ans",
+    REAL10Y: "Taux réel US à 10 ans",
+    T10Y2Y: "Écart 10 ans − 2 ans",
+  };
+
+  var MACRO_HELP = {
+    cpi: "Indice des prix à la consommation aux États-Unis. Ce n’est pas encore le taux d’inflation en pourcentage.",
+    coreCpi: "Même indice des prix, sans l’alimentation ni l’énergie.",
+    pce: "Autre mesure officielle des prix, suivie par la Fed.",
+    corePce: "PCE sans alimentation ni énergie.",
+    unrate: "Part de la population active américaine au chômage.",
+    payems: "Nombre d’emplois non agricoles créés ou détruits.",
+    gdp: "Production totale des États-Unis, en dollars.",
+    fedfunds: "Taux directeur de la Réserve fédérale.",
+    sofr: "Taux du dollar au jour le jour.",
+    rrp: "Argent placé pour une nuit à la Fed.",
+    tga: "Compte du Trésor américain à la Fed.",
+    us2y: "Rendement des obligations américaines à 2 ans.",
+    us10y: "Rendement des obligations américaines à 10 ans.",
+    real10y: "Taux à 10 ans une fois l’inflation attendue retirée.",
+    walcl: "Taille du bilan de la Fed.",
+    dxyFred: "Indice dollar de la Fed. Ce n’est pas le DXY.",
+    vixFred: "Mesure de la nervosité attendue sur les actions américaines.",
+    eiaCrude: "Stocks commerciaux de pétrole brut aux États-Unis.",
+    eiaCushing: "Stocks de brut à Cushing, point de livraison du WTI.",
+  };
+
+  var NAV_GROUPS = [
+    { label: "Aujourd’hui", ids: ["overview", "morning"] },
+    { label: "Marchés", ids: ["gold", "forex", "scanner", "crypto", "energy"] },
+    { label: "Contexte", ids: ["macro", "liquidity", "catalysts", "news", "calendar", "cbanks"] },
+    { label: "Mon travail", ids: ["scenarios", "review", "memory", "risk"] },
+    { label: "Autres outils", ids: ["intermarket", "quant"] },
+    { label: "Équipe", ids: ["admin"], admin: true },
+  ];
+
+  function symbolName(symbol) {
+    return SYMBOL_NAMES[symbol] || symbol || "Actif";
+  }
+
+  function sourceName(source) {
+    var map = {
+      worker: "cours TORINVEST",
+      coingecko: "CoinGecko",
+      "fred-csv": "série officielle FRED",
+      "fred-api": "série officielle FRED",
+      fred: "série officielle FRED",
+      nyfed: "Fed de New York",
+      treasury: "Trésor américain",
+      "treasury-yields": "courbe des taux du Trésor",
+      rss: "titres officiels",
+      yahoo: "Yahoo",
+      cftc: "CFTC",
+      bls: "BLS",
+      ecb: "Banque centrale européenne",
+      frankfurter: "taux de référence BCE",
+      eia: "EIA",
+      fed: "Fed",
+      bea: "BEA",
+      chronos: "CHRONOS",
+    };
+    return map[String(source || "").toLowerCase()] || String(source || "source indisponible");
+  }
+
+  function modeLabel(mode) {
+    var s = String(mode || "");
+    if (!s) return "";
+    if (s.indexOf("ai+") === 0) return "lecture rédigée pour un élève";
+    if (s === "deterministic") return "lecture des faits collectés";
+    return s;
+  }
+
+  function findQuote(snapshot, symbol) {
+    var quotes = (snapshot && snapshot.quotes) || {};
+    var found = null;
+    Object.keys(quotes).forEach(function (group) {
+      (quotes[group] || []).forEach(function (q) {
+        if (q && q.symbol === symbol) found = q;
+      });
+    });
+    if (!found && snapshot && snapshot.chartQuotes) found = snapshot.chartQuotes[symbol] || null;
+    return found;
+  }
+
+  function findMacroRow(snapshot, id) {
+    return ((snapshot && snapshot.macro) || []).find(function (row) {
+      return row && row.id === id;
+    }) || null;
+  }
+
   function quoteCell(q) {
     if (!q || !q.ok) {
       return '<span class="desk-ko">Donnée indisponible</span><div class="desk-muted">' + esc((q && q.reason) || "") + "</div>";
     }
-    var ch = q.changePct != null ? " · " + Number(q.changePct).toFixed(2) + "%" : "";
-    return "<strong>" + esc(q.value) + "</strong>" + esc(ch) + '<div class="desk-muted">' + esc(q.source) + " · " + esc(q.quoteType || "") + "</div>";
+    var ch = q.changePct != null ? " · " + Number(q.changePct).toFixed(2) + " %" : "";
+    return "<strong>" + esc(chartNumber(q.value, 3)) + "</strong>" + esc(ch) + '<div class="desk-muted">' + esc(sourceName(q.source)) + (q.period ? " · " + esc(q.period) : "") + "</div>";
   }
 
   function renderNav(departments) {
-    var html = "";
+    var byId = {};
     (departments || []).forEach(function (d) {
-      html +=
-        '<button type="button" data-view="' +
-        esc(d.id) +
-        '" class="' +
-        (state.view === d.id ? "active" : "") +
-        '">' +
-        esc(d.num + ". " + d.title) +
-        "<small>" +
-        esc(d.status === "planned" ? "Non opérationnel" : d.blurb) +
-        "</small></button>";
+      if (d && d.id) byId[d.id] = d;
+    });
+    var html = "";
+    NAV_GROUPS.forEach(function (group) {
+      if (group.admin && (!state.me || !state.me.isAdmin)) return;
+      var buttons = "";
+      group.ids.forEach(function (id) {
+        var d = byId[id];
+        if (!d) return;
+        buttons +=
+          '<button type="button" data-view="' +
+          esc(d.id) +
+          '" class="' +
+          (state.view === d.id ? "active" : "") +
+          '">' +
+          esc(d.title) +
+          "<small>" +
+          esc(d.blurb || "") +
+          "</small></button>";
+      });
+      if (!buttons) return;
+      html += '<div class="desk-nav-group"><p>' + esc(group.label) + "</p>" + buttons + "</div>";
     });
     return html;
   }
@@ -222,6 +356,192 @@
       });
       html += "</tbody></table></div>";
     });
+    return html;
+  }
+
+  function quoteCard(snapshot, symbol) {
+    var q = findQuote(snapshot, symbol);
+    var ch = q && q.ok && q.changePct != null ? Number(q.changePct) : null;
+    var tone = ch > 0 ? "is-up" : ch < 0 ? "is-down" : "";
+    var html = '<article class="desk-read-card ' + tone + '">';
+    html += "<h3>" + esc(symbolName(symbol)) + "</h3>";
+    html += '<p class="desk-read-code">' + esc(symbol) + "</p>";
+    if (q && q.ok) {
+      html += '<div class="desk-kpi">' + esc(chartNumber(q.value, symbol === "DXY" || symbol.indexOf("USD") >= 0 ? 3 : 2)) + "</div>";
+      html += '<p class="' + (ch > 0 ? "desk-up" : ch < 0 ? "desk-down" : "desk-muted") + '">' +
+        (ch == null ? "Variation indisponible" : (ch > 0 ? "+" : "") + ch.toFixed(2) + " %") +
+        "</p>";
+      html += '<p class="desk-muted">' + esc(sourceName(q.source)) + "</p>";
+    } else {
+      html += '<p class="desk-ko">Donnée indisponible</p>';
+      html += '<p class="desk-muted">' + esc((q && q.reason) || "Ce cours n’a pas été collecté.") + "</p>";
+    }
+    html += "</article>";
+    return html;
+  }
+
+  function macroCard(snapshot, id, title) {
+    var row = findMacroRow(snapshot, id);
+    var html = '<article class="desk-read-card">';
+    html += "<h3>" + esc(title || (row && row.label) || id) + "</h3>";
+    if (row && row.ok) {
+      var unit = !row.unit || row.unit === "index" ? "" : " " + row.unit;
+      html += '<div class="desk-kpi">' + esc(chartNumber(row.value, 2)) + esc(unit) + "</div>";
+      html += '<p class="desk-muted">' + esc(row.period || "date indisponible") + " · " + esc(sourceName(row.source)) + "</p>";
+    } else {
+      html += '<p class="desk-ko">Donnée indisponible</p>';
+      html += '<p class="desk-muted">' + esc((row && row.error) || "Cette série n’a pas été collectée.") + "</p>";
+    }
+    if (MACRO_HELP[id]) html += "<p>" + esc(MACRO_HELP[id]) + "</p>";
+    html += "</article>";
+    return html;
+  }
+
+  function renderToday(payload) {
+    var snap = payload.snapshot;
+    if (!snap) {
+      return '<div class="desk-card desk-span-12"><h2>Aujourd’hui</h2><p>Donnée indisponible — aucune collecte n’a encore réussi.</p></div>';
+    }
+    var sess = snap.sessions || {};
+    var html = '<div class="desk-card desk-span-12 desk-lesson">';
+    html += "<h2>Aujourd’hui</h2>";
+    html += "<p>Commence par la séance, puis le rapport du matin. Les cours disent ce qui a bougé. Ils ne disent pas quoi faire.</p>";
+    html += '<div class="desk-today-meta">';
+    html += "<div><span>Heure de Paris</span><b>" + esc((sess.paris && sess.paris.label) || "indisponible") + "</b></div>";
+    html += "<div><span>Séance</span><b>" + esc(sess.current || "indisponible") + "</b></div>";
+    html += "<div><span>Dernière collecte</span><b>" + esc(shortDate(snap.generatedAt)) + "</b></div>";
+    html += "</div>";
+    if (payload.latestReport) {
+      html += '<p><button type="button" class="desk-goto" data-view="morning">Lire le rapport du matin</button></p>';
+    } else {
+      html += '<p class="desk-muted">Le rapport du matin n’est pas encore publié. Il est prévu vers 7h, heure de Paris.</p>';
+    }
+    html += "</div>";
+    html += '<div class="desk-span-12"><h2 class="desk-section-title">Les repères du jour</h2><div class="desk-read-grid">';
+    ["XAUUSD", "EURUSD", "US10Y", "SPX"].forEach(function (symbol) {
+      html += quoteCard(snap, symbol);
+    });
+    html += "</div></div>";
+    html += '<div class="desk-card desk-span-12"><h3>À lire</h3>';
+    var news = ((payload.news && payload.news.items) || snap.news || []).slice(0, 5);
+    if (!news.length) html += "<p>Donnée indisponible — aucun titre officiel collecté.</p>";
+    news.forEach(function (n) {
+      var href = safeUrl(n.url);
+      html += "<p>";
+      if (href) html += '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>";
+      else html += esc(n.title || "Donnée indisponible");
+      html += '<br><span class="desk-muted">' + esc(sourceLabel(n.source)) + "</span></p>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function renderTopic(dep, payload) {
+    var snap = payload.snapshot;
+    var html = '<div class="desk-card desk-span-12 desk-lesson"><h2>' + esc(dep.title) + "</h2><p>" + esc(dep.blurb || "") + "</p></div>";
+    if (!snap && dep.id !== "memory") {
+      return html + '<div class="desk-card desk-span-12"><p>Donnée indisponible — aucune collecte.</p></div>';
+    }
+    if (dep.id === "gold") {
+      html += '<div class="desk-span-12 desk-read-grid">';
+      html += quoteCard(snap, "XAUUSD") + quoteCard(snap, "XAGUSD") + quoteCard(snap, "DXY");
+      html += macroCard(snap, "real10y", "Taux réel US à 10 ans");
+      html += '</div><div class="desk-card desk-span-12"><p>L’or se lit avec le dollar et les taux réels. Une hausse de l’or, seule, ne dit pas pourquoi le prix a bougé.</p></div>';
+      return html;
+    }
+    if (dep.id === "forex") {
+      html += '<div class="desk-span-12 desk-read-grid">';
+      ["EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD"].forEach(function (symbol) {
+        html += quoteCard(snap, symbol);
+      });
+      html += "</div>";
+      return html;
+    }
+    if (dep.id === "crypto") {
+      html += '<div class="desk-span-12 desk-read-grid">';
+      ["BTC", "ETH", "SOL"].forEach(function (symbol) { html += quoteCard(snap, symbol); });
+      html += '</div><div class="desk-card desk-span-12"><p>Un cours crypto agrégé ne vient pas d’une seule plateforme.</p></div>';
+      return html;
+    }
+    if (dep.id === "energy") {
+      html += '<div class="desk-span-12 desk-read-grid">';
+      html += quoteCard(snap, "WTI") + quoteCard(snap, "BRENT");
+      html += macroCard(snap, "eiaCrude", "Stocks de brut US");
+      html += macroCard(snap, "eiaCushing", "Stocks à Cushing");
+      html += "</div>";
+      return html;
+    }
+    if (dep.id === "macro") {
+      html += '<div class="desk-span-12 desk-read-grid">';
+      [
+        ["cpi", "Prix à la consommation"],
+        ["pce", "Prix PCE"],
+        ["unrate", "Chômage"],
+        ["payems", "Emploi"],
+        ["gdp", "PIB"],
+        ["fedfunds", "Taux directeur de la Fed"],
+      ].forEach(function (item) { html += macroCard(snap, item[0], item[1]); });
+      html += "</div>";
+      return html;
+    }
+    if (dep.id === "liquidity") {
+      html += '<div class="desk-span-12 desk-read-grid">';
+      [
+        ["sofr", "SOFR"],
+        ["rrp", "RRP"],
+        ["tga", "Compte du Trésor"],
+        ["walcl", "Bilan de la Fed"],
+        ["us2y", "Taux US à 2 ans"],
+        ["us10y", "Taux US à 10 ans"],
+      ].forEach(function (item) { html += macroCard(snap, item[0], item[1]); });
+      html += "</div>";
+      return html;
+    }
+    if (dep.id === "news" || dep.id === "cbanks") {
+      var news = ((payload.news && payload.news.items) || (snap && snap.news) || []).filter(function (n) {
+        if (dep.id !== "cbanks") return true;
+        var src = String(n.source || "").toLowerCase();
+        return src === "fed" || src === "ecb";
+      }).slice(0, 12);
+      html += '<div class="desk-card desk-span-12">';
+      if (!news.length) html += "<p>Donnée indisponible — aucun titre collecté pour cette page.</p>";
+      news.forEach(function (n) {
+        var href = safeUrl(n.url);
+        html += "<p>";
+        if (href) html += '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>";
+        else html += esc(n.title || "Donnée indisponible");
+        html += '<br><span class="desk-muted">' + esc(sourceLabel(n.source)) + " · " + esc(shortDate(n.publishedAt)) + "</span></p>";
+      });
+      html += "</div>";
+      return html;
+    }
+    if (dep.id === "calendar") {
+      var events = (snap && snap.calendar) || [];
+      html += '<div class="desk-card desk-span-12">';
+      if (!events.length) html += "<p>Donnée indisponible — le calendrier n’a pas fourni d’événement. Aucune heure n’est inventée.</p>";
+      events.slice(0, 12).forEach(function (ev) {
+        html += "<p><b>" + esc(ev.title || ev.name || ev.label || "Événement") + "</b><br><span class=\"desk-muted\">" + esc(ev.date || ev.start || ev.when || "date indisponible") + "</span></p>";
+      });
+      html += "</div>";
+      return html;
+    }
+    if (dep.id === "memory") {
+      html += '<div class="desk-card desk-span-12"><h3>Rapports publiés</h3><ul class="desk-archive">';
+      (payload.reports || []).forEach(function (r) {
+        html += '<li><a href="#" class="desk-open-report" data-date="' + esc(r.dateKey) + '">' + esc(r.dateKey) + "</a></li>";
+      });
+      if (!(payload.reports || []).length) html += "<li>Aucun rapport archivé.</li>";
+      html += "</ul></div>";
+      return html;
+    }
+    if (dep.id === "intermarket") {
+      html += '<div class="desk-card desk-span-12"><p>Cette page sert à voir comment l’or, le dollar et les taux bougent ensemble. L’outil dédié est Macro Edge.</p><p><a class="desk-goto" href="/macro-edge.html">Ouvrir Macro Edge</a></p></div>';
+      return html;
+    }
+    if (dep.id === "quant") {
+      html += '<div class="desk-card desk-span-12"><p>La recherche quantitative se travaille dans Quant Academy. Le Desk ne calcule pas de stratégie ici.</p><p><a class="desk-goto" href="/quant-academy/index.html">Ouvrir Quant Academy</a></p></div>';
+      return html;
+    }
     return html;
   }
 
@@ -340,7 +660,7 @@
     });
     var html = '<div class="desk-card desk-span-12 desk-hero">';
     html += '<div class="desk-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>';
-    html += '<div><h2>Catalyst Radar</h2><p class="desk-muted">Les publications officielles déjà collectées. Aucune heure d’annonce future n’est inventée.</p>';
+    html += '<div><h2>Publications</h2><p class="desk-muted">Les titres officiels déjà collectés. Aucune heure d’annonce future n’est inventée.</p>';
     html += '<div class="desk-statrow">';
     html += '<div class="desk-stat"><b>' + news.length + "</b><span>titres</span></div>";
     html += '<div class="desk-stat"><b>' + counts.fed + "</b><span>Fed</span></div>";
@@ -391,7 +711,7 @@
       var bv = b.q && b.q.ok && b.q.changePct != null ? Math.abs(Number(b.q.changePct)) : -1;
       return bv - av;
     });
-    var html = '<div class="desk-card desk-span-12"><h2>Market Scanner</h2>';
+    var html = '<div class="desk-card desk-span-12"><h2>Ce qui a bougé</h2>';
     html += '<p class="desk-muted">Les mouvements déjà collectés, du plus ample au plus calme. Ce classement ne dit pas quoi faire.</p></div>';
     if (!snap) return html + '<div class="desk-card desk-span-12"><p>Donnée indisponible — aucune collecte.</p></div>';
     var maxAbs = 0.01;
@@ -405,11 +725,11 @@
       var width = ch == null ? 0 : Math.max(8, Math.round((Math.abs(ch) / maxAbs) * 100));
       var cls = ch == null ? "is-miss" : ch > 0 ? "is-up" : ch < 0 ? "is-down" : "is-flat";
       html += '<article class="desk-scan-card ' + cls + '" style="animation-delay:' + idx * 30 + 'ms">';
-      html += '<div class="desk-scan-top"><b>' + esc(q.symbol || "") + "</b><span>" + esc(row.group) + "</span></div>";
+      html += '<div class="desk-scan-top"><b>' + esc(symbolName(q.symbol)) + "</b><span>" + esc(q.symbol || "") + "</span></div>";
       html += '<div class="desk-scan-price">' + (q.ok ? esc(q.value) : "Donnée indisponible") + "</div>";
       html += '<div class="desk-scan-bar"><i style="width:' + width + '%"></i></div>';
       html += '<div class="desk-scan-ch">' + (ch == null ? "—" : (ch > 0 ? "+" : "") + ch.toFixed(2) + " %") + "</div>";
-      html += '<div class="desk-muted">' + esc(q.ok ? q.source || "" : q.reason || "") + "</div>";
+      html += '<div class="desk-muted">' + esc(q.ok ? sourceName(q.source) : q.reason || "") + "</div>";
       html += "</article>";
     });
     html += "</div>";
@@ -418,19 +738,19 @@
 
   function renderRisk(payload) {
     var snap = snapshotOrEmpty(payload);
-    var html = '<div class="desk-card desk-span-12"><h2>Risk Intelligence</h2>';
-    html += '<p class="desk-muted">Faits de collecte uniquement. Aucun score de risque n’est inventé.</p></div>';
+    var html = '<div class="desk-card desk-span-12"><h2>Ce qui manque</h2>';
+    html += '<p class="desk-muted">Cette page dit si la collecte est fraîche, quelle séance est ouverte, et quelles données sont absentes. Ce n’est pas un score de risque.</p></div>';
     if (!snap) return html + '<div class="desk-card desk-span-12"><p>Donnée indisponible — aucune collecte.</p></div>';
     var ageMin = snap.generatedAt ? Math.round((Date.now() - Date.parse(snap.generatedAt)) / 60000) : null;
     var sess = snap.sessions || {};
     html += '<div class="desk-card desk-span-4"><h3>Collecte</h3><div class="desk-kpi">' + esc(ageMin == null ? "—" : ageMin + " min") + '</div><p class="desk-muted">' + esc(snap.generatedAt || "Donnée indisponible") + "</p></div>";
     html += '<div class="desk-card desk-span-4"><h3>Séance</h3><div class="desk-kpi">' + esc(sess.current || "Donnée indisponible") + '</div><p class="desk-muted">' + esc(sess.weekend ? "Week-end" : "Séance calculée à la collecte") + "</p></div>";
-    html += '<div class="desk-card desk-span-4"><h3>Rapport du jour</h3><div class="desk-kpi">' + esc((payload.latestReport && payload.latestReport.mode) || "Donnée indisponible") + "</div></div>";
+    html += '<div class="desk-card desk-span-4"><h3>Rapport du jour</h3><div class="desk-kpi">' + esc(modeLabel(payload.latestReport && payload.latestReport.mode) || "Donnée indisponible") + "</div></div>";
     html += '<div class="desk-card desk-span-6"><h3>Sources</h3><div class="desk-chiprow">';
     (snap.providers || []).forEach(function (p) {
       var label = p.disabled ? "désactivé" : p.ok ? "ok" : "indisponible";
       var cls = p.disabled ? "is-off" : p.ok ? "is-ok" : "is-ko";
-      html += '<div class="desk-chip ' + cls + '"><b>' + esc(p.id) + "</b><span>" + esc(label) + (p.error ? " · " + p.error : "") + "</span></div>";
+      html += '<div class="desk-chip ' + cls + '"><b>' + esc(sourceName(p.id)) + "</b><span>" + esc(label) + (p.error ? " · " + p.error : "") + "</span></div>";
     });
     html += '</div></div><div class="desk-card desk-span-6"><h3>Données manquantes</h3>';
     var missing = snap.missing || [];
@@ -449,8 +769,8 @@
 
   function renderScenarios(payload) {
     var items = (payload && payload.items) || [];
-    var html = '<div class="desk-card desk-span-12 desk-scenario-form"><h2>Scenario Tracker</h2>';
-    html += '<p class="desk-muted">Scénarios privés, isolés par compte. Un scénario reste une hypothèse pédagogique, avec une condition d’invalidation.</p>';
+    var html = '<div class="desk-card desk-span-12 desk-scenario-form"><h2>Mes scénarios</h2>';
+    html += '<p class="desk-muted">Un scénario est une hypothèse de travail, visible seulement par toi. Écris les faits, puis la condition qui ferait tomber l’hypothèse.</p>';
     html += '<label>Titre<input id="sc-title" maxlength="180"></label>';
     html += '<label>Faits observés<textarea id="sc-facts" rows="3"></textarea></label>';
     html += '<label>Invalidation<textarea id="sc-inv" rows="2"></textarea></label>';
@@ -485,7 +805,7 @@
   function renderMorning(payload) {
     var latest = payload.latestReport;
     var html = '<div class="desk-card desk-span-12"><h2>Rapport du matin</h2>';
-    html += '<p class="desk-muted">Lecture pour un élève : ce qui s’est passé, pourquoi ça compte, et ce qu’il ne faut pas en conclure. Pas un signal de trading.</p>';
+    html += '<p class="desk-muted">Lis d’abord ce qui s’est passé, puis pourquoi ça compte, puis ce qu’il ne faut pas en conclure. Ce texte n’est pas un signal de trading.</p>';
     if (!latest) {
       html += "<p>Donnée indisponible — aucun rapport publié. Génération auto à 7h Europe/Paris.</p></div>";
       return html;
@@ -494,11 +814,9 @@
       '<p class="desk-muted">' +
       esc(latest.title || latest.dateKey) +
       " · " +
-      esc(latest.mode || "") +
-      (latest.aiError ? " · IA: " + esc(studentAiError(latest.aiError)) : "") +
-      '</p><p><button type="button" class="desk-open-report" data-date="' +
-      esc(latest.dateKey) +
-      '">Ouvrir le rapport</button></p><div id="desk-report-body" class="desk-report"></div></div>';
+      esc(modeLabel(latest.mode)) +
+      (latest.aiError ? " · " + esc(studentAiError(latest.aiError)) : "") +
+      '</p><div id="desk-report-body" class="desk-report"></div></div>';
     html += '<div class="desk-card desk-span-12"><h3>Archives</h3><ul>';
     (payload.reports || []).forEach(function (r) {
       html +=
@@ -506,11 +824,7 @@
         esc(r.dateKey) +
         '" style="color:#ffd700">' +
         esc(r.dateKey) +
-        "</a> · " +
-        esc(r.status) +
-        " · " +
-        esc(r.mode || "") +
-        "</li>";
+        "</a></li>";
     });
     html += "</ul></div>";
     return html;
@@ -546,7 +860,7 @@
   function renderPlan(plan) {
     plan = plan || {};
     return (
-      '<div class="desk-card desk-span-12 desk-plan"><h2>Plan de trading quotidien</h2><p class="desk-muted">Privé — isolé par compte. Pas un conseil d’exécution.</p>' +
+      '<div class="desk-card desk-span-12 desk-plan"><h2>Mon plan</h2><p class="desk-muted">Notes privées. Une hypothèse de travail, et ce qui la ferait tomber. Pas un ordre de marché.</p>' +
       '<label>Hypothèses<textarea id="plan-hyp" rows="4">' +
       esc(plan.hypotheses || "") +
       "</textarea></label>" +
@@ -594,15 +908,12 @@
       state.data = await api("/api/desk/cockpit");
     }
     nav.innerHTML = renderNav(state.data.departments);
-    var dep = currentDep(state.data.departments) || { id: "overview", title: "Overview", status: "v1" };
+    var dep = currentDep(state.data.departments) || { id: "overview", title: "Aujourd’hui", status: "v1" };
     var html = "";
-    if (dep.id === "overview" || dep.id === "macro" || dep.id === "liquidity" || dep.id === "forex" || dep.id === "gold" || dep.id === "crypto" || dep.id === "energy" || dep.id === "news" || dep.id === "cbanks" || dep.id === "calendar" || dep.id === "memory") {
-      html = '<div class="desk-grid">' + renderCockpit(state.data) + "</div>";
-      if (dep.id !== "overview") {
-        html =
-          '<p class="desk-muted" style="margin-bottom:0.75rem">Vue V1 partielle : les données réelles du cockpit alimentent ce département. Le moteur dédié arrive ensuite.</p>' +
-          html;
-      }
+    if (dep.id === "overview") {
+      html = '<div class="desk-grid">' + renderToday(state.data) + "</div>";
+    } else if (dep.id === "macro" || dep.id === "liquidity" || dep.id === "forex" || dep.id === "gold" || dep.id === "crypto" || dep.id === "energy" || dep.id === "news" || dep.id === "cbanks" || dep.id === "calendar" || dep.id === "memory" || dep.id === "intermarket" || dep.id === "quant") {
+      html = '<div class="desk-grid">' + renderTopic(dep, state.data) + "</div>";
     } else if (dep.id === "morning") {
       html = '<div class="desk-grid">' + renderMorning(state.data) + "</div>";
     } else if (dep.id === "catalysts") {
@@ -624,8 +935,6 @@
         var admin = await api("/api/desk/admin/status");
         html = '<div class="desk-grid">' + renderAdmin(admin) + "</div>";
       }
-    } else if (dep.status === "link") {
-      html = '<div class="desk-grid">' + renderCockpit(state.data) + "</div>";
     } else {
       html = '<div class="desk-grid">' + renderPlanned(dep) + "</div>";
     }
@@ -637,7 +946,7 @@
   }
 
   function bind() {
-    document.querySelectorAll("#desk-nav button").forEach(function (btn) {
+    document.querySelectorAll("#desk-nav button, .desk-goto[data-view]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.view = btn.getAttribute("data-view");
         paint().catch(fail);

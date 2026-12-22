@@ -243,6 +243,9 @@ async function main() {
   assert.strictEqual(u3.status, 200);
   const planned = (u3.json.departments || []).filter((d) => d.status === "planned");
   assert.strictEqual(planned.length, 0);
+  const morningDep = (u3.json.departments || []).find((d) => d.id === "morning");
+  assert.strictEqual(morningDep.title, "Rapport du matin");
+  assert.ok(!(u3.json.departments || []).some((d) => /Intelligence|Overview|Scanner/.test(d.title)));
   const scA = await req("/api/desk/scenarios", "prem");
   assert.strictEqual(scA.status, 200);
   const u4 = await req("/api/desk/admin/status", "prem");
