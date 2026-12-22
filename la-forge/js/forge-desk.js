@@ -232,26 +232,61 @@
     return (payload && payload.snapshot) || null;
   }
 
+  function shortDate(value) {
+    var d = new Date(value);
+    if (!value || isNaN(d.getTime())) return value ? String(value) : "date indisponible";
+    return d.toLocaleString("fr-FR", { timeZone: "Europe/Paris", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function sourceLabel(source) {
+    var map = { fed: "Fed", ecb: "BCE", bea: "BEA", chronos: "CHRONOS" };
+    return map[String(source || "").toLowerCase()] || String(source || "Source");
+  }
+
   function renderCatalyst(payload) {
     var snap = snapshotOrEmpty(payload);
     var news = ((payload.news && payload.news.items) || (snap && snap.news) || []).slice(0, 16);
     var events = ((snap && snap.calendar) || []).slice(0, 12);
-    var html = '<div class="desk-card desk-span-12"><h2>Catalyst Radar</h2>';
-    html += '<p class="desk-muted">Publications déjà collectées. Le calendrier économique live n’est pas branché : aucune heure d’annonce future n’est inventée.</p></div>';
-    html += '<div class="desk-card desk-span-8"><h3>Titres officiels</h3>';
-    if (!news.length) html += "<p>Donnée indisponible — aucun titre RSS collecté.</p>";
+    var counts = { fed: 0, ecb: 0, bea: 0 };
     news.forEach(function (n) {
+      var key = String(n.source || "").toLowerCase();
+      if (counts[key] != null) counts[key] += 1;
+    });
+    var html = '<div class="desk-card desk-span-12 desk-hero">';
+    html += '<div class="desk-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>';
+    html += '<div><h2>Catalyst Radar</h2><p class="desk-muted">Les publications officielles déjà collectées. Aucune heure d’annonce future n’est inventée.</p>';
+    html += '<div class="desk-statrow">';
+    html += '<div class="desk-stat"><b>' + news.length + "</b><span>titres</span></div>";
+    html += '<div class="desk-stat"><b>' + counts.fed + "</b><span>Fed</span></div>";
+    html += '<div class="desk-stat"><b>' + counts.ecb + "</b><span>BCE</span></div>";
+    html += '<div class="desk-stat"><b>' + counts.bea + "</b><span>BEA</span></div>";
+    html += '<div class="desk-stat"><b>' + events.length + "</b><span>CHRONOS</span></div>";
+    html += "</div></div></div>";
+    html += '<div class="desk-span-12 desk-timeline">';
+    if (!news.length) html += '<div class="desk-card"><p>Donnée indisponible — aucun titre RSS collecté.</p></div>';
+    news.forEach(function (n, idx) {
       var href = safeUrl(n.url);
-      html += "<p>";
-      if (href) html += '<a href="' + esc(href) + '" target="_blank" rel="noopener" style="color:#ffd700">' + esc(n.title) + "</a>";
-      else html += esc(n.title || "Donnée indisponible");
-      html += '<br><span class="desk-muted">' + esc(n.source || "") + " · " + esc(n.publishedAt || "date indisponible") + " · " + esc(n.importance || "") + "</span></p>";
+      var hot = n.importance === "high" ? " is-hot" : "";
+      html += '<article class="desk-beat' + hot + '" style="animation-delay:' + idx * 45 + 'ms">';
+      html += '<div class="desk-beat-dot"></div><div class="desk-beat-card">';
+      html += '<div class="desk-beat-meta"><span class="desk-pill">' + esc(sourceLabel(n.source)) + "</span>";
+      html += "<span>" + esc(shortDate(n.publishedAt)) + "</span>";
+      if (n.importance === "high") html += '<span class="desk-hot">à lire</span>';
+      html += "</div>";
+      if (href) html += '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(n.title) + "</a>";
+      else html += "<strong>" + esc(n.title || "Donnée indisponible") + "</strong>";
+      html += "</div></article>";
     });
-    html += '</div><div class="desk-card desk-span-4"><h3>CHRONOS</h3>';
-    if (!events.length) html += "<p>Donnée indisponible — aucun événement CHRONOS dans la dernière collecte.</p>";
-    events.forEach(function (ev) {
-      html += "<p>" + esc(ev.title || ev.name || ev.label || "Événement") + '<br><span class="desk-muted">' + esc(ev.date || ev.start || ev.when || "date indisponible") + "</span></p>";
-    });
+    html += "</div>";
+    html += '<div class="desk-card desk-span-12"><h3>CHRONOS</h3>';
+    if (!events.length) html += '<p class="desk-muted">Donnée indisponible — aucun événement CHRONOS dans la dernière collecte.</p>';
+    else {
+      html += '<div class="desk-chiprow">';
+      events.forEach(function (ev) {
+        html += '<div class="desk-chip"><b>' + esc(ev.title || ev.name || ev.label || "Événement") + "</b><span>" + esc(ev.date || ev.start || ev.when || "date indisponible") + "</span></div>";
+      });
+      html += "</div>";
+    }
     html += "</div>";
     return html;
   }
@@ -271,16 +306,27 @@
       return bv - av;
     });
     var html = '<div class="desk-card desk-span-12"><h2>Market Scanner</h2>';
-    html += '<p class="desk-muted">Classement des cotations déjà collectées, par amplitude de variation. Ce n’est pas un signal d’achat ou de vente.</p>';
-    if (!snap) return html + "<p>Donnée indisponible — aucune collecte.</p></div>";
-    html += '<table class="desk-table"><thead><tr><th>Actif</th><th>Groupe</th><th>Prix</th><th>Variation</th><th>Source</th></tr></thead><tbody>';
+    html += '<p class="desk-muted">Les mouvements déjà collectés, du plus ample au plus calme. Ce classement ne dit pas quoi faire.</p></div>';
+    if (!snap) return html + '<div class="desk-card desk-span-12"><p>Donnée indisponible — aucune collecte.</p></div>';
+    var maxAbs = 0.01;
     rows.forEach(function (row) {
+      if (row.q && row.q.ok && row.q.changePct != null) maxAbs = Math.max(maxAbs, Math.abs(Number(row.q.changePct)));
+    });
+    html += '<div class="desk-span-12 desk-scan">';
+    rows.forEach(function (row, idx) {
       var q = row.q || {};
       var ch = q.ok && q.changePct != null ? Number(q.changePct) : null;
-      var cls = ch == null ? "" : ch > 0 ? "desk-up" : ch < 0 ? "desk-down" : "";
-      html += "<tr><td>" + esc(q.symbol || "") + "</td><td>" + esc(row.group) + "</td><td>" + (q.ok ? esc(q.value) : '<span class="desk-ko">Donnée indisponible</span>') + '</td><td class="' + cls + '">' + (ch == null ? "—" : ch.toFixed(2) + " %") + "</td><td class=\"desk-muted\">" + esc(q.ok ? q.source || "" : q.reason || "") + "</td></tr>";
+      var width = ch == null ? 0 : Math.max(8, Math.round((Math.abs(ch) / maxAbs) * 100));
+      var cls = ch == null ? "is-miss" : ch > 0 ? "is-up" : ch < 0 ? "is-down" : "is-flat";
+      html += '<article class="desk-scan-card ' + cls + '" style="animation-delay:' + idx * 30 + 'ms">';
+      html += '<div class="desk-scan-top"><b>' + esc(q.symbol || "") + "</b><span>" + esc(row.group) + "</span></div>";
+      html += '<div class="desk-scan-price">' + (q.ok ? esc(q.value) : "Donnée indisponible") + "</div>";
+      html += '<div class="desk-scan-bar"><i style="width:' + width + '%"></i></div>';
+      html += '<div class="desk-scan-ch">' + (ch == null ? "—" : (ch > 0 ? "+" : "") + ch.toFixed(2) + " %") + "</div>";
+      html += '<div class="desk-muted">' + esc(q.ok ? q.source || "" : q.reason || "") + "</div>";
+      html += "</article>";
     });
-    html += "</tbody></table></div>";
+    html += "</div>";
     return html;
   }
 
@@ -294,17 +340,22 @@
     html += '<div class="desk-card desk-span-4"><h3>Collecte</h3><div class="desk-kpi">' + esc(ageMin == null ? "—" : ageMin + " min") + '</div><p class="desk-muted">' + esc(snap.generatedAt || "Donnée indisponible") + "</p></div>";
     html += '<div class="desk-card desk-span-4"><h3>Séance</h3><div class="desk-kpi">' + esc(sess.current || "Donnée indisponible") + '</div><p class="desk-muted">' + esc(sess.weekend ? "Week-end" : "Séance calculée à la collecte") + "</p></div>";
     html += '<div class="desk-card desk-span-4"><h3>Rapport du jour</h3><div class="desk-kpi">' + esc((payload.latestReport && payload.latestReport.mode) || "Donnée indisponible") + "</div></div>";
-    html += '<div class="desk-card desk-span-6"><h3>Sources</h3><table class="desk-table"><tbody>';
+    html += '<div class="desk-card desk-span-6"><h3>Sources</h3><div class="desk-chiprow">';
     (snap.providers || []).forEach(function (p) {
       var label = p.disabled ? "désactivé" : p.ok ? "ok" : "indisponible";
-      html += "<tr><td>" + esc(p.id) + '</td><td class="' + statusClass(p) + '">' + esc(label) + '</td><td class="desk-muted">' + esc(p.error || "") + "</td></tr>";
+      var cls = p.disabled ? "is-off" : p.ok ? "is-ok" : "is-ko";
+      html += '<div class="desk-chip ' + cls + '"><b>' + esc(p.id) + "</b><span>" + esc(label) + (p.error ? " · " + p.error : "") + "</span></div>";
     });
-    html += '</tbody></table></div><div class="desk-card desk-span-6"><h3>Données manquantes</h3>';
+    html += '</div></div><div class="desk-card desk-span-6"><h3>Données manquantes</h3>';
     var missing = snap.missing || [];
     if (!missing.length) html += "<p>Aucune donnée manquante dans la dernière collecte.</p>";
-    missing.slice(0, 16).forEach(function (m) {
-      html += "<p>" + esc(m.label || m.id) + '<br><span class="desk-muted">' + esc(m.reason || "Donnée indisponible") + "</span></p>";
-    });
+    else {
+      html += '<div class="desk-chiprow">';
+      missing.slice(0, 16).forEach(function (m) {
+        html += '<div class="desk-chip is-ko"><b>' + esc(m.label || m.id) + "</b><span>" + esc(m.reason || "Donnée indisponible") + "</span></div>";
+      });
+      html += "</div>";
+    }
     if (missing.length > 16) html += '<p class="desk-muted">' + (missing.length - 16) + " autres éléments manquants.</p>";
     html += "</div>";
     return html;
@@ -318,15 +369,18 @@
     html += '<label>Faits observés<textarea id="sc-facts" rows="3"></textarea></label>';
     html += '<label>Invalidation<textarea id="sc-inv" rows="2"></textarea></label>';
     html += '<button type="button" id="sc-save">Enregistrer le scénario</button></div>';
-    html += '<div class="desk-card desk-span-12"><h3>Scénarios enregistrés</h3>';
-    if (!items.length) html += "<p>Aucun scénario enregistré.</p>";
-    items.forEach(function (item) {
-      html += "<p><strong>" + esc(item.title) + "</strong> · " + esc(item.status === "invalidated" ? "invalidé" : "ouvert");
-      html += '<br><span class="desk-muted">' + esc(item.facts || "Faits non renseignés") + "</span>";
-      html += "<br>Invalidation : " + esc(item.invalidation || "Donnée indisponible");
-      html += '</p><div class="desk-scenario-actions">';
-      if (item.status !== "invalidated") html += '<button type="button" class="sc-invalidate" data-id="' + esc(item.id) + '">Marquer invalidé</button>';
-      html += '<button type="button" class="sc-delete" data-id="' + esc(item.id) + '">Retirer</button></div>';
+    html += '<div class="desk-span-12 desk-scenario-grid">';
+    if (!items.length) html += '<div class="desk-card"><p>Aucun scénario enregistré.</p></div>';
+    items.forEach(function (item, idx) {
+      var dead = item.status === "invalidated";
+      html += '<article class="desk-scenario-card' + (dead ? " is-dead" : "") + '" style="animation-delay:' + idx * 50 + 'ms">';
+      html += '<div class="desk-beat-meta"><span class="desk-pill">' + esc(dead ? "invalidé" : "ouvert") + "</span></div>";
+      html += "<h3>" + esc(item.title) + "</h3>";
+      html += "<p>" + esc(item.facts || "Faits non renseignés") + "</p>";
+      html += '<p class="desk-muted">Invalidation : ' + esc(item.invalidation || "Donnée indisponible") + "</p>";
+      html += '<div class="desk-scenario-actions">';
+      if (!dead) html += '<button type="button" class="sc-invalidate" data-id="' + esc(item.id) + '">Marquer invalidé</button>';
+      html += '<button type="button" class="sc-delete" data-id="' + esc(item.id) + '">Retirer</button></div></article>';
     });
     html += "</div>";
     return html;

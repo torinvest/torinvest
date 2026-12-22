@@ -65,6 +65,10 @@ grep -q 'renderCatalyst' "$APP_DIR/public/js/forge-desk.js" && echo "OK départe
   echo "FAIL forge-desk.js sans départements alimentés"
   exit 1
 }
+grep -q 'desk-radar' "$APP_DIR/public/css/forge-desk.css" && echo "OK radar visuel" || {
+  echo "FAIL forge-desk.css sans radar visuel"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"
