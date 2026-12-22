@@ -85,6 +85,10 @@ grep -q 'renderToday' "$APP_DIR/public/js/forge-desk.js" && echo "OK lecture él
   echo "FAIL forge-desk.js sans page Aujourd’hui"
   exit 1
 }
+grep -q 'desk-path' "$APP_DIR/public/css/forge-desk.css" && echo "OK parcours visuel" || {
+  echo "FAIL forge-desk.css sans parcours de lecture"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"
