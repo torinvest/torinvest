@@ -23,7 +23,7 @@ fetch "$RAW/la-forge/js/forge-brand.js" "$APP_DIR/public/js/forge-brand.js"
 fetch "$RAW/la-forge/js/forge-desk.js" "$APP_DIR/public/js/forge-desk.js"
 fetch "$RAW/la-forge/css/forge-desk.css" "$APP_DIR/public/css/forge-desk.css"
 fetch "$RAW/deploy/vps/formation-server/routes-desk.js" "$APP_DIR/server-patches/routes-desk.js"
-for f in config.js http.js store.js sessions.js connectors.js collect.js charts.js report.js ai.js scheduler.js japan-intel.js; do
+for f in config.js http.js store.js sessions.js connectors.js collect.js charts.js report.js ai.js scheduler.js japan-intel.js discord.js; do
   fetch "$RAW/deploy/vps/formation-server/desk/$f" "$APP_DIR/server-patches/desk/$f"
 done
 fetch "$RAW/deploy/vps/wire-formation-server-patches.js" "$APP_DIR/wire-formation-server-patches.js"
@@ -123,6 +123,10 @@ test -f "$APP_DIR/server-patches/desk/japan-intel.js" && echo "OK japan-intel.js
 }
 grep -q 'Asie' "$APP_DIR/server-patches/desk/sessions.js" && echo "OK horaires Sydney et Asie" || {
   echo "FAIL sessions.js sans séance Asie"
+  exit 1
+}
+grep -q 'publishReportToDiscord' "$APP_DIR/server-patches/desk/discord.js" && echo "OK rapport Discord" || {
+  echo "FAIL discord.js absent"
   exit 1
 }
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
