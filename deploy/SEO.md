@@ -13,7 +13,7 @@ https://www.torinvest-trading.com/la-forge/img/torinvest-logo-full.png
 | `/` | Marque + offre globale |
 | `/robot-trading-torinvest.html` | Robot MT5 79€/mois |
 | `/la-forge/` | Formation ICT-SMC ÉLITE |
-| `/la-forge/pricing.html` | Tarifs Robot + Accompagnement |
+| `/la-forge/pricing.html` | Tarifs formation, coaching, robot en pause |
 | `/faq.html` | Questions licences / paiement |
 | `/formation.html` | Hub formation |
 | `/forge-page.html` | Modules gratuits |

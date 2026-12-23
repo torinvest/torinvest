@@ -205,14 +205,69 @@
   text-decoration: none;
   color: var(--gold);
 }
-.price-card.robot-access {
+.price-card.robot-access,
+.price-card.formation-card.featured {
   border-color: rgba(255, 215, 0, 0.55);
   box-shadow: 0 0 32px rgba(255, 215, 0, 0.1);
-  transform: scale(1.02);
-  z-index: 1;
 }
-@media (max-width: 960px) {
-  .price-card.robot-access { transform: none; }
+.price-flow-note,
+.price-torpass-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.45;
+}
+.price-flow-note a,
+.mt5-note a {
+  color: var(--gold);
+}
+.price-torpass-note {
+  color: var(--gold);
+}
+.robot-pause {
+  position: relative;
+  margin-top: 1.75rem;
+  padding: 1.5rem 1.4rem 1.35rem;
+  background: var(--panel);
+  border: 1px dashed rgba(255, 180, 0, 0.35);
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+.robot-pause h3 {
+  color: var(--gold);
+  margin: 0 0 0.45rem;
+  font-size: 1.15rem;
+}
+.robot-pause p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.robot-pause-price {
+  margin-top: 0.75rem !important;
+  color: var(--text) !important;
+  font-size: 1.05rem !important;
+}
+.robot-pause-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.robot-pause-actions .btn {
+  text-align: center;
+}
+.robot-pause a[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .robot-pause { grid-template-columns: 1fr; }
 }
 
 /* MT5 Execution Layer */
