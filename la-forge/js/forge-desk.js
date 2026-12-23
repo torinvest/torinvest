@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var state = { view: "overview", data: null, me: null };
+  var state = { view: "overview", data: null, me: null, macroIntel: null };
 
   function studentAiError(err) {
     var s = String(err || "");
@@ -543,153 +543,218 @@
     return '<span class="desk-layer">' + esc(map[layer] || layer || "Fait vérifié") + "</span>";
   }
 
+  function curvePointValue(points, tenor) {
+    var found = (points || []).find(function (p) { return p && p.tenor === tenor; });
+    return found && found.value != null ? found.value : null;
+  }
+
   function curveSvg(curve) {
     if (!curve || !curve.ok || !curve.points) return "<p>Donnée indisponible — courbe JGB.</p>";
     var pts = curve.points.filter(function (p) { return p.value != null; });
     if (pts.length < 2) return "<p>Donnée indisponible — courbe incomplète.</p>";
+    var past = curve.yearAgo && curve.yearAgo.points ? curve.yearAgo.points : [];
     var vals = pts.map(function (p) { return p.value; });
+    past.forEach(function (p) { if (p && p.value != null) vals.push(p.value); });
     var min = Math.min.apply(null, vals);
     var max = Math.max.apply(null, vals);
     var span = max - min || 1;
-    var coords = pts.map(function (p, i) {
-      var x = 28 + (i * 250) / (pts.length - 1);
-      var y = 118 - ((p.value - min) / span) * 86;
-      return x.toFixed(1) + "," + y.toFixed(1);
-    }).join(" ");
+    function line(list) {
+      return list.filter(function (p) { return p && p.value != null; }).map(function (p, i, arr) {
+        var x = 42 + (i * 516) / Math.max(1, arr.length - 1);
+        var y = 148 - ((p.value - min) / span) * 96;
+        return x.toFixed(1) + "," + y.toFixed(1);
+      }).join(" ");
+    }
     var labels = pts.map(function (p, i) {
-      var x = 28 + (i * 250) / (pts.length - 1);
-      return '<text x="' + x.toFixed(1) + '" y="138" text-anchor="middle">' + esc(p.tenor) + "</text>";
+      var x = 42 + (i * 516) / (pts.length - 1);
+      var y = 148 - ((p.value - min) / span) * 96;
+      return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="#ffd700"></circle>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - 12).toFixed(1) + '" text-anchor="middle">' + esc(chartNumber(p.value, 2)) + "</text>" +
+        '<text x="' + x.toFixed(1) + '" y="196" text-anchor="middle">' + esc(p.tenor) + "</text>";
     }).join("");
-    return '<svg class="desk-chart-svg" viewBox="0 0 300 150" role="img" aria-label="Courbe des rendements JGB">' +
-      '<polyline fill="none" stroke="#ffd700" stroke-width="2.5" points="' + coords + '"></polyline>' +
+    var pastLine = past.length ? '<polyline fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="5 5" points="' + line(past) + '"></polyline>' : "";
+    return '<svg class="desk-chart-svg desk-curve-svg" viewBox="0 0 600 210" role="img" aria-label="Courbe des rendements JGB">' +
+      pastLine +
+      '<polyline fill="none" stroke="#ffd700" stroke-width="3" points="' + line(pts) + '"></polyline>' +
       labels + "</svg>" +
-      '<p class="desk-muted">Ministère des Finances · ' + esc(curve.date || "") +
-      (curve.yearAgo ? " · comparaison " + esc(curve.yearAgo.date) : "") + "</p>";
+      '<p class="desk-muted">Or : ' + esc(curve.date || "") +
+      (curve.yearAgo ? " · bleu : " + esc(curve.yearAgo.date) : "") +
+      " · Ministère des Finances</p>";
+  }
+
+  function bojDisplay(row) {
+    if (!row || !row.ok || row.value == null) return factLine(row);
+    var trillions = Number(row.value) / 1e9;
+    return "<strong>" + esc(chartNumber(trillions, 1)) + "</strong> mille milliards de yens" +
+      '<div class="desk-muted">Banque du Japon · ' + esc(row.period || "") + " · calcul d’affichage depuis les milliers de yens</div>";
+  }
+
+  function spreadOf(intel, id) {
+    return ((intel && intel.spreads) || []).find(function (row) { return row && row.id === id; }) || null;
+  }
+
+  function quoteOfIntel(intel, id) {
+    var quotes = intel && intel.carry && intel.carry.quotes ? intel.carry.quotes : [];
+    return quotes.find(function (row) { return row && row.id === id; }) || null;
+  }
+
+  function kpi(label, valueHtml, note) {
+    return '<div class="desk-jp-kpi"><span>' + esc(label) + "</span><b>" + valueHtml + "</b><small>" + esc(note || "") + "</small></div>";
+  }
+
+  function kpiValue(row, digits) {
+    if (!row || row.ok === false || row.value == null) return "—";
+    return esc(chartNumber(row.value, digits == null ? 2 : digits));
+  }
+
+  function macroTabs(view) {
+    var tabs = [
+      ["regimes", "Régimes"],
+      ["policy", "Politiques"],
+      ["flows", "Flux"],
+      ["systemic", "Risques"],
+      ["institutions", "Mémoire"],
+    ];
+    return '<div class="desk-jp-tabs">' + tabs.map(function (tab) {
+      return '<button type="button" class="desk-goto' + (view === tab[0] ? " active" : "") + '" data-view="' + tab[0] + '">' + tab[1] + "</button>";
+    }).join("") + "</div>";
   }
 
   function renderMacroIntel(view, intel) {
     if (!intel || intel.ok === false) {
       return '<div class="desk-card desk-span-12"><p>Donnée indisponible — observatoire Japon.</p></div>';
     }
-    var html = '<div class="desk-card desk-span-12 desk-lesson"><h2>' + esc(
-      view === "regimes" ? "Régimes économiques" :
-      view === "policy" ? "Politiques économiques" :
-      view === "flows" ? "Flux de capitaux mondiaux" :
-      view === "systemic" ? "Risques systémiques" : "Observatoire institutionnel"
-    ) + "</h2><p>Première lecture : le Japon. Les autres zones suivront. Rien ici n’est un ordre d’achat ou de vente.</p>";
-    html += '<p class="desk-muted">Collecte : ' + esc(intel.collectedAt || "Donnée indisponible") + "</p></div>";
+    var curve = intel.curve || {};
+    var jgb10 = curve.ok ? { ok: curvePointValue(curve.points, "10Y") != null, value: curvePointValue(curve.points, "10Y") } : null;
+    var spread = spreadOf(intel, "jgb10_2");
+    var usdjpy = quoteOfIntel(intel, "USDJPY");
+    var regime = intel.regime || {};
+    var html = '<div class="desk-span-12 desk-jp">';
+    html += '<div class="desk-jp-hero">';
+    html += "<div><p class=\"desk-kicker\">Japon · lecture rapide</p><h2>Ce que les sources disent maintenant</h2>";
+    html += "<p>Les autres zones viendront ensuite. Rien ici n’est un ordre d’achat ou de vente.</p></div>";
+    html += '<div class="desk-jp-status"><span>Régime</span><strong>' + esc(regime.label || "Non classé") + "</strong><small>" + esc(deskDate(intel.collectedAt)) + "</small></div>";
+    html += "</div>";
+    html += macroTabs(view);
+    html += '<div class="desk-jp-kpis">';
+    html += kpi("JGB 10 ans", kpiValue(jgb10, 2) + (jgb10 && jgb10.ok ? " %" : ""), curve.date || "courbe indisponible");
+    html += kpi("Écart 10 ans − 2 ans", kpiValue(spread, 2) + (spread && spread.ok ? " pt" : ""), "calcul, pas un flux");
+    html += kpi("USDJPY", kpiValue(usdjpy, 2), "cours collecté");
+    html += kpi("Taux court", kpiValue(intel.policyRate, 2) + (intel.policyRate && intel.policyRate.ok ? " %" : ""), (intel.policyRate && intel.policyRate.period) || "indisponible");
+    html += "</div>";
 
     if (view === "regimes") {
-      html += '<div class="desk-card desk-span-12"><h3>Zones</h3><div class="desk-zone-grid">';
+      html += '<div class="desk-jp-zones">';
       (intel.zones || []).forEach(function (z) {
-        html += '<div class="desk-zone"><strong>' + esc(z.label) + "</strong><span>" + esc(z.status) + "</span></div>";
+        html += '<div class="desk-zone' + (z.id === "JP" ? " is-on" : "") + '"><strong>' + esc(z.label) + "</strong><span>" + esc(z.status) + "</span></div>";
       });
-      html += "</div></div>";
-      var regime = intel.regime || {};
-      html += '<div class="desk-card desk-span-12">' + layerTag(regime.layer) + "<h3>Japon — " + esc(regime.label || "Non classé") + "</h3>";
-      html += "<p>" + esc(regime.reason || "") + "</p><p><strong>Ce qui va dans ce sens</strong></p><ul>";
+      html += "</div>";
+      html += '<div class="desk-jp-grid">';
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Courbe des taux japonais</h3>" + curveSvg(curve) + "</section>";
+      html += '<section class="desk-card">' + layerTag(regime.layer) + "<h3>Pourquoi ce n’est pas classé</h3>";
+      html += "<p>" + esc(regime.reason || "") + "</p>";
+      html += '<div class="desk-jp-split"><div><b>Ce qui est visible</b><ul>';
       (regime.supporting || []).forEach(function (line) { html += "<li>" + esc(line) + "</li>"; });
-      html += "</ul><p><strong>Ce qui manque ou contredit</strong></p><ul>";
+      html += "</ul></div><div><b>Ce qui manque</b><ul>";
       (regime.contradictory || []).forEach(function (line) { html += "<li>" + esc(line) + "</li>"; });
-      html += "</ul></div>";
-      html += '<div class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Faits Japon déjà collectés</h3><div class=\"desk-read-grid\">";
-      html += '<div class="desk-read-card"><b>Taux court</b>' + factLine(intel.policyRate) + "</div>";
-      html += '<div class="desk-read-card"><b>Bilan BoJ</b>' + factLine(intel.boj) + "</div>";
-      (intel.fred || []).forEach(function (row) {
-        if (row.id === "jpPolicy") return;
-        html += '<div class="desk-read-card"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
-      });
-      html += "</div></div>";
-      html += '<div class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Courbe JGB</h3>" + curveSvg(intel.curve) + "</div>";
-      html += '<div class="desk-card desk-span-12">' + layerTag("calcul") + "<h3>Écarts de taux</h3><div class=\"desk-read-grid\">";
+      html += "</ul></div></div></section></div>";
+      html += '<div class="desk-jp-spreads">';
       (intel.spreads || []).forEach(function (row) {
         html += '<div class="desk-read-card"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
       });
-      html += "</div></div>";
-      html += '<div class="desk-card desk-span-12">' + layerTag("hypothèse") + "<h3>Scénarios Japon</h3>";
-      (intel.scenarios || []).forEach(function (sc) {
-        html += '<article class="desk-scenario-card"><h3>' + esc(sc.title) + "</h3>";
-        html += "<p>" + esc(sc.hypothesis) + "</p><p class=\"desk-muted\">" + esc(sc.status) + " · horizon " + esc(sc.horizon) + "</p>";
-        html += "<p>" + esc(sc.reasoning) + "</p>";
-        html += "<p><strong>Invalidation</strong> — " + esc((sc.invalidation || []).join(" · ")) + "</p></article>";
+      html += "</div>";
+      html += '<div class="desk-jp-scenarios">';
+      (intel.scenarios || []).forEach(function (sc, idx) {
+        html += '<details class="desk-jp-scenario"' + (idx === 0 ? " open" : "") + ">";
+        html += "<summary><span>0" + (idx + 1) + "</span><strong>" + esc(sc.title.replace("Scénario ", "")) + "</strong></summary>";
+        html += "<p>" + esc(sc.hypothesis) + "</p>";
+        html += '<p class="desk-muted">' + esc(sc.status) + " · " + esc(sc.horizon) + "</p>";
+        html += "<p><b>Ce qui l’invaliderait</b> — " + esc((sc.invalidation || []).join(" · ")) + "</p>";
+        html += "</details>";
       });
       html += "</div>";
     }
 
     if (view === "policy") {
       var mix = intel.policyMix || {};
-      html += '<div class="desk-card desk-span-6">' + layerTag("fait") + "<h3>Monétaire</h3>" + factLine(intel.policyRate) + "<p>" + esc(mix.monetaryFact || "") + "</p>";
-      html += "<h3>Bilan BoJ</h3>" + factLine(intel.boj);
-      if (intel.boj && intel.boj.ok) html += '<p class="desk-muted">JGB détenus : ' + esc(chartNumber(intel.boj.jgbHoldings, 0)) + " " + esc(intel.boj.unit || "") + "</p>";
-      html += "</div>";
-      html += '<div class="desk-card desk-span-6">' + layerTag("fait") + "<h3>Budget</h3>";
-      (intel.fiscal || []).forEach(function (row) { html += "<p><b>" + esc(row.label) + "</b><br>" + factLine(row) + "</p>"; });
-      html += "</div>";
-      html += '<div class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Lecture du policy mix</h3><p>" + esc(mix.interpretation || "") + "</p>";
-      html += '<p class="desk-muted">' + esc(mix.fiscalFact || "") + "</p></div>";
+      html += '<div class="desk-jp-grid">';
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Banque du Japon</h3>" + factLine(intel.policyRate);
+      html += "<p>" + esc(mix.monetaryFact || "") + "</p><h3>Bilan</h3>" + bojDisplay(intel.boj);
+      if (intel.boj && intel.boj.ok && intel.boj.jgbHoldings != null) {
+        html += '<p class="desk-muted">Dont JGB : ' + esc(chartNumber(Number(intel.boj.jgbHoldings) / 1e9, 1)) + " mille milliards de yens</p>";
+      }
+      html += "</section>";
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Budget</h3>";
+      (intel.fiscal || []).forEach(function (row) {
+        html += '<div class="desk-jp-missing"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
+      });
+      html += "</section></div>";
+      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Comment lire les deux</h3><p>" + esc(mix.interpretation || "") + "</p></section>";
     }
 
     if (view === "flows") {
       var flows = intel.flows || {};
-      html += '<div class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Flux hebdomadaires MOF</h3>";
+      html += '<div class="desk-jp-grid">';
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Qui a acheté ou vendu cette semaine</h3>";
       if (!flows.ok) html += "<p>Donnée indisponible — " + esc(flows.reason || "") + "</p>";
       else {
-        html += "<p>Semaine " + esc(flows.latest.period) + " · " + esc(flows.unit) + "</p>";
-        html += "<p>Résidents, total net : <strong>" + esc(chartNumber(flows.latest.residentTotalNet, 0)) + "</strong></p>";
-        html += "<p>Non-résidents, total net : <strong>" + esc(chartNumber(flows.latest.foreignTotalNet, 0)) + "</strong></p>";
-        html += '<p class="desk-muted">' + esc(flows.note) + " · " + esc(flows.source) + "</p>";
+        html += '<div class="desk-jp-flow"><div><span>Résidents</span><strong>' + esc(chartNumber(flows.latest.residentTotalNet, 0)) + "</strong></div>";
+        html += '<div><span>Non-résidents</span><strong>' + esc(chartNumber(flows.latest.foreignTotalNet, 0)) + "</strong></div></div>";
+        html += '<p class="desk-muted">Semaine ' + esc(flows.latest.period) + " · " + esc(flows.unit) + " · plus = achat net</p>";
       }
-      html += "</div>";
+      html += "</section>";
       var tic = intel.tic || {};
-      html += '<div class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Treasuries détenus par le Japon</h3>";
-      if (!tic.ok) html += "<p>Donnée indisponible — " + esc(tic.reason || "") + "</p>";
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Treasuries détenus</h3>";
+      if (!tic.ok) html += "<p>Donnée indisponible — " + esc(/timeout|aborted/i.test(tic.reason || "") ? "la source Treasuries n’a pas répondu à temps" : (tic.reason || "")) + "</p>";
       else {
-        html += "<p>" + esc(tic.latest.period) + " : <strong>" + esc(chartNumber(tic.latest.value, 1)) + "</strong> " + esc(tic.unit) + "</p>";
-        html += '<p class="desk-muted">' + esc(tic.note) + " Une variation d’encours n’est pas un flux.</p>";
+        html += '<p class="desk-jp-big">' + esc(chartNumber(tic.latest.value, 1)) + " <small>" + esc(tic.unit) + "</small></p>";
+        html += '<p class="desk-muted">' + esc(tic.latest.period) + " · encours, pas un flux</p>";
       }
-      html += "</div>";
-      html += '<div class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Carry trade — mesures indirectes</h3>";
-      html += "<p>" + esc((intel.carry && intel.carry.note) || "") + "</p><div class=\"desk-read-grid\">";
+      html += "</section></div>";
+      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Carry : seulement des indices</h3>";
+      html += "<p>" + esc((intel.carry && intel.carry.note) || "") + "</p><div class=\"desk-jp-spreads\">";
       ((intel.carry && intel.carry.quotes) || []).forEach(function (row) {
         html += '<div class="desk-read-card"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
       });
-      html += "</div></div>";
+      html += "</div></section>";
     }
 
     if (view === "systemic") {
+      html += '<div class="desk-jp-scores">';
       (intel.scores || []).forEach(function (score) {
-        html += '<div class="desk-card desk-span-6">' + layerTag("calcul") + "<h3>" + esc(score.label) + "</h3>";
-        html += "<p><strong>" + esc(score.display || "Non calculable") + "</strong></p>";
+        html += '<details class="desk-card desk-jp-score"><summary><span>' + esc(score.label) + "</span><strong>" + esc(score.ok ? chartNumber(score.value, 0) : "Non calculable") + "</strong></summary>";
         html += "<p>" + esc(score.method || "") + "</p>";
-        html += '<p class="desk-muted">' + esc(score.weights || "") + "</p>";
         html += '<p class="desk-muted">' + esc(score.confidence || "") + "</p>";
         if (score.missing && score.missing.length) html += "<p>Manque : " + esc(score.missing.join(", ")) + "</p>";
-        html += "</div>";
-      });
-      html += '<div class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Transmission entre marchés</h3>";
-      (intel.transmission || []).forEach(function (row) {
-        html += "<p><b>" + esc(row.asset) + "</b> — " + esc(row.mechanism) + " <span class=\"desk-muted\">" + esc(row.confirmation) + "</span></p>";
+        html += "</details>";
       });
       html += "</div>";
+      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Où ça peut se transmettre</h3><div class=\"desk-jp-spreads\">";
+      (intel.transmission || []).forEach(function (row) {
+        html += '<div class="desk-read-card"><b>' + esc(row.asset) + "</b><p>" + esc(row.mechanism) + '</p><div class="desk-muted">' + esc(row.confirmation) + "</div></div>";
+      });
+      html += "</div></section>";
     }
 
     if (view === "institutions") {
-      html += '<div class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Mémoire depuis 2022</h3>";
-      html += "<p>Chaque ligne est une publication officielle. Le résultat observé n’est pas réécrit après coup.</p><ol class=\"desk-timeline\">";
-      (intel.memory || []).slice(0, 24).forEach(function (item) {
-        html += "<li><span>" + esc(deskDate(item.date)) + "</span> ";
+      html += '<section class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Ce que la Banque du Japon a publié</h3>";
+      html += "<p>La frise garde le titre et la date. Elle ne réécrit pas l’histoire après coup.</p><ol class=\"desk-jp-time\">";
+      (intel.memory || []).slice(0, 18).forEach(function (item) {
+        var decision = /décision|guideline|directive/i.test(String(item.kind || "") + " " + String(item.title || ""));
+        html += '<li class="' + (decision ? "is-decision" : "") + '"><span>' + esc(deskDate(item.date)) + "</span>";
         if (item.sourceUrl) html += '<a href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener">' + esc(item.title) + "</a>";
-        else html += esc(item.title);
-        html += '<div class="desk-muted">' + esc(item.institution || "") + " · " + esc(item.kind || "") + "</div></li>";
+        else html += "<strong>" + esc(item.title) + "</strong>";
+        html += "</li>";
       });
-      html += "</ol></div>";
+      html += "</ol></section>";
     }
 
     if (intel.gaps && intel.gaps.length) {
-      html += '<div class="desk-card desk-span-12"><h3>Limites de cette collecte</h3><ul>';
+      html += '<details class="desk-card desk-span-12 desk-jp-gaps"><summary>Ce qui manque encore (' + intel.gaps.length + ")</summary><ul>";
       intel.gaps.slice(0, 8).forEach(function (gap) { html += "<li>" + esc(gap) + "</li>"; });
-      html += "</ul></div>";
+      html += "</ul></details>";
     }
+    html += "</div>";
     return html;
   }
 
@@ -1188,9 +1253,11 @@
       var plan = await api("/api/desk/plan");
       html = '<div class="desk-grid">' + renderPlan(plan.plan) + "</div>";
     } else if (dep.id === "regimes" || dep.id === "policy" || dep.id === "flows" || dep.id === "systemic" || dep.id === "institutions") {
-      main.innerHTML = '<p class="desk-muted">Lecture des sources officielles…</p>';
-      var intel = await api("/api/desk/macro", { timeoutMs: 25000 });
-      html = '<div class="desk-grid">' + renderMacroIntel(dep.id, intel) + "</div>";
+      if (!state.macroIntel) {
+        main.innerHTML = '<p class="desk-muted">Lecture des sources officielles…</p>';
+        state.macroIntel = await api("/api/desk/macro", { timeoutMs: 25000 });
+      }
+      html = '<div class="desk-grid">' + renderMacroIntel(dep.id, state.macroIntel) + "</div>";
     } else if (dep.id === "admin") {
       if (!state.me || !state.me.isAdmin) {
         html = '<div class="desk-card"><p>Réservé admin.</p></div>';
