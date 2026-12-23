@@ -7,7 +7,7 @@
 "use strict";
 
 const { parisParts } = require("./sessions");
-const { runCollect } = require("./collect");
+const { runCollect, refreshQuotes } = require("./collect");
 const { generateReport } = require("./report");
 
 let _timer = null;
@@ -44,6 +44,21 @@ async function tickDesk(options) {
         store.pushError({ kind: "collect", message: day.collectError });
         if (day.collectAttempts < 3) {
           day.collectedAt = null;
+        }
+      }
+    }
+
+    if (day.collectedAt && !paris.weekend && paris.hour < 22) {
+      const snapshot = store.loadSnapshot();
+      const stamp = snapshot && (snapshot.quotesAt || snapshot.generatedAt);
+      const age = stamp ? Date.now() - Date.parse(stamp) : Infinity;
+      if (age > 8 * 60 * 1000) {
+        try {
+          await refreshQuotes({ dataDir, store });
+          day.quotesAt = new Date().toISOString();
+          result.quotes = true;
+        } catch (e) {
+          store.pushError({ kind: "quotes", message: String(e && e.message ? e.message : e) });
         }
       }
     }

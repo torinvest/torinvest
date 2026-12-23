@@ -118,23 +118,75 @@ function collectMissing(snapshot) {
   return missing;
 }
 
-async function collectChronosEvents(dataDir) {
+function parisDateKey(now) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(now || new Date());
+}
+
+function shiftDateKey(dateKey, days) {
+  const stamp = Date.parse(dateKey + "T12:00:00Z") + days * 86400000;
+  return new Date(stamp).toISOString().slice(0, 10);
+}
+
+async function collectChronosEvents(dataDir, now) {
   try {
     const { createChronosStore } = require("../chronos/store");
     const store = createChronosStore(dataDir);
-    if (typeof store.listEvents === "function") {
-      const events = store.listEvents({ limit: 20 }) || [];
-      return { ok: true, source: "chronos", items: events.slice(0, 12) };
+    if (typeof store.loadEventsForYear !== "function") {
+      return { ok: false, source: "chronos", items: [], error: "API Chronos non listable depuis le Desk" };
     }
-    if (typeof store.loadYear === "function") {
-      const year = store.loadYear(new Date().getFullYear());
-      const events = (year && (year.events || year.items)) || [];
-      return { ok: true, source: "chronos", items: events.slice(0, 12) };
-    }
+    const today = parisDateKey(now);
+    const from = shiftDateKey(today, -1);
+    const to = shiftDateKey(today, 7);
+    const years = Array.from(new Set([Number(from.slice(0, 4)), Number(to.slice(0, 4))]));
+    const events = [];
+    years.forEach((year) => {
+      (store.loadEventsForYear(year) || []).forEach((event) => {
+        const date = String((event && event.date) || "").slice(0, 10);
+        if (date >= from && date <= to) {
+          events.push({
+            id: event.id,
+            title: event.title,
+            date,
+            region: event.region || null,
+            source: "chronos",
+          });
+        }
+      });
+    });
+    events.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    return { ok: true, source: "chronos", items: events.slice(0, 12), today };
   } catch (e) {
     return { ok: false, source: "chronos", items: [], error: e.message };
   }
-  return { ok: false, source: "chronos", items: [], error: "API Chronos non listable depuis le Desk" };
+}
+
+async function refreshQuotes(options) {
+  const dataDir = options.dataDir;
+  const store = options.store;
+  const snapshot = store.loadSnapshot();
+  if (!snapshot) return null;
+  const cfg = store.loadConfig();
+  const providers = cfg.providers || {};
+  const worker = providers.worker && providers.worker.enabled !== false
+    ? await connectors.fetchWorkerBlocks(dataDir)
+    : { ok: false, error: "worker disabled" };
+  const gecko = await connectors.fetchCoinGecko(
+    dataDir,
+    !providers.coingecko || providers.coingecko.enabled !== false,
+    cfg.extraCrypto || []
+  );
+  snapshot.quotes = buildWatchlist(cfg, worker, gecko, snapshot.macro || []);
+  const goldQuote = (snapshot.quotes.metals || []).find((q) => q && q.symbol === "XAUUSD") || null;
+  snapshot.chartQuotes = {
+    XAUUSD: goldQuote,
+    DXY: worker && worker.ok ? dxyQuote(worker, worker.retrievedAt) : dxyQuote(null),
+  };
+  snapshot.sessions = marketSessions(new Date());
+  snapshot.quotesAt = new Date().toISOString();
+  snapshot.missing = collectMissing(snapshot);
+  recordChartQuotes(store, snapshot, worker);
+  store.saveSnapshot(snapshot);
+  return snapshot;
 }
 
 async function runCollect(options) {
@@ -269,4 +321,4 @@ async function runCollect(options) {
   return snapshot;
 }
 
-module.exports = { runCollect, buildWatchlist, collectMissing };
+module.exports = { runCollect, refreshQuotes, buildWatchlist, collectMissing, collectChronosEvents };

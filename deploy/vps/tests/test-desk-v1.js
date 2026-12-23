@@ -124,7 +124,25 @@ async function main() {
   assert.ok(snapshot.missing.some((m) => m.id === "XAUUSD" || m.label === "XAUUSD" || m.id === "unrate"));
 
   store.saveSnapshot(snapshot);
+  const { yoyChange } = require("../formation-server/desk/report");
+  const history = [
+    { date: "2025-01-01", value: 100 },
+    { date: "2025-06-01", value: 101 },
+    { date: "2026-01-01", value: 103 },
+  ];
+  assert.strictEqual(yoyChange({ ok: true, history }), 3);
+  assert.strictEqual(yoyChange({ ok: true, history: history.slice(0, 2) }), null);
+
+  snapshot.macro.push({
+    id: "cpi",
+    ok: true,
+    value: 103,
+    period: "2026-01-01",
+    history,
+  });
+  snapshot.calendar = [{ title: "Publication test", date: "2026-12-21" }];
   const det = buildDeterministic(snapshot, null);
+  assert.ok(det.markdown.includes("Inflation CPI sur un an : 3 %"));
   assert.ok(det.markdown.includes("Ce qui s'est passé"));
   assert.ok(det.markdown.includes("À retenir pour un élève"));
   assert.ok(det.markdown.includes("Donnée indisponible"));

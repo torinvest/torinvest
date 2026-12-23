@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var state = { view: "overview", data: null, me: null, macroIntel: null };
+  var state = { view: "overview", data: null, me: null, macroIntel: null, scenarios: null };
 
   function studentAiError(err) {
     var s = String(err || "");
@@ -322,6 +322,27 @@
     return found;
   }
 
+  function baselineLine(item, snap) {
+    var base = item && item.baseline;
+    if (!base) return "Pas encore de chiffres de départ. Ils seront notés au prochain enregistrement.";
+    var bits = [];
+    [["XAUUSD", "Or"], ["EURUSD", "Euro dollar"]].forEach(function (pair) {
+      var q = findQuote(snap, pair[0]);
+      if (!q || !q.ok || base[pair[0]] == null || !isFinite(Number(base[pair[0]])) || Number(base[pair[0]]) === 0) {
+        bits.push(pair[1] + " : comparaison indisponible");
+        return;
+      }
+      var pct = ((Number(q.value) / Number(base[pair[0]])) - 1) * 100;
+      bits.push(pair[1] + " : " + (pct > 0 ? "+" : "") + pct.toFixed(2) + " % depuis ta note");
+    });
+    var real = findMacroRow(snap, "us10y");
+    if (real && real.ok && base.US10Y != null && isFinite(Number(base.US10Y))) {
+      var diff = Number(real.value) - Number(base.US10Y);
+      bits.push("Taux US 10 ans : " + (diff > 0 ? "+" : "") + diff.toFixed(2) + " pt depuis ta note");
+    } else bits.push("Taux US 10 ans : comparaison indisponible");
+    return bits.join(" · ");
+  }
+
   function findMacroRow(snapshot, id) {
     return ((snapshot && snapshot.macro) || []).find(function (row) {
       return row && row.id === id;
@@ -506,6 +527,38 @@
       html += quoteCard(snap, symbol);
     });
     html += "</div></div>";
+    var todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+    var events = ((snap && snap.calendar) || []).filter(function (ev) {
+      return String(ev.date || ev.start || "").slice(0, 10) === todayKey;
+    });
+    html += '<div class="desk-card desk-span-12 desk-dayboard"><h3>Rendez-vous du jour</h3>';
+    if (!events.length) html += "<p>Donnée indisponible — aucun rendez-vous daté d’aujourd’hui dans la collecte. Aucune heure n’est inventée.</p>";
+    else {
+      html += '<div class="desk-day-events">';
+      events.forEach(function (ev, idx) {
+        html += '<article class="desk-day-event" style="animation-delay:' + idx * 60 + 'ms"><span>' + esc(ev.date || todayKey) + "</span><b>" + esc(ev.title || ev.name || "Événement") + "</b></article>";
+      });
+      html += "</div>";
+    }
+    html += '<p class="desk-muted">Cours repris ' + esc(shortDate(snap.quotesAt || snap.generatedAt)) + ".</p></div>";
+    var real = findMacroRow(snap, "real10y");
+    html += '<div class="desk-card desk-span-12 desk-trio-read"><h3>Or, dollar, taux réel</h3><div class="desk-trio-grid">';
+    [["XAUUSD", "Or"], ["DXY", "Dollar"], ["EURUSD", "Euro dollar"]].forEach(function (pair) {
+      var q = findQuote(snap, pair[0]);
+      html += '<div><span>' + esc(pair[1]) + "</span><b>" + (q && q.ok ? esc(chartNumber(q.value, 2)) : "Donnée indisponible") + "</b>";
+      html += "<small>" + (q && q.ok && q.changePct != null ? esc((q.changePct > 0 ? "+" : "") + Number(q.changePct).toFixed(2) + " %") : "variation indisponible") + "</small></div>";
+    });
+    html += '<div><span>Taux réel US 10 ans</span><b>' + (real && real.ok ? esc(chartNumber(real.value, 2)) + " %" : "Donnée indisponible") + "</b><small>" + esc((real && real.period) || "série officielle") + "</small></div>";
+    html += '</div><p class="desk-muted">Ces quatre chiffres se lisent ensemble. Un seul ne dit pas pourquoi le prix a bougé.</p></div>';
+    var openScenarios = (((state.scenarios && state.scenarios.scenarios) || {}).items || []).filter(function (item) { return item && item.status !== "invalidated"; }).slice(0, 3);
+    html += '<div class="desk-card desk-span-12"><h3>Tes hypothèses, face aux chiffres</h3>';
+    if (!openScenarios.length) html += '<p class="desk-muted">Aucun scénario ouvert. Tu peux en écrire un dans Mes scénarios.</p>';
+    openScenarios.forEach(function (item) {
+      html += '<article class="desk-hyp"><b>' + esc(item.title) + "</b>";
+      html += "<p>" + esc(baselineLine(item, snap)) + "</p>";
+      html += '<p class="desk-muted">Invalidation notée : ' + esc(item.invalidation || "Donnée indisponible") + ". L’écart ne tranche pas à ta place.</p></article>";
+    });
+    html += '<p><button type="button" class="desk-goto" data-view="scenarios">Ouvrir mes scénarios</button></p></div>';
     html += '<div class="desk-card desk-span-12"><h3>À lire</h3><div class="desk-news-list">';
     var news = ((payload.news && payload.news.items) || snap.news || []).slice(0, 5);
     if (!news.length) html += "<p>Donnée indisponible — aucun titre officiel collecté.</p>";
@@ -698,7 +751,7 @@
     var unemp = fredOf(intel, "jpUnemp");
     var regime = intel.regime || {};
     var asks = {
-      regimes: "Où en sont les taux japonais, et pourquoi le régime reste ouvert ?",
+      regimes: "Où en sont les taux, l’inflation et le PIB japonais ?",
       policy: "Que fait la Banque du Japon, et que sait-on du budget ?",
       flows: "Qui a acheté ou vendu des titres cette semaine ?",
       systemic: "Quels risques sont mesurables avec les données du jour ?",
@@ -719,6 +772,8 @@
       html += kpi("Écart 10 ans − 2 ans", kpiValue(spread, 2) + (spread && spread.ok ? " pt" : ""), "calcul sur la courbe");
       html += kpi("Chômage", kpiValue(unemp, 1) + (unemp && unemp.ok ? " %" : ""), unemp && unemp.ok ? deskDate(unemp.period) : "indisponible");
       html += kpi("USDJPY", kpiValue(usdjpy, 1), usdjpy && usdjpy.ok ? "cours collecté" : "indisponible");
+      html += kpi("Inflation sur un an", intel.inflation && intel.inflation.ok ? esc(chartNumber(intel.inflation.value, 1)) + " %" : "—", intel.inflation && intel.inflation.ok ? intel.inflation.period : "indisponible");
+      html += kpi("PIB réel", intel.growth && intel.growth.ok ? esc(chartNumber(intel.growth.value, 1)) + " %" : "—", intel.growth && intel.growth.ok ? intel.growth.period + " · trimestre" : "indisponible");
       html += "</div>";
       html += '<div class="desk-jp-grid">';
       html += '<section class="desk-card">' + layerTag("fait") + "<h3>Courbe des taux japonais</h3>" + curveSvg(curve);
@@ -727,13 +782,14 @@
         html += '<p class="desk-muted">JGB 10 ans. ' + esc(pathNote(curve.history, "y10", " %")) + "</p>";
       }
       html += "</section>";
-      html += '<section class="desk-card">' + layerTag(regime.layer) + "<h3>Pourquoi le régime n’est pas classé</h3>";
-      html += "<p>Il manque la croissance et l’inflation à jour. Le Desk n’invente pas un régime à leur place.</p>";
+      html += '<section class="desk-card">' + layerTag(regime.layer) + "<h3>" + (regime.label && regime.label !== "Non classé" ? "Lecture du régime" : "Pourquoi le régime n’est pas classé") + "</h3>";
+      html += "<p>" + (regime.label && regime.label !== "Non classé" ? "La lecture s’appuie sur l’inflation et le PIB officiels. Elle reste une interprétation." : "Il manque la croissance ou l’inflation à jour. Le Desk n’invente pas un régime à leur place.") + "</p>";
       html += '<div class="desk-jp-pills">';
       html += '<span class="is-ok">Taux 10 ans visibles</span>';
-      html += '<span class="is-miss">Inflation indisponible</span>';
-      html += '<span class="is-miss">PIB indisponible</span>';
+      html += intel.inflation && intel.inflation.ok ? '<span class="is-ok">Inflation ' + esc(chartNumber(intel.inflation.value, 1)) + " %</span>" : '<span class="is-miss">Inflation indisponible</span>';
+      html += intel.growth && intel.growth.ok ? '<span class="is-ok">PIB ' + esc(chartNumber(intel.growth.value, 1)) + " %</span>" : '<span class="is-miss">PIB indisponible</span>';
       html += "</div>";
+      if (intel.inflation && intel.inflation.note) html += '<p class="desk-muted">' + esc(intel.inflation.note) + "</p>";
       html += '<p class="desk-muted">' + esc(regime.reason || "") + "</p>";
       html += "</section></div>";
       html += '<div class="desk-jp-spreads">';
@@ -1261,6 +1317,7 @@
       html += "<h3>" + esc(item.title) + "</h3>";
       html += "<p>" + esc(item.facts || "Faits non renseignés") + "</p>";
       html += '<p class="desk-muted">Invalidation : ' + esc(item.invalidation || "Donnée indisponible") + "</p>";
+      html += "<p>" + esc(baselineLine(item, payload && payload.snapshot ? payload.snapshot : (state.data && state.data.snapshot))) + "</p>";
       html += '<div class="desk-scenario-actions">';
       if (!dead) html += '<button type="button" class="sc-invalidate" data-id="' + esc(item.id) + '">Marquer invalidé</button>';
       html += '<button type="button" class="sc-delete" data-id="' + esc(item.id) + '">Retirer</button></div></article>';
@@ -1388,6 +1445,10 @@
     var dep = currentDep(state.data.departments) || { id: "overview", title: "Aujourd’hui", status: "v1" };
     var html = "";
     if (dep.id === "overview") {
+      if (!state.scenarios) {
+        try { state.scenarios = await api("/api/desk/scenarios"); }
+        catch (e) { state.scenarios = { scenarios: { items: [] } }; }
+      }
       html = '<div class="desk-grid">' + renderToday(state.data) + "</div>";
     } else if (dep.id === "macro" || dep.id === "liquidity" || dep.id === "forex" || dep.id === "gold" || dep.id === "crypto" || dep.id === "energy" || dep.id === "news" || dep.id === "cbanks" || dep.id === "calendar" || dep.id === "memory" || dep.id === "intermarket" || dep.id === "quant") {
       html = '<div class="desk-grid">' + renderTopic(dep, state.data) + "</div>";
@@ -1422,10 +1483,19 @@
       html = '<div class="desk-grid">' + renderPlanned(dep) + "</div>";
     }
     main.innerHTML = html;
+    animateDesk();
     bind();
     if (dep.id === "morning" && state.data && state.data.latestReport && document.getElementById("desk-report-body")) {
       await openReport(state.data.latestReport.dateKey);
     }
+  }
+
+  function animateDesk() {
+    var nodes = document.querySelectorAll("#desk-main .desk-card, #desk-main .desk-read-card, #desk-main .desk-jp-kpi, #desk-main .desk-scan-card, #desk-main .desk-scenario-card, #desk-main .desk-chart-card, #desk-main .desk-day-event, #desk-main .desk-jp-scenario");
+    nodes.forEach(function (node, index) {
+      node.style.setProperty("--desk-i", String(index % 12));
+      node.classList.add("desk-anim");
+    });
   }
 
   function bind() {
@@ -1475,6 +1545,7 @@
             return api("/api/desk/scenarios", { method: "PUT", body: JSON.stringify({ items: items }) });
           })
           .then(function () {
+            state.scenarios = null;
             return paint();
           })
           .catch(fail);
@@ -1495,6 +1566,7 @@
             return api("/api/desk/scenarios", { method: "PUT", body: JSON.stringify({ items: items }) });
           })
           .then(function () {
+            state.scenarios = null;
             return paint();
           })
           .catch(fail);

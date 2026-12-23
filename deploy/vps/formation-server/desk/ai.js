@@ -279,6 +279,8 @@ function buildResearchPrompt(snapshot, deterministic) {
       url: n.url,
     })),
     missing: snapshot.missing,
+    calendar: snapshot.calendar || [],
+    quotesAt: snapshot.quotesAt || snapshot.generatedAt,
     providers: snapshot.providers,
   };
   return (
@@ -289,6 +291,8 @@ function buildResearchPrompt(snapshot, deterministic) {
     "Utilise UNIQUEMENT les faits JSON ci-dessous. Tu peux t'aider du contexte Worker seulement s'il confirme ces faits.\n" +
     "Interdiction d'inventer un prix, une news, une statistique ou une citation.\n" +
     "Si une donnée manque, écris « Donnée indisponible » et dis pourquoi en langage simple.\n" +
+    "Pour le CPI et le PCE, donne le glissement sur un an seulement s'il est dans les faits de secours. N'invente pas ce pourcentage.\n" +
+    "Cite les rendez-vous du calendrier seulement s'ils figurent dans les faits. N'invente aucune heure.\n" +
     "Pour chaque rubrique : 1) Ce qui s'est passé. 2) Pourquoi ça compte pour comprendre le marché. 3) Ce qu'il ne faut pas en conclure.\n" +
     "Termine chaque rubrique, ne coupe pas le rapport au milieu.\n" +
     "Aucun ordre de marché, aucune promesse de rentabilité.\n" +

@@ -235,6 +235,7 @@ function createDeskStore(dataDir) {
       facts: String((item && item.facts) || "").slice(0, 2000),
       invalidation: String((item && item.invalidation) || "").slice(0, 1000),
       status,
+      baseline: item && item.baseline && typeof item.baseline === "object" ? item.baseline : null,
       createdAt: (item && item.createdAt) || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
