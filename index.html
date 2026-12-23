@@ -1247,6 +1247,60 @@
       gap: 14px;
     }
 
+    .news-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(255,180,0,.85), transparent);
+      animation: news-scan 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .news-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .news-card-head .card-title { margin: 0; }
+
+    .news-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .news-live i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #15d16b;
+      box-shadow: 0 0 0 0 rgba(21,209,107,.55);
+      animation: news-pulse 1.8s ease-out infinite;
+    }
+
+    .news-card-lead,
+    .news-updated {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+
+    .news-updated { margin: 12px 0 0; }
+
     .news-list {
       list-style: none;
       display: grid;
@@ -1260,6 +1314,85 @@
       background: rgba(0,0,0,.18);
       padding: 12px;
       border-radius: 14px;
+    }
+
+    .news-item {
+      display: grid;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: news-in .55s ease forwards;
+    }
+
+    .news-item.is-high {
+      border-color: rgba(255,180,0,.38);
+      background: linear-gradient(135deg, rgba(255,180,0,.08), rgba(0,0,0,.18));
+    }
+
+    .news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .news-impact {
+      border-radius: 999px;
+      padding: 2px 7px;
+      border: 1px solid rgba(255,255,255,.12);
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .news-impact.high {
+      color: #1a1204;
+      background: var(--gold);
+      border-color: transparent;
+    }
+
+    .news-impact.medium {
+      color: var(--gold);
+      border-color: rgba(255,180,0,.35);
+    }
+
+    .news-title {
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    a.news-title:hover { color: var(--gold); }
+
+    .news-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,180,0,.32);
+    }
+
+    @keyframes news-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes news-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(21,209,107,.5); }
+      70% { box-shadow: 0 0 0 8px rgba(21,209,107,0); }
+      100% { box-shadow: 0 0 0 0 rgba(21,209,107,0); }
+    }
+
+    @keyframes news-scan {
+      0%, 100% { transform: translateY(-30%); opacity: .25; }
+      50% { transform: translateY(30%); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .news-card::before,
+      .news-live i,
+      .news-item { animation: none; }
+      .news-item { opacity: 1; transform: none; }
+      .news-item:hover { transform: none; }
     }
 
     .contact-card {
@@ -1900,11 +2033,16 @@
               guerres commerciales, Japon, Chine, Fed, BCE et cycles de liquidité.
             </p>
           </article>
-          <article class="card">
-            <h3 class="card-title">News marchés</h3>
+          <article class="card news-card">
+            <div class="news-card-head">
+              <h3 class="card-title">News marchés</h3>
+              <span class="news-live"><i aria-hidden="true"></i> Flux en direct</span>
+            </div>
+            <p class="news-card-lead">Titres en français. Le lien ouvre l’article d’origine.</p>
             <ul id="news-list" class="news-list">
               <li>Chargement des news marchés...</li>
             </ul>
+            <p class="news-updated" id="news-updated"></p>
           </article>
         </div>
       </section>
@@ -2049,46 +2187,149 @@
       }
     }
 
+    function newsImpactLabel(impact) {
+      if (impact === "HIGH") return "Impact élevé";
+      if (impact === "MEDIUM") return "Impact moyen";
+      if (impact === "LOW") return "Impact faible";
+      return "";
+    }
+
+    function newsWhen(iso) {
+      if (!iso) return "";
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleString("fr-FR", {
+        timeZone: "Europe/Paris",
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    async function translateNewsTitle(title) {
+      const source = String(title || "").trim();
+      if (!source) return source;
+      const cacheKey = "torinvest-news-fr:" + source;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return cached;
+      } catch (e) {}
+      try {
+        const resp = await fetch(
+          "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(source) + "&langpair=en|fr",
+          { headers: { Accept: "application/json" } }
+        );
+        if (!resp.ok) return source;
+        const data = await resp.json();
+        const text = data && data.responseData && data.responseData.translatedText
+          ? String(data.responseData.translatedText).trim()
+          : "";
+        if (!text || /MYMEMORY WARNING/i.test(text)) return source;
+        try { sessionStorage.setItem(cacheKey, text); } catch (e) {}
+        return text;
+      } catch (e) {
+        return source;
+      }
+    }
+
+    function renderNews(items, updatedAt) {
+      const list = document.getElementById("news-list");
+      const updated = document.getElementById("news-updated");
+      if (!list) return;
+      list.innerHTML = "";
+      if (!items.length) {
+        list.innerHTML = "<li>Aucune news disponible pour le moment.</li>";
+        if (updated) updated.textContent = "";
+        return;
+      }
+      items.forEach(function (item, index) {
+        const li = document.createElement("li");
+        li.className = "news-item" + (item.impact === "HIGH" ? " is-high" : "");
+        li.style.animationDelay = (index * 90) + "ms";
+
+        const meta = document.createElement("div");
+        meta.className = "news-meta";
+        const impact = newsImpactLabel(item.impact);
+        if (impact) {
+          const badge = document.createElement("span");
+          badge.className = "news-impact " + String(item.impact || "").toLowerCase();
+          badge.textContent = impact;
+          meta.appendChild(badge);
+        }
+        const source = document.createElement("span");
+        source.textContent = item.source || "Source";
+        meta.appendChild(source);
+        const when = newsWhen(item.publishedAt);
+        if (when) {
+          const time = document.createElement("span");
+          time.textContent = when;
+          meta.appendChild(time);
+        }
+        li.appendChild(meta);
+
+        const title = item.titleFr || item.title || "News";
+        const link = item.url || item.link || "";
+        if (link) {
+          const a = document.createElement("a");
+          a.className = "news-title";
+          a.href = link;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = title;
+          li.appendChild(a);
+        } else {
+          const span = document.createElement("span");
+          span.className = "news-title";
+          span.textContent = title;
+          li.appendChild(span);
+        }
+        list.appendChild(li);
+      });
+      if (updated) {
+        const stamp = newsWhen(updatedAt);
+        updated.textContent = stamp ? "Mis à jour le " + stamp + " · heure de Paris" : "";
+      }
+    }
+
     async function loadNews() {
       const list = document.getElementById("news-list");
       const riskEl = document.getElementById("stat-news-risk");
       if (!list) return;
 
       try {
-        const resp = await fetch(WORKER + "/news/latest", { headers: { "Accept": "application/json" } });
-        if (!resp.ok) throw new Error("HTTP " + resp.status);
-        const data = await resp.json();
-        const items = Array.isArray(data.items) ? data.items.slice(0, 5) : [];
+        let data = null;
+        try {
+          const local = await fetch("/.netlify/functions/news-marches", { headers: { Accept: "application/json" } });
+          if (local.ok) data = await local.json();
+        } catch (e) {}
+
+        if (!data || !Array.isArray(data.items)) {
+          const resp = await fetch(WORKER + "/news/latest", { headers: { Accept: "application/json" } });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const raw = await resp.json();
+          const pool = Array.isArray(raw.items) ? raw.items.slice() : [];
+          pool.sort(function (a, b) {
+            const rank = function (item) {
+              let score = item && item.impact === "HIGH" ? 20 : item && item.impact === "MEDIUM" ? 8 : 0;
+              if (item && (item.category === "MACRO" || item.category === "MARKETS")) score += 12;
+              return score;
+            };
+            return rank(b) - rank(a);
+          });
+          const items = pool.slice(0, 5);
+          for (let i = 0; i < items.length; i++) {
+            items[i].titleFr = await translateNewsTitle(items[i].title);
+          }
+          data = { items: items, risk: raw.risk, updatedAt: raw.updatedAt };
+        }
 
         if (riskEl) {
           const risk = data.risk || {};
           riskEl.textContent = risk.regime ? risk.regime.replace("RISQUE_", "") : "--";
         }
 
-        list.innerHTML = "";
-
-        if (!items.length) {
-          list.innerHTML = "<li>Aucune news disponible pour le moment.</li>";
-          return;
-        }
-
-        for (const item of items) {
-          const li = document.createElement("li");
-          const impact = item.impact ? "[" + item.impact + "] " : "";
-          const source = item.source ? item.source + " — " : "";
-          const link = item.url || item.link || "";
-          if (link) {
-            const a = document.createElement("a");
-            a.href = link;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.textContent = impact + source + (item.title || "News");
-            li.appendChild(a);
-          } else {
-            li.textContent = impact + source + (item.title || "News");
-          }
-          list.appendChild(li);
-        }
+        renderNews(Array.isArray(data.items) ? data.items.slice(0, 5) : [], data.updatedAt);
       } catch (e) {
         list.innerHTML = "<li>Erreur lors du chargement des news marchés.</li>";
       }
