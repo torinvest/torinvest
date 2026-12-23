@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const DISCORD_LIMIT = 1900;
+const DISCORD_HARD_LIMIT = 2000;
 
 function webhookCandidates(dataDir) {
   const extra = String(process.env.FORGE_DESK_DISCORD_WEBHOOK_FILE || "").trim();
@@ -62,20 +63,32 @@ function splitDiscordText(text, limit) {
   return chunks;
 }
 
+function reportHeader(dateKey) {
+  return (
+    "**Rapport Desk — " +
+    String(dateKey || "") +
+    "**\nLecture pédagogique. Aucun ordre d’achat ou de vente.\n" +
+    "https://app.torinvest-trading.com/desk.html"
+  );
+}
+
 function reportMessages(report) {
   const body = studentMarkdown(report && report.markdown);
-  const header =
-    "**Rapport Desk — " +
-    String((report && report.dateKey) || "") +
-    "**\nLecture pédagogique. Aucun ordre d’achat ou de vente.\n" +
-    "https://app.torinvest-trading.com/desk.html";
-  const parts = splitDiscordText(body);
+  const header = reportHeader(report && report.dateKey);
+  const firstPrefix = header + " (99/99)\n\n";
+  const nextPrefix = "**Rapport Desk — suite (99/99)**\n\n";
+  const reserve = Math.max(firstPrefix.length, nextPrefix.length);
+  const parts = splitDiscordText(body, Math.max(400, DISCORD_LIMIT - reserve));
   if (!parts.length) return [header + "\n\nDonnée indisponible — rapport vide."];
-  return parts.map((part, index) => {
+  const messages = parts.map((part, index) => {
     const label = parts.length > 1 ? " (" + (index + 1) + "/" + parts.length + ")" : "";
     if (index === 0) return header + label + "\n\n" + part;
     return "**Rapport Desk — suite" + label + "**\n\n" + part;
   });
+  if (messages.some((message) => message.length > DISCORD_HARD_LIMIT)) {
+    throw new Error("discord_message_trop_long");
+  }
+  return messages;
 }
 
 function postedPath(dataDir) {
@@ -109,7 +122,15 @@ async function postWebhook(url, content) {
     return postWebhook(url, content);
   }
   if (res.status === 204 || (res.status >= 200 && res.status < 300)) return;
-  throw new Error("discord_http_" + res.status);
+  let detail = "";
+  try {
+    detail = String(await res.text())
+      .replace(/https:\/\/\S+/gi, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 180);
+  } catch (_) {}
+  throw new Error("discord_http_" + res.status + (detail ? " " + detail : ""));
 }
 
 async function publishReportToDiscord(options) {
