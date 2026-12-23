@@ -23,7 +23,7 @@ fetch "$RAW/la-forge/js/forge-brand.js" "$APP_DIR/public/js/forge-brand.js"
 fetch "$RAW/la-forge/js/forge-desk.js" "$APP_DIR/public/js/forge-desk.js"
 fetch "$RAW/la-forge/css/forge-desk.css" "$APP_DIR/public/css/forge-desk.css"
 fetch "$RAW/deploy/vps/formation-server/routes-desk.js" "$APP_DIR/server-patches/routes-desk.js"
-for f in config.js http.js store.js sessions.js connectors.js collect.js charts.js report.js ai.js scheduler.js; do
+for f in config.js http.js store.js sessions.js connectors.js collect.js charts.js report.js ai.js scheduler.js japan-intel.js; do
   fetch "$RAW/deploy/vps/formation-server/desk/$f" "$APP_DIR/server-patches/desk/$f"
 done
 fetch "$RAW/deploy/vps/wire-formation-server-patches.js" "$APP_DIR/wire-formation-server-patches.js"
@@ -91,6 +91,14 @@ grep -q 'desk-path' "$APP_DIR/public/css/forge-desk.css" && echo "OK parcours vi
 }
 grep -q 'liveSessions' "$APP_DIR/public/js/forge-desk.js" && echo "OK séances en direct" || {
   echo "FAIL forge-desk.js fige encore la séance de la collecte"
+  exit 1
+}
+grep -q 'renderMacroIntel' "$APP_DIR/public/js/forge-desk.js" && echo "OK intelligence macro" || {
+  echo "FAIL forge-desk.js sans intelligence macro"
+  exit 1
+}
+test -f "$APP_DIR/server-patches/desk/japan-intel.js" && echo "OK japan-intel.js" || {
+  echo "FAIL japan-intel.js absent"
   exit 1
 }
 grep -q 'Asie' "$APP_DIR/server-patches/desk/sessions.js" && echo "OK horaires Sydney et Asie" || {

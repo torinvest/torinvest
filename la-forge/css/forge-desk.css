@@ -430,7 +430,29 @@
 @media (prefers-reduced-motion: reduce) {
   .desk-radar i, .desk-beat, .desk-scan-card, .desk-scenario-card, .desk-chart-card, .desk-read-card, .desk-report-block, .desk-session.is-on i, .desk-beat.is-hot .desk-beat-dot, .desk-chart-svg polyline { animation: none; stroke-dashoffset: 0; }
 }
+.desk-layer {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: var(--desk-gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.desk-zone-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.desk-zone {
+  border: 1px solid var(--desk-line);
+  border-radius: 12px;
+  padding: 0.7rem;
+  background: #0c0c14;
+}
+.desk-zone strong { display: block; color: #fff; }
+.desk-zone span { color: var(--desk-muted); font-size: 0.75rem; }
+.desk-timeline { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+.desk-timeline li { margin: 0 0 0.7rem; }
+.desk-timeline span { color: var(--desk-gold); font-size: 0.75rem; }
+.desk-timeline a { color: #ececf4; }
 @media (max-width: 980px) {
+  .desk-zone-grid { grid-template-columns: 1fr 1fr; }
   .desk-hero { grid-template-columns: 1fr; }
   .desk-layout { grid-template-columns: 1fr; }
   .desk-side { border-right: 0; border-bottom: 1px solid var(--desk-line); }

@@ -253,6 +253,15 @@ async function runCollect(options) {
   snapshot.missing = collectMissing(snapshot);
   snapshot.ok = providerStatus.some((p) => p.ok);
   recordChartQuotes(store, snapshot, worker);
+  try {
+    const japan = require("./japan-intel");
+    const raw = await japan.collectJapan(dataDir);
+    snapshot.japanCollectedAt = raw.collectedAt;
+    snapshot.japanGaps = raw.gaps || [];
+  } catch (e) {
+    snapshot.japanCollectedAt = null;
+    snapshot.japanGaps = [String(e && e.message ? e.message : e)];
+  }
   store.saveSnapshot(snapshot);
   if (!snapshot.ok) {
     store.pushError({ kind: "collect", message: "Aucun fournisseur OK", providers: providerStatus });

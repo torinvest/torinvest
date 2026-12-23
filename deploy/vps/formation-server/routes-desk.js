@@ -159,6 +159,20 @@ function createDeskRouter(options) {
     res.json({ ok: true, observation: obs });
   });
 
+  router.get("/api/desk/macro", requireAuth, requirePremium, async (req, res) => {
+    try {
+      const japan = require("./desk/japan-intel");
+      const intel = await japan.getJapanIntel(dataDir, store.loadSnapshot() || {}, { refreshIfStale: true });
+      res.json(intel);
+    } catch (e) {
+      res.status(502).json({
+        ok: false,
+        error: "macro_unavailable",
+        message: String(e && e.message ? e.message : e),
+      });
+    }
+  });
+
   router.get("/api/desk/scenarios", requireAuth, requirePremium, (req, res) => {
     const email = normalizeEmail(sessionUser(req).email);
     res.json({ ok: true, scenarios: store.loadScenarios(email) });
