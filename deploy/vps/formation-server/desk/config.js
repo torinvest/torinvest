@@ -25,6 +25,11 @@ const DEPARTMENTS = [
   { id: "review", num: 18, title: "Mon plan", status: "v1", blurb: "Notes privées, pas un ordre" },
   { id: "memory", num: 19, title: "Archives", status: "v1", blurb: "Les rapports déjà publiés" },
   { id: "admin", num: 20, title: "Administration", status: "v1", blurb: "Réservé à l’équipe" },
+  { id: "regimes", num: 21, title: "Régimes économiques", status: "v1", blurb: "Japon d’abord, sans certitude" },
+  { id: "policy", num: 22, title: "Politiques économiques", status: "v1", blurb: "Banque centrale et budget, séparés" },
+  { id: "flows", num: 23, title: "Flux de capitaux mondiaux", status: "v1", blurb: "Flux et encours, sans les confondre" },
+  { id: "systemic", num: 24, title: "Risques systémiques", status: "v1", blurb: "Scores seulement s’ils sont calculables" },
+  { id: "institutions", num: 25, title: "Observatoire institutionnel", status: "v1", blurb: "Publications officielles, avec la source" },
 ];
 
 const WATCHLIST = {
