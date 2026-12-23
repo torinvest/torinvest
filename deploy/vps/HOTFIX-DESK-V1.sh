@@ -97,6 +97,10 @@ grep -q 'renderMacroIntel' "$APP_DIR/public/js/forge-desk.js" && echo "OK intell
   echo "FAIL forge-desk.js sans intelligence macro"
   exit 1
 }
+grep -q 'desk-change' "$APP_DIR/public/css/forge-desk.css" && echo "OK blocs visibles" || {
+  echo "FAIL forge-desk.css sans blocs visibles"
+  exit 1
+}
 grep -q 'desk-dayboard' "$APP_DIR/public/js/forge-desk.js" && echo "OK page du jour" || {
   echo "FAIL forge-desk.js sans rendez-vous du jour"
   exit 1
