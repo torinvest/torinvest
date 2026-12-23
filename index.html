@@ -1245,6 +1245,124 @@
       display: grid;
       grid-template-columns: 1.2fr .8fr;
       gap: 14px;
+      align-items: stretch;
+    }
+
+    .axes-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .news-stage {
+      margin-top: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      border: 1px solid rgba(255,180,0,.16);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,180,0,.1), transparent 42%),
+        rgba(0,0,0,.22);
+      padding: 14px 14px 12px;
+      overflow: hidden;
+    }
+
+    .news-radar {
+      position: relative;
+      width: min(100%, 320px);
+      aspect-ratio: 1;
+      margin: 4px auto 8px;
+    }
+
+    .news-radar-ring,
+    .news-radar-sweep {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,180,0,.22);
+      pointer-events: none;
+    }
+
+    .news-radar-ring.outer { inset: 2%; border-color: rgba(255,255,255,.08); }
+    .news-radar-ring.mid { inset: 22%; }
+
+    .news-radar-sweep {
+      inset: 2%;
+      border: 0;
+      background: conic-gradient(from 0deg, rgba(255,180,0,.28), transparent 28%);
+      animation: news-sweep 7s linear infinite;
+      mask-image: radial-gradient(circle, transparent 58%, #000 59%);
+    }
+
+    .news-radar-core {
+      position: absolute;
+      inset: 34%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px;
+      background: rgba(8,8,14,.88);
+      border: 1px solid rgba(255,180,0,.35);
+      box-shadow: 0 0 24px rgba(255,180,0,.12);
+    }
+
+    .news-radar-core span {
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .news-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,16,.92);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 1.2;
+      cursor: pointer;
+      max-width: 92px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .news-node.is-focus,
+    .news-node:hover {
+      border-color: rgba(255,180,0,.7);
+      color: #1a1204;
+      background: var(--gold);
+    }
+
+    .news-focus-title {
+      margin: 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.4;
+      min-height: 2.8em;
+    }
+
+    .news-focus-meta,
+    .news-stage-note {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .news-item.is-focus {
+      border-color: rgba(255,180,0,.62);
+      box-shadow: 0 0 0 1px rgba(255,180,0,.18);
+    }
+
+    @keyframes news-sweep {
+      to { transform: rotate(360deg); }
     }
 
     .news-card {
@@ -1390,9 +1508,14 @@
     @media (prefers-reduced-motion: reduce) {
       .news-card::before,
       .news-live i,
-      .news-item { animation: none; }
+      .news-item,
+      .news-radar-sweep { animation: none; }
       .news-item { opacity: 1; transform: none; }
       .news-item:hover { transform: none; }
+    }
+
+    @media (max-width: 1050px) {
+      .news-stage { min-height: 320px; }
     }
 
     .contact-card {
@@ -2026,12 +2149,27 @@
         </div>
 
         <div class="research-grid">
-          <article class="card">
+          <article class="card axes-card">
             <h3 class="card-title">Axes d’analyse prioritaires</h3>
             <p class="card-text">
               Gold, Forex, indices, crypto, US10Y, DXY, VIX, HYG/LQD, tensions géopolitiques,
               guerres commerciales, Japon, Chine, Fed, BCE et cycles de liquidité.
             </p>
+            <div class="news-stage" id="news-stage">
+              <div class="news-radar" id="news-radar">
+                <span class="news-radar-ring outer"></span>
+                <span class="news-radar-ring"></span>
+                <span class="news-radar-ring mid"></span>
+                <span class="news-radar-sweep"></span>
+                <div class="news-radar-core">
+                  <span>Flux</span>
+                </div>
+                <div id="news-radar-nodes"></div>
+              </div>
+              <p class="news-focus-title" id="news-focus-title">Lecture des titres en cours…</p>
+              <p class="news-focus-meta" id="news-focus-meta"></p>
+              <p class="news-stage-note">Le sujet est lu dans le titre affiché. Ce n’est pas un signal de marché.</p>
+            </div>
           </article>
           <article class="card news-card">
             <div class="news-card-head">
@@ -2233,6 +2371,110 @@
       }
     }
 
+    var newsFocusTimer = null;
+    var newsFocusIndex = 0;
+    var newsFocusItems = [];
+    var newsFocusPaused = false;
+
+    function newsThemeCandidates(item) {
+      const title = String((item && (item.titleFr || item.title)) || "");
+      const rules = [
+        [/missile/i, "Missile"],
+        [/chine|pékin|beijing/i, "Chine"],
+        [/ukraine|ukrainien/i, "Ukraine"],
+        [/russ/i, "Russie"],
+        [/japon/i, "Japon"],
+        [/états-unis|américain|washington/i, "États-Unis"],
+        [/union européenne|\bue\b|europe/i, "Europe"],
+        [/inflation/i, "Inflation"],
+        [/taux|intérêt/i, "Taux"],
+        [/puce|semi-conduct/i, "Puces"],
+        [/\bor\b|gold/i, "Or"],
+        [/pétrole|\boil\b/i, "Pétrole"],
+        [/iran/i, "Iran"],
+        [/fed\b|bce|banque centrale/i, "Banques centrales"],
+      ];
+      const found = [];
+      for (let i = 0; i < rules.length; i++) {
+        if (rules[i][0].test(title)) found.push(rules[i][1]);
+      }
+      if (item && item.category === "MACRO") found.push("Macro");
+      if (item && item.category === "MARKETS") found.push("Marchés");
+      if (item && item.category === "GEOPOLITICS") found.push("Géopolitique");
+      found.push("Marchés");
+      return found;
+    }
+
+    function newsTheme(item, used) {
+      const found = newsThemeCandidates(item);
+      if (used) {
+        for (let i = 0; i < found.length; i++) {
+          if (!used[found[i]]) return found[i];
+        }
+      }
+      return found[0];
+    }
+
+    function setNewsFocus(index) {
+      if (!newsFocusItems.length) return;
+      newsFocusIndex = (index + newsFocusItems.length) % newsFocusItems.length;
+      const item = newsFocusItems[newsFocusIndex];
+      const titleEl = document.getElementById("news-focus-title");
+      const metaEl = document.getElementById("news-focus-meta");
+      if (titleEl) titleEl.textContent = item.titleFr || item.title || "News";
+      if (metaEl) {
+        const bits = [newsTheme(item), newsImpactLabel(item.impact), item.source].filter(Boolean);
+        metaEl.textContent = bits.join(" · ");
+      }
+      document.querySelectorAll(".news-item").forEach(function (node, i) {
+        node.classList.toggle("is-focus", i === newsFocusIndex);
+      });
+      document.querySelectorAll(".news-node").forEach(function (node, i) {
+        node.classList.toggle("is-focus", i === newsFocusIndex);
+      });
+    }
+
+    function renderNewsStage(items) {
+      const nodes = document.getElementById("news-radar-nodes");
+      const titleEl = document.getElementById("news-focus-title");
+      if (newsFocusTimer) {
+        clearInterval(newsFocusTimer);
+        newsFocusTimer = null;
+      }
+      newsFocusItems = items || [];
+      newsFocusIndex = 0;
+      if (nodes) nodes.innerHTML = "";
+      if (!newsFocusItems.length) {
+        if (titleEl) titleEl.textContent = "Aucun titre à lire pour le moment.";
+        return;
+      }
+      const usedThemes = {};
+      newsFocusItems.forEach(function (item, index) {
+        if (!nodes) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "news-node";
+        const theme = newsTheme(item, usedThemes);
+        usedThemes[theme] = true;
+        btn.textContent = theme;
+        const angle = (-90 + (360 / newsFocusItems.length) * index) * Math.PI / 180;
+        btn.style.left = (50 + Math.cos(angle) * 42) + "%";
+        btn.style.top = (50 + Math.sin(angle) * 42) + "%";
+        btn.addEventListener("click", function () {
+          newsFocusPaused = true;
+          setNewsFocus(index);
+        });
+        nodes.appendChild(btn);
+      });
+      setNewsFocus(0);
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && newsFocusItems.length > 1) {
+        newsFocusTimer = setInterval(function () {
+          if (!newsFocusPaused) setNewsFocus(newsFocusIndex + 1);
+        }, 4200);
+      }
+    }
+
     function renderNews(items, updatedAt) {
       const list = document.getElementById("news-list");
       const updated = document.getElementById("news-updated");
@@ -2267,6 +2509,13 @@
           meta.appendChild(time);
         }
         li.appendChild(meta);
+        li.addEventListener("mouseenter", function () {
+          newsFocusPaused = true;
+          setNewsFocus(index);
+        });
+        li.addEventListener("mouseleave", function () {
+          newsFocusPaused = false;
+        });
 
         const title = item.titleFr || item.title || "News";
         const link = item.url || item.link || "";
@@ -2290,6 +2539,7 @@
         const stamp = newsWhen(updatedAt);
         updated.textContent = stamp ? "Mis à jour le " + stamp + " · heure de Paris" : "";
       }
+      renderNewsStage(items);
     }
 
     async function loadNews() {
@@ -2332,6 +2582,7 @@
         renderNews(Array.isArray(data.items) ? data.items.slice(0, 5) : [], data.updatedAt);
       } catch (e) {
         list.innerHTML = "<li>Erreur lors du chargement des news marchés.</li>";
+        renderNewsStage([]);
       }
     }
 
