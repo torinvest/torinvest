@@ -31,6 +31,41 @@ function quoteLine(snapshot, group, symbol) {
   return symbol + " : " + q.value + ch + " · " + q.source + " · " + q.quoteType;
 }
 
+function yoyChange(row) {
+  const history = (row && row.history) || [];
+  if (!row || !row.ok || history.length < 2) return null;
+  const last = history[history.length - 1];
+  if (!last || !Number.isFinite(Number(last.value)) || Number(last.value) <= 0) return null;
+  const month = String(last.date || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(month)) return null;
+  const want = String(Number(month.slice(0, 4)) - 1) + month.slice(4);
+  const prev = history.find((point) => String((point && point.date) || "").slice(0, 7) === want);
+  if (!prev || !Number.isFinite(Number(prev.value)) || Number(prev.value) <= 0) return null;
+  return Math.round(((Number(last.value) / Number(prev.value)) - 1) * 1000) / 10;
+}
+
+function inflationLine(snapshot, id, label) {
+  const row = findMacro(snapshot, id);
+  const yoy = yoyChange(row);
+  if (yoy == null) {
+    if (!row || !row.ok) return label + " : Donnée indisponible";
+    return label + " : glissement annuel indisponible. Indice collecté : " + row.value + (row.period ? " (" + row.period + ")" : "");
+  }
+  return label + " sur un an : " + yoy + " % (" + row.period + "), calculé sur l’indice collecté";
+}
+
+function quoteMove(snapshot, group, symbol, name) {
+  const list = (snapshot.quotes && snapshot.quotes[group]) || [];
+  const q = list.find((item) => item && item.symbol === symbol) || (snapshot.chartQuotes && snapshot.chartQuotes[symbol]) || null;
+  if (!q || !q.ok || q.value == null) return name + " : Donnée indisponible";
+  const change = q.changePct != null && Number.isFinite(Number(q.changePct)) ? ", " + (Number(q.changePct) > 0 ? "+" : "") + Number(q.changePct).toFixed(2) + " %" : "";
+  return name + " : " + q.value + change;
+}
+
+function dayEvents(snapshot, dateKey) {
+  return ((snapshot && snapshot.calendar) || []).filter((event) => String(event.date || event.start || "").slice(0, 10) === dateKey);
+}
+
 function studentFmt(row, label) {
   if (!row || !row.ok || row.value == null) return label + " : Donnée indisponible";
   const unit = !row.unit || row.unit === "index" ? "" : " " + row.unit;
@@ -225,12 +260,21 @@ function buildDeterministic(snapshot, previous) {
     block(
       "En 5 lignes",
       joinFacts([
-        "Séance en cours : " + (sessions.current || "Donnée indisponible"),
-        "Sources qui ont répondu : " +
-          ((snapshot.providers || []).filter((p) => p.ok).map((p) => p.id).join(", ") || "aucune"),
+        "Séance : " + (sessions.current || "Donnée indisponible"),
+        quoteMove(snapshot, "metals", "XAUUSD", "Or"),
+        quoteMove(snapshot, "forex", "EURUSD", "Euro dollar"),
+        findMacro(snapshot, "us10y") && findMacro(snapshot, "us10y").ok
+          ? "Taux US à 10 ans : " + findMacro(snapshot, "us10y").value + " %"
+          : "Taux US à 10 ans : Donnée indisponible",
+        dayEvents(snapshot, parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey).length
+          ? "Rendez-vous datés d’aujourd’hui : " +
+            dayEvents(snapshot, parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey)
+              .map((event) => event.title || event.name || "événement")
+              .join(" · ")
+          : "Aucun rendez-vous daté d’aujourd’hui dans le calendrier collecté",
       ]),
-      "On commence par la séance en cours et par les sources qui ont vraiment répondu.",
-      "Une séance ouverte ne donne pas un signal d'entrée."
+      "On commence par la séance, les mouvements déjà collectés, et les rendez-vous dont la date est connue.",
+      "Une séance ouverte, ou un cours qui bouge, ne donne pas un signal d’entrée."
     ),
     block(
       "Ce qui a bougé",
@@ -249,15 +293,15 @@ function buildDeterministic(snapshot, previous) {
     block(
       "Macro et banques centrales",
       joinFacts([
-        studentFmt(findMacro(snapshot, "cpi"), "CPI, indice des prix"),
-        studentFmt(findMacro(snapshot, "pce"), "PCE, autre mesure des prix"),
+        inflationLine(snapshot, "cpi", "Inflation CPI"),
+        inflationLine(snapshot, "pce", "Inflation PCE"),
         studentFmt(findMacro(snapshot, "unrate"), "Chômage"),
         studentFmt(findMacro(snapshot, "payems"), "Emploi"),
         studentFmt(findMacro(snapshot, "gdp"), "PIB"),
         studentFmt(findMacro(snapshot, "fedfunds"), "Taux directeur de la Fed"),
       ]),
-      "Le CPI et le PCE mesurent les prix. Le chômage et l'emploi décrivent le marché du travail. Le taux Fed Funds est le taux directeur américain.",
-      "Un niveau d'indice n'est pas encore l'inflation en pourcentage. On ne calcule pas ce pourcentage ici s'il n'a pas été collecté."
+      "Le glissement annuel compare l’indice des prix avec celui d’il y a un an. Le chômage et l’emploi décrivent le marché du travail. Le taux Fed Funds est le taux directeur américain.",
+      "Un indice de prix n’est pas encore un pourcentage. Si l’historique manque, le glissement reste indisponible."
     ),
     block(
       "Taux, dollar, or",
@@ -300,9 +344,13 @@ function buildDeterministic(snapshot, previous) {
     block(
       "Ce qui manque",
       (snapshot.calendar || []).length
-        ? "Le calendrier interne contient " + snapshot.calendar.length + " événement(s)."
-        : "Le calendrier des annonces du jour n'est pas branché. Aucun horaire n'est inventé. Donnée indisponible.",
-      "Sans calendrier officiel, aucun horaire d'annonce n'est inventé. Une source éteinte reste éteinte.",
+        ? "Rendez-vous collectés : " +
+          snapshot.calendar
+            .slice(0, 6)
+            .map((event) => (event.date || "date indisponible") + " · " + (event.title || event.name || "événement"))
+            .join(" · ")
+        : "Aucun rendez-vous daté n’a été collecté. Aucune heure n’est inventée.",
+      "Le calendrier ne montre que les événements dont la date a été collectée. Une heure absente reste absente.",
       "Une donnée manquante n'est pas un signal caché. On attend la publication officielle."
     ),
     block(
@@ -386,4 +434,4 @@ async function generateReport(options) {
   return report;
 }
 
-module.exports = { generateReport, buildDeterministic };
+module.exports = { generateReport, buildDeterministic, yoyChange };

@@ -65,6 +65,20 @@ const payload = japan.buildPayload(
   { quotes: {}, macro: [] }
 );
 assert.strictEqual(payload.regime.label, "Non classé");
+
+const cpi = japan.parseStatCpi(
+  "類\nGroup/Item,All items,Food\ncode,1,2\n202511,100,99\n202611,102.5,101\n"
+);
+assert.strictEqual(cpi.period, "2026-11");
+assert.strictEqual(cpi.yoy, 2.5);
+
+const gdp = japan.parseGdpQoq(
+  "reel\n,GDP\n2026/ 1- 3.,0.5\n4- 6.,0.6\n7- 9.,-0.2\n"
+);
+assert.strictEqual(gdp.latest.value, -0.2);
+assert.strictEqual(gdp.latest.label, "2026 T3");
+assert.strictEqual(japan.classifyJapan(null, -0.2).label, "Non classé");
+assert.strictEqual(japan.classifyJapan(2.5, -0.2).label, "Croissance faible, inflation encore au-dessus de 2 %");
 assert.strictEqual(payload.spreads.find((s) => s.id === "usjp2").ok, false);
 assert.ok(payload.scenarios.every((s) => s.status === "hypothèse conditionnelle"));
 

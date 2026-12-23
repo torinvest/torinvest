@@ -90,7 +90,32 @@
   padding: 1rem 1.05rem;
   min-width: 0;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
+.desk-card:hover, .desk-read-card:hover, .desk-jp-kpi:hover, .desk-scan-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 215, 0, 0.48);
+  box-shadow: 0 18px 36px rgba(255, 215, 0, 0.08);
+}
+.desk-anim { animation: desk-rise 0.55s ease both; animation-delay: calc(var(--desk-i, 0) * 40ms); }
+.desk-day-events, .desk-trio-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+.desk-day-event, .desk-trio-grid div, .desk-hyp {
+  border: 1px solid var(--desk-line);
+  border-radius: 14px;
+  padding: 0.7rem 0.75rem;
+  background: #101018;
+}
+.desk-day-event { animation: desk-rise 0.45s ease both; }
+.desk-day-event span, .desk-trio-grid span, .desk-trio-grid small { display: block; color: var(--desk-muted); font-size: 0.75rem; }
+.desk-day-event b, .desk-trio-grid b { display: block; color: #fff; margin-top: 0.2rem; }
+.desk-hyp { margin-top: 0.55rem; }
+.desk-hyp p { margin: 0.3rem 0 0; }
+.desk-session.is-on { animation: desk-glow 2.4s ease-in-out infinite; }
+.desk-move i { animation: desk-bar 0.8s ease both; }
+.desk-jp-tabs button { transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease; }
+.desk-jp-tabs button:hover { transform: translateY(-1px); }
+@keyframes desk-bar { from { transform: scaleX(0); transform-origin: left center; } to { transform: scaleX(1); } }
+@keyframes desk-glow { 50% { box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.08); } }
 .desk-card h2, .desk-card h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: var(--desk-gold); }
 .desk-span-3 { grid-column: span 3; }
 .desk-span-4 { grid-column: span 4; }
@@ -428,7 +453,8 @@
 @keyframes desk-pulse { 50% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); } }
 @keyframes desk-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .desk-radar i, .desk-beat, .desk-scan-card, .desk-scenario-card, .desk-chart-card, .desk-read-card, .desk-report-block, .desk-session.is-on i, .desk-beat.is-hot .desk-beat-dot, .desk-chart-svg polyline { animation: none; stroke-dashoffset: 0; }
+  .desk-radar i, .desk-beat, .desk-scan-card, .desk-scenario-card, .desk-chart-card, .desk-read-card, .desk-report-block, .desk-session.is-on, .desk-session.is-on i, .desk-beat.is-hot .desk-beat-dot, .desk-chart-svg polyline, .desk-anim, .desk-day-event, .desk-move i { animation: none; stroke-dashoffset: 0; }
+  .desk-card:hover, .desk-read-card:hover, .desk-jp-kpi:hover, .desk-scan-card:hover, .desk-jp-tabs button:hover { transform: none; }
 }
 .desk-jp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
 .desk-jp .desk-span-12 { grid-column: auto; }
@@ -557,8 +583,8 @@
   .desk-nav { display: grid; gap: 0.4rem; }
   .desk-nav-group { margin: 0; }
   .desk-span-3, .desk-span-4, .desk-span-6, .desk-span-8 { grid-column: span 12; }
-  .desk-chart-grid, .desk-read-grid, .desk-today-meta, .desk-path { grid-template-columns: 1fr 1fr; }
+  .desk-chart-grid, .desk-read-grid, .desk-today-meta, .desk-path, .desk-day-events, .desk-trio-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .desk-jp-kpis, .desk-jp-spreads, .desk-jp-scores, .desk-jp-zones, .desk-jp-links, .desk-jp-grid, .desk-jp-scenarios, .desk-jp-split, .desk-jp-flow { grid-template-columns: 1fr; }
+  .desk-jp-kpis, .desk-jp-spreads, .desk-jp-scores, .desk-jp-zones, .desk-jp-links, .desk-jp-grid, .desk-jp-scenarios, .desk-jp-split, .desk-jp-flow, .desk-day-events, .desk-trio-grid { grid-template-columns: 1fr; }
 }

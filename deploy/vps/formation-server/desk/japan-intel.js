@@ -254,6 +254,129 @@ async function fetchText(url, timeoutMs) {
   return getText(url, { timeoutMs: timeoutMs || 20000, headers: { "User-Agent": UA } });
 }
 
+const CPI_CSV = "https://www.stat.go.jp/data/cpi/2025/csv/zmi2025aa.csv";
+
+function yoyFromIndex(points) {
+  const rows = (points || []).filter((row) => row && row.period && Number.isFinite(row.value) && row.value > 0);
+  if (rows.length < 2) return null;
+  const last = rows[rows.length - 1];
+  const year = Number(String(last.period).slice(0, 4));
+  const month = String(last.period).slice(4, 6);
+  const prev = rows.find((row) => row.period === String(year - 1) + month);
+  if (!prev) return null;
+  return Math.round(((last.value / prev.value) - 1) * 1000) / 10;
+}
+
+function parseStatCpi(text) {
+  const lines = String(text || "").split(/\r?\n/);
+  const headerLine = lines.find((line) => /^Group\/Item,/.test(line));
+  if (!headerLine) throw new Error("en-tête IPC introuvable");
+  const header = splitCsvLine(headerLine);
+  const allItems = header.indexOf("All items");
+  const core = header.indexOf("All items, less fresh food");
+  if (allItems < 1) throw new Error("colonne IPC introuvable");
+  const headline = [];
+  const coreRows = [];
+  lines.forEach((line) => {
+    if (!/^\d{6},/.test(line)) return;
+    const cols = splitCsvLine(line);
+    const period = cols[0];
+    const value = finite(cols[allItems]);
+    if (value != null) headline.push({ period, value });
+    if (core > 0) {
+      const coreValue = finite(cols[core]);
+      if (coreValue != null) coreRows.push({ period, value: coreValue });
+    }
+  });
+  if (!headline.length) throw new Error("aucune ligne IPC");
+  const last = headline[headline.length - 1];
+  return {
+    period: last.period.slice(0, 4) + "-" + last.period.slice(4, 6),
+    index: last.value,
+    yoy: yoyFromIndex(headline),
+    coreYoy: coreRows.length ? yoyFromIndex(coreRows) : null,
+    history: headline.slice(-24),
+  };
+}
+
+function parseGdpQoq(text) {
+  const lines = String(text || "").split(/\r?\n/);
+  let year = null;
+  const rows = [];
+  lines.forEach((line) => {
+    const cols = splitCsvLine(line);
+    const label = String(cols[0] || "").trim();
+    const yearHit = label.match(/^(\d{4})\//);
+    if (yearHit) year = yearHit[1];
+    const quarter = label.match(/(\d{1,2})-\s*(\d{1,2})\.?$/);
+    if (!year || !quarter) return;
+    const raw = String(cols[1] || "").trim();
+    if (!raw || raw === "***") return;
+    const value = finite(raw);
+    if (value == null) return;
+    const endMonth = String(quarter[2]).padStart(2, "0");
+    rows.push({ period: year + "-" + endMonth, value, label: year + " T" + Math.ceil(Number(quarter[2]) / 3) });
+  });
+  if (!rows.length) throw new Error("aucune variation de PIB lisible");
+  return { latest: rows[rows.length - 1], history: rows.slice(-12) };
+}
+
+function classifyJapan(inflation, growth) {
+  if (inflation == null || growth == null) {
+    return {
+      label: "Non classé",
+      reason: "Une classification de régime exige croissance et inflation. Ces séries ne sont retenues que si la source répond. Aucun régime n'est affirmé ici.",
+    };
+  }
+  const inflHigh = inflation >= 2;
+  const growing = growth > 0;
+  let label = "Ralentissement";
+  if (growing && inflHigh) label = "Croissance avec inflation au-dessus de 2 %";
+  else if (growing) label = "Croissance avec inflation sous 2 %";
+  else if (inflHigh) label = "Croissance faible, inflation encore au-dessus de 2 %";
+  return {
+    label,
+    reason:
+      "Lecture conditionnelle : PIB réel " +
+      growth +
+      " % sur le trimestre, inflation " +
+      inflation +
+      " % sur un an. Le repère de 2 % sert à lire, ce n'est pas une décision de la Banque du Japon.",
+  };
+}
+
+async function latestGdpCsv() {
+  const yearNow = new Date().getUTCFullYear();
+  let lastError = null;
+  for (const year of [yearNow, yearNow - 1]) {
+    try {
+      const html = await fetchText(
+        "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/" + year + "/toukei_" + year + ".html",
+        15000
+      );
+      const ids = Array.from(html.matchAll(/qe\d{3}_\d/g)).map((hit) => hit[0]);
+      if (!ids.length) throw new Error("aucune publication PIB");
+      ids.sort();
+      const id = ids[ids.length - 1];
+      const code = id.replace("qe", "").replace("_", "");
+      return {
+        url:
+          "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/" +
+          year +
+          "/" +
+          id +
+          "/tables/ritu-jk" +
+          code +
+          ".csv",
+        page: "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/" + year + "/" + id + "/gdemenuea.html",
+      };
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw lastError || new Error("archive PIB introuvable");
+}
+
 async function fetchShiftJis(url) {
   const res = await fetch(url, {
     headers: { "User-Agent": UA, Accept: "*/*" },
@@ -585,8 +708,11 @@ function buildPayload(raw, snapshot) {
     };
   }
   const fred = raw.fred || {};
+  const official = raw.official || {};
   const policyRate = fred.jpPolicy && fred.jpPolicy.ok ? fred.jpPolicy.value : null;
-  const inflation = fred.jpCpi && fred.jpCpi.ok ? fred.jpCpi.value : null;
+  const inflation = official.cpi && official.cpi.yoy != null ? official.cpi.yoy : null;
+  const growth = official.gdp && official.gdp.latest ? official.gdp.latest.value : null;
+  const regimeRead = classifyJapan(inflation, growth);
   const us2 = macroOf(snapshot, "us2y");
   const us10 = macroOf(snapshot, "us10y");
   const usjp2 = spreads.find((s) => s.id === "usjp2");
@@ -596,7 +722,7 @@ function buildPayload(raw, snapshot) {
     jgb30: curve ? curve["30Y"] : null,
     policyRate,
     inflation,
-    growth: fred.jpGdp && fred.jpGdp.ok ? fred.jpGdp.value : null,
+    growth,
     debtGdp: null,
     usjp2: usjp2 && usjp2.ok ? usjp2.value : null,
     usdjpy: usdjpy ? usdjpy.value : null,
@@ -609,6 +735,30 @@ function buildPayload(raw, snapshot) {
   return {
     ok: true,
     collectedAt: raw.collectedAt,
+    inflation: official.cpi
+      ? {
+          ok: official.cpi.yoy != null,
+          value: official.cpi.yoy,
+          core: official.cpi.coreYoy,
+          period: official.cpi.period,
+          unit: "%",
+          source: "Bureau des statistiques du Japon",
+          sourceUrl: CPI_CSV,
+          note: "Glissement calculé sur l’indice officiel. Le taux publié peut différer d’un dixième par arrondi.",
+        }
+      : missing("jp-cpi", "Inflation Japon", official.cpiError || "IPC officiel non lu", CPI_CSV),
+    growth:
+      official.gdp && official.gdp.latest
+        ? {
+            ok: true,
+            value: official.gdp.latest.value,
+            period: official.gdp.latest.label,
+            unit: "%",
+            source: "Cabinet Office",
+            sourceUrl: official.gdp.sourceUrl,
+            note: "PIB réel, variation sur le trimestre, série corrigée des variations saisonnières.",
+          }
+        : missing("jp-gdp", "PIB réel Japon", official.gdpError || "PIB officiel non lu"),
     philosophy: "Comprendre le marché avant d'agir.",
     zones: [
       { id: "JP", label: "Japon", status: "observatoire ouvert" },
@@ -618,9 +768,8 @@ function buildPayload(raw, snapshot) {
     ],
     regime: {
       zone: "Japon",
-      label: "Non classé",
-      reason:
-        "Une classification de régime exige croissance et inflation. Ces séries ne sont retenues que si la source répond. Aucun régime n'est affirmé ici.",
+      label: regimeRead.label,
+      reason: regimeRead.reason,
       candidates: [
         "Expansion",
         "Ralentissement",
@@ -635,8 +784,8 @@ function buildPayload(raw, snapshot) {
         ? ["Courbe JGB du " + isoFromMof(curve.date) + " : 10 ans " + curve["10Y"] + " %."]
         : ["Courbe JGB indisponible."],
       contradictory: [
-        inflation == null ? "Inflation Japon indisponible." : "Inflation collectée, croissance encore à confirmer.",
-        ctx.growth == null ? "PIB réel Japon indisponible." : "PIB collecté.",
+        inflation == null ? "Inflation Japon indisponible." : "Inflation sur un an : " + inflation + " % (" + official.cpi.period + ").",
+        growth == null ? "PIB réel Japon indisponible." : "PIB réel : " + growth + " % sur le trimestre (" + official.gdp.latest.label + ").",
       ],
       layer: "interprétation",
     },
@@ -910,6 +1059,34 @@ async function collectJapanNow(dataDir) {
     gaps.push(accountsError);
   }
 
+  const officialJob = (async function () {
+    const official = { cpi: null, gdp: null, cpiError: null, gdpError: null };
+    try {
+      const cpi = parseStatCpi(await fetchShiftJis(CPI_CSV));
+      const age = monthsOld(cpi.period + "-01");
+      if (cpi.yoy == null || age == null || age > 3) throw new Error("IPC trop ancien ou glissement incalculable");
+      official.cpi = cpi;
+      sources.push({ id: "stat-cpi", ok: true, url: CPI_CSV, period: cpi.period });
+    } catch (e) {
+      official.cpiError = e.message;
+      gaps.push("IPC Japon : " + e.message);
+      sources.push({ id: "stat-cpi", ok: false, error: e.message });
+    }
+    try {
+      const release = await latestGdpCsv();
+      const gdp = parseGdpQoq(await fetchShiftJis(release.url));
+      const age = monthsOld(gdp.latest.period + "-01");
+      if (age == null || age > 8) throw new Error("PIB trop ancien, dernière observation " + gdp.latest.period);
+      official.gdp = Object.assign({ sourceUrl: release.page, csvUrl: release.url }, gdp);
+      sources.push({ id: "cao-gdp", ok: true, url: release.page, period: gdp.latest.period });
+    } catch (e) {
+      official.gdpError = e.message;
+      gaps.push("PIB Japon : " + e.message);
+      sources.push({ id: "cao-gdp", ok: false, error: e.message });
+    }
+    return official;
+  })();
+
   const fred = {};
   const fredResults = await Promise.allSettled(
     JAPAN_FRED.map(function (meta) {
@@ -950,8 +1127,20 @@ async function collectJapanNow(dataDir) {
     };
   });
 
+  const official = await officialJob;
+  if (official.cpi) {
+    for (let i = gaps.length - 1; i >= 0; i--) {
+      if (/^IPC Japon|^Inflation sous-jacente Japon/.test(gaps[i])) gaps.splice(i, 1);
+    }
+  }
+  if (official.gdp) {
+    for (let i = gaps.length - 1; i >= 0; i--) {
+      if (/^PIB réel Japon/.test(gaps[i])) gaps.splice(i, 1);
+    }
+  }
   const latestStatement = memory.find((item) => item.sourceUrl && /state_20/.test(item.sourceUrl)) || memory[0] || null;
   const raw = {
+    official,
     collectedAt,
     curveRows,
     curveError,
@@ -1004,7 +1193,7 @@ function emptyRaw(reason) {
 async function getJapanIntel(dataDir, snapshot, options) {
   const opts = options || {};
   let raw = loadJapanRaw(dataDir);
-  const stale = !raw || !raw.collectedAt || Date.now() - Date.parse(raw.collectedAt) > 6 * 60 * 60 * 1000;
+  const stale = !raw || !raw.official || !raw.collectedAt || Date.now() - Date.parse(raw.collectedAt) > 6 * 60 * 60 * 1000;
   if (raw && stale && opts.refreshIfStale) {
     collectJapan(dataDir).catch(function () {});
   }
@@ -1033,6 +1222,9 @@ module.exports = {
   parseBojStatements,
   parseBojRss,
   parseBojAccounts,
+  parseStatCpi,
+  parseGdpQoq,
+  classifyJapan,
   spread,
   buildSpreads,
   buildScores,

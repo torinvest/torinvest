@@ -181,7 +181,36 @@ function createDeskRouter(options) {
   router.put("/api/desk/scenarios", requireAuth, requirePremium, (req, res) => {
     const email = normalizeEmail(sessionUser(req).email);
     if (!email) return res.status(401).json({ error: "unauthenticated" });
-    const saved = store.saveScenarios(email, req.body && req.body.items);
+    const snapshot = store.loadSnapshot() || {};
+    const previous = store.loadScenarios(email).items || [];
+    const byId = {};
+    previous.forEach((item) => {
+      if (item && item.id) byId[item.id] = item;
+    });
+    const quoteOf = (symbol) => {
+      const groups = snapshot.quotes || {};
+      let found = null;
+      Object.keys(groups).forEach((group) => {
+        (groups[group] || []).forEach((quote) => {
+          if (quote && quote.symbol === symbol && quote.ok) found = quote;
+        });
+      });
+      return found && found.value != null ? found.value : null;
+    };
+    const macro = (snapshot.macro || []).find((row) => row && row.id === "us10y" && row.ok);
+    const items = ((req.body && req.body.items) || []).map((item) => {
+      const prev = item && item.id ? byId[item.id] : null;
+      const baseline = prev && prev.baseline
+        ? prev.baseline
+        : {
+            at: new Date().toISOString(),
+            XAUUSD: quoteOf("XAUUSD"),
+            EURUSD: quoteOf("EURUSD"),
+            US10Y: macro && macro.value != null ? macro.value : quoteOf("US10Y"),
+          };
+      return Object.assign({}, item, { baseline });
+    });
+    const saved = store.saveScenarios(email, items);
     res.json({ ok: true, scenarios: saved });
   });
 
