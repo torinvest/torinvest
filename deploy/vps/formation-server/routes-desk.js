@@ -266,7 +266,14 @@ function createDeskRouter(options) {
         publish: req.body?.publish !== false,
         useAi: req.body?.useAi !== false,
       });
-      res.json({ ok: true, report });
+      let discord = { skipped: true, reason: "non_demande" };
+      try {
+        discord = await require("./desk/discord").publishReportToDiscord({ dataDir, report });
+      } catch (e) {
+        discord = { ok: false, error: String(e && e.message ? e.message : e) };
+        store.pushError({ kind: "discord", message: discord.error });
+      }
+      res.json({ ok: true, report, discord: { ok: !!discord.ok, skipped: !!discord.skipped, reason: discord.reason || null, parts: discord.parts || 0 } });
     } catch (e) {
       store.pushError({ kind: "admin-report", message: e.message });
       res.status(500).json({ ok: false, error: e.message });

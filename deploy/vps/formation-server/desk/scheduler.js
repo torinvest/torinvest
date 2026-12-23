@@ -9,6 +9,7 @@
 const { parisParts } = require("./sessions");
 const { runCollect, refreshQuotes } = require("./collect");
 const { generateReport } = require("./report");
+const { publishReportToDiscord } = require("./discord");
 
 let _timer = null;
 let _startedFor = null;
@@ -77,6 +78,24 @@ async function tickDesk(options) {
         day.reportError = String(e && e.message ? e.message : e);
         day.reportAttempts = (day.reportAttempts || 0) + 1;
         store.pushError({ kind: "report", message: day.reportError });
+      }
+    }
+
+    const published = store.loadReport(paris.dateKey);
+    if (published && published.status === "published" && !day.discordPostedAt) {
+      try {
+        const discord = await publishReportToDiscord({ dataDir, report: published });
+        if (discord.ok && !discord.skipped) {
+          day.discordPostedAt = new Date().toISOString();
+          day.discordParts = discord.parts;
+          result.discord = true;
+        } else if (discord.skipped && discord.reason === "deja_publie") {
+          day.discordPostedAt = new Date().toISOString();
+        } else if (!discord.skipped) {
+          store.pushError({ kind: "discord", message: discord.reason || "discord_failed" });
+        }
+      } catch (e) {
+        store.pushError({ kind: "discord", message: String(e && e.message ? e.message : e) });
       }
     }
 
