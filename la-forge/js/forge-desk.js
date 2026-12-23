@@ -288,6 +288,7 @@
       nyfed: "Fed de New York",
       treasury: "Trésor américain",
       "treasury-yields": "courbe des taux du Trésor",
+      "us-treasury-yield-curve": "courbe des taux du Trésor",
       rss: "titres officiels",
       yahoo: "Yahoo",
       cftc: "CFTC",
@@ -416,9 +417,9 @@
     if (q && q.ok) {
       html += '<div class="desk-kpi">' + esc(chartNumber(q.value, symbol === "DXY" || symbol.indexOf("USD") >= 0 ? 3 : 2)) + "</div>";
       html += '<div class="desk-move"><i style="width:' + width + '%"></i></div>';
-      html += '<p class="desk-move-label ' + (ch > 0 ? "desk-up" : ch < 0 ? "desk-down" : "desk-muted") + '">' +
-        (ch == null ? "Variation indisponible" : (ch > 0 ? "En hausse · +" : ch < 0 ? "En baisse · " : "Stable · ") + (ch == null ? "" : ch.toFixed(2) + " %")) +
-        "</p>";
+      html += '<span class="desk-change ' + (ch > 0 ? "is-up" : ch < 0 ? "is-down" : "") + '">' +
+        (ch == null ? "Variation indisponible" : (ch > 0 ? "En hausse · +" : ch < 0 ? "En baisse · " : "Stable · ") + ch.toFixed(2) + " %") +
+        "</span>";
       html += '<p class="desk-muted">' + esc(sourceName(q.source)) + "</p>";
     } else {
       html += '<p class="desk-ko">Donnée indisponible</p>';
@@ -1491,7 +1492,7 @@
   }
 
   function animateDesk() {
-    var nodes = document.querySelectorAll("#desk-main .desk-card, #desk-main .desk-read-card, #desk-main .desk-jp-kpi, #desk-main .desk-scan-card, #desk-main .desk-scenario-card, #desk-main .desk-chart-card, #desk-main .desk-day-event, #desk-main .desk-jp-scenario");
+    var nodes = document.querySelectorAll("#desk-main .desk-card, #desk-main .desk-read-card, #desk-main .desk-jp-kpi, #desk-main .desk-scan-card, #desk-main .desk-scenario-card, #desk-main .desk-chart-card, #desk-main .desk-day-event, #desk-main .desk-jp-scenario, #desk-main .desk-news-card, #desk-main .desk-report-block, #desk-main .desk-beat, #desk-main .desk-session");
     nodes.forEach(function (node, index) {
       node.style.setProperty("--desk-i", String(index % 12));
       node.classList.add("desk-anim");
