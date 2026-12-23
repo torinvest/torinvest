@@ -25,6 +25,16 @@ async function main() {
   assert.ok(!messages[0].includes("Texte interne."));
   assert.ok(messages[0].includes("desk.html"));
 
+  const longReport = discord.reportMessages({
+    dateKey: "2026-12-23",
+    markdown: Array.from({ length: 80 }, (_, i) => "Paragraphe " + i + " " + "mot ".repeat(30)).join("\n\n"),
+  });
+  assert.ok(longReport.length > 1);
+  assert.ok(longReport.every((message) => message.length <= 2000));
+  assert.ok(longReport[0].includes("Rapport Desk"));
+  const longJoined = longReport.join("\n");
+  for (let i = 0; i < 80; i++) assert.ok(longJoined.includes("Paragraphe " + i + " "));
+
   const received = [];
   const server = http.createServer((req, res) => {
     let raw = "";
@@ -53,6 +63,7 @@ async function main() {
   assert.ok(first.parts >= 1);
   assert.strictEqual(received.length, first.parts);
   assert.ok(received.map((row) => row.content).join("\n").includes("Phrase du rapport."));
+  assert.ok(received.every((row) => String(row.content || "").length <= 2000));
   const second = await discord.publishReportToDiscord({
     dataDir,
     report,
