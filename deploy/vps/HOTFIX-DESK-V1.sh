@@ -97,6 +97,10 @@ grep -q 'renderMacroIntel' "$APP_DIR/public/js/forge-desk.js" && echo "OK intell
   echo "FAIL forge-desk.js sans intelligence macro"
   exit 1
 }
+grep -q 'collecte Japon trop longue' "$APP_DIR/server-patches/desk/japan-intel.js" && echo "OK collecte Japon bornée" || {
+  echo "FAIL japan-intel.js peut encore bloquer la page"
+  exit 1
+}
 test -f "$APP_DIR/server-patches/desk/japan-intel.js" && echo "OK japan-intel.js" || {
   echo "FAIL japan-intel.js absent"
   exit 1

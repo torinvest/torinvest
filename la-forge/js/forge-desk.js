@@ -176,11 +176,26 @@
       { credentials: "include", headers: { "Content-Type": "application/json" } },
       options || {}
     );
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = null;
+    if (ctrl && opts.timeoutMs) {
+      opts.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, opts.timeoutMs);
+    }
     return fetch(path, opts).then(function (r) {
-      return r.json().then(function (j) {
-        if (!r.ok) throw new Error(j.error || j.message || "Erreur");
+      return r.text().then(function (text) {
+        var j = null;
+        try { j = JSON.parse(text); } catch (e) {
+          throw new Error("Le Desk n’a pas renvoyé les données Japon.");
+        }
+        if (!r.ok) throw new Error(j.message || j.error || "Erreur");
         return j;
       });
+    }).catch(function (err) {
+      if (err && err.name === "AbortError") throw new Error("La lecture Japon a dépassé le délai. Rouvre la rubrique.");
+      throw err;
+    }).finally(function () {
+      if (timer) clearTimeout(timer);
     });
   }
 
@@ -1174,7 +1189,7 @@
       html = '<div class="desk-grid">' + renderPlan(plan.plan) + "</div>";
     } else if (dep.id === "regimes" || dep.id === "policy" || dep.id === "flows" || dep.id === "systemic" || dep.id === "institutions") {
       main.innerHTML = '<p class="desk-muted">Lecture des sources officielles…</p>';
-      var intel = await api("/api/desk/macro");
+      var intel = await api("/api/desk/macro", { timeoutMs: 25000 });
       html = '<div class="desk-grid">' + renderMacroIntel(dep.id, intel) + "</div>";
     } else if (dep.id === "admin") {
       if (!state.me || !state.me.isAdmin) {

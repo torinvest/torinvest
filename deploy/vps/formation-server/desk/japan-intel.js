@@ -272,7 +272,7 @@ async function fetchShiftJis(url) {
 async function fredOnce(series) {
   const csv = await fetchText(
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + encodeURIComponent(series),
-    8000
+    5000
   );
   if (/<html/i.test(csv)) throw new Error("FRED a renvoyé une page HTML");
   const rows = [];
@@ -771,73 +771,109 @@ function buildPayload(raw, snapshot) {
   };
 }
 
+let collectInflight = null;
+
 async function collectJapan(dataDir) {
+  if (collectInflight) return collectInflight;
+  collectInflight = collectJapanNow(dataDir).finally(function () {
+    collectInflight = null;
+  });
+  return collectInflight;
+}
+
+async function collectJapanNow(dataDir) {
   const collectedAt = new Date().toISOString();
   const gaps = [];
   const sources = [];
   let curveRows = [];
   let curveError = null;
-  try {
-    const all = parseMofCurve(await fetchText(MOF_CURVE_ALL, 30000));
+  let flows = null;
+  let flowsError = null;
+  let tic = null;
+  let ticError = null;
+
+  const curveJob = (async function () {
+    const all = parseMofCurve(await fetchText(MOF_CURVE_ALL, 12000));
     let month = [];
     try {
-      month = parseMofCurve(await fetchText(MOF_CURVE_MONTH, 20000));
+      month = parseMofCurve(await fetchText(MOF_CURVE_MONTH, 8000));
     } catch (e) {
       gaps.push("Courbe du mois en cours : " + e.message);
     }
-    curveRows = mergeCurves(all, month);
-    if (!curveRows.length) throw new Error("courbe vide");
+    const rows = mergeCurves(all, month);
+    if (!rows.length) throw new Error("courbe vide");
+    return rows;
+  })();
+  const flowsJob = fetchShiftJis(MOF_FLOWS).then(function (text) {
+    const rows = parseMofWeek(text);
+    if (!rows.length) throw new Error("aucune semaine lisible");
+    return rows[rows.length - 1];
+  });
+  const ticJob = fetchText(TIC_HOLDERS, 8000).then(function (text) {
+    const parsed = parseTicTable5(text);
+    if (!parsed) throw new Error("ligne Japon absente");
+    return parsed;
+  });
+  const statementJobs = [2022, 2023, 2024, 2025, 2026].map(function (year) {
+    const url = "https://www.boj.or.jp/en/mopo/mpmdeci/state_" + year + "/index.htm";
+    return fetchText(url, 8000).then(function (html) {
+      return { year, url, items: parseBojStatements(html, year) };
+    });
+  });
+  const rssJob = fetchText(BOJ_RSS, 8000).then(parseBojRss);
+
+  const settled = await Promise.allSettled([curveJob, flowsJob, ticJob, rssJob].concat(statementJobs));
+  const curveResult = settled[0];
+  const flowsResult = settled[1];
+  const ticResult = settled[2];
+  const rssResult = settled[3];
+
+  if (curveResult.status === "fulfilled") {
+    curveRows = curveResult.value;
     sources.push({ id: "mof-jgb", ok: true, url: MOF_CURVE_ALL, points: curveRows.length });
-  } catch (e) {
-    curveError = e.message;
-    gaps.push("Courbe JGB : " + e.message);
-    sources.push({ id: "mof-jgb", ok: false, error: e.message });
+  } else {
+    curveError = curveResult.reason && curveResult.reason.message ? curveResult.reason.message : "courbe indisponible";
+    gaps.push("Courbe JGB : " + curveError);
+    sources.push({ id: "mof-jgb", ok: false, error: curveError });
   }
-
-  let flows = null;
-  let flowsError = null;
-  try {
-    const rows = parseMofWeek(await fetchShiftJis(MOF_FLOWS));
-    flows = rows.length ? rows[rows.length - 1] : null;
-    if (!flows) throw new Error("aucune semaine lisible");
+  if (flowsResult.status === "fulfilled") {
+    flows = flowsResult.value;
     sources.push({ id: "mof-flows", ok: true, url: MOF_FLOWS, period: flows.period });
-  } catch (e) {
-    flowsError = e.message;
-    gaps.push("Flux MOF : " + e.message);
-    sources.push({ id: "mof-flows", ok: false, error: e.message });
+  } else {
+    flowsError = flowsResult.reason && flowsResult.reason.message ? flowsResult.reason.message : "flux indisponibles";
+    gaps.push("Flux MOF : " + flowsError);
+    sources.push({ id: "mof-flows", ok: false, error: flowsError });
   }
-
-  let tic = null;
-  let ticError = null;
-  try {
-    tic = parseTicTable5(await fetchText(TIC_HOLDERS, 20000));
-    if (!tic) throw new Error("ligne Japon absente");
+  if (ticResult.status === "fulfilled") {
+    tic = ticResult.value;
     sources.push({ id: "tic", ok: true, url: TIC_HOLDERS, period: tic.latest.period });
-  } catch (e) {
-    ticError = e.message;
-    gaps.push("TIC : " + e.message);
-    sources.push({ id: "tic", ok: false, error: e.message });
+  } else {
+    ticError = ticResult.reason && ticResult.reason.message ? ticResult.reason.message : "TIC indisponible";
+    gaps.push("TIC : " + ticError);
+    sources.push({ id: "tic", ok: false, error: ticError });
   }
 
   const memory = [];
-  for (const year of [2022, 2023, 2024, 2025, 2026]) {
+  for (let i = 0; i < statementJobs.length; i++) {
+    const year = 2022 + i;
+    const result = settled[4 + i];
     const url = "https://www.boj.or.jp/en/mopo/mpmdeci/state_" + year + "/index.htm";
-    try {
-      const items = parseBojStatements(await fetchText(url, 20000), year);
-      memory.push(...items);
-      sources.push({ id: "boj-state-" + year, ok: items.length > 0, url, count: items.length });
-    } catch (e) {
-      gaps.push("Déclarations BoJ " + year + " : " + e.message);
-      sources.push({ id: "boj-state-" + year, ok: false, error: e.message });
+    if (result.status === "fulfilled") {
+      memory.push(...result.value.items);
+      sources.push({ id: "boj-state-" + year, ok: result.value.items.length > 0, url, count: result.value.items.length });
+    } else {
+      const message = result.reason && result.reason.message ? result.reason.message : "indisponible";
+      gaps.push("Déclarations BoJ " + year + " : " + message);
+      sources.push({ id: "boj-state-" + year, ok: false, error: message });
     }
   }
 
   let rss = [];
-  try {
-    rss = parseBojRss(await fetchText(BOJ_RSS, 20000));
+  if (rssResult.status === "fulfilled") {
+    rss = rssResult.value;
     sources.push({ id: "boj-rss", ok: rss.length > 0, url: BOJ_RSS, count: rss.length });
-  } catch (e) {
-    gaps.push("RSS BoJ : " + e.message);
+  } else {
+    gaps.push("RSS BoJ : " + (rssResult.reason && rssResult.reason.message ? rssResult.reason.message : "indisponible"));
   }
   for (const item of rss) {
     if (!/Guideline for Money Market Operations|Statement on Monetary Policy|Monetary Policy Framework/i.test(item.title)) {
@@ -875,38 +911,44 @@ async function collectJapan(dataDir) {
   }
 
   const fred = {};
-  let fredDown = false;
-  for (const meta of JAPAN_FRED) {
-    if (fredDown) {
-      fred[meta.id] = { ok: false, error: "FRED non joint sur la première série Japon" };
-      continue;
+  const fredResults = await Promise.allSettled(
+    JAPAN_FRED.map(function (meta) {
+      return fredOnce(meta.series).then(function (rows) {
+        return { meta, rows };
+      });
+    })
+  );
+  fredResults.forEach(function (result, index) {
+    const meta = JAPAN_FRED[index];
+    if (result.status !== "fulfilled") {
+      const message = result.reason && result.reason.message ? result.reason.message : "FRED indisponible";
+      fred[meta.id] = { ok: false, error: message };
+      gaps.push(meta.label + " : " + message);
+      return;
     }
-    try {
-      const rows = await fredOnce(meta.series);
-      const last = rows[rows.length - 1];
-      const age = monthsOld(last.date);
-      const maxAge = meta.id === "jpGdp" ? 8 : 4;
-      if (age == null || age > maxAge) {
-        throw new Error("série trop ancienne, dernière observation " + last.date);
-      }
-      fred[meta.id] = {
-        ok: true,
-        id: meta.id,
-        label: meta.label,
-        value: last.value,
-        period: last.date,
-        unit: meta.unit,
-        source: "FRED",
-        sourceUrl: "https://fred.stlouisfed.org/series/" + meta.series,
-        history: rows.slice(-36),
-        layer: "fait",
-      };
-    } catch (e) {
-      if (!/trop ancienne/.test(String(e.message || ""))) fredDown = true;
-      fred[meta.id] = { ok: false, error: e.message };
-      gaps.push(meta.label + " : " + e.message);
+    const rows = result.value.rows;
+    const last = rows[rows.length - 1];
+    const age = monthsOld(last.date);
+    const maxAge = meta.id === "jpGdp" ? 8 : 4;
+    if (age == null || age > maxAge) {
+      const message = "série trop ancienne, dernière observation " + last.date;
+      fred[meta.id] = { ok: false, error: message };
+      gaps.push(meta.label + " : " + message);
+      return;
     }
-  }
+    fred[meta.id] = {
+      ok: true,
+      id: meta.id,
+      label: meta.label,
+      value: last.value,
+      period: last.date,
+      unit: meta.unit,
+      source: "FRED",
+      sourceUrl: "https://fred.stlouisfed.org/series/" + meta.series,
+      history: rows.slice(-36),
+      layer: "fait",
+    };
+  });
 
   const latestStatement = memory.find((item) => item.sourceUrl && /state_20/.test(item.sourceUrl)) || memory[0] || null;
   const raw = {
@@ -935,17 +977,52 @@ async function collectJapan(dataDir) {
 function loadJapanRaw(dataDir) {
   const cached = getCache(dataDir, "japan-raw", 6 * 60 * 60 * 1000);
   if (cached) return cached;
-  return readJson(path.join(japanDir(dataDir), "raw.json"), null);
+  const fileRaw = readJson(path.join(japanDir(dataDir), "raw.json"), null);
+  if (fileRaw) setCache(dataDir, "japan-raw", fileRaw);
+  return fileRaw;
+}
+
+function emptyRaw(reason) {
+  return {
+    collectedAt: new Date().toISOString(),
+    curveRows: [],
+    curveError: reason,
+    flows: null,
+    flowsError: reason,
+    tic: null,
+    ticError: reason,
+    accounts: null,
+    accountsError: reason,
+    fred: {},
+    memory: [],
+    latestStatement: null,
+    gaps: [reason],
+    sources: [],
+  };
 }
 
 async function getJapanIntel(dataDir, snapshot, options) {
   const opts = options || {};
   let raw = loadJapanRaw(dataDir);
   const stale = !raw || !raw.collectedAt || Date.now() - Date.parse(raw.collectedAt) > 6 * 60 * 60 * 1000;
-  if (!raw || (opts.refreshIfStale && stale)) {
-    raw = await collectJapan(dataDir);
+  if (raw && stale && opts.refreshIfStale) {
+    collectJapan(dataDir).catch(function () {});
   }
-  return buildPayload(raw, snapshot || {});
+  if (!raw) {
+    try {
+      raw = await Promise.race([
+        collectJapan(dataDir),
+        new Promise(function (_, reject) {
+          setTimeout(function () {
+            reject(new Error("collecte Japon trop longue"));
+          }, 18000);
+        }),
+      ]);
+    } catch (e) {
+      raw = emptyRaw(e && e.message ? e.message : "collecte Japon indisponible");
+    }
+  }
+  return buildPayload(raw || emptyRaw("collecte Japon absente"), snapshot || {});
 }
 
 module.exports = {
