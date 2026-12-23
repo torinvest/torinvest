@@ -23,11 +23,12 @@ const FORGE_LEGAL = {
     worker: "Cloudflare, Inc. — Worker TORINVEST (API MT5 · signaux · licences)",
   },
   offers: {
-    signalPublic: "Gratuit — aperçu signaux dashboard",
-    robotAccess: "79 €/mois TTC (promo) — EA MT5 + Worker",
-    formation: "349 €/an TTC (offre lancement) — La Forge ICT-SMC ÉLITE",
+    signalPublic: "Gratuit — accès public, Discord et contenus ouverts",
+    robotAccess: "79 €/mois TTC — nouvelles souscriptions en pause",
+    formation: "349 €/an TTC (offre lancement) — La Forge, ~540 h",
+    coaching: "25 € TTC — session 1 h, membres",
   },
-  lastUpdate: "10 juin 2026",
+  lastUpdate: "23 décembre 2026",
 };
 
 const LEGAL_PAGES = [
