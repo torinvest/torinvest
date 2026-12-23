@@ -561,15 +561,15 @@
     function line(list) {
       return list.filter(function (p) { return p && p.value != null; }).map(function (p, i, arr) {
         var x = 42 + (i * 516) / Math.max(1, arr.length - 1);
-        var y = 148 - ((p.value - min) / span) * 96;
+        var y = 156 - ((p.value - min) / span) * 88;
         return x.toFixed(1) + "," + y.toFixed(1);
       }).join(" ");
     }
     var labels = pts.map(function (p, i) {
       var x = 42 + (i * 516) / (pts.length - 1);
-      var y = 148 - ((p.value - min) / span) * 96;
+      var y = 156 - ((p.value - min) / span) * 88;
       return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="#ffd700"></circle>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (y - 12).toFixed(1) + '" text-anchor="middle">' + esc(chartNumber(p.value, 2)) + "</text>" +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - 16).toFixed(1) + '" text-anchor="middle">' + esc(chartNumber(p.value, 2)) + "</text>" +
         '<text x="' + x.toFixed(1) + '" y="196" text-anchor="middle">' + esc(p.tenor) + "</text>";
     }).join("");
     var pastLine = past.length ? '<polyline fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="5 5" points="' + line(past) + '"></polyline>' : "";
@@ -577,16 +577,73 @@
       pastLine +
       '<polyline fill="none" stroke="#ffd700" stroke-width="3" points="' + line(pts) + '"></polyline>' +
       labels + "</svg>" +
-      '<p class="desk-muted">Or : ' + esc(curve.date || "") +
-      (curve.yearAgo ? " · bleu : " + esc(curve.yearAgo.date) : "") +
+      '<p class="desk-muted">Trait or : ' + esc(deskDate(curve.date)) +
+      (curve.yearAgo ? " · pointillé bleu : " + esc(deskDate(curve.yearAgo.date)) : "") +
       " · Ministère des Finances</p>";
   }
 
-  function bojDisplay(row) {
-    if (!row || !row.ok || row.value == null) return factLine(row);
-    var trillions = Number(row.value) / 1e9;
-    return "<strong>" + esc(chartNumber(trillions, 1)) + "</strong> mille milliards de yens" +
-      '<div class="desk-muted">Banque du Japon · ' + esc(row.period || "") + " · calcul d’affichage depuis les milliers de yens</div>";
+  function fredOf(intel, id) {
+    return ((intel && intel.fred) || []).find(function (row) { return row && row.id === id; }) || null;
+  }
+
+  function jpPeriod(raw) {
+    var text = String(raw || "");
+    var match = text.match(/(\d{4})[.\uFF0E](\d{1,2})[.\uFF0E](\d{1,2})\s*[～~]\s*(\d{1,2})[.\uFF0E](\d{1,2})/);
+    if (!match) return text;
+    return match[3] + "/" + match[2] + " → " + match[5] + "/" + match[4] + "/" + match[1];
+  }
+
+  function sparkSvg(points, key) {
+    var vals = [];
+    (points || []).forEach(function (point) {
+      var value = key ? point && point[key] : point && point.value;
+      if (value != null && isFinite(Number(value))) vals.push(Number(value));
+    });
+    if (vals.length < 2) return "";
+    var min = Math.min.apply(null, vals);
+    var max = Math.max.apply(null, vals);
+    var span = max - min || 1;
+    var line = vals.map(function (value, index) {
+      var x = (index * 280) / (vals.length - 1);
+      var y = 42 - ((value - min) / span) * 32;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    return '<svg class="desk-jp-spark" viewBox="0 0 280 48" aria-hidden="true"><polyline fill="none" stroke="#ffd700" stroke-width="2.5" points="' + line + '"></polyline></svg>';
+  }
+
+  function pathNote(points, key, unit) {
+    var rows = (points || []).filter(function (point) {
+      var value = key ? point && point[key] : point && point.value;
+      return point && value != null && isFinite(Number(value));
+    });
+    if (rows.length < 2) return "";
+    var first = rows[0];
+    var last = rows[rows.length - 1];
+    var start = key ? first[key] : first.value;
+    var end = key ? last[key] : last.value;
+    return "Du " + deskDate(first.date) + " au " + deskDate(last.date) + " : " +
+      chartNumber(start, 2) + " → " + chartNumber(end, 2) + (unit || "");
+  }
+
+  function flowBars(latest, prefix) {
+    var rows = [
+      ["Actions", latest && latest[prefix + "EquityNet"]],
+      ["Obligations longues", latest && latest[prefix + "LongDebtNet"]],
+      ["Court terme", latest && latest[prefix + "ShortDebtNet"]],
+    ];
+    var nums = rows.map(function (row) { return row[1]; }).filter(function (value) {
+      return value != null && isFinite(Number(value));
+    }).map(Number);
+    var max = nums.length ? Math.max.apply(null, nums.map(Math.abs).concat([1])) : 1;
+    return '<div class="desk-jp-bars">' + rows.map(function (row) {
+      if (row[1] == null || !isFinite(Number(row[1]))) {
+        return '<div class="desk-jp-bar"><span>' + esc(row[0]) + '</span><b class="desk-ko">Donnée indisponible</b></div>';
+      }
+      var value = Number(row[1]);
+      var width = Math.min(100, (Math.abs(value) / max) * 100).toFixed(1);
+      return '<div class="desk-jp-bar' + (value < 0 ? " is-out" : " is-in") + '"><span>' + esc(row[0]) +
+        "</span><b>" + esc(chartNumber(value, 0)) + '</b><i><em style="width:' + width + '%"></em></i></div>';
+    }).join("") + "</div>";
   }
 
   function spreadOf(intel, id) {
@@ -620,6 +677,16 @@
     }).join("") + "</div>";
   }
 
+  function scoreName(score) {
+    var names = {
+      monetary: "Pression monétaire",
+      debt: "Stress de la dette",
+      carry: "Pression du carry",
+      contagion: "Contagion de liquidité",
+    };
+    return names[score && score.id] || (score && score.label) || "Score";
+  }
+
   function renderMacroIntel(view, intel) {
     if (!intel || intel.ok === false) {
       return '<div class="desk-card desk-span-12"><p>Donnée indisponible — observatoire Japon.</p></div>';
@@ -628,125 +695,211 @@
     var jgb10 = curve.ok ? { ok: curvePointValue(curve.points, "10Y") != null, value: curvePointValue(curve.points, "10Y") } : null;
     var spread = spreadOf(intel, "jgb10_2");
     var usdjpy = quoteOfIntel(intel, "USDJPY");
+    var unemp = fredOf(intel, "jpUnemp");
     var regime = intel.regime || {};
+    var asks = {
+      regimes: "Où en sont les taux japonais, et pourquoi le régime reste ouvert ?",
+      policy: "Que fait la Banque du Japon, et que sait-on du budget ?",
+      flows: "Qui a acheté ou vendu des titres cette semaine ?",
+      systemic: "Quels risques sont mesurables avec les données du jour ?",
+      institutions: "Qu’a publié la Banque du Japon, et quand ?",
+    };
     var html = '<div class="desk-span-12 desk-jp">';
     html += '<div class="desk-jp-hero">';
-    html += "<div><p class=\"desk-kicker\">Japon · lecture rapide</p><h2>Ce que les sources disent maintenant</h2>";
-    html += "<p>Les autres zones viendront ensuite. Rien ici n’est un ordre d’achat ou de vente.</p></div>";
+    html += "<div><p class=\"desk-kicker\">Japon · lecture rapide</p><h2>Les chiffres d’abord, le détail ensuite</h2>";
+    html += "<p>Une donnée absente reste écrite. Rien ici n’est un ordre d’achat ou de vente.</p></div>";
     html += '<div class="desk-jp-status"><span>Régime</span><strong>' + esc(regime.label || "Non classé") + "</strong><small>" + esc(deskDate(intel.collectedAt)) + "</small></div>";
     html += "</div>";
     html += macroTabs(view);
-    html += '<div class="desk-jp-kpis">';
-    html += kpi("JGB 10 ans", kpiValue(jgb10, 2) + (jgb10 && jgb10.ok ? " %" : ""), curve.date || "courbe indisponible");
-    html += kpi("Écart 10 ans − 2 ans", kpiValue(spread, 2) + (spread && spread.ok ? " pt" : ""), "calcul, pas un flux");
-    html += kpi("USDJPY", kpiValue(usdjpy, 2), "cours collecté");
-    html += kpi("Taux court", kpiValue(intel.policyRate, 2) + (intel.policyRate && intel.policyRate.ok ? " %" : ""), (intel.policyRate && intel.policyRate.period) || "indisponible");
-    html += "</div>";
+    html += '<p class="desk-jp-ask">' + esc(asks[view] || "") + "</p>";
 
     if (view === "regimes") {
-      html += '<div class="desk-jp-zones">';
-      (intel.zones || []).forEach(function (z) {
-        html += '<div class="desk-zone' + (z.id === "JP" ? " is-on" : "") + '"><strong>' + esc(z.label) + "</strong><span>" + esc(z.status) + "</span></div>";
-      });
+      html += '<div class="desk-jp-kpis">';
+      html += kpi("JGB 10 ans", kpiValue(jgb10, 2) + (jgb10 && jgb10.ok ? " %" : ""), curve.ok ? deskDate(curve.date) : "courbe indisponible");
+      html += kpi("Écart 10 ans − 2 ans", kpiValue(spread, 2) + (spread && spread.ok ? " pt" : ""), "calcul sur la courbe");
+      html += kpi("Chômage", kpiValue(unemp, 1) + (unemp && unemp.ok ? " %" : ""), unemp && unemp.ok ? deskDate(unemp.period) : "indisponible");
+      html += kpi("USDJPY", kpiValue(usdjpy, 1), usdjpy && usdjpy.ok ? "cours collecté" : "indisponible");
       html += "</div>";
       html += '<div class="desk-jp-grid">';
-      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Courbe des taux japonais</h3>" + curveSvg(curve) + "</section>";
-      html += '<section class="desk-card">' + layerTag(regime.layer) + "<h3>Pourquoi ce n’est pas classé</h3>";
-      html += "<p>" + esc(regime.reason || "") + "</p>";
-      html += '<div class="desk-jp-split"><div><b>Ce qui est visible</b><ul>';
-      (regime.supporting || []).forEach(function (line) { html += "<li>" + esc(line) + "</li>"; });
-      html += "</ul></div><div><b>Ce qui manque</b><ul>";
-      (regime.contradictory || []).forEach(function (line) { html += "<li>" + esc(line) + "</li>"; });
-      html += "</ul></div></div></section></div>";
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Courbe des taux japonais</h3>" + curveSvg(curve);
+      if (curve.history && curve.history.length) {
+        html += sparkSvg(curve.history, "y10");
+        html += '<p class="desk-muted">JGB 10 ans. ' + esc(pathNote(curve.history, "y10", " %")) + "</p>";
+      }
+      html += "</section>";
+      html += '<section class="desk-card">' + layerTag(regime.layer) + "<h3>Pourquoi le régime n’est pas classé</h3>";
+      html += "<p>Il manque la croissance et l’inflation à jour. Le Desk n’invente pas un régime à leur place.</p>";
+      html += '<div class="desk-jp-pills">';
+      html += '<span class="is-ok">Taux 10 ans visibles</span>';
+      html += '<span class="is-miss">Inflation indisponible</span>';
+      html += '<span class="is-miss">PIB indisponible</span>';
+      html += "</div>";
+      html += '<p class="desk-muted">' + esc(regime.reason || "") + "</p>";
+      html += "</section></div>";
       html += '<div class="desk-jp-spreads">';
       (intel.spreads || []).forEach(function (row) {
-        html += '<div class="desk-read-card"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
+        html += kpi(row.label, row.ok && row.value != null ? esc(chartNumber(row.value, 2)) + " pt" : "—", row.ok ? "calcul, pas un flux" : (row.reason || "indisponible"));
       });
       html += "</div>";
       html += '<div class="desk-jp-scenarios">';
       (intel.scenarios || []).forEach(function (sc, idx) {
-        html += '<details class="desk-jp-scenario"' + (idx === 0 ? " open" : "") + ">";
-        html += "<summary><span>0" + (idx + 1) + "</span><strong>" + esc(sc.title.replace("Scénario ", "")) + "</strong></summary>";
+        html += '<article class="desk-jp-scenario">';
+        html += "<header><span>0" + (idx + 1) + "</span><strong>" + esc(String(sc.title || "").replace("Scénario ", "")) + "</strong></header>";
         html += "<p>" + esc(sc.hypothesis) + "</p>";
         html += '<p class="desk-muted">' + esc(sc.status) + " · " + esc(sc.horizon) + "</p>";
-        html += "<p><b>Ce qui l’invaliderait</b> — " + esc((sc.invalidation || []).join(" · ")) + "</p>";
-        html += "</details>";
+        html += "<details><summary>Ce qui l’invaliderait</summary><p>" + esc((sc.invalidation || []).join(" · ")) + "</p></details>";
+        html += "</article>";
       });
       html += "</div>";
     }
 
     if (view === "policy") {
       var mix = intel.policyMix || {};
+      var bojAssets = intel.boj && intel.boj.ok && intel.boj.value != null ? chartNumber(Number(intel.boj.value) / 1e9, 1) : "—";
+      var bojJgb = intel.boj && intel.boj.ok && intel.boj.jgbHoldings != null ? chartNumber(Number(intel.boj.jgbHoldings) / 1e9, 1) : "—";
+      var rateHist = fredOf(intel, "jpPolicy");
+      html += '<div class="desk-jp-kpis">';
+      html += kpi("Taux court", kpiValue(intel.policyRate, 2) + (intel.policyRate && intel.policyRate.ok ? " %" : ""), intel.policyRate && intel.policyRate.ok ? deskDate(intel.policyRate.period) : "indisponible");
+      html += kpi("Bilan BoJ", bojAssets === "—" ? "—" : esc(bojAssets), bojAssets === "—" ? "indisponible" : "mille milliards de yens");
+      html += kpi("Dont JGB", bojJgb === "—" ? "—" : esc(bojJgb), bojJgb === "—" ? "indisponible" : "mille milliards de yens");
+      html += kpi("Chômage", kpiValue(unemp, 1) + (unemp && unemp.ok ? " %" : ""), unemp && unemp.ok ? deskDate(unemp.period) : "indisponible");
+      html += "</div>";
       html += '<div class="desk-jp-grid">';
-      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Banque du Japon</h3>" + factLine(intel.policyRate);
-      html += "<p>" + esc(mix.monetaryFact || "") + "</p><h3>Bilan</h3>" + bojDisplay(intel.boj);
-      if (intel.boj && intel.boj.ok && intel.boj.jgbHoldings != null) {
-        html += '<p class="desk-muted">Dont JGB : ' + esc(chartNumber(Number(intel.boj.jgbHoldings) / 1e9, 1)) + " mille milliards de yens</p>";
-      }
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Le taux court, mois après mois</h3>";
+      html += rateHist && rateHist.ok ? sparkSvg(rateHist.history) + '<p class="desk-muted">' + esc(pathNote(rateHist.history, null, " %")) + "</p>" : "<p>Donnée indisponible — historique du taux court.</p>";
+      html += "<p>" + esc(mix.monetaryFact || "") + "</p>";
+      html += '<p class="desk-muted">Bilan au ' + esc((intel.boj && intel.boj.period) || "date indisponible") + " · Banque du Japon · affichage depuis les milliers de yens</p>";
       html += "</section>";
       html += '<section class="desk-card">' + layerTag("fait") + "<h3>Budget</h3>";
       (intel.fiscal || []).forEach(function (row) {
-        html += '<div class="desk-jp-missing"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
+        html += '<div class="desk-jp-missing"><b>' + esc(row.label) + "</b>";
+        html += row.ok && row.value != null ? factLine(row) : '<span class="desk-ko">Donnée indisponible</span><div class="desk-muted">' + esc(row.reason || "") + "</div>";
+        html += "</div>";
       });
       html += "</section></div>";
-      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Comment lire les deux</h3><p>" + esc(mix.interpretation || "") + "</p></section>";
+      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Comment lire banque centrale et budget</h3><p>" + esc(mix.interpretation || "") + "</p></section>";
     }
 
     if (view === "flows") {
       var flows = intel.flows || {};
+      var tic = intel.tic || {};
+      html += '<div class="desk-jp-kpis">';
+      html += kpi("Résidents", flows.ok && flows.latest && flows.latest.residentTotalNet != null ? esc(chartNumber(flows.latest.residentTotalNet, 0)) : "—", flows.ok ? "achat net de la semaine" : "indisponible");
+      html += kpi("Non-résidents", flows.ok && flows.latest && flows.latest.foreignTotalNet != null ? esc(chartNumber(flows.latest.foreignTotalNet, 0)) : "—", flows.ok ? "achat net de la semaine" : "indisponible");
+      html += kpi("Treasuries détenus", tic.ok && tic.latest && tic.latest.value != null ? esc(chartNumber(tic.latest.value, 1)) : "—", tic.ok ? (tic.unit || "encours") : "indisponible");
+      html += kpi("USDJPY", kpiValue(usdjpy, 1), "cours collecté");
+      html += "</div>";
       html += '<div class="desk-jp-grid">';
-      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Qui a acheté ou vendu cette semaine</h3>";
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Résidents</h3>";
       if (!flows.ok) html += "<p>Donnée indisponible — " + esc(flows.reason || "") + "</p>";
       else {
-        html += '<div class="desk-jp-flow"><div><span>Résidents</span><strong>' + esc(chartNumber(flows.latest.residentTotalNet, 0)) + "</strong></div>";
-        html += '<div><span>Non-résidents</span><strong>' + esc(chartNumber(flows.latest.foreignTotalNet, 0)) + "</strong></div></div>";
-        html += '<p class="desk-muted">Semaine ' + esc(flows.latest.period) + " · " + esc(flows.unit) + " · plus = achat net</p>";
+        html += '<p class="desk-jp-big">' + esc(chartNumber(flows.latest.residentTotalNet, 0)) + "</p>";
+        html += flowBars(flows.latest, "resident");
       }
       html += "</section>";
-      var tic = intel.tic || {};
-      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Treasuries détenus</h3>";
-      if (!tic.ok) html += "<p>Donnée indisponible — " + esc(/timeout|aborted/i.test(tic.reason || "") ? "la source Treasuries n’a pas répondu à temps" : (tic.reason || "")) + "</p>";
+      html += '<section class="desk-card">' + layerTag("fait") + "<h3>Non-résidents</h3>";
+      if (!flows.ok) html += "<p>Donnée indisponible — " + esc(flows.reason || "") + "</p>";
       else {
-        html += '<p class="desk-jp-big">' + esc(chartNumber(tic.latest.value, 1)) + " <small>" + esc(tic.unit) + "</small></p>";
-        html += '<p class="desk-muted">' + esc(tic.latest.period) + " · encours, pas un flux</p>";
+        html += '<p class="desk-jp-big">' + esc(chartNumber(flows.latest.foreignTotalNet, 0)) + "</p>";
+        html += flowBars(flows.latest, "foreign");
       }
       html += "</section></div>";
-      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Carry : seulement des indices</h3>";
-      html += "<p>" + esc((intel.carry && intel.carry.note) || "") + "</p><div class=\"desk-jp-spreads\">";
-      ((intel.carry && intel.carry.quotes) || []).forEach(function (row) {
-        html += '<div class="desk-read-card"><b>' + esc(row.label) + "</b>" + factLine(row) + "</div>";
+      if (flows.ok) html += '<p class="desk-muted">Semaine ' + esc(jpPeriod(flows.latest.period)) + " · " + esc(flows.unit) + " · plus = achat net, moins = vente nette</p>";
+      html += '<section class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Treasuries détenus par le Japon</h3>";
+      if (!tic.ok) html += "<p>Donnée indisponible — " + esc(/timeout|aborted/i.test(tic.reason || "") ? "la source Treasuries n’a pas répondu à temps" : (tic.reason || "source absente")) + "</p>";
+      else {
+        html += '<p class="desk-jp-big">' + esc(chartNumber(tic.latest.value, 1)) + " <small>" + esc(tic.unit) + "</small></p>";
+        html += '<p class="desk-muted">' + esc(tic.latest.period) + " · encours, pas un flux de la semaine</p>";
+      }
+      html += "</section>";
+      var quotes = (intel.carry && intel.carry.quotes) || [];
+      var shown = quotes.filter(function (row) { return row && row.ok && row.value != null; });
+      var hidden = quotes.filter(function (row) { return !row || row.ok === false || row.value == null; });
+      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Indices autour du yen</h3>";
+      html += "<p>" + esc((intel.carry && intel.carry.note) || "Ces cours ne mesurent pas l’encours réel du carry.") + "</p>";
+      html += '<div class="desk-jp-spreads">';
+      shown.forEach(function (row) {
+        html += kpi(row.label, esc(chartNumber(row.value, row.id === "NIKKEI" || row.id === "SPX" ? 0 : 1)), row.source || "cours collecté");
       });
-      html += "</div></section>";
+      html += "</div>";
+      if (hidden.length) {
+        html += '<details class="desk-jp-gaps"><summary>Cours absents (' + hidden.length + ")</summary><ul>";
+        hidden.forEach(function (row) { html += "<li>" + esc(row.label || row.id) + " — " + esc(row.reason || "Donnée indisponible") + "</li>"; });
+        html += "</ul></details>";
+      }
+      html += "</section>";
     }
 
     if (view === "systemic") {
       html += '<div class="desk-jp-scores">';
       (intel.scores || []).forEach(function (score) {
-        html += '<details class="desk-card desk-jp-score"><summary><span>' + esc(score.label) + "</span><strong>" + esc(score.ok ? chartNumber(score.value, 0) : "Non calculable") + "</strong></summary>";
+        var ok = score.ok && score.value != null && isFinite(Number(score.value));
+        html += '<article class="desk-jp-score">';
+        html += "<span>" + esc(scoreName(score)) + "</span>";
+        html += "<strong>" + esc(ok ? chartNumber(score.value, 0) : "Non calculable") + "</strong>";
+        if (ok) html += '<div class="desk-jp-meter" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, Number(score.value))).toFixed(0) + '%"></i></div>';
+        html += "<details><summary>Comment c’est lu</summary>";
         html += "<p>" + esc(score.method || "") + "</p>";
         html += '<p class="desk-muted">' + esc(score.confidence || "") + "</p>";
         if (score.missing && score.missing.length) html += "<p>Manque : " + esc(score.missing.join(", ")) + "</p>";
-        html += "</details>";
+        html += "</details></article>";
       });
       html += "</div>";
-      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Où ça peut se transmettre</h3><div class=\"desk-jp-spreads\">";
-      (intel.transmission || []).forEach(function (row) {
-        html += '<div class="desk-read-card"><b>' + esc(row.asset) + "</b><p>" + esc(row.mechanism) + '</p><div class="desk-muted">' + esc(row.confirmation) + "</div></div>";
+      var links = intel.transmission || [];
+      html += '<section class="desk-card desk-span-12">' + layerTag("interprétation") + "<h3>Où ça peut se transmettre</h3><div class=\"desk-jp-links\">";
+      links.slice(0, 4).forEach(function (row) {
+        html += '<div class="desk-jp-link"><b>' + esc(row.asset) + "</b><p>" + esc(row.mechanism) + '</p><div class="desk-muted">' + esc(row.confirmation) + "</div></div>";
       });
-      html += "</div></section>";
+      html += "</div>";
+      if (links.length > 4) {
+        html += '<details class="desk-jp-gaps"><summary>Autres canaux (' + (links.length - 4) + ")</summary><ul>";
+        links.slice(4).forEach(function (row) {
+          html += "<li><b>" + esc(row.asset) + "</b> — " + esc(row.mechanism) + "</li>";
+        });
+        html += "</ul></details>";
+      }
+      html += "</section>";
     }
 
     if (view === "institutions") {
-      html += '<section class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Ce que la Banque du Japon a publié</h3>";
-      html += "<p>La frise garde le titre et la date. Elle ne réécrit pas l’histoire après coup.</p><ol class=\"desk-jp-time\">";
-      (intel.memory || []).slice(0, 18).forEach(function (item) {
+      var memory = intel.memory || [];
+      var latest = memory[0];
+      html += '<div class="desk-jp-kpis">';
+      html += kpi("Dernière publication", latest ? esc(deskDate(latest.date)) : "—", latest ? "Banque du Japon" : "mémoire vide");
+      html += kpi("Titres gardés", memory.length ? String(memory.length) : "—", "depuis 2022, sans réécriture");
+      html += kpi("Décisions repérées", String(memory.filter(function (item) {
+        return /décision|guideline|directive/i.test(String(item.kind || "") + " " + String(item.title || ""));
+      }).length), "dans cette mémoire");
+      html += kpi("Régime", esc(regime.label || "Non classé"), "lecture du jour");
+      html += "</div>";
+      if (latest) {
+        html += '<section class="desk-card desk-span-12 desk-jp-latest">' + layerTag("fait") + "<h3>Dernier texte retenu</h3>";
+        html += "<p class=\"desk-muted\">" + esc(deskDate(latest.date)) + " · Banque du Japon</p>";
+        if (latest.sourceUrl) html += '<a href="' + esc(latest.sourceUrl) + '" target="_blank" rel="noopener">' + esc(latest.title) + "</a>";
+        else html += "<strong>" + esc(latest.title) + "</strong>";
+        html += "</section>";
+      }
+      html += '<section class="desk-card desk-span-12">' + layerTag("fait") + "<h3>Frise</h3>";
+      html += "<p>Le titre officiel reste tel quel. La date seule sert à le retrouver.</p><ol class=\"desk-jp-time\">";
+      memory.slice(0, 10).forEach(function (item) {
         var decision = /décision|guideline|directive/i.test(String(item.kind || "") + " " + String(item.title || ""));
         html += '<li class="' + (decision ? "is-decision" : "") + '"><span>' + esc(deskDate(item.date)) + "</span>";
         if (item.sourceUrl) html += '<a href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener">' + esc(item.title) + "</a>";
         else html += "<strong>" + esc(item.title) + "</strong>";
         html += "</li>";
       });
-      html += "</ol></section>";
+      html += "</ol>";
+      if (memory.length > 10) {
+        html += '<details class="desk-jp-gaps"><summary>Voir les publications plus anciennes</summary><ol class="desk-jp-time">';
+        memory.slice(10).forEach(function (item) {
+          html += "<li><span>" + esc(deskDate(item.date)) + "</span>";
+          if (item.sourceUrl) html += '<a href="' + esc(item.sourceUrl) + '" target="_blank" rel="noopener">' + esc(item.title) + "</a>";
+          else html += "<strong>" + esc(item.title) + "</strong>";
+          html += "</li>";
+        });
+        html += "</ol></details>";
+      }
+      html += "</section>";
     }
 
     if (intel.gaps && intel.gaps.length) {
