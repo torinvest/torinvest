@@ -44,6 +44,16 @@
       label: "Ouvrir USA War Atlas une fois",
       href: "/atlas.html",
     },
+    {
+      id: "parcours",
+      label: "Repérer Quant, IE, Patrimoine et Masterclass",
+      href: "/dashboard.html",
+    },
+    {
+      id: "desk",
+      label: "Ouvrir le Desk une fois",
+      href: "/desk.html",
+    },
   ];
 
   var BADGES = [
