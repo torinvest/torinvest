@@ -129,6 +129,10 @@ grep -q 'publishReportToDiscord' "$APP_DIR/server-patches/desk/discord.js" && ec
   echo "FAIL discord.js absent"
   exit 1
 }
+grep -q 'À faire aujourd’hui' "$APP_DIR/server-patches/desk/report.js" && echo "OK rapport lisible" || {
+  echo "FAIL report.js encore illisible — GitHub raw a servi un cache"
+  exit 1
+}
 echo "Hard refresh : https://app.torinvest-trading.com/desk.html"
 echo "IA : copie locale du secret Worker (lisible par la-forge, jamais affichée)"
 SECRET_DIR="$APP_DIR/data/desk"

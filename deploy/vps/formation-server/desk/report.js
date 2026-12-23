@@ -54,14 +54,6 @@ function inflationLine(snapshot, id, label) {
   return label + " sur un an : " + yoy + " % (" + row.period + "), calculé sur l’indice collecté";
 }
 
-function quoteMove(snapshot, group, symbol, name) {
-  const list = (snapshot.quotes && snapshot.quotes[group]) || [];
-  const q = list.find((item) => item && item.symbol === symbol) || (snapshot.chartQuotes && snapshot.chartQuotes[symbol]) || null;
-  if (!q || !q.ok || q.value == null) return name + " : Donnée indisponible";
-  const change = q.changePct != null && Number.isFinite(Number(q.changePct)) ? ", " + (Number(q.changePct) > 0 ? "+" : "") + Number(q.changePct).toFixed(2) + " %" : "";
-  return name + " : " + q.value + change;
-}
-
 function dayEvents(snapshot, dateKey) {
   return ((snapshot && snapshot.calendar) || []).filter((event) => String(event.date || event.start || "").slice(0, 10) === dateKey);
 }
@@ -73,17 +65,77 @@ function studentFmt(row, label) {
   return label + " : " + row.value + unit + period;
 }
 
-function studentQuote(snapshot, group, symbol) {
+const MOVE_WATCH = [
+  ["metals", "XAUUSD", "Or"],
+  ["forex", "EURUSD", "Euro-dollar"],
+  ["forex", "USDJPY", "Dollar-yen"],
+  ["indices", "SPX", "S&P 500"],
+  ["indices", "NASDAQ", "Nasdaq"],
+  ["indices", "DOW", "Dow Jones"],
+  ["indices", "DAX", "DAX"],
+  ["indices", "CAC40", "CAC 40"],
+  ["indices", "NIKKEI", "Nikkei"],
+  ["energy", "WTI", "Pétrole WTI"],
+  ["energy", "BRENT", "Brent"],
+  ["crypto", "BTC", "Bitcoin"],
+  ["crypto", "ETH", "Ether"],
+  ["crypto", "SOL", "Solana"],
+];
+
+function quoteOf(snapshot, group, symbol) {
   const list = (snapshot.quotes && snapshot.quotes[group]) || [];
-  const q = list.find((x) => x.symbol === symbol);
-  if (!q || !q.ok) return symbol + " : Donnée indisponible";
-  const ch =
-    q.changePct != null && Number.isFinite(q.changePct) ? " (" + q.changePct.toFixed(2) + " %)" : "";
-  return symbol + " : " + q.value + ch;
+  const quote = list.find((item) => item && item.symbol === symbol);
+  if (!quote || !quote.ok || quote.value == null) return null;
+  return quote;
 }
 
-function joinFacts(parts) {
-  return parts.filter(Boolean).join(". ") + ".";
+function namedMove(snapshot, group, symbol, name) {
+  const quote = quoteOf(snapshot, group, symbol);
+  if (!quote) return name + " : Donnée indisponible";
+  const change =
+    quote.changePct != null && Number.isFinite(Number(quote.changePct))
+      ? " (" + (Number(quote.changePct) > 0 ? "+" : "") + Number(quote.changePct).toFixed(2) + " %)"
+      : "";
+  return name + " : " + quote.value + change;
+}
+
+function rankedMoves(snapshot) {
+  return MOVE_WATCH.map(([group, symbol, name]) => {
+    const quote = quoteOf(snapshot, group, symbol);
+    if (!quote || quote.changePct == null || !Number.isFinite(Number(quote.changePct))) return null;
+    return { name, value: quote.value, changePct: Number(quote.changePct) };
+  })
+    .filter(Boolean)
+    .sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct));
+}
+
+function signedPct(value) {
+  return (value > 0 ? "+" : "") + value.toFixed(2) + " %";
+}
+
+function movePhrase(changePct) {
+  const size = Math.abs(changePct).toFixed(2) + " %";
+  if (changePct > 0) return "a monté de " + size;
+  if (changePct < 0) return "a baissé de " + size;
+  return "n’a pas bougé";
+}
+
+function sourceLabel(source) {
+  const key = String(source || "").toLowerCase();
+  if (key === "fed") return "Fed";
+  if (key === "ecb") return "BCE";
+  if (key === "boe") return "Banque d’Angleterre";
+  if (key === "boj") return "Banque du Japon";
+  return source || "Source";
+}
+
+function studentReportUsable(text) {
+  const body = String(text || "");
+  if (!body.includes("## En 5 lignes") || !body.includes("## À faire aujourd’hui")) return false;
+  if (/Sources qui ont répondu|Fournisseurs OK|worker,\s*fred/i.test(body)) return false;
+  if (/\bCPI\s*:\s*\d{3}/i.test(body) || /\bPCE\s*:\s*\d{3}/i.test(body)) return false;
+  if ((body.match(/Ce qu.il ne faut pas en conclure/gi) || []).length > 1) return false;
+  return true;
 }
 
 function section(title, fact, interpretation, missing) {
@@ -124,7 +176,7 @@ function buildDeterministic(snapshot, previous) {
       "3. Session asiatique",
       weekend
         ? "Week-end : session asiatique cash inactive."
-        : quoteLine(snapshot, "indices", "NIKKEI") + " · " + quoteLine(snapshot, "forex", "USDJPY"),
+        : namedMove(snapshot, "indices", "NIKKEI", "Nikkei") + " · " + namedMove(snapshot, "forex", "USDJPY", "Dollar-yen"),
       "La session asiatique sert de contexte, pas de signal isolé."
     ),
     section(
@@ -241,127 +293,90 @@ function buildDeterministic(snapshot, previous) {
     ),
   ];
 
-  function block(title, happened, why, not) {
-    return (
-      "## " +
-      title +
-      "\n\n**Ce qui s'est passé.** " +
-      happened +
-      "\n\n**Pourquoi ça compte.** " +
-      why +
-      "\n\n**Ce qu'il ne faut pas en conclure.** " +
-      not +
-      "\n"
-    );
-  }
+  const dateKey = parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey;
+  const today = dayEvents(snapshot, dateKey);
+  const moves = rankedMoves(snapshot);
+  const top = moves[0] || null;
+  const importantNews = news.filter((item) => item && item.importance === "high");
+  const newsForStudent = (importantNews.length ? importantNews : news).slice(0, 5);
+  const us10y = findMacro(snapshot, "us10y");
+  const real10y = findMacro(snapshot, "real10y");
+
+  const fiveLines = [
+    "1. Séance : " + (sessions.current || "Donnée indisponible") + (weekend ? ". Marchés cash fermés." : "."),
+    "2. " +
+      (top
+        ? "Plus fort mouvement collecté : " + top.name + " " + signedPct(top.changePct) + ", à " + top.value + "."
+        : "Plus fort mouvement collecté : Donnée indisponible."),
+    "3. " +
+      namedMove(snapshot, "metals", "XAUUSD", "Or") +
+      ". " +
+      namedMove(snapshot, "forex", "EURUSD", "Euro-dollar") +
+      ". " +
+      (us10y && us10y.ok ? "Taux US à 10 ans : " + us10y.value + " %." : "Taux US à 10 ans : Donnée indisponible."),
+    "4. " + inflationLine(snapshot, "cpi", "Inflation CPI") + ".",
+    "5. " +
+      (today.length
+        ? "Rendez-vous du jour : " + today.map((event) => event.title || event.name || "événement").join(" · ") + "."
+        : "Aucun rendez-vous daté d’aujourd’hui n’a été collecté."),
+  ];
+
+  const moveLines = MOVE_WATCH.map(([group, symbol, name]) => "- " + namedMove(snapshot, group, symbol, name));
+
+  const newsLines = newsForStudent.length
+    ? newsForStudent.map((item) => "- " + sourceLabel(item.source) + " : " + (item.title || "titre indisponible"))
+    : ["- Aucun titre officiel n’a été collecté."];
+
+  const watch =
+    top && Math.abs(top.changePct) >= 0.5
+      ? "Aujourd’hui, " +
+        top.name +
+        " " +
+        movePhrase(top.changePct) +
+        ". En fin de séance, vérifie si le taux US à 10 ans, le dollar ou l’or ont bougé dans le même temps. Note les trois chiffres. Ce n’est pas un ordre d’achat ou de vente."
+      : "Aujourd’hui, les cours collectés ont peu bougé. Note le taux réel US à 10 ans" +
+        (real10y && real10y.ok ? " (" + real10y.value + " %)" : "") +
+        ", l’euro-dollar et l’or. Compare-les en fin de séance. Ce n’est pas un ordre d’achat ou de vente.";
 
   const markdown = [
-    "Ce rapport sert à comprendre le contexte du jour. Les chiffres viennent des sources collectées. Un chiffre absent est marqué « Donnée indisponible ». C'est une lecture pédagogique, sans ordre de marché.",
-    block(
-      "En 5 lignes",
-      joinFacts([
-        "Séance : " + (sessions.current || "Donnée indisponible"),
-        quoteMove(snapshot, "metals", "XAUUSD", "Or"),
-        quoteMove(snapshot, "forex", "EURUSD", "Euro dollar"),
-        findMacro(snapshot, "us10y") && findMacro(snapshot, "us10y").ok
-          ? "Taux US à 10 ans : " + findMacro(snapshot, "us10y").value + " %"
-          : "Taux US à 10 ans : Donnée indisponible",
-        dayEvents(snapshot, parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey).length
-          ? "Rendez-vous datés d’aujourd’hui : " +
-            dayEvents(snapshot, parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey)
-              .map((event) => event.title || event.name || "événement")
-              .join(" · ")
-          : "Aucun rendez-vous daté d’aujourd’hui dans le calendrier collecté",
-      ]),
-      "On commence par la séance, les mouvements déjà collectés, et les rendez-vous dont la date est connue.",
-      "Une séance ouverte, ou un cours qui bouge, ne donne pas un signal d’entrée."
-    ),
-    block(
-      "Ce qui a bougé",
-      joinFacts([
-        news
-          .slice(0, 4)
-          .map((n) => n.title)
-          .join(". ") || "Aucun titre officiel collecté",
-        weekend
-          ? "Week-end : la session asiatique cash est fermée"
-          : studentQuote(snapshot, "indices", "NIKKEI") + ". " + studentQuote(snapshot, "forex", "USDJPY"),
-      ]),
-      "Les titres officiels et la session asiatique donnent le décor. Ils se lisent ensemble.",
-      "Un titre de la Fed ou de la BCE n'est pas encore un choc de marché tant que les prix et les taux ne le confirment pas."
-    ),
-    block(
-      "Macro et banques centrales",
-      joinFacts([
-        inflationLine(snapshot, "cpi", "Inflation CPI"),
-        inflationLine(snapshot, "pce", "Inflation PCE"),
-        studentFmt(findMacro(snapshot, "unrate"), "Chômage"),
-        studentFmt(findMacro(snapshot, "payems"), "Emploi"),
-        studentFmt(findMacro(snapshot, "gdp"), "PIB"),
-        studentFmt(findMacro(snapshot, "fedfunds"), "Taux directeur de la Fed"),
-      ]),
-      "Le glissement annuel compare l’indice des prix avec celui d’il y a un an. Le chômage et l’emploi décrivent le marché du travail. Le taux Fed Funds est le taux directeur américain.",
-      "Un indice de prix n’est pas encore un pourcentage. Si l’historique manque, le glissement reste indisponible."
-    ),
-    block(
-      "Taux, dollar, or",
-      joinFacts([
-        studentFmt(findMacro(snapshot, "sofr"), "SOFR, taux du dollar au jour le jour"),
-        studentFmt(findMacro(snapshot, "rrp"), "RRP, liquidité placée à la Fed"),
-        studentFmt(findMacro(snapshot, "tga"), "TGA, compte du Trésor à la Fed"),
-        studentFmt(findMacro(snapshot, "us2y"), "Taux US à 2 ans"),
-        studentFmt(findMacro(snapshot, "us10y"), "Taux US à 10 ans"),
-        studentFmt(findMacro(snapshot, "real10y"), "Taux réel US à 10 ans"),
-        studentQuote(snapshot, "forex", "EURUSD"),
-        studentQuote(snapshot, "forex", "USDJPY"),
-        studentQuote(snapshot, "metals", "XAUUSD"),
-      ]),
-      "Le SOFR est le taux au jour le jour du dollar. Le 2 ans et le 10 ans sont des rendements d'État US. Le taux réel 10 ans est le 10 ans moins l'inflation attendue. L'or se lit avec ces taux et avec le dollar.",
-      "Ces niveaux décrivent le climat. Ils ne disent pas où entrer."
-    ),
-    block(
-      "Indices, énergie, crypto",
-      joinFacts(
-        ["SPX", "NASDAQ", "DOW", "DAX", "CAC40"]
-          .map((s) => studentQuote(snapshot, "indices", s))
-          .concat(["WTI", "BRENT"].map((s) => studentQuote(snapshot, "energy", s)))
-          .concat([
-            studentFmt(findMacro(snapshot, "eiaCrude"), "Stocks commerciaux de brut US"),
-            studentFmt(findMacro(snapshot, "eiaCushing"), "Stocks de brut à Cushing"),
-          ])
-          .concat(["BTC", "ETH", "SOL"].map((s) => studentQuote(snapshot, "crypto", s)))
-      ),
-      "Les indices suivent les horaires de bourse. Hors séance, le dernier cours n'est pas un prix en direct. Les stocks EIA disent si le brut commercial monte ou baisse d'une semaine à l'autre.",
-      "Un prix crypto agrégé ne vient pas d'une seule plateforme. Un stock absent reste marqué indisponible : sa variation n'est pas inventée."
-    ),
-    block(
-      "News à connaître",
-      news.filter((n) => n.importance === "high").map((n) => n.title).join(". ") ||
-        "Pas de titre officiel classé important dans le flux collecté.",
-      "Le Desk donne le titre et la source. Il ne recopie pas l'article.",
-      "Une news importante n'est pas automatiquement un mouvement de prix."
-    ),
-    block(
-      "Ce qui manque",
-      (snapshot.calendar || []).length
-        ? "Rendez-vous collectés : " +
+    "Lecture du jour pour un élève. Les chiffres viennent des sources collectées. Une donnée absente est marquée « Donnée indisponible ». Aucun ordre de marché.",
+    "## En 5 lignes\n\n" + fiveLines.join("\n"),
+    "## Ce qui a bougé\n\n" +
+      moveLines.join("\n") +
+      (weekend ? "\n\nWeek-end : les indices cash sont fermés. Le dernier cours n’est pas un prix en direct." : ""),
+    "## Macro\n\n" +
+      [
+        "- " + inflationLine(snapshot, "cpi", "Inflation CPI"),
+        "- " + inflationLine(snapshot, "pce", "Inflation PCE"),
+        "- " + studentFmt(findMacro(snapshot, "unrate"), "Chômage"),
+        "- " + studentFmt(findMacro(snapshot, "payems"), "Emploi"),
+        "- " + studentFmt(findMacro(snapshot, "fedfunds"), "Taux directeur de la Fed"),
+      ].join("\n") +
+      "\n\nLe pourcentage sur un an compare les prix avec ceux d’il y a un an. L’indice brut n’est pas ce pourcentage.",
+    "## Taux, dollar, or\n\n" +
+      [
+        "- " + studentFmt(findMacro(snapshot, "us2y"), "Taux US à 2 ans"),
+        "- " + (us10y && us10y.ok ? "Taux US à 10 ans : " + us10y.value + " %" : "Taux US à 10 ans : Donnée indisponible"),
+        "- " + (real10y && real10y.ok ? "Taux réel US à 10 ans : " + real10y.value + " %" : "Taux réel US à 10 ans : Donnée indisponible"),
+        "- " + namedMove(snapshot, "forex", "EURUSD", "Euro-dollar"),
+        "- " + namedMove(snapshot, "metals", "XAUUSD", "Or"),
+      ].join("\n") +
+      "\n\nL’or se lit avec le taux réel et le dollar. Le taux réel, c’est le taux à 10 ans moins l’inflation attendue.",
+    "## News\n\n" +
+      newsLines.join("\n") +
+      "\n\nLe titre reste dans la langue de la source. Une news ne prouve pas, à elle seule, un mouvement de prix.",
+    "## À faire aujourd’hui\n\n" +
+      watch +
+      ((snapshot.calendar || []).length
+        ? "\n\nRendez-vous collectés : " +
           snapshot.calendar
-            .slice(0, 6)
+            .slice(0, 4)
             .map((event) => (event.date || "date indisponible") + " · " + (event.title || event.name || "événement"))
             .join(" · ")
-        : "Aucun rendez-vous daté n’a été collecté. Aucune heure n’est inventée.",
-      "Le calendrier ne montre que les événements dont la date a été collectée. Une heure absente reste absente.",
-      "Une donnée manquante n'est pas un signal caché. On attend la publication officielle."
-    ),
-    block(
-      "À retenir pour un élève",
-      previous
-        ? "Le rapport précédent date du " + previous.dateKey + ". On compare seulement ce qui a vraiment changé dans les faits."
-        : "C'est le premier rapport archivé, ou le précédent est absent. Pas de comparaison possible.",
-      "On lit d'abord le contexte, ensuite la technique. Une idée de travail tombe si une publication officielle la contredit, ou si le taux réel, le dollar ou la liquidité cassent.",
-      "Ce texte est pédagogique. Il ne remplace pas le cours, et il ne donne aucun ordre de marché."
-    ),
-  ].join("\n");
+        : "") +
+      (previous ? "\n\nRapport précédent : " + previous.dateKey + "." : "") +
+      "\n\nCe texte sert à lire le marché. Il ne remplace pas le cours.",
+  ].join("\n\n");
 
   return { sections, markdown, missing };
 }
@@ -393,10 +408,12 @@ async function generateReport(options) {
   let body = deterministic.markdown;
   if (options.useAi !== false) {
     ai = await synthesizeWithAi(snapshot, deterministic);
-    if (ai.ok && ai.text) {
+    if (ai.ok && ai.text && studentReportUsable(ai.text)) {
       mode = "ai+" + (ai.provider || "model");
       store.bumpUsage("ai");
       body = ai.text;
+    } else if (ai.ok && ai.text) {
+      store.pushError({ kind: "ai", message: "rapport_ia_peu_lisible" });
     } else if (!ai.skipped) {
       store.pushError({ kind: "ai", message: ai.error || ai.reason, detail: ai.suspicious || null });
     }
@@ -434,4 +451,4 @@ async function generateReport(options) {
   return report;
 }
 
-module.exports = { generateReport, buildDeterministic, yoyChange };
+module.exports = { generateReport, buildDeterministic, yoyChange, studentReportUsable };

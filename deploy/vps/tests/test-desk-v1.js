@@ -143,8 +143,17 @@ async function main() {
   snapshot.calendar = [{ title: "Publication test", date: "2026-12-21" }];
   const det = buildDeterministic(snapshot, null);
   assert.ok(det.markdown.includes("Inflation CPI sur un an : 3 %"));
-  assert.ok(det.markdown.includes("Ce qui s'est passé"));
-  assert.ok(det.markdown.includes("À retenir pour un élève"));
+  assert.ok(det.markdown.includes("## En 5 lignes"));
+  assert.ok(det.markdown.includes("## À faire aujourd’hui"));
+  assert.ok(det.markdown.includes("Publication test"));
+  assert.ok(!det.markdown.includes("Sources qui ont répondu"));
+  assert.ok(!/CPI\s*:\s*103/.test(det.markdown));
+  const { studentReportUsable } = require("../formation-server/desk/report");
+  assert.strictEqual(studentReportUsable(det.markdown), true);
+  assert.strictEqual(
+    studentReportUsable("## En 5 lignes\n\nSources qui ont répondu : worker, fred, nyfed.\n\n## À faire aujourd’hui\n\nLire."),
+    false
+  );
   assert.ok(det.markdown.includes("Donnée indisponible"));
   assert.ok(!/acheter|vendre maintenant/i.test(det.markdown));
   assert.ok(!/CHOCH|WATCHLIST|Fait observé/.test(det.markdown));

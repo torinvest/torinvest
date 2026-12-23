@@ -293,11 +293,17 @@ function buildResearchPrompt(snapshot, deterministic) {
     "Si une donnée manque, écris « Donnée indisponible » et dis pourquoi en langage simple.\n" +
     "Pour le CPI et le PCE, donne le glissement sur un an seulement s'il est dans les faits de secours. N'invente pas ce pourcentage.\n" +
     "Cite les rendez-vous du calendrier seulement s'ils figurent dans les faits. N'invente aucune heure.\n" +
-    "Pour chaque rubrique : 1) Ce qui s'est passé. 2) Pourquoi ça compte pour comprendre le marché. 3) Ce qu'il ne faut pas en conclure.\n" +
+    "Le rapport doit être utilisable en deux minutes. Pas de liste des sources techniques, pas de jargon de collecte.\n" +
+    "N'écris pas « Sources qui ont répondu », ni worker, fred, nyfed.\n" +
+    "Pour l'inflation, donne uniquement le pourcentage sur un an s'il est dans les faits de secours. N'affiche pas l'indice brut CPI ou PCE.\n" +
+    "Les news : une ligne en français par titre, en gardant le sens du titre. N'invente pas le contenu de l'article.\n" +
+    "Une seule précaution en fin de rapport : aucun ordre de marché. Ne répète pas cette précaution dans chaque rubrique.\n" +
     "Termine chaque rubrique, ne coupe pas le rapport au milieu.\n" +
     "Aucun ordre de marché, aucune promesse de rentabilité.\n" +
     "Structure obligatoire, titres markdown ## :\n" +
-    "## En 5 lignes\n## Ce qui a bougé\n## Macro et banques centrales\n## Taux, dollar, or\n## Indices, énergie, crypto\n## News à connaître\n## Ce qui manque\n## À retenir pour un élève\n\n" +
+    "## En 5 lignes\n## Ce qui a bougé\n## Macro\n## Taux, dollar, or\n## News\n## À faire aujourd’hui\n\n" +
+    "Dans « En 5 lignes », écris exactement cinq lignes numérotées : séance, plus fort mouvement, or avec euro-dollar et taux à 10 ans, inflation sur un an, rendez-vous du jour.\n" +
+    "Dans « À faire aujourd’hui », donne une seule consigne d'observation pour la séance, à partir des chiffres collectés.\n\n" +
     "FAITS DESK:\n" +
     JSON.stringify(facts).slice(0, 20000) +
     "\n\nFAITS DE SECOURS:\n" +
