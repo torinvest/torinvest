@@ -134,6 +134,7 @@ const PREMIUM_ASSET_EXACT = new Set([
   "/js/forge-pedagogy.js",
   "/js/forge-ecosystem-guide.js",
   "/js/forge-today.js",
+  "/js/forge-dashboard.js",
 ]);
 
 function safeEmailFile(email) {
