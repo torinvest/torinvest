@@ -373,6 +373,7 @@ ensureLiveExercisesMounted();
 ensureJournalTradesMounted();
 ensureMacroEdgeMounted();
 ensureDeskMounted();
+ensureWikiMounted();
 ensureMasterclassMounted();
 ensureChronosMounted();
 ensureQuantAcademyMounted();
@@ -570,6 +571,42 @@ function ensureDeskMounted() {
   ].join("\n");
   content = content.replace(anchorMatch[0], anchorMatch[0] + "\n" + use);
   console.log("DESK router ajouté.");
+}
+
+function ensureWikiMounted() {
+  if (/createWikiRouter|routes-wikieconomics/.test(content) && /app\.use\(\s*createWikiRouter\(/.test(content)) {
+    console.log("OK — WikiEconomics déjà monté.");
+    return;
+  }
+  if (!/createWikiRouter/.test(content)) {
+    const replaced = content.replace(
+      /(const createDeskRouter = require\(["']\.\/server-patches\/routes-desk["']\);)/,
+      '$1\nconst createWikiRouter = require("./server-patches/routes-wikieconomics");'
+    );
+    if (replaced === content) {
+      console.warn("WARN — require WikiEconomics : ancre introuvable.");
+      return;
+    }
+    content = replaced;
+  }
+  if (/app\.use\(\s*createWikiRouter\(/.test(content)) return;
+  const anchor = content.match(/app\.use\(\s*createDeskRouter\(\{[\s\S]*?\}\)\s*\);/m);
+  if (!anchor) {
+    console.warn("WARN — point d'insertion WikiEconomics introuvable.");
+    return;
+  }
+  const dataDirExpr =
+    (anchor[0].match(/dataDir:\s*([\s\S]*?),\s*requireAuth/) || [])[1] ||
+    'path.join(__dirname, "data")';
+  const use = [
+    "app.use(",
+    "  createWikiRouter({",
+    "    dataDir: " + dataDirExpr.trim() + ",",
+    "  })",
+    ");",
+  ].join("\n");
+  content = content.replace(anchor[0], anchor[0] + "\n" + use);
+  console.log("WikiEconomics router ajouté.");
 }
 
 function ensureChronosMounted() {

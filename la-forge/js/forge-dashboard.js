@@ -33,6 +33,7 @@
         "atlas-access",
         "forex-atlas-access",
         "swing-analyses-access",
+        "wiki-access",
       ],
     },
     {

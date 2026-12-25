@@ -1,0 +1,28 @@
+.wiki-page { background: #08080d; color: #ececf4; min-height: 100vh; }
+.wiki-shell { max-width: 1120px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+.wiki-hero { border: 1px solid rgba(255,215,0,.2); border-radius: 18px; padding: 1.2rem 1.2rem 1rem; background: linear-gradient(180deg, #14141e, #0c0c14); }
+.wiki-kicker { color: #ffd700; letter-spacing: .12em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+.wiki-hero h1 { margin: .3rem 0; font-size: clamp(1.7rem, 4vw, 2.4rem); color: #fff8dc; }
+.wiki-hero p { margin: 0; color: #a7a7bb; max-width: 42rem; line-height: 1.5; }
+.wiki-count { margin-top: .7rem; color: #f3e7b0; }
+.wiki-search { display: flex; gap: .5rem; margin: .9rem 0; }
+.wiki-search input, .wiki-admin input, .wiki-admin textarea, .wiki-admin select {
+  width: 100%; border-radius: 10px; border: 1px solid #3a3a4a; background: #12121a; color: #ececf4; padding: .7rem .8rem;
+}
+.wiki-filters, .wiki-alpha, .wiki-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.wiki-chip, .wiki-alpha button, .wiki-filters button {
+  border: 1px solid rgba(255,255,255,.08); background: #12121a; color: #d7dbe8; border-radius: 999px; padding: .28rem .6rem; cursor: pointer;
+}
+.wiki-chip.on, .wiki-alpha button.on, .wiki-filters button.on { border-color: #ffd700; color: #ffd700; }
+.wiki-layout { display: grid; grid-template-columns: 1.4fr .8fr; gap: .8rem; }
+.wiki-card, .wiki-side section { border: 1px solid rgba(255,255,255,.06); border-radius: 14px; padding: .8rem .9rem; background: #101018; margin-bottom: .55rem; }
+.wiki-card h2, .wiki-side h2 { margin: 0 0 .3rem; font-size: 1rem; color: #f6f1de; }
+.wiki-card p, .wiki-muted { color: #a7a7bb; line-height: 1.45; margin: .25rem 0; }
+.wiki-card a { color: inherit; text-decoration: none; }
+.wiki-meta { color: #c8b56a; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+.wiki-fiche h1 { color: #fff8dc; }
+.wiki-block { margin: .8rem 0; }
+.wiki-block h2 { color: #ffd700; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+.wiki-rel { border-left: 2px solid rgba(255,215,0,.4); padding-left: .6rem; margin: .4rem 0; }
+.wiki-map { display: flex; flex-direction: column; gap: .45rem; }
+@media (max-width: 820px) { .wiki-layout { grid-template-columns: 1fr; } }

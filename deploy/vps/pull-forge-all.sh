@@ -33,7 +33,7 @@ pull_shell() {
 }
 
 echo "==> Shells HTML (public/)"
-for page in dashboard.html start.html calendar.html calendar-day.html login.html forgot-password.html account-password.html fondamental.html journal.html atlas.html forex-atlas.html ict-atlas.html styles-atlas.html psycho-atlas.html indicateurs-atlas.html indicateurs-torinvest.html strategies.html swing-analyses.html macro-edge.html desk.html chronos.html masterclass.html masterclass-chapter.html chart-exercises-admin.html live-exercises.html books.html resources.html coaching-fiches.html coaching-fiche.html today.html coaching-prep.html; do
+for page in dashboard.html start.html calendar.html calendar-day.html login.html forgot-password.html account-password.html fondamental.html journal.html atlas.html forex-atlas.html ict-atlas.html styles-atlas.html psycho-atlas.html indicateurs-atlas.html indicateurs-torinvest.html strategies.html swing-analyses.html macro-edge.html desk.html chronos.html masterclass.html masterclass-chapter.html chart-exercises-admin.html live-exercises.html books.html resources.html coaching-fiches.html coaching-fiche.html today.html coaching-prep.html wikieconomics.html wikieconomics-map.html wikieconomics-admin.html; do
   pull_shell "deploy/vps/app-shells/${page}" "public/${page}"
 done
 pull_shell "deploy/vps/app-shells/course/index.html" "public/course/index.html"
@@ -64,7 +64,7 @@ pull_shell "deploy/vps/app-shells/mlf/index.html" "public/mlf/index.html"
 echo "==> Patches serveur (server-patches/)"
 PATCHES_DIR="$APP_DIR/server-patches"
 mkdir -p "$PATCHES_DIR"
-for f in routes-progress.js ie-module-order.json patrimoine-module-order.json course-module-order.json middleware-require-subscribed.js routes-progress.js routes-calendar.js routes-coaching-lives.js coaching-reminders-lib.js routes-collective-lives.js collective-reminders-lib.js weekly-digest-lib.js routes-coaching-fiches.js forge-unlock-server.js forge-progress-rules.js routes-formation-auth.js routes-fondamental-bridge.js routes-journal-bridge.js routes-journal-trade-screens.js routes-journal-trades.js routes-atlas-bridge.js routes-books.js routes-live-resources.js routes-macro-edge.js routes-desk.js routes-masterclass.js routes-chronos.js routes-quant-academy.js middleware-require-quant.js routes-swing-analyses.js routes-chart-exercises.js routes-live-exercises.js routes-module-qa.js fondamental-bridge-lib.js formation-users-lib.js accompagnement-worker-lib.js member-day-lib.js; do
+for f in routes-progress.js ie-module-order.json patrimoine-module-order.json course-module-order.json middleware-require-subscribed.js routes-progress.js routes-calendar.js routes-coaching-lives.js coaching-reminders-lib.js routes-collective-lives.js collective-reminders-lib.js weekly-digest-lib.js routes-coaching-fiches.js forge-unlock-server.js forge-progress-rules.js routes-formation-auth.js routes-fondamental-bridge.js routes-journal-bridge.js routes-journal-trade-screens.js routes-journal-trades.js routes-atlas-bridge.js routes-books.js routes-live-resources.js routes-macro-edge.js routes-desk.js routes-masterclass.js routes-chronos.js routes-quant-academy.js middleware-require-quant.js routes-swing-analyses.js routes-chart-exercises.js routes-live-exercises.js routes-module-qa.js fondamental-bridge-lib.js formation-users-lib.js accompagnement-worker-lib.js member-day-lib.js routes-wikieconomics.js; do
   echo "  server-patches/$f"
   curl -fsSL "${RAW_ROOT}/deploy/vps/formation-server/${f}" -o "$PATCHES_DIR/${f}"
 done
@@ -95,6 +95,13 @@ mkdir -p "$DESK_DIR"
 for f in config.js http.js store.js sessions.js connectors.js collect.js charts.js report.js ai.js scheduler.js japan-intel.js discord.js economic-calendar.js; do
   echo "  server-patches/desk/$f"
   curl -fsSL "${RAW_ROOT}/deploy/vps/formation-server/desk/${f}" -o "$DESK_DIR/${f}"
+done
+echo "==> WikiEconomics lib (server-patches/wikieconomics/)"
+WIKI_DIR="$PATCHES_DIR/wikieconomics"
+mkdir -p "$WIKI_DIR"
+for f in categories.js search.js store.js seed.js seed-more.js; do
+  echo "  server-patches/wikieconomics/$f"
+  curl -fsSL "${RAW_ROOT}/deploy/vps/formation-server/wikieconomics/${f}" -o "$WIKI_DIR/${f}"
 done
 echo "==> Chronos lib (server-patches/chronos/)"
 CH_DIR="$PATCHES_DIR/chronos"
