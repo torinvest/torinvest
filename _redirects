@@ -1,9 +1,12 @@
-# Redirections archives → accueil principal (Netlify)
-/index.html      /   301
-/indexOLD.html   /   301
-/index1.html     /   301
-/index3.html     /   301
-/indexx.html     /   301
+# Redirections archives → accueil principal (Netlify). ! = même si le fichier existe.
+/index.html      /   301!
+/indexOLD.html   /   301!
+/indexold        /   301!
+/index1.html     /   301!
+/index3.html     /   301!
+/index3          /   301!
+/indexx.html     /   301!
+/indexx          /   301!
 
 # URLs propres (optionnel)
 /forge-page      /forge-page.html      200
@@ -35,7 +38,9 @@
 /confidentialite /confidentialite.html 200
 /cookies         /cookies.html         200
 /mentions-legales /mentions-legales.html 200
-/aitorinvest     /AITORINVEST.html     200
+/aitorinvest     /ai-access.html       302!
+/AITORINVEST.html /ai-access.html      302!
+/aitorinvest.html /ai-access.html      302!
 /ai-access       /ai-access.html       200
 /robot-access-bienvenue  /activation.html  301
 /bienvenue-robot   /activation.html  301
@@ -69,6 +74,8 @@
 /la-forge/start.html          https://app.torinvest-trading.com/start.html                          302!
 /la-forge/books.html          https://app.torinvest-trading.com/books.html                          302!
 /la-forge/fondamental.html    https://app.torinvest-trading.com/fondamental.html                    302!
+/la-forge/coaching-fiches.html https://app.torinvest-trading.com/coaching-fiches.html             302!
+/la-forge/coaching-fiche.html  https://app.torinvest-trading.com/coaching-fiche.html              302!
 /course/*                     https://app.torinvest-trading.com/course/:splat                       302!
 # Ancien tarif formation → page tarifs La Forge
 /formationprice               /la-forge/pricing.html                                                301
@@ -114,3 +121,81 @@
 /appjournal/         https://radar.torinvest-trading.com/api/journal-serve.php 200!
 /appjournal/*        https://radar.torinvest-trading.com/api/journal-serve.php?path=:splat 200!
 /api/*                        https://app.torinvest-trading.com/api/:splat                          302!
+
+# Contenus payants : 404 sur le site public, même si le fichier existe.
+# L’élève connecté les charge depuis app.torinvest-trading.com après paiement.
+/la-forge/js/crypto-course-data.js  /  404!
+/la-forge/js/ie-course-data.js  /  404!
+/la-forge/js/patrimoine-course-data.js  /  404!
+/la-forge/js/patrimoine-matrix.js  /  404!
+/la-forge/js/patrimoine-lessons-m01.js  /  404!
+/la-forge/js/patrimoine-lessons-m02.js  /  404!
+/la-forge/js/patrimoine-lessons-m03.js  /  404!
+/la-forge/js/patrimoine-lessons-m04.js  /  404!
+/la-forge/js/patrimoine-lessons-m05.js  /  404!
+/la-forge/js/patrimoine-lessons-m06.js  /  404!
+/la-forge/js/patrimoine-lessons-m07.js  /  404!
+/la-forge/js/patrimoine-lessons-m08.js  /  404!
+/la-forge/js/patrimoine-lessons-m09.js  /  404!
+/la-forge/js/patrimoine-lessons-m10.js  /  404!
+/la-forge/js/patrimoine-lessons-m11.js  /  404!
+/la-forge/js/patrimoine-lessons-m12.js  /  404!
+/la-forge/js/patrimoine-lessons-m13.js  /  404!
+/la-forge/js/patrimoine-diagrams.js  /  404!
+/la-forge/js/etudes-data.js  /  404!
+/la-forge/js/mlf-content.js  /  404!
+/la-forge/js/quant-course-data.js  /  404!
+/la-forge/js/quant-course-index.js  /  404!
+/la-forge/js/quant-lessons-q1.js  /  404!
+/la-forge/js/quant-lesson.js  /  404!
+/la-forge/js/quant-lab.js  /  404!
+/la-forge/js/quant-desk.js  /  404!
+/la-forge/js/quant-math.js  /  404!
+/la-forge/js/masterclass-data.js  /  404!
+/la-forge/js/forge-masterclass.js  /  404!
+/la-forge/js/crypto-course-index.js  /  404!
+/la-forge/js/crypto-lesson.js  /  404!
+/la-forge/js/crypto-schemas.js  /  404!
+/la-forge/js/ie-course-index.js  /  404!
+/la-forge/js/ie-dictionary.js  /  404!
+/la-forge/js/ie-lab.js  /  404!
+/la-forge/js/ie-lesson.js  /  404!
+/la-forge/js/ie-schemas.js  /  404!
+/la-forge/js/forge-etudes.js  /  404!
+/la-forge/js/forge-mlf.js  /  404!
+/la-forge/js/forge-patrimoine.js  /  404!
+/la-forge/js/forge-patrimoine-lesson.js  /  404!
+/la-forge/js/books-data.js  /  404!
+/la-forge/js/forge-books.js  /  404!
+/la-forge/js/forex-atlas-content.js  /  404!
+/la-forge/js/forex-atlas-countries.js  /  404!
+/la-forge/js/forex-atlas-desk.js  /  404!
+/la-forge/js/forge-forex-atlas.js  /  404!
+/la-forge/js/forge-ict-atlas.js  /  404!
+/la-forge/js/forge-psycho-atlas.js  /  404!
+/la-forge/js/forge-styles-atlas.js  /  404!
+/la-forge/js/forge-indicateurs-atlas.js  /  404!
+/la-forge/js/forge-indicateurs-torinvest.js  /  404!
+/la-forge/js/forge-strategies.js  /  404!
+/la-forge/js/forge-chronos.js  /  404!
+/la-forge/js/forge-macro-edge.js  /  404!
+/la-forge/js/forge-swing-analyses.js  /  404!
+/la-forge/js/forge-replay.js  /  404!
+/la-forge/js/forge-live-exercises.js  /  404!
+/la-forge/js/forge-coaching-fiches.js  /  404!
+/la-forge/js/forge-journal.js  /  404!
+/la-forge/js/forge-journal-native.js  /  404!
+/la-forge/js/forge-journal-trade-screens.js  /  404!
+/la-forge/js/forge-calendar.js  /  404!
+/la-forge/js/course-index.js  /  404!
+/la-forge/js/lesson-core.js  /  404!
+/la-forge/js/chart-exercise-registry.js  /  404!
+/la-forge/js/forge-module-guides.js  /  404!
+/la-forge/js/forge-desk.js  /  404!
+/la-forge/img/etudes/meadows/01-les-limites-a-la-croissance.png  /  404!
+/la-forge/img/etudes/meadows/02-origines-du-rapport.png  /  404!
+/la-forge/img/etudes/meadows/03-comprendre-world3.png  /  404!
+/la-forge/img/etudes/meadows/04-boucles-de-retroaction.png  /  404!
+/la-forge/img/etudes/meadows/05-trois-experiences-world3.png  /  404!
+/la-forge/img/etudes/meadows/06-verifications-et-critiques.png  /  404!
+/la-forge/img/etudes/*  /  404!
