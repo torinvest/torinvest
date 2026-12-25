@@ -25,7 +25,9 @@ test("hub auth-only", function () {
   assert.strictEqual(t.isAuthOnlyShell("/dashboard.html"), true);
   assert.strictEqual(t.isAuthOnlyShell("/dashboard"), true);
   assert.strictEqual(t.isAuthOnlyShell("/start.html"), true);
-  assert.strictEqual(t.isAuthOnlyShell("/calendar.html"), true);
+  assert.strictEqual(t.isAuthOnlyShell("/calendar.html"), false);
+  assert.strictEqual(t.isPremiumShell("/calendar.html"), true);
+  assert.strictEqual(t.isPremiumShell("/desk.html"), true);
   assert.strictEqual(t.isPremiumShell("/dashboard.html"), false);
 });
 
@@ -50,6 +52,12 @@ test("premium curriculum assets", function () {
   assert.strictEqual(t.isPremiumAsset("/img/etudes/meadows/01-les-limites-a-la-croissance.png"), true);
   assert.strictEqual(t.isPremiumAsset("/img/torinvest-logo-full.png?v=clear1"), false);
   assert.strictEqual(t.isPremiumAsset("/js/mlf-content.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/quant-lessons-q1.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/patrimoine-lessons-m01.js?v=2"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/forge-ict-atlas.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/crypto-schemas.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/ie-dictionary.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/forge-brand.js"), false);
 });
 
 test("public leftovers", function () {

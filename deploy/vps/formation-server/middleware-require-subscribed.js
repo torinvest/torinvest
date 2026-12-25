@@ -19,14 +19,16 @@ const AUTH_ONLY_EXACT = new Set([
   "/dashboard.html",
   "/dashboard",
   "/start.html",
-  "/calendar.html",
-  "/calendar-day.html",
   "/account-password.html",
 ]);
 
 /** Contenu Premium : login + subscribed. */
 const PREMIUM_SHELL_EXACT = new Set([
   "/books.html",
+  "/desk.html",
+  "/desk",
+  "/calendar.html",
+  "/calendar-day.html",
   "/journal.html",
   "/resources.html",
   "/atlas.html",
@@ -81,7 +83,52 @@ const PREMIUM_ASSET_EXACT = new Set([
   "/js/mlf-content.js",
   "/js/quant-course-data.js",
   "/js/quant-course-index.js",
+  "/js/quant-lessons-q1.js",
+  "/js/quant-lesson.js",
+  "/js/quant-lab.js",
+  "/js/quant-desk.js",
+  "/js/quant-math.js",
   "/js/masterclass-data.js",
+  "/js/forge-masterclass.js",
+  "/js/crypto-course-index.js",
+  "/js/crypto-lesson.js",
+  "/js/crypto-schemas.js",
+  "/js/ie-course-index.js",
+  "/js/ie-dictionary.js",
+  "/js/ie-lab.js",
+  "/js/ie-lesson.js",
+  "/js/ie-schemas.js",
+  "/js/forge-etudes.js",
+  "/js/forge-mlf.js",
+  "/js/forge-patrimoine.js",
+  "/js/forge-patrimoine-lesson.js",
+  "/js/books-data.js",
+  "/js/forge-books.js",
+  "/js/forex-atlas-content.js",
+  "/js/forex-atlas-countries.js",
+  "/js/forex-atlas-desk.js",
+  "/js/forge-forex-atlas.js",
+  "/js/forge-ict-atlas.js",
+  "/js/forge-psycho-atlas.js",
+  "/js/forge-styles-atlas.js",
+  "/js/forge-indicateurs-atlas.js",
+  "/js/forge-indicateurs-torinvest.js",
+  "/js/forge-strategies.js",
+  "/js/forge-chronos.js",
+  "/js/forge-macro-edge.js",
+  "/js/forge-swing-analyses.js",
+  "/js/forge-replay.js",
+  "/js/forge-live-exercises.js",
+  "/js/forge-coaching-fiches.js",
+  "/js/forge-journal.js",
+  "/js/forge-journal-native.js",
+  "/js/forge-journal-trade-screens.js",
+  "/js/forge-calendar.js",
+  "/js/course-index.js",
+  "/js/lesson-core.js",
+  "/js/chart-exercise-registry.js",
+  "/js/forge-module-guides.js",
+  "/js/forge-desk.js",
 ]);
 
 function safeEmailFile(email) {
@@ -128,8 +175,10 @@ function isPremiumShell(p) {
 }
 
 function isPremiumAsset(p) {
-  if (PREMIUM_ASSET_EXACT.has(p)) return true;
-  return p.indexOf("/img/etudes/") === 0;
+  const clean = String(p || "").split("?")[0];
+  if (PREMIUM_ASSET_EXACT.has(clean)) return true;
+  if (/^\/js\/patrimoine-lessons-m\d+\.js$/i.test(clean)) return true;
+  return clean.indexOf("/img/etudes/") === 0;
 }
 
 function redirectLogin(req, res, fallback) {
