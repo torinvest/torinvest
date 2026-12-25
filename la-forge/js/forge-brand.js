@@ -502,8 +502,10 @@ function initMemberHeader(active) {
     memberNavCol(
       "Pratique",
       "Agenda & terrain",
-      memberNavLink(base + "/calendar.html", "calendar", "Calendrier", "blue", active) +
+      memberNavLink(base + "/today.html", "today", "Aujourd’hui", "gold", active) +
+        memberNavLink(base + "/calendar.html", "calendar", "Calendrier", "blue", active) +
         memberNavLink(base + "/journal.html", "journal", "Journal", "mint", active) +
+        memberNavLink(base + "/coaching-prep.html", "coaching-prep", "Fiche avant coaching", "amber", active) +
         memberNavLink(base + "/live-exercises.html", "live-exercises", "Exercices lives", "ember", active) +
         memberNavLink(base + "/chronos.html", "chronos", "Chronos", "gold", active) +
         memberNavLink(forgePublicUrl("/la-forge/#live"), "live", "Lives & replays", "bear", active)
@@ -540,6 +542,7 @@ function initMemberHeader(active) {
       "</div>" +
       '<div class="header-member-bar" aria-label="Actions">' +
       memberNavLink(base + "/dashboard.html", "dashboard", "Dashboard", "gold", active) +
+      memberNavLink(base + "/today.html", "today", "Aujourd’hui", "amber", active) +
       memberNavLink(base + "/journal.html", "journal", "Journal", "mint", active) +
       '<button type="button" class="forge-nav-toggle" aria-expanded="false" aria-controls="forge-nav-drawer">' +
       '<span class="forge-nav-toggle-bars" aria-hidden="true"></span>' +

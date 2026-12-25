@@ -109,6 +109,8 @@
         '<input id="lex-title" class="lex-input" maxlength="200" placeholder="Ex. Live jeudi — marque FVG + BOS" />' +
         '<label class="lex-label">Réf. live (optionnel)</label>' +
         '<input id="lex-live" class="lex-input" maxlength="120" placeholder="Ex. Live collectif 18/12" />' +
+        '<label class="lex-label">Module lié (optionnel)</label>' +
+        '<input id="lex-module" class="lex-input" maxlength="60" placeholder="ex. f04" />' +
         '<label class="lex-label">Consignes (ce qu’il faut faire / rendre)</label>' +
         '<textarea id="lex-body" class="lex-textarea" rows="8" maxlength="20000" placeholder="Décris l’exercice, le timeframe, ce que tu attends comme analyse, et les screens à déposer…"></textarea>' +
         '<div class="lex-row">' +
@@ -157,6 +159,17 @@
           '<button type="button" class="btn btn-primary" data-lex-open="' +
           esc(ex.id) +
           '">Ouvrir</button>' +
+          '<a class="btn btn-secondary" href="' +
+          esc(
+            (typeof forgeLiveJournalHref === "function"
+              ? forgeLiveJournalHref({
+                  moduleId: ex.moduleId || "",
+                  title: ex.liveLabel || ex.title || "Live",
+                  date: String(ex.updatedAt || ex.createdAt || "").slice(0, 10),
+                })
+              : "/journal.html?from=live")
+          ) +
+          '">Journaliser ce live</a>' +
           (isAdmin
             ? '<button type="button" class="btn btn-secondary" data-lex-subs="' +
               esc(ex.id) +
@@ -180,6 +193,7 @@
         var title = (document.getElementById("lex-title") || {}).value || "";
         var body = (document.getElementById("lex-body") || {}).value || "";
         var liveLabel = (document.getElementById("lex-live") || {}).value || "";
+        var moduleId = (document.getElementById("lex-module") || {}).value || "";
         var draft = !!(document.getElementById("lex-draft") || {}).checked;
         setMsg(msg, "Publication…", true);
         api("/api/live-exercises", {
@@ -188,6 +202,7 @@
             title: title,
             body: body,
             liveLabel: liveLabel,
+            moduleId: moduleId,
             status: draft ? "draft" : "published",
           },
         })

@@ -301,6 +301,91 @@ function createDeskRouter(options) {
     res.json({ ok: true, config: saved });
   });
 
+  router.get("/api/desk/calendar", requireAuth, requirePremium, async (req, res) => {
+    try {
+      const { collectEconomicCalendar, eventsOnDate, studentEvents } = require("./desk/economic-calendar");
+      const calendar = await collectEconomicCalendar(dataDir);
+      const date = String(req.query.date || "").slice(0, 10);
+      const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(date)
+        ? date
+        : require("./member-day-lib").parisDateKey(new Date());
+      const items = calendar.items || [];
+      res.json({
+        ok: calendar.ok,
+        dateKey,
+        today: studentEvents(eventsOnDate(items, dateKey)),
+        week: studentEvents(items),
+        sources: calendar.sources || [],
+      });
+    } catch (err) {
+      res.status(502).json({ ok: false, error: "calendar_unavailable", message: String(err && err.message ? err.message : err) });
+    }
+  });
+
+  router.get("/api/desk/today", requireAuth, requirePremium, async (req, res) => {
+    const email = normalizeEmail(sessionUser(req).email);
+    if (!email) return res.status(401).json({ error: "unauthenticated" });
+    try {
+      const member = require("./member-day-lib");
+      const { collectEconomicCalendar, eventsOnDate, studentEvents } = require("./desk/economic-calendar");
+      const dateKey = member.parisDateKey(new Date());
+      const report = store.loadReport(dateKey);
+      const published = report && report.status === "published" ? report : null;
+      const calendar = await collectEconomicCalendar(dataDir);
+      const brief = member.dayBrief(dataDir, email, new Date());
+      const markdown = published ? String(published.markdown || published.body || "") : "";
+      const five = markdown.split("## En 5 lignes")[1] || "";
+      const fiveLines = five
+        .split("## ")[0]
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .slice(0, 5);
+      res.json({
+        ok: true,
+        dateKey,
+        report: published
+          ? {
+              dateKey: published.dateKey,
+              generatedAt: published.generatedAt || null,
+              fiveLines,
+              markdown,
+            }
+          : null,
+        events: studentEvents(eventsOnDate(calendar.items || [], dateKey)),
+        calendarOk: !!calendar.ok,
+        calendarSources: calendar.sources || [],
+        nextModule: brief.nextModule,
+        journal: brief.journal,
+        week: brief.week,
+      });
+    } catch (err) {
+      res.status(502).json({ ok: false, error: "today_unavailable", message: String(err && err.message ? err.message : err) });
+    }
+  });
+
+  router.get("/api/desk/coaching-prep", requireAuth, requirePremium, (req, res) => {
+    const self = normalizeEmail(sessionUser(req).email);
+    if (!self) return res.status(401).json({ error: "unauthenticated" });
+    const asked = normalizeEmail(req.query.email || "");
+    const email = asked && asked !== self ? asked : self;
+    if (email !== self && !isAdmin(req)) return res.status(403).json({ error: "admin_required" });
+    try {
+      const member = require("./member-day-lib");
+      const prep = member.coachingPrep(dataDir, email);
+      if (email !== self) {
+        prep.trades.forEach((trade) => {
+          trade.images = (trade.images || []).map((img) =>
+            Object.assign({}, img, { url: img.url + "?owner=" + encodeURIComponent(email) })
+          );
+        });
+      }
+      res.json({ ok: true, email, trades: prep.trades, count: prep.count });
+    } catch (err) {
+      res.status(502).json({ ok: false, error: "coaching_prep_unavailable" });
+    }
+  });
+
   router.post("/api/desk/admin/tick", requireAuth, requireAdmin, async (req, res) => {
     const result = await tickDesk({ dataDir, store, now: new Date() });
     res.json({ ok: true, result });

@@ -80,6 +80,7 @@ function createCollectiveLivesRouter(options) {
       url: s.url || "",
       status: s.status || "scheduled",
       notes: s.notes || "",
+      moduleId: s.moduleId || "",
       createdAt: s.createdAt || null,
       reminders: s.reminders || {},
     };
@@ -124,6 +125,7 @@ function createCollectiveLivesRouter(options) {
       channel: clip(body.channel, 40) || "discord",
       url: clip(body.url, 400),
       notes: clip(body.notes, 500),
+      moduleId: clip(body.moduleId, 60),
       status: "scheduled",
       reminders: {},
       createdAt: new Date().toISOString(),

@@ -101,6 +101,7 @@ JS_FILES=(
   forge-swing-analyses.js
   forge-macro-edge.js
   forge-desk.js
+  forge-today.js
   forge-masterclass.js
   forge-chronos.js
   forge-chart-exercises-admin.js
@@ -131,6 +132,7 @@ CSS_FILES=(
   forge-journal-native.css
   forge-macro-edge.css
   forge-desk.css
+  forge-today.css
   forge-masterclass.css
   forge-chronos.css
   forge-crypto.css

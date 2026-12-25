@@ -7,6 +7,7 @@
   <link rel="icon" href="/img/torinvest-emblem-64.png" type="image/png" />
   <link rel="stylesheet" href="/css/main.css?v=footer1" />
   <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-today.css?v=1" />
 </head>
 <body class="forge-ambient dash-compact" data-forge-wall="bull-quench">
   <header class="site-header" data-forge-member-header="dashboard"></header>
@@ -29,6 +30,7 @@
 
     <p class="dash-nav-hint">
       <strong>Menu</strong> ·
+      <a href="/today.html">Aujourd’hui</a> ·
       <a href="/course/index.html">Formation</a> ·
       <a href="/calendar.html">Calendrier</a>
       · <a href="/live-exercises.html">Exercices lives</a>
@@ -53,6 +55,8 @@
     </aside>
 
     <div id="ecosystem-guide-root" class="dash-block"></div>
+
+    <div id="dash-today" class="dash-today"><p class="today-muted">Chargement de la journée…</p></div>
 
     <div class="dash-stack">
       <div id="dash-next-step"></div>
@@ -358,7 +362,8 @@
 
   <footer data-forge-footer></footer>
 
-  <script src="/js/forge-brand.js?v=desk1"></script>
+  <script src="/js/forge-brand.js?v=today1"></script>
+  <script src="/js/forge-today.js?v=1"></script>
   <script src="/js/auth.js?v=dashfix1"></script>
   <script src="/js/forge-gate.js"></script>
   <script src="/js/progress.js"></script>
@@ -476,6 +481,11 @@
         ForgeOnboarding.renderForgeWeek(document.getElementById("dash-week"), me.email, overall.done);
       }
       const lockedEl = document.getElementById("locked-alert");
+      if (me.subscribed && typeof bootForgeToday === "function") bootForgeToday();
+      else {
+        var todayMount = document.getElementById("dash-today");
+        if (todayMount) todayMount.innerHTML = '<p class="today-muted">La journée du Desk s’ouvre avec le Premium.</p>';
+      }
       if (!me.subscribed) {
         if (lockedEl) lockedEl.hidden = false;
         if (lockedParam && lockedEl) lockedEl.scrollIntoView({ behavior: "smooth", block: "center" });

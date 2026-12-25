@@ -109,6 +109,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
         title: clip(raw.title, 200),
         body: clip(raw.body, 20000),
         liveLabel: clip(raw.liveLabel, 120),
+        moduleId: clip(raw.moduleId, 60),
         status: raw.status === "draft" ? "draft" : "published",
         createdAt: raw.createdAt || null,
         updatedAt: raw.updatedAt || null,
@@ -259,6 +260,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
       title,
       body,
       liveLabel: clip(req.body?.liveLabel, 120),
+      moduleId: clip(req.body?.moduleId, 60),
       status: req.body?.status === "draft" ? "draft" : "published",
       createdAt: now,
       updatedAt: now,
@@ -305,6 +307,7 @@ module.exports = function createLiveExercisesRouter({ dataDir, requireAuth }) {
         req.body?.liveLabel != null ? req.body.liveLabel : prev.liveLabel,
         120
       ),
+      moduleId: clip(req.body?.moduleId != null ? req.body.moduleId : prev.moduleId, 60),
       status:
         req.body?.status === "draft"
           ? "draft"
