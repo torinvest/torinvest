@@ -108,6 +108,27 @@
     return html;
   }
 
+  function linkWikiConcepts(box) {
+    if (!box) return;
+    fetch("/api/wikieconomics/index", { credentials: "include", headers: { Accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !data.items) return;
+        var html = box.innerHTML;
+        data.items.forEach(function (item) {
+          var names = [item.nameFr, item.nameEn].concat(item.synonyms || []).filter(function (name) { return name && name.length > 5; });
+          names.forEach(function (name) {
+            var safe = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            var re = new RegExp(safe, "i");
+            if (!re.test(html) || html.indexOf("fiche=" + item.id) >= 0) return;
+            html = html.replace(re, '<a href="/wikieconomics.html?fiche=' + encodeURIComponent(item.id) + '">' + name + "</a>");
+          });
+        });
+        box.innerHTML = html;
+      })
+      .catch(function () {});
+  }
+
   function renderReportHtml(md) {
     var lines = String(md || "").split(/\n/);
     var html = "";
@@ -1430,6 +1451,7 @@
       box.innerHTML =
         renderReportCharts(report.charts) +
         renderReportHtml(studentReportMarkdown(report.markdown || "Donnée indisponible"));
+      linkWikiConcepts(box);
     } catch (e) {
       box.textContent = "Donnée indisponible — " + e.message;
     }

@@ -51,6 +51,7 @@ const PREMIUM_SHELL_EXACT = new Set([
   "/module-qa.html",
   "/today.html",
   "/coaching-prep.html",
+  "/wikieconomics-admin.html",
 ]);
 
 const PREMIUM_SHELL_PREFIXES = [

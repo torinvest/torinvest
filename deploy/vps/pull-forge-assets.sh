@@ -103,6 +103,7 @@ JS_FILES=(
   forge-desk.js
   forge-today.js
   forge-dashboard.js
+  forge-wikieconomics.js
   forge-masterclass.js
   forge-chronos.js
   forge-chart-exercises-admin.js
@@ -135,6 +136,7 @@ CSS_FILES=(
   forge-desk.css
   forge-today.css
   forge-dashboard.css
+  forge-wiki.css
   forge-masterclass.css
   forge-chronos.css
   forge-crypto.css

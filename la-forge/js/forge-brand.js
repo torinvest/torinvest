@@ -513,7 +513,8 @@ function initMemberHeader(active) {
     memberNavCol(
       "Desk",
       "Lecture & décision",
-      memberNavLink(base + "/desk.html", "desk", "TORINVEST DESK", "gold", active) +
+      memberNavLink(base + "/wikieconomics.html", "wikieconomics", "WikiEconomics", "gold", active) +
+        memberNavLink(base + "/desk.html", "desk", "TORINVEST DESK", "gold", active) +
         memberNavLink(base + "/atlas.html", "atlas", "Atlas géopolitique", "steel", active) +
         memberNavLink(base + "/forex-atlas.html", "forex-atlas", "Atlas Forex", "gold", active) +
         memberNavLink(base + "/ict-atlas.html", "ict-atlas", "Atlas ICT", "cyan", active) +
