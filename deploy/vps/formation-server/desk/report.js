@@ -58,6 +58,40 @@ function dayEvents(snapshot, dateKey) {
   return ((snapshot && snapshot.calendar) || []).filter((event) => String(event.date || event.start || "").slice(0, 10) === dateKey);
 }
 
+function eventLabel(event) {
+  const bits = [];
+  if (event.timeParis) bits.push(event.timeParis);
+  if (event.country) bits.push(event.country);
+  bits.push(event.title || event.name || "événement");
+  if (event.impact && event.impact !== "Low" && event.impact !== "Holiday") bits.push(event.impact);
+  return bits.join(" · ");
+}
+
+function reportDayEvents(snapshot, dateKey) {
+  return dayEvents(snapshot, dateKey).filter((event) => {
+    if (!event) return false;
+    if (!event.impact) return true;
+    return event.impact === "High" || event.impact === "Medium" || event.impact === "Holiday";
+  });
+}
+
+function dayLine(events) {
+  const holidays = events.filter((event) => event.impact === "Holiday");
+  const rest = events.filter((event) => event.impact !== "Holiday");
+  const parts = rest.map(eventLabel);
+  if (holidays.length) {
+    const places = Array.from(new Set(holidays.map((event) => event.country || event.title).filter(Boolean)));
+    parts.push("Fériés : " + places.join(", "));
+  }
+  return parts.join(" · ");
+}
+
+function calendarReady(snapshot) {
+  const sources = (snapshot && snapshot.calendarSources) || [];
+  if (sources.some((row) => row && row.ok)) return true;
+  return ((snapshot && snapshot.calendar) || []).some((event) => event && event.source && event.source !== "chronos");
+}
+
 function studentFmt(row, label) {
   if (!row || !row.ok || row.value == null) return label + " : Donnée indisponible";
   const unit = !row.unit || row.unit === "index" ? "" : " " + row.unit;
@@ -262,10 +296,14 @@ function buildDeterministic(snapshot, previous) {
     ),
     section(
       "14. Catalyseurs du jour",
-      (snapshot.calendar || []).length
-        ? "Événements CHRONOS disponibles : " + snapshot.calendar.length
-        : "Donnée indisponible — calendrier économique live non branché (BLS/ICS bloqué). Voir CHRONOS et le calendrier La Forge.",
-      "Sans calendrier officiel live, aucun horaire d'annonce n'est inventé."
+      (function () {
+        const dateKey = parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey;
+        const today = reportDayEvents(snapshot, dateKey);
+        if (today.length) return dayLine(today);
+        if (calendarReady(snapshot)) return "Aucun rendez-vous daté d’aujourd’hui dans le calendrier collecté.";
+        return "Donnée indisponible — le calendrier économique n’a pas répondu. Aucun horaire n’est inventé.";
+      })(),
+      "Horaires convertis en heure de Paris quand la source donne une heure. Une source absente n’est pas remplacée."
     ),
     section(
       "15. Hypothèses et invalidation",
@@ -274,7 +312,11 @@ function buildDeterministic(snapshot, previous) {
     ),
     section(
       "16. Risques particuliers",
-      weekend ? "Gap de réouverture week-end / liquidité réduite." : "Annonces non capturées faute de calendrier live.",
+      weekend
+        ? "Gap de réouverture week-end / liquidité réduite."
+        : calendarReady(snapshot)
+          ? "Relire les annonces datées du jour avant la séance."
+          : "Annonces non capturées : le calendrier économique n’a pas répondu.",
       "Le risque opérationnel prime sur le récit."
     ),
     section(
@@ -294,7 +336,7 @@ function buildDeterministic(snapshot, previous) {
   ];
 
   const dateKey = parisParts(new Date(snapshot.generatedAt || Date.now())).dateKey;
-  const today = dayEvents(snapshot, dateKey);
+  const today = reportDayEvents(snapshot, dateKey);
   const moves = rankedMoves(snapshot);
   const top = moves[0] || null;
   const importantNews = news.filter((item) => item && item.importance === "high");
@@ -317,8 +359,10 @@ function buildDeterministic(snapshot, previous) {
     "4. " + inflationLine(snapshot, "cpi", "Inflation CPI") + ".",
     "5. " +
       (today.length
-        ? "Rendez-vous du jour : " + today.map((event) => event.title || event.name || "événement").join(" · ") + "."
-        : "Aucun rendez-vous daté d’aujourd’hui n’a été collecté."),
+        ? "Rendez-vous du jour : " + dayLine(today) + "."
+        : calendarReady(snapshot)
+          ? "Aucun rendez-vous daté d’aujourd’hui n’a été collecté."
+          : "Le calendrier économique n’a pas répondu. Aucun horaire n’est inventé."),
   ];
 
   const moveLines = MOVE_WATCH.map(([group, symbol, name]) => "- " + namedMove(snapshot, group, symbol, name));
@@ -367,12 +411,8 @@ function buildDeterministic(snapshot, previous) {
       "\n\nLe titre reste dans la langue de la source. Une news ne prouve pas, à elle seule, un mouvement de prix.",
     "## À faire aujourd’hui\n\n" +
       watch +
-      ((snapshot.calendar || []).length
-        ? "\n\nRendez-vous collectés : " +
-          snapshot.calendar
-            .slice(0, 4)
-            .map((event) => (event.date || "date indisponible") + " · " + (event.title || event.name || "événement"))
-            .join(" · ")
+      (today.length
+        ? "\n\nRendez-vous du jour : " + dayLine(today)
         : "") +
       (previous ? "\n\nRapport précédent : " + previous.dateKey + "." : "") +
       "\n\nCe texte sert à lire le marché. Il ne remplace pas le cours.",

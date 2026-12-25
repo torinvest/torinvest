@@ -7,6 +7,7 @@
   <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
   <link rel="stylesheet" href="/css/main.css?v=footer1" />
   <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-today.css?v=1" />
 </head>
 <body>
   <header class="site-header" data-forge-member-header="calendar"></header>
@@ -25,6 +26,7 @@
         <input type="file" id="cal-import" accept="application/json,.json" hidden />
       </label>
     </div>
+    <section id="cal-econ" class="cal-econ"><p class="today-muted">Chargement des annonces du jour…</p></section>
     <div class="cal-layout">
       <div class="cal-main"><div id="calendar-root"></div></div>
       <aside class="cal-sidebar card">
@@ -86,19 +88,22 @@
           <input type="url" id="col-url" name="url" placeholder="https://…" />
           <label for="col-notes">Objectif pédagogique</label>
           <input type="text" id="col-notes" name="notes" maxlength="500" placeholder="ex. AMD London + journal" />
+          <label for="col-module">Module lié</label>
+          <input type="text" id="col-module" name="moduleId" maxlength="60" placeholder="ex. f04" />
           <button type="submit" class="btn btn-primary btn-sm">Planifier le live collectif</button>
         </form>
       </div>
     </section>
 
   <footer data-forge-footer></footer>
-  <script src="/js/forge-brand.js?v=desk1"></script>
+  <script src="/js/forge-brand.js?v=today1"></script>
+  <script src="/js/forge-today.js?v=1"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/forge-gate.js"></script>
   <script src="/js/course-data.js"></script>
   <script src="/js/forge-calendar.js"></script>
-  <script src="/js/forge-coaching-lives.js?v=ecol1"></script>
-  <script src="/js/forge-collective-lives.js?v=ecol1"></script>
+  <script src="/js/forge-coaching-lives.js?v=today1"></script>
+  <script src="/js/forge-collective-lives.js?v=today1"></script>
   <script>
     initForgeGate({ requirePremium: true }).then(async (me) => {
       if (!me) return;
@@ -108,6 +113,7 @@
       renderMonthCalendar("calendar-root", now.getFullYear(), now.getMonth());
       initForgeCoachingLives(me);
       initForgeCollectiveLives(me);
+      if (typeof bootForgeToday === "function") bootForgeToday();
     });
   </script>
 <script src="/js/forge-legal.js"></script>

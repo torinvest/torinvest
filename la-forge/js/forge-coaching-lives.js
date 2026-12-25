@@ -93,6 +93,18 @@
     list.innerHTML = upcoming
       .map((s) => {
         const actions = [];
+        actions.push(
+          '<a class="btn btn-secondary btn-sm" href="/coaching-prep.html">Fiche des 5 trades</a>'
+        );
+        actions.push(
+          '<a class="btn btn-secondary btn-sm" href="' +
+            esc(
+              typeof forgeLiveJournalHref === "function"
+                ? forgeLiveJournalHref({ title: s.label || "Live coaching", date: s.date || "" })
+                : "/journal.html?from=live"
+            ) +
+            '">Journaliser ce live</a>'
+        );
         if (s.canConfirm) {
           actions.push(
             '<button type="button" class="btn btn-primary btn-sm" data-coach-confirm="' +

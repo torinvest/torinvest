@@ -101,7 +101,15 @@
           (s.notes
             ? '<div class="coach-meta">Objectif : ' + esc(s.notes) + "</div>"
             : "") +
+          (s.moduleId ? '<div class="coach-meta">Module : ' + esc(s.moduleId) + "</div>" : "") +
           (actions.length ? '<div class="coach-actions">' + actions.join("") + "</div>" : "") +
+          '<div class="coach-actions"><a class="btn btn-secondary btn-sm" href="' +
+          esc(
+            typeof forgeLiveJournalHref === "function"
+              ? forgeLiveJournalHref({ moduleId: s.moduleId || "", title: s.label || "Live collectif", date: s.date || "" })
+              : "/journal.html?from=live"
+          ) +
+          '">Journaliser ce live</a></div>' +
           "</article>"
         );
       })
@@ -281,6 +289,7 @@
         channel: String(fd.get("channel") || "").trim() || "discord",
         url: String(fd.get("url") || "").trim(),
         notes: String(fd.get("notes") || "").trim(),
+        moduleId: String(fd.get("moduleId") || "").trim(),
       };
       if (!payload.date || !payload.start) {
         alert("Date et heure de début requises.");

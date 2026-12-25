@@ -7,6 +7,7 @@
   <link rel="icon" href="/img/forge-anvil.png" type="image/png" />
   <link rel="stylesheet" href="/css/main.css?v=footer1" />
   <link rel="stylesheet" href="/css/legal.css" />
+  <link rel="stylesheet" href="/css/forge-today.css?v=1" />
 </head>
 <body>
   <header class="site-header" data-forge-member-header="calendar"></header>
@@ -50,16 +51,20 @@
   </div>
 
   
+    <p class="today-actions" style="margin-top:1rem">
+      <a class="btn btn-primary" id="day-journal-live" href="/journal.html?from=live">Journaliser ce live</a>
+    </p>
     <section id="coach-day-panel" class="coach-panel" style="margin-top:1.25rem" hidden></section>
     <section id="live-resources-day" class="card" style="margin-top:1.25rem" hidden></section>
 
   <footer data-forge-footer></footer>
-  <script src="/js/forge-brand.js?v=desk1"></script>
+  <script src="/js/forge-brand.js?v=today1"></script>
+  <script src="/js/forge-today.js?v=1"></script>
   <script src="/js/auth.js"></script>
   <script src="/js/forge-gate.js"></script>
   <script src="/js/course-data.js"></script>
   <script src="/js/forge-calendar.js"></script>
-  <script src="/js/forge-coaching-lives.js?v=remind1"></script>
+  <script src="/js/forge-coaching-lives.js?v=today1"></script>
   <script src="/js/forge-live-resources.js?v=1"></script>
   <script>
     initForgeGate({ requirePremium: true }).then(async (me) => {
@@ -69,6 +74,20 @@
       await initForgeCoachingDay(me);
       const date = new URLSearchParams(window.location.search).get("date");
       if (date) await renderLiveResourcesForDate("live-resources-day", date);
+      var journalLive = document.getElementById("day-journal-live");
+      if (journalLive && typeof forgeLiveJournalHref === "function") {
+        var liveTitle = "Live du " + (date || "");
+        var liveModule = "";
+        try {
+          var col = await fetch("/api/collective-lives", { credentials: "include" }).then(function (r) { return r.json(); });
+          var hit = ((col && col.sessions) || []).find(function (s) { return s.date === date; });
+          if (hit) {
+            liveTitle = hit.label || liveTitle;
+            liveModule = hit.moduleId || "";
+          }
+        } catch (_) {}
+        journalLive.href = forgeLiveJournalHref({ moduleId: liveModule, title: liveTitle, date: date || "" });
+      }
     });
   </script>
 <script src="/js/forge-legal.js"></script>

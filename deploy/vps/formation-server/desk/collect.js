@@ -11,6 +11,7 @@ const {
 const { marketSessions } = require("./sessions");
 const connectors = require("./connectors");
 const { dxyQuote, recordChartQuotes } = require("./charts");
+const { collectEconomicCalendar } = require("./economic-calendar");
 
 function missingQuote(symbol, reason) {
   return {
@@ -227,6 +228,7 @@ async function runCollect(options) {
   );
   const rss = await connectors.fetchRss(dataDir, !providers.rss || providers.rss.enabled !== false);
   const chronos = await collectChronosEvents(dataDir);
+  const economic = await collectEconomicCalendar(dataDir);
   const eiaKey = String(process.env.EIA_API_KEY || "").trim();
   const eia = await connectors.fetchEia(
     dataDir,
@@ -271,6 +273,12 @@ async function runCollect(options) {
     { id: "coingecko", ok: !!gecko.ok, error: gecko.error || null },
     { id: "rss", ok: !!rss.ok, error: rss.error || null, feeds: rss.feeds || [] },
     { id: "chronos", ok: !!chronos.ok, error: chronos.error || null },
+    {
+      id: "calendar",
+      ok: !!economic.ok,
+      error: economic.ok ? null : "calendrier économique indisponible",
+      sources: economic.sources || [],
+    },
     { id: "yahoo", ok: false, disabled: true, error: "désactivé (ToS)" },
     {
       id: "eia",
@@ -293,7 +301,8 @@ async function runCollect(options) {
     chartQuotes,
     macro,
     news: rss.items || [],
-    calendar: chronos.items || [],
+    calendar: (economic.items || []).concat(chronos.items || []),
+    calendarSources: economic.sources || [],
     frankfurter: frankfurter.ok ? { date: frankfurter.period, rates: frankfurter.rates } : null,
     providers: providerStatus,
     sources: {
@@ -321,4 +330,4 @@ async function runCollect(options) {
   return snapshot;
 }
 
-module.exports = { runCollect, refreshQuotes, buildWatchlist, collectMissing, collectChronosEvents };
+module.exports = { runCollect, refreshQuotes, buildWatchlist, collectMissing, collectChronosEvents, collectEconomicCalendar };

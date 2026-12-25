@@ -140,7 +140,9 @@ async function main() {
     period: "2026-01-01",
     history,
   });
-  snapshot.calendar = [{ title: "Publication test", date: "2026-12-21" }];
+  snapshot.generatedAt = "2026-12-21T08:00:00.000Z";
+  snapshot.calendarSources = [{ id: "forexfactory", ok: true }];
+  snapshot.calendar = [{ title: "Publication test", date: "2026-12-21", timeParis: "14:30", country: "USD", impact: "High" }];
   const det = buildDeterministic(snapshot, null);
   assert.ok(det.markdown.includes("Inflation CPI sur un an : 3 %"));
   assert.ok(det.markdown.includes("## En 5 lignes"));

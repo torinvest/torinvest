@@ -805,6 +805,28 @@
       }
     } catch (_) {}
     await loadList();
+    applyLivePrefill();
+  }
+
+  function applyLivePrefill() {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("from") !== "live") return;
+    var moduleId = String(params.get("module") || "").trim().slice(0, 60);
+    var title = String(params.get("title") || "Live").trim().slice(0, 120);
+    var date = String(params.get("date") || "").trim().slice(0, 10);
+    state.current = {
+      symbol: "XAUUSD",
+      side: "long",
+      status: "idea",
+      openedAt: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : today(),
+      moduleId: moduleId,
+      setup: title,
+      tags: ["live"],
+      notes: "Journal après le live : " + title + (moduleId ? " · module " + moduleId : ""),
+      review: { q1: "", q2: "", q3: "" },
+    };
+    state.mode = "new";
+    render();
   }
 
   global.initJournalNative = initJournalNative;

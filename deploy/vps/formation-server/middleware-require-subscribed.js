@@ -49,6 +49,8 @@ const PREMIUM_SHELL_EXACT = new Set([
   "/chart-exercises-admin.html",
   "/live-exercises.html",
   "/module-qa.html",
+  "/today.html",
+  "/coaching-prep.html",
 ]);
 
 const PREMIUM_SHELL_PREFIXES = [
@@ -131,6 +133,7 @@ const PREMIUM_ASSET_EXACT = new Set([
   "/js/forge-desk.js",
   "/js/forge-pedagogy.js",
   "/js/forge-ecosystem-guide.js",
+  "/js/forge-today.js",
 ]);
 
 function safeEmailFile(email) {
