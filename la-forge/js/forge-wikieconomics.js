@@ -137,45 +137,87 @@
     });
   }
 
-  function block(title, text) {
+  var REL_LABELS = {
+    cause_potentielle: "Cause potentielle",
+    consequence_potentielle: "Conséquence potentielle",
+    amplification: "Amplification",
+    attenuation: "Atténuation",
+    opposition: "Opposition",
+    complementarite: "Complémentarité",
+    condition: "Condition d’apparition",
+  };
+
+  function block(id, title, text) {
     if (!text) return "";
-    return '<section class="wiki-block"><h2>' + esc(title) + "</h2><p>" + esc(text) + "</p></section>";
+    return '<section class="wiki-block" id="' + esc(id) + '"><h2>' + esc(title) + "</h2><p>" + esc(text) + "</p></section>";
   }
 
-  function renderFiche(data) {
+  function chain(text) {
+    var steps = String(text || "").split(/\s*→\s*/).map(function (step) { return step.trim(); }).filter(Boolean);
+    if (steps.length < 2) return block("causalite", "Chaîne de causalité", text);
+    return '<section class="wiki-block" id="causalite"><h2>Chaîne de causalité</h2><ol class="wiki-chain">' +
+      steps.map(function (step) { return "<li>" + esc(step) + "</li>"; }).join("") +
+      "</ol><p class='wiki-note'>Chaque étape est possible, pas certaine.</p></section>";
+  }
+
+  function renderFiche(data, names) {
     var root = document.getElementById("wiki-root");
     var fiche = data.fiche;
+    names = names || {};
     remember(fiche);
     var fav = readList("favs").some(function (row) { return row.id === fiche.id; });
+    var statusLabel = fiche.status === "review" ? "À vérifier" : fiche.status === "published" ? "Publiée" : "Brouillon";
     root.innerHTML =
-      '<p><a href="/wikieconomics.html">Retour à l\'encyclopédie</a></p>' +
-      '<article class="wiki-fiche"><div class="wiki-meta">' + esc(fiche.nature) + " · " + esc(fiche.difficulty) + " · " + esc(fiche.status) + " · " + esc(fiche.visibility) + "</div>" +
-      "<h1>" + esc(fiche.nameFr) + "</h1><p class='wiki-muted'>" + esc(fiche.nameEn) + "</p>" +
+      '<p class="wiki-back"><a href="/wikieconomics.html">Retour à l\'encyclopédie</a></p>' +
+      '<article class="wiki-fiche">' +
+      '<header class="wiki-fiche-head">' +
+      '<div class="wiki-meta">' + esc(fiche.nature) + " · " + esc(fiche.difficulty) + " · " + esc(statusLabel) + "</div>" +
+      "<h1>" + esc(fiche.nameFr) + "</h1>" +
+      "<p class='wiki-en'>" + esc(fiche.nameEn || "") + "</p>" +
+      (fiche.synonyms && fiche.synonyms.length ? "<p class='wiki-muted'>Aussi : " + esc(fiche.synonyms.join(", ")) + "</p>" : "") +
+      '<p class="wiki-lead">' + esc(fiche.shortDef || "") + "</p>" +
       '<div class="wiki-actions"><button type="button" class="btn btn-secondary" id="wiki-fav">' + (fav ? "Retirer des favoris" : "Ajouter aux favoris") + "</button></div>" +
-      block("Définition", fiche.shortDef) +
-      block("Définition approfondie", fiche.deepDef) +
-      block("Origine", fiche.origin) +
-      block("Auteurs", fiche.authors) +
-      block("Mécanisme", fiche.mechanism) +
-      block("Chaîne de causalité", fiche.causality) +
-      block("Transmission", fiche.transmission) +
-      block("Formule", fiche.formula) +
-      block("Exemple", fiche.example) +
-      block("Exemple historique", fiche.historyExample) +
-      block("Conditions", fiche.conditions) +
-      block("Limites", fiche.limits) +
-      block("Critiques", fiche.critiques) +
-      block("Implications macroéconomiques", fiche.macro) +
-      block("Marchés", fiche.markets) +
-      block("Indicateurs", (fiche.indicators || []).join(" · ")) +
-      block("Sources", (fiche.sources || []).join(" · ") || "Aucune source vérifiée n'est attachée. La fiche reste prudente sur les attributions.") +
-      "<section class='wiki-block'><h2>Relations</h2>" +
-      (data.relations || []).map(function (rel) {
+      "</header>" +
+      '<div class="wiki-fiche-grid"><div class="wiki-fiche-main">' +
+      block("lecture", "Définition approfondie", fiche.deepDef) +
+      block("origine", "Origine historique", fiche.origin) +
+      block("auteurs", "Économistes et chercheurs", fiche.authors) +
+      block("mecanisme", "Mécanisme", fiche.mechanism) +
+      chain(fiche.causality) +
+      block("transmission", "Schéma de transmission", fiche.transmission) +
+      (fiche.formula ? '<section class="wiki-block wiki-formula" id="formule"><h2>Formule</h2><p>' + esc(fiche.formula) + "</p></section>" : "") +
+      block("exemple", "Exemple pédagogique", fiche.example) +
+      block("histoire", "Exemple historique", fiche.historyExample) +
+      '<div class="wiki-pair">' +
+      block("conditions", "Conditions d’application", fiche.conditions) +
+      block("limites", "Limites et exceptions", fiche.limits) +
+      "</div>" +
+      block("critiques", "Critiques et controverses", fiche.critiques) +
+      block("macro", "Implications macroéconomiques", fiche.macro) +
+      block("marches", "Marchés financiers", fiche.markets) +
+      "<section class='wiki-block' id='relations'><h2>Concepts liés</h2>" +
+      ((data.relations || []).length ? (data.relations || []).map(function (rel) {
         var other = rel.from === fiche.id ? rel.to : rel.from;
-        return '<div class="wiki-rel"><a href="/wikieconomics.html?fiche=' + encodeURIComponent(other) + '">' + esc(other) + "</a> · " +
-          esc(rel.type) + (rel.conditional ? " · relation conditionnelle" : "") + "<p>" + esc(rel.explanation) + "</p></div>";
-      }).join("") +
-      "</section></article>";
+        return '<div class="wiki-rel"><a href="/wikieconomics.html?fiche=' + encodeURIComponent(other) + '">' + esc(names[other] || other) + "</a>" +
+          "<span>" + esc(REL_LABELS[rel.type] || rel.type) + (rel.conditional ? " · relation conditionnelle" : "") + "</span>" +
+          "<p>" + esc(rel.explanation) + "</p></div>";
+      }).join("") : "<p class='wiki-muted'>Aucune relation publiée pour cette fiche.</p>") +
+      "</section>" +
+      '<section class="wiki-block" id="sources"><h2>Sources</h2>' +
+      ((fiche.sources || []).length
+        ? "<ol class='wiki-sources'>" + fiche.sources.map(function (src) { return "<li>" + esc(src) + "</li>"; }).join("") + "</ol>"
+        : "<p>Aucune source vérifiée n’est attachée. La fiche reste prudente sur les attributions.</p>") +
+      "</section></div>" +
+      '<aside class="wiki-fiche-side">' +
+      "<section><h2>Sommaire</h2><nav class='wiki-toc'>" +
+      [["lecture", "Définition"], ["mecanisme", "Mécanisme"], ["causalite", "Causalité"], ["exemple", "Exemple"], ["limites", "Limites"], ["marches", "Marchés"], ["relations", "Relations"], ["sources", "Sources"]]
+        .map(function (row) { return '<a href="#' + row[0] + '">' + row[1] + "</a>"; }).join("") +
+      "</nav></section>" +
+      "<section><h2>Indicateurs</h2><ul class='wiki-ind'>" +
+      ((fiche.indicators || []).map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") || "<li>Aucun indicateur listé.</li>") +
+      "</ul></section>" +
+      "<section><h2>Lecture</h2><p class='wiki-muted'>Une relation économique conditionnelle n’est pas une vérité universelle. Les limites de la fiche priment sur le mécanisme.</p></section>" +
+      "</aside></div></article>";
     var btn = document.getElementById("wiki-fav");
     if (btn) btn.addEventListener("click", function () {
       var on = toggleFav(fiche);
@@ -209,7 +251,14 @@
       return;
     }
     if (id) {
-      api("/api/wikieconomics/fiches/" + encodeURIComponent(id)).then(renderFiche).catch(showError);
+      Promise.all([
+        api("/api/wikieconomics/fiches/" + encodeURIComponent(id)),
+        api("/api/wikieconomics/index").catch(function () { return { items: [] }; }),
+      ]).then(function (pair) {
+        var names = {};
+        ((pair[1] && pair[1].items) || []).forEach(function (item) { names[item.id] = item.nameFr; });
+        renderFiche(pair[0], names);
+      }).catch(showError);
       return;
     }
     loadCatalog().catch(showError);
