@@ -58,6 +58,8 @@ test("premium curriculum assets", function () {
   assert.strictEqual(t.isPremiumAsset("/js/crypto-schemas.js"), true);
   assert.strictEqual(t.isPremiumAsset("/js/ie-dictionary.js"), true);
   assert.strictEqual(t.isPremiumAsset("/js/forge-brand.js"), false);
+  assert.strictEqual(t.isPremiumAsset("/js/forge-pedagogy.js"), true);
+  assert.strictEqual(t.isPremiumAsset("/js/forge-ecosystem-guide.js"), true);
 });
 
 test("public leftovers", function () {

@@ -13,7 +13,7 @@ echo "==> Paywall contenus (SHA=$SHA) → $PATCH"
 mkdir -p "$APP_DIR/server-patches"
 curl -fsSL -H "Cache-Control: no-cache" "${RAW}/deploy/vps/formation-server/middleware-require-subscribed.js?v=$(date +%s)" -o "$TMP"
 
-for needle in quant-lessons-q1.js forge-ict-atlas.js '"/desk.html"' isPremiumAsset; do
+for needle in quant-lessons-q1.js forge-ict-atlas.js forge-pedagogy.js '"/desk.html"' isPremiumAsset; do
   if ! grep -q "$needle" "$TMP"; then
     echo "FAIL: $needle absent — GitHub raw a servi un cache ou un ancien SHA"
     rm -f "$TMP"
@@ -38,6 +38,7 @@ for path in \
   "/js/crypto-course-data.js" \
   "/js/quant-lessons-q1.js" \
   "/js/forge-ict-atlas.js" \
+  "/js/forge-pedagogy.js" \
   "/js/forge-brand.js"; do
   code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 12 "https://app.torinvest-trading.com${path}" || echo ERR)
   echo "  GET $path → $code"
