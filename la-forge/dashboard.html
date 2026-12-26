@@ -41,14 +41,23 @@
       Nouveau ? Commence par <a href="https://app.torinvest-trading.com/start.html" style="color:var(--gold)">Premiers pas</a>
       (mode d’emploi complet de l’écosystème).
     </p>
-    <aside style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;padding:0.55rem 0.8rem;border:1px solid rgba(255,215,0,.28);border-radius:12px;background:rgba(255,215,0,.05)" aria-label="KRM">
-      <img src="/la-forge/img/krm-icon-64.png" alt="KRM" width="36" height="36" style="border-radius:8px" loading="lazy" />
+    <aside id="krm-noel" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1rem;padding:1rem 1.1rem;border:1px solid rgba(232,195,106,.42);border-radius:18px;background:linear-gradient(110deg,rgba(232,195,106,.14),rgba(12,12,16,.2) 55%,rgba(232,195,106,.05))" aria-label="Cadeau de Noël KRM">
+      <img src="/la-forge/img/krm-coin-640.jpg" alt="" width="64" height="64" style="width:64px;height:64px;border-radius:50%;object-fit:cover" loading="lazy" />
       <div style="flex:1;min-width:200px">
-        <strong style="color:var(--gold)">KRM</strong>
-        <span style="color:var(--muted);font-size:0.84rem"> — TorPass · coaching bientôt : 25&nbsp;€ fiat ou 20k KRM</span>
+        <span style="display:block;color:var(--gold);font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase">Cadeau de Noël · 25—31 décembre</span>
+        <strong style="display:block;margin-top:0.2rem;font-size:1.35rem">5&nbsp;000 KRM offerts</strong>
+        <span style="display:block;color:var(--muted);font-size:0.86rem;margin-top:0.2rem">Sans obligation d’achat. 25&nbsp;% du coaching d’une heure.</span>
       </div>
-      <a class="btn btn-secondary" href="https://www.torinvest-trading.com/crypto" style="padding:0.35rem 0.7rem;font-size:0.8rem">Présentation</a>
+      <a class="btn btn-primary" href="https://www.torinvest-trading.com/cadeau-noel.html" style="padding:0.5rem 0.9rem;font-size:0.82rem">Découvrir</a>
     </aside>
+    <script>
+      (function () {
+        if (Date.now() > Date.parse("2026-12-31T23:59:59+01:00")) {
+          var box = document.getElementById("krm-noel");
+          if (box) box.hidden = true;
+        }
+      })();
+    </script>
     <div id="ecosystem-guide-root" style="margin-bottom:1.25rem"></div>
 
     <div id="dash-next-step" style="margin-bottom:1.25rem"></div>

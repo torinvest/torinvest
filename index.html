@@ -422,101 +422,74 @@
     .ticker strong { color: var(--gold2); font-weight: 800; }
     @keyframes ticker { to { transform: translateX(-50%); } }
 
-    /* Bandeau teaser Fondamental / KRM */
-    .fonda-teaser {
+    .noel-band {
       position: relative;
       overflow: hidden;
-      border-block: 1px solid rgba(232, 184, 74, 0.28);
+      margin: 16px 0 4px;
+      border: 1px solid rgba(232, 195, 106, 0.38);
+      border-radius: 22px;
       background:
-        linear-gradient(90deg, rgba(8, 12, 20, 0.96), rgba(20, 28, 42, 0.92) 45%, rgba(8, 12, 20, 0.96)),
-        radial-gradient(ellipse at 20% 50%, rgba(249, 115, 22, 0.18), transparent 55%);
+        radial-gradient(ellipse at 8% 50%, rgba(232, 195, 106, 0.16), transparent 42%),
+        linear-gradient(105deg, #14110c, #0c0c12 58%, #16120c);
     }
-    .fonda-teaser::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        105deg,
-        transparent 35%,
-        rgba(250, 204, 21, 0.12) 50%,
-        transparent 65%
-      );
-      transform: translateX(-60%);
-      animation: fonda-shine 4.8s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes fonda-shine {
-      0%, 30% { transform: translateX(-70%); opacity: 0; }
-      45% { opacity: 1; }
-      70%, 100% { transform: translateX(70%); opacity: 0; }
-    }
-    .fonda-teaser-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
+    .noel-band[hidden] { display: none; }
+    .noel-band-inner {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 1;
+      gap: 16px;
+      padding: 16px 18px;
     }
-    .fonda-teaser-copy {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
-    .fonda-teaser-pulse {
-      width: 9px;
-      height: 9px;
+    .noel-band img {
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
-      background: #facc15;
-      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55);
-      animation: fonda-pulse 2.2s ease-out infinite;
-      flex-shrink: 0;
+      object-fit: cover;
     }
-    @keyframes fonda-pulse {
-      0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5); }
-      70% { box-shadow: 0 0 0 10px rgba(250, 204, 21, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+    .noel-kicker {
+      margin: 0 0 4px;
+      color: #e8c36a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
     }
-    .fonda-teaser-text {
+    .noel-band h2 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #f7f1e4;
+    }
+    .noel-band p {
+      margin: 4px 0 0;
+      color: #b7b09f;
       font-size: 13px;
-      line-height: 1.35;
-      color: #f3f0e8;
+      line-height: 1.4;
     }
-    .fonda-teaser-text strong {
-      color: #facc15;
-      letter-spacing: 0.04em;
-    }
-    .fonda-teaser-text span {
-      color: #a8b0bf;
-    }
-    .fonda-teaser-cta {
+    .noel-band-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
+      justify-content: center;
+      padding: 11px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(232, 184, 74, 0.45);
-      color: #111;
-      background: linear-gradient(90deg, #f97316, #facc15);
+      background: linear-gradient(90deg, #c9922e, #f0d48a);
+      color: #1a1204;
       font-size: 12px;
       font-weight: 800;
-      text-decoration: none;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      text-decoration: none;
       white-space: nowrap;
-      animation: fonda-cta-glow 3s ease-in-out infinite;
     }
-    @keyframes fonda-cta-glow {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.08); }
+    .noel-band-cta:hover { filter: brightness(1.06); }
+    @media (max-width: 720px) {
+      .noel-band-inner { grid-template-columns: auto minmax(0, 1fr); }
+      .noel-band-cta { grid-column: 1 / -1; }
     }
-    .fonda-teaser-cta:hover { filter: brightness(1.12); }
+    @media (prefers-reduced-motion: reduce) {
+      .noel-band-cta { transition: none; }
+    }
 
     .hero {
       display: grid;
@@ -1807,6 +1780,27 @@
       </div>
     </header>
 
+    <aside class="noel-band" id="krm-noel" aria-label="Cadeau de Noël KRM">
+      <div class="noel-band-inner">
+        <img src="/krm-coin-640.jpg" alt="" width="58" height="58" decoding="async" />
+        <div>
+          <p class="noel-kicker">Cadeau de Noël · 25—31 décembre 2026</p>
+          <h2>5&nbsp;000 KRM offerts</h2>
+          <p>Sans obligation d’achat. Le coaching d’une heure est à 20&nbsp;000 KRM : ce cadeau en représente 25&nbsp;%.</p>
+        </div>
+        <a class="noel-band-cta" href="/cadeau-noel.html">Découvrir le cadeau</a>
+      </div>
+    </aside>
+    <script>
+      (function () {
+        var end = Date.parse("2026-12-31T23:59:59+01:00");
+        if (Date.now() > end) {
+          var box = document.getElementById("krm-noel");
+          if (box) box.hidden = true;
+        }
+      })();
+    </script>
+
     <div class="ticker">
       <div class="ticker-track">
         <span><strong>TORINVEST</strong> — formation ICT-SMC &amp; accompagnement trader</span>
@@ -1819,23 +1813,6 @@
         <span>Aucun conseil financier — contenu éducatif</span>
       </div>
     </div>
-
-    <aside class="fonda-teaser" aria-label="Annonce KRM et Fondamental">
-      <div class="fonda-teaser-inner">
-        <div class="fonda-teaser-copy">
-          <span class="fonda-teaser-pulse" aria-hidden="true"></span>
-          <img src="/krm-icon-64.png" alt="KRM" width="36" height="36" style="border-radius:8px;flex-shrink:0" decoding="async" />
-          <p class="fonda-teaser-text">
-            <strong>KRM</strong>
-            <span>
-              — TorPass · coaching 1&nbsp;h bientôt : lancement puis
-              <strong>25&nbsp;€ fiat</strong> ou <strong>20k KRM</strong>. Aussi : Fondamental via wallet KRM.
-            </span>
-          </p>
-        </div>
-        <a class="fonda-teaser-cta" href="/crypto">Découvrir KRM →</a>
-      </div>
-    </aside>
 
     <section class="social-strip" aria-label="Réseaux sociaux TORINVEST">
       <span class="social-strip-label">Rejoindre TORINVEST</span>

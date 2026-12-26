@@ -12,6 +12,20 @@
   <header class="site-header" data-forge-header="connexion"></header>
 
   <div class="container" style="max-width:440px;padding-top:2rem">
+    <aside id="krm-noel" aria-label="Cadeau de Noël KRM" style="margin-bottom:1.25rem;padding:0.9rem 1rem;border:1px solid rgba(232,195,106,.42);border-radius:16px;background:linear-gradient(110deg,rgba(232,195,106,.12),rgba(12,12,16,.35))">
+      <span style="display:block;color:var(--gold,#e8c36a);font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase">Cadeau de Noël · 25—31 décembre</span>
+      <strong style="display:block;margin-top:0.25rem;font-size:1.15rem">5&nbsp;000 KRM offerts</strong>
+      <p style="margin:0.35rem 0 0.7rem;color:var(--muted);font-size:0.86rem;line-height:1.45">Sans obligation d’achat. 25&nbsp;% du coaching d’une heure.</p>
+      <a class="btn btn-primary" href="https://www.torinvest-trading.com/cadeau-noel.html" style="display:inline-flex">Découvrir le cadeau</a>
+    </aside>
+    <script>
+      (function () {
+        if (Date.now() > Date.parse("2026-12-31T23:59:59+01:00")) {
+          var box = document.getElementById("krm-noel");
+          if (box) box.hidden = true;
+        }
+      })();
+    </script>
     <div style="text-align:center;margin-bottom:1.5rem">
       <img src="/img/torinvest-emblem.png?v=20261219" alt="TORINVEST Trading" width="132" height="132" class="forge-logo-img forge-logo-emblem" style="margin:0 auto 0.75rem" decoding="async" fetchpriority="high" />
       <p class="forge-slogan" style="margin:0">La force d'un esprit libre</p>

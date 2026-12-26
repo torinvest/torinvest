@@ -121,6 +121,30 @@
       background: rgba(245, 166, 35, 0.3);
       transform: translateY(-1px);
     }
+    .news-gift {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      margin: 4px 0 16px;
+    }
+    .news-gift img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; }
+    .news-gift .amount {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.03em;
+    }
+    .news-steps { margin: 0; padding: 0; list-style: none; }
+    .news-steps li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      margin: 0 0 8px;
+    }
+    .news-steps b { color: #f5a623; }
+    @media (max-width: 640px) {
+      .news-gift { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body data-member-required="1">
@@ -137,6 +161,52 @@
 
   <!-- LISTE DES NEWS -->
   <main class="news-container">
+
+    <article class="news-card" id="cadeau-noel" style="border-color:rgba(245,166,35,.45);background:linear-gradient(180deg,#17140c,#111218)">
+      <div class="news-meta">
+        25 décembre 2026 · KRM · Cadeau de Noël · Jusqu’au 31 décembre 2026
+      </div>
+
+      <div class="news-gift">
+        <img src="/krm-coin-640.jpg" alt="" width="92" height="92" />
+        <div>
+          <h2 class="news-title amount">5&nbsp;000 KRM offerts</h2>
+          <p class="news-tagline" style="margin:0">Sans obligation d’achat. Le coaching d’une heure est à 20&nbsp;000 KRM : ce cadeau en représente 25&nbsp;%.</p>
+        </div>
+      </div>
+
+      <p class="news-tagline">
+        À l’occasion des fêtes, TORINVEST | La Forge offre 5&nbsp;000 KRM pour découvrir le jeton utilitaire de l’écosystème.
+        Du 25 au 31 décembre 2026, aucun paiement n’est demandé et aucune transaction n’est à signer.
+      </p>
+
+      <div class="news-content">
+        <div class="news-highlight">
+          <strong>Comment recevoir les 5&nbsp;000 KRM</strong>
+          <ol class="news-steps" style="margin-top:12px">
+            <li><b>01</b><span>Téléchargez Phantom, application ou extension, depuis le site officiel.</span></li>
+            <li><b>02</b><span>Créez votre portefeuille. Conservez la phrase de récupération hors ligne, sans la communiquer.</span></li>
+            <li><b>03</b><span>Copiez uniquement votre adresse publique Solana.</span></li>
+            <li><b>04</b><span>Envoyez cette adresse publique en message privé à TORINVEST, sur Discord. L’adresse publique sert à recevoir.</span></li>
+            <li><b>05</b><span>Après le transfert, vérifiez Phantom. Si le jeton n’apparaît pas tout de suite, contrôlez la transaction sur Solscan.</span></li>
+          </ol>
+        </div>
+
+        <p>
+          Adresse officielle du token KRM sur Solana :
+          <code style="word-break:break-all">Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA</code>
+        </p>
+
+        <ul>
+          <li>Le KRM sert à l’accès et aux services Torinvest. Il ne comporte aucune promesse de rendement ni garantie de revente.</li>
+          <li>Ne communiquez jamais votre phrase de récupération, votre clé privée ou un mot de passe.</li>
+          <li>Une personne de l’équipe ne vous demandera pas ces secrets pour envoyer le cadeau.</li>
+        </ul>
+
+        <a class="news-cta" href="/cadeau-noel.html">Page du cadeau →</a>
+        <a class="news-cta" href="https://solscan.io/token/Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA" target="_blank" rel="noopener" style="margin-left:8px">Solscan →</a>
+      </div>
+    </article>
 
     <article class="news-card">
       <div class="news-meta">
