@@ -170,6 +170,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.torinvest-trading.com/parcours.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.torinvest-trading.com/la-forge/pricing.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

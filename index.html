@@ -295,6 +295,36 @@
       font-size: 11px;
     }
 
+    .nav-drop-label {
+      padding: 8px 11px 2px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .path-card {
+      border: 1px solid rgba(255,180,0,.18);
+      background: rgba(255,255,255,.03);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .path-card h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .path-card p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+    .path-card .btn { width: 100%; justify-content: center; }
+
+    @media (max-width: 860px) {
+      .path-grid { grid-template-columns: 1fr; }
+    }
+
     .nav-dev-link {
       opacity: .55;
       font-size: 11px !important;
@@ -1727,42 +1757,44 @@
       </a>
 
       <nav>
-        <a href="/la-forge/">La Forge</a>
-        <a href="/philosophie.html">Notre philosophie</a>
+        <a href="/parcours.html">Par où commencer</a>
         <a href="/formation.html">Formation</a>
-        <a href="#access">Offres</a>
         <a href="/la-forge/pricing.html">Tarifs</a>
-        <a href="#research">Research</a>
-        <a href="#engine">Méthode</a>
+        <a href="/philosophie.html">Notre philosophie</a>
+        <a href="/actualites">Actu</a>
 
         <div class="nav-dropdown">
           <button class="nav-drop-btn" type="button" aria-haspopup="true" aria-expanded="false">
-            Écosystème ▾
+            Plus ▾
           </button>
 
           <div class="nav-drop-menu" aria-label="Menu complet TORINVEST">
-            <a href="/robot-trading-torinvest.html">Robot Access <span>option · en pause</span></a>
-            <a href="/la-forge/">La Forge <span>programme ÉLITE</span></a>
-            <a href="/exercices">Exercices <span>La Forge</span></a>
-            <a href="https://app.torinvest-trading.com/login.html">Accès privé formation <span>membres</span></a>
-            <a href="/chroniques">Chroniques <span>articles</span></a>
-            <a href="/philosophie.html">Notre philosophie <span>MLF</span></a>
+            <div class="nav-drop-label">Parcours</div>
+            <a href="/parcours.html">Par où commencer <span>3 chemins</span></a>
+            <a href="/la-forge/">La Forge <span>programme</span></a>
+            <a href="/formation.html">Formation <span>349 €/an</span></a>
+            <a href="/la-forge/pricing.html">Tarifs <span>offre</span></a>
+            <a href="https://app.torinvest-trading.com/login.html?next=/start.html">Espace élève <span>membres</span></a>
+            <div class="nav-drop-label">Communauté</div>
             <a href="/actualites">Actu Torinvest <span>news</span></a>
-            <a href="/crypto">Crypto <span>marchés</span></a>
-            <a href="/applifonda/">Fondamental <span>25 000 KRM</span></a>
-            <a href="/torpass">TorPass <span>KRM Economy</span></a>
+            <a href="/chroniques">Chroniques <span>articles</span></a>
             <a href="/video">Vidéos <span>YouTube</span></a>
             <a href="/bootcamp">Bootcamp <span>coaching</span></a>
-            <a href="/la-forge/">Formation <span>La Forge ÉLITE</span></a>
-            <a href="/minage">Minage <span>crypto</span></a>
+            <a href="/faq">FAQ <span>aide</span></a>
+            <div class="nav-drop-label">KRM</div>
+            <a href="/torpass">TorPass <span>économie</span></a>
+            <a href="/crypto">Crypto <span>marchés</span></a>
+            <a href="/applifonda/">Fondamental <span>25 000 KRM</span></a>
+            <a href="/cadeau-noel.html">Cadeau de Noël <span>5 000 KRM</span></a>
+            <div class="nav-drop-label">Outils &amp; archives</div>
+            <a href="/exercices">Exercices <span>La Forge</span></a>
             <a href="/indicateur">Indicateur <span>outils</span></a>
-            <a href="/partenaires">Partenaires <span>réseau</span></a>
+            <a href="/robot-trading-torinvest.html">Robot Access <span>en pause</span></a>
+            <a href="/minage">Minage <span>archive</span></a>
             <a href="/liens">Liens utiles <span>ressources</span></a>
+            <a href="/partenaires">Partenaires <span>réseau</span></a>
             <a href="#contact">Contact <span>attente</span></a>
             <a href="/disclaimer">Disclaimer <span>légal</span></a>
-            <a href="/confidentialite.html">Confidentialité <span>RGPD</span></a>
-            <a href="/cookies.html">Cookies <span>RGPD</span></a>
-            <a href="/faq">FAQ <span>aide</span></a>
             <a href="/ai-access.html#admin" class="nav-dev-link">AI Access <span>admin</span></a>
             <a href="/ai-access.html#crm" class="nav-dev-link">CRM Licences <span>VIP &amp; FORGE</span></a>
             <a href="/admin-krm-services" class="nav-dev-link">Admin KRM <span>services &amp; coaching</span></a>
@@ -1776,7 +1808,7 @@
           <a class="btn btn-ghost" href="/membres.html?mode=login">Connexion</a>
         </div>
         <a class="btn btn-discord" href="https://discord.gg/vwkPp2aeEM" target="_blank" rel="noopener">Discord</a>
-        <a class="btn btn-primary" href="/la-forge/">La Forge</a>
+        <a class="btn btn-primary" href="/la-forge/pricing.html">Tarifs</a>
       </div>
     </header>
 
@@ -1845,10 +1877,10 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/la-forge/">Rejoindre La Forge</a>
-            <a class="btn btn-ghost" href="/philosophie.html">Notre philosophie</a>
-            <a class="btn btn-ghost" href="/la-forge/pricing.html">Voir l’offre formation</a>
-            <a class="btn btn-ghost" href="https://app.torinvest-trading.com/login.html">Espace membres</a>
+            <a class="btn btn-primary" href="/la-forge/pricing.html">Voir les tarifs · 349 €/an</a>
+            <a class="btn btn-ghost" href="/parcours.html">Par où commencer</a>
+            <a class="btn btn-ghost" href="/la-forge/">Découvrir La Forge</a>
+            <a class="btn btn-ghost" href="https://app.torinvest-trading.com/login.html?next=/start.html">Espace élève</a>
           </div>
 
           <div class="hero-tags">
@@ -1938,6 +1970,35 @@
         </aside>
       </section>
 
+      <section id="chemins" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Par où commencer</div>
+            <h2>Trois chemins. Une suite claire.</h2>
+            <p class="section-sub">
+              Découvrir la méthode, rejoindre la formation, ou ouvrir l’espace élève si tu as déjà payé.
+            </p>
+          </div>
+        </div>
+        <div class="path-grid">
+          <article class="path-card">
+            <h3>Je découvre</h3>
+            <p>Philosophie, programme et FAQ, avant tout paiement.</p>
+            <a class="btn btn-ghost" href="/parcours.html">Voir le chemin découverte</a>
+          </article>
+          <article class="path-card">
+            <h3>Je rejoins la formation</h3>
+            <p>349 €/an sur Stripe, puis email, profil, connexion.</p>
+            <a class="btn btn-primary" href="/la-forge/pricing.html">Aller aux tarifs</a>
+          </article>
+          <article class="path-card">
+            <h3>Je suis déjà élève</h3>
+            <p>Connexion, Premiers pas, puis Module 0.</p>
+            <a class="btn btn-ghost" href="https://app.torinvest-trading.com/login.html?next=/start.html">Ouvrir l’espace élève</a>
+          </article>
+        </div>
+      </section>
+
       <span id="trading" class="section-anchor" aria-hidden="true"></span>
       <section id="engine" class="section">
         <div class="section-head">
@@ -2010,13 +2071,14 @@
                  Rejoindre maintenant
               </a>
               <a class="btn btn-ghost" href="/la-forge/">Découvrir La Forge</a>
+              <a class="btn btn-ghost" href="/parcours.html">Par où commencer</a>
               <p data-offer-advantage="FORMATION" style="margin-top:12px;font-size:12px;color:var(--gold);text-align:center;line-height:1.45">
                 <strong>TORPASS</strong><br />
                 Offre de lancement : aucun KRM requis.<br />
                 <span style="color:var(--muted)">Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.</span>
               </p>
               <p style="margin-top:10px;font-size:12px;color:var(--muted);text-align:center">
-                1. Payer → 2. Email avec clé → 3. <a href="/activation-accompagnement.html" style="color:var(--gold)">Compléter profil</a>
+                1. Payer → 2. Email avec clé → 3. <a href="/activation-accompagnement.html" style="color:var(--gold)">Compléter profil</a> → 4. <a href="https://app.torinvest-trading.com/login.html?next=/start.html" style="color:var(--gold)">Premiers pas</a>
               </p>
             </div>
           </article>

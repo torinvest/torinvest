@@ -23,6 +23,7 @@ PRIORITY = {
     "faq.html": "0.8",
     "roadmap.html": "0.8",
     "formation.html": "0.8",
+    "parcours.html": "0.85",
     "torpass.html": "0.8",
     "premium.html": "0.7",
 }

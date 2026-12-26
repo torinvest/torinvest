@@ -208,9 +208,10 @@
         document.getElementById("steps").innerHTML =
           '<div class="step"><b>1.</b> Email avec ta clé TOR-ACCOMPAGNEMENT et tes identifiants espace formation (vérifie les spams).</div>' +
           '<div class="step"><b>2.</b> Complète le formulaire accompagnement (Discord, niveau).</div>' +
-          '<div class="step"><b>3.</b> Connecte-toi à <a href="https://app.torinvest-trading.com/login.html" style="color:var(--gold2)">app.torinvest-trading.com</a> — formation, calendrier et progression.</div>';
-        document.getElementById("ctaAccess").href = "https://app.torinvest-trading.com/login.html";
-        document.getElementById("ctaAccess").textContent = "Connexion espace formation →";
+          '<div class="step"><b>3.</b> Connecte-toi à <a href="https://app.torinvest-trading.com/login.html?next=/start.html" style="color:var(--gold2)">app.torinvest-trading.com</a> — formation, calendrier et progression.</div>' +
+          '<div class="step"><b>4.</b> Ouvre Premiers pas, puis le Module 0.</div>';
+        document.getElementById("ctaAccess").href = "https://app.torinvest-trading.com/login.html?next=/start.html";
+        document.getElementById("ctaAccess").textContent = "Connexion · Premiers pas →";
       }
     })();
   </script>
