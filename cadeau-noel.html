@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadeau de Noël — 5 000 KRM | TORINVEST</title>
+  <meta name="description" content="Du 25 au 31 décembre 2026, TORINVEST offre 5 000 KRM, sans obligation d’achat." />
+  <link rel="canonical" href="https://www.torinvest-trading.com/cadeau-noel.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="TORINVEST" />
+  <meta property="og:title" content="Cadeau de Noël — 5 000 KRM offerts" />
+  <meta property="og:description" content="Du 25 au 31 décembre 2026, sans obligation d’achat. Le coaching d’une heure est à 20 000 KRM : ce cadeau en représente 25 %." />
+  <meta property="og:url" content="https://www.torinvest-trading.com/cadeau-noel.html" />
+  <meta property="og:image" content="https://www.torinvest-trading.com/krm-coin-640.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#07070b" />
+  <link rel="icon" href="/forge-emblem-64.png" type="image/png" />
+  <style>
+    :root {
+      --gold: #e8c36a;
+      --gold-2: #f6e2a8;
+      --ink: #f7f1e4;
+      --muted: #b7b09f;
+      --line: rgba(232, 195, 106, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(232, 195, 106, 0.18), transparent 42%),
+        radial-gradient(ellipse at 100% 20%, rgba(120, 28, 28, 0.16), transparent 32%),
+        #07070b;
+    }
+    a { color: var(--gold-2); }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 22px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .top nav { display: flex; gap: 16px; font-family: system-ui, sans-serif; font-size: 13px; }
+    .top nav a { color: var(--muted); text-decoration: none; }
+    .top nav a:hover { color: var(--gold-2); }
+    main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 64px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.7fr);
+      gap: 28px;
+      align-items: center;
+      padding: 28px 0 8px;
+    }
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-family: system-ui, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-weight: 500;
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+    h1 span {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+    }
+    .lead {
+      max-width: 38rem;
+      margin: 18px 0 0;
+      color: #e7e0d2;
+      font-size: 1.12rem;
+      line-height: 1.6;
+    }
+    .coin {
+      justify-self: center;
+      width: min(280px, 70vw);
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.55));
+    }
+    .coin img { width: 100%; height: auto; display: block; border-radius: 50%; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 28px 0 8px;
+    }
+    .fact {
+      padding: 16px 16px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(16, 14, 12, 0.72);
+    }
+    .fact strong {
+      display: block;
+      color: var(--gold-2);
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .fact span { display: block; margin-top: 6px; color: #efe8da; line-height: 1.4; }
+    .ended {
+      display: none;
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(232, 195, 106, 0.4);
+      border-radius: 12px;
+      color: var(--gold-2);
+    }
+    body.is-ended .ended { display: block; }
+    .panel {
+      margin-top: 18px;
+      padding: 22px 22px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(22, 18, 14, 0.92), rgba(10, 10, 14, 0.92));
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--gold-2);
+    }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .steps li {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 12px 12px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      color: var(--gold);
+      font-family: system-ui, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+    .steps strong { display: block; font-weight: 600; }
+    .steps p { margin: 4px 0 0; color: var(--muted); line-height: 1.5; }
+    .mint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    code {
+      flex: 1 1 280px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem;
+      word-break: break-all;
+      color: #fff4cc;
+    }
+    button.copy {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold-2);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .note { color: var(--muted); line-height: 1.55; }
+    ul.safe { margin: 0; padding-left: 1.15rem; color: #efe8da; line-height: 1.65; }
+    ul.safe li { margin: 0.35rem 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.78rem 1.05rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .btn-gold { background: linear-gradient(90deg, #c9922e, #f0d48a); color: #1a1204; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--gold-2); }
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px 36px;
+      color: var(--muted);
+      font-family: system-ui, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      .hero, .facts { grid-template-columns: 1fr; }
+      .coin { order: -1; width: 168px; }
+      .top nav { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">
+      <img src="/forge-emblem.png" alt="" width="42" height="42" />
+      TORINVEST
+    </a>
+    <nav aria-label="Liens du cadeau">
+      <a href="/">Accueil</a>
+      <a href="/la-forge/">La Forge</a>
+      <a href="https://discord.gg/vwkPp2aeEM" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="kicker">TORINVEST · La Forge · 25—31 décembre 2026</p>
+        <h1>5 000<span>KRM offerts</span></h1>
+        <p class="lead">À l’occasion des fêtes, TORINVEST offre 5&nbsp;000 KRM pour découvrir le jeton utilitaire de l’écosystème. Sans obligation d’achat. Le coaching d’une heure est à 20&nbsp;000 KRM : ce cadeau en représente 25&nbsp;%.</p>
+        <p class="ended" id="ended">L’offre s’est terminée le 31 décembre 2026. Cette page reste en ligne pour mémoire.</p>
+      </div>
+      <div class="coin">
+        <img src="/krm-coin-640.jpg" alt="Pièce KRM" width="280" height="280" />
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><strong>Sans achat</strong><span>Aucun paiement. Aucune transaction à signer.</span></div>
+      <div class="fact"><strong>25 % du coaching</strong><span>Une heure de coaching est à 20&nbsp;000 KRM.</span></div>
+      <div class="fact"><strong>Jusqu’au 31 décembre</strong><span>Le cadeau est ouvert du 25 au 31 décembre 2026.</span></div>
+    </div>
+
+    <section class="panel" id="recevoir">
+      <h2>Comment recevoir le cadeau</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <strong>Téléchargez Phantom</strong>
+            <p>Application ou extension, depuis le site officiel <a href="https://phantom.com/download" target="_blank" rel="noopener">phantom.com/download</a>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <strong>Créez votre portefeuille</strong>
+            <p>Conservez la phrase de récupération hors ligne. Elle ne se communique à personne.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <strong>Copiez l’adresse publique</strong>
+            <p>Dans Phantom : Déposer, puis Recevoir, réseau Solana. Seule l’adresse publique sert à recevoir.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <div>
+            <strong>Envoyez-la en message privé</strong>
+            <p>Adressez l’adresse publique à TORINVEST sur <a href="https://discord.gg/vwkPp2aeEM" target="_blank" rel="noopener">Discord</a>. L’équipe transfère ensuite les 5&nbsp;000 KRM.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <div>
+            <strong>Vérifiez le portefeuille</strong>
+            <p>Si le jeton n’apparaît pas tout de suite, contrôlez la transaction sur Solscan.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2>Adresse officielle du token</h2>
+      <p class="note">Mint KRM sur Solana, déjà publié par TORINVEST.</p>
+      <div class="mint">
+        <code id="mint">Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA</code>
+        <button class="copy" type="button" id="copy-mint">Copier</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sécurité</h2>
+      <ul class="safe">
+        <li>Aucun paiement n’est demandé pour recevoir le cadeau.</li>
+        <li>Aucune transaction n’est à signer pour le recevoir.</li>
+        <li>Ne communiquez jamais votre phrase de récupération, votre clé privée ou un mot de passe.</li>
+        <li>Une personne de l’équipe ne vous demandera pas ces secrets pour envoyer le cadeau.</li>
+        <li>Le KRM sert à l’accès et aux services Torinvest. Il ne comporte aucune promesse de rendement ni garantie de revente.</li>
+      </ul>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-gold" href="#recevoir">Voir les étapes</a>
+      <a class="btn btn-ghost" href="https://solscan.io/token/Cvx4uEQUHgkrNR1apuz8eBSbWVFDwKhPFGFJn3XcBBwA" target="_blank" rel="noopener">Solscan</a>
+      <a class="btn btn-ghost" href="https://discord.gg/vwkPp2aeEM" target="_blank" rel="noopener">Discord</a>
+      <a class="btn btn-ghost" href="/">Retour à l’accueil</a>
+    </div>
+  </main>
+
+  <footer>
+    La force d’un esprit libre. Contenu éducatif, aucun conseil financier.
+    Les KRM servent à l’accès et aux services Torinvest.
+  </footer>
+
+  <script>
+    (function () {
+      var end = Date.parse("2026-12-31T23:59:59+01:00");
+      if (Date.now() > end) document.body.classList.add("is-ended");
+      var btn = document.getElementById("copy-mint");
+      var mint = document.getElementById("mint");
+      if (!btn || !mint) return;
+      btn.addEventListener("click", function () {
+        var text = mint.textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { btn.textContent = "Copié"; });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
