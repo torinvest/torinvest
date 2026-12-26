@@ -70,6 +70,8 @@
     .ok { color: var(--green); } .bad { color: var(--red); } .warn { color: var(--gold2); }
     .small { color: var(--muted); font-size: 11px; margin-top: 13px; line-height: 1.45; }
     @media (max-width: 920px) { .shell { grid-template-columns: 1fr; } .hero { min-height: auto; } }
+    body.rgpd-banner-open { padding: 24px 20px 240px; align-items: start; }
+    body.rgpd-banner-open .shell { margin-bottom: 24px; }
   </style>
 </head>
 <body>
@@ -80,21 +82,20 @@
           <img src="/forge-emblem.png?v=clear2" alt="TORINVEST" />
           <div>
             <div class="brand-title">TORINVEST</div>
-            <div class="brand-sub">AI Access · Command Center</div>
+            <div class="brand-sub">Assistant TORINVEST</div>
           </div>
         </div>
-        <div class="eyebrow">Private Access</div>
-        <h1><span class="grad">AI Access</span><br>terminal sécurisé.</h1>
+        <div class="eyebrow">Accès privé</div>
+        <h1><span class="grad">AI Access</span><br>pose ta question.</h1>
         <p>
-          Terminal décisionnel connecté au Worker TORINVEST : signaux, Smart Money, cockpit multi-actifs
-          et assistant IA. Trois accès : client (licence), admin (terminal sans licence), CRM (génération licences).
+          Entre avec ta licence, ou avec ton accès administrateur. Tu arrives ensuite sur l’assistant : marché, plan, concept.
         </p>
       </div>
       <div class="steps">
-        <div class="step"><b>Client</b> — Licence TOR-VIP active + compte MT5 (si requis).</div>
-        <div class="step"><b>Admin</b> — PIN développeur → terminal AI Access complet.</div>
-        <div class="step"><b>CRM</b> — PIN admin-licence → génération VIP &amp; codes FORGE.</div>
-        <div class="step"><b>Robot Access</b> — <a href="/tuto-mt5-robot-torinvest.html" style="color:var(--gold2)">Guide installation EA MT5 v1.51 →</a></div>
+        <div class="step"><b>Client</b> — Licence TOR-VIP. Le compte MT5 est facultatif.</div>
+        <div class="step"><b>Admin</b> — Code personnel, réservé TORINVEST.</div>
+        <div class="step"><b>CRM</b> — Gestion des licences.</div>
+        <div class="step"><b>Robot</b> — <a href="/tuto-mt5-robot-torinvest.html" style="color:var(--gold2)">Guide d’installation MT5 →</a></div>
       </div>
     </section>
 
@@ -106,8 +107,8 @@
       </div>
 
       <div id="panel-client" class="panel active">
-        <h2 style="font-size:22px;margin-bottom:8px">Connexion abonné</h2>
-        <p class="small" style="margin-top:0;margin-bottom:12px">Licence générée via ton CRM admin-licence.</p>
+        <h2 style="font-size:22px;margin-bottom:8px">Connexion</h2>
+        <p class="small" style="margin-top:0;margin-bottom:12px">Colle ta licence TOR-VIP.</p>
         <form id="clientForm">
           <label for="licenseKey">Licence TOR-VIP</label>
           <input id="licenseKey" placeholder="TOR-VIP-XXXX-XXXX-XXXX" autocomplete="off" required />
@@ -306,6 +307,6 @@
       }
     });
   </script>
-  <script src="/assets/torinvest-rgpd.js" defer></script>
+  <script src="/assets/torinvest-rgpd.js?v=2" defer></script>
 </body>
 </html>

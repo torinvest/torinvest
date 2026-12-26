@@ -825,7 +825,7 @@ body:not([data-terminal-view="chat"]) .input-zone{display:none}
           <h2>Le marché, en un coup d’œil.</h2>
           <p>Prix, régime, news et scénario. Ouvre une lecture dans le chat si tu veux aller plus loin.</p>
           <div class="command-actions">
-            <button class="mini-btn" onclick="refreshCockpit()">↻ Rafraîchir cockpit</button>
+            <button class="mini-btn" onclick="refreshCockpit()">Actualiser</button>
             <button class="mini-btn" onclick="quick('Fais une synthèse multi-actifs : XAUUSD, EURUSD, BTCUSD, NASDAQ, USDJPY. Classe ce qui mérite l’attention, les zones sans trade, et l’invalidation.')">Synthèse</button>
           </div>
         </div>
@@ -861,8 +861,8 @@ body:not([data-terminal-view="chat"]) .input-zone{display:none}
         <div class="route-pill"><b>System Health</b><span>/system/health</span></div>
         <div class="route-pill"><b>News Risk</b><span>/news/latest</span></div>
       </section>
-      <section class="cockpit"><div class="kpi" id="kpiRegime"><span>Macro regime</span><b>MIXTE</b><small>En attente Worker</small></div><div class="kpi" id="kpiNews"><span>News risk</span><b>N/A</b><small>Flux news</small></div><div class="kpi" id="kpiSignal"><span>Signal actif</span><b>N/A</b><small>Multi-actifs</small></div><div class="kpi" id="kpiReadiness"><span>Readiness</span><b>N/A</b><small>Smart money</small></div><div class="kpi" id="kpiHealth"><span>System health</span><b>NON TESTÉ</b><small>Worker / KV / IA</small></div></section>
-      <section class="right-stack"><div class="panel"><div class="panel-head"><div class="small-title">Smart Money Engine</div><div class="plus" onclick="quick('Analyse le Smart Money Engine actuel : structure, liquidité, sweep, inducement, MSS/BOS/CHOCH, FVG/OB, readiness et invalidation.')">+</div></div><div id="smartMoneyPanel" style="font-size:12px;color:var(--muted);line-height:1.55">En attente du contexte Worker.</div></div><div class="panel"><div class="panel-head"><div class="small-title">Signal Center</div><div class="plus" onclick="refreshCockpit()">↻</div></div><div class="signal-list" id="signalCenter"></div></div><div class="panel"><div class="panel-head"><div class="small-title">Market Map</div><div class="plus" onclick="refreshCockpit()">↻</div></div><div class="market-list" id="marketMap"></div></div></section>
+      <section class="cockpit"><div class="kpi" id="kpiRegime"><span>Régime</span><b>MIXTE</b><small>En attente</small></div><div class="kpi" id="kpiNews"><span>News</span><b>N/A</b><small>Flux du jour</small></div><div class="kpi" id="kpiSignal"><span>Signal</span><b>N/A</b><small>Plusieurs actifs</small></div><div class="kpi" id="kpiReadiness"><span>Lecture</span><b>N/A</b><small>Structure</small></div><div class="kpi" id="kpiHealth"><span>Service</span><b>NON TESTÉ</b><small>État de l’assistant</small></div></section>
+      <section class="right-stack"><div class="panel"><div class="panel-head"><div class="small-title">Structure</div><div class="plus" onclick="askNow('Analyse la structure actuelle : liquidité, scénario principal et invalidation.')">+</div></div><div id="smartMoneyPanel" style="font-size:12px;color:var(--muted);line-height:1.55">En attente du marché.</div></div><div class="panel"><div class="panel-head"><div class="small-title">Signaux</div><div class="plus" onclick="refreshCockpit()">↻</div></div><div class="signal-list" id="signalCenter"></div></div><div class="panel"><div class="panel-head"><div class="small-title">Marchés</div><div class="plus" onclick="refreshCockpit()">↻</div></div><div class="market-list" id="marketMap"></div></div></section>
       </div>
       <div class="view-block view-chat">
       <section class="chat-panel"><div class="chat-head"><div class="small-title">Ta question</div><span class="badge ok" id="chatLiveBadge">LIVE</span></div><section class="chat" id="chat"></section></section>
@@ -870,8 +870,7 @@ body:not([data-terminal-view="chat"]) .input-zone{display:none}
       <div class="view-block view-account">
         <div class="account-grid">
           <div class="panel"><div class="panel-head"><div class="small-title">Session &amp; licence</div></div><div id="accountSessionBox" class="health-line">Chargement session…</div><a href="/tuto-mt5-robot-torinvest.html" class="ghost" style="display:block;width:100%;margin-top:10px;text-align:center;text-decoration:none;padding:10px;border-radius:999px;border:1px solid rgba(255,180,0,.25);color:var(--gold2);font-size:12px">📘 Guide installation EA MT5</a><button class="primary" style="width:100%;margin-top:10px" type="button" onclick="TORINVEST_AI_ACCESS.logout()">Se déconnecter</button></div>
-          <div class="panel"><div class="panel-head"><div class="small-title">Contrôle IA (coûts)</div></div><p class="hint" style="font-size:12px;color:var(--muted);line-height:1.5">Coupe l’envoi vers Mistral via le proxy radar. Le cockpit Worker reste disponible.</p><button class="primary" style="width:100%;margin-top:10px" type="button" id="aiToggleBtnAccount" onclick="toggleAiEnabled()">IA : ON</button></div>
-          <div class="panel"><div class="small-title">System Health</div><div id="healthBoxAccount" style="font-size:12px;color:var(--muted);line-height:1.5">Aucun diagnostic.</div><button class="primary" style="width:100%;margin-top:10px" onclick="checkSystemHealth()">Analyser</button></div>
+          <div class="panel"><div class="panel-head"><div class="small-title">Réponses</div></div><p class="hint" style="font-size:12px;color:var(--muted);line-height:1.5">Coupe les réponses de l’assistant. La lecture du marché reste disponible.</p><button class="primary" style="width:100%;margin-top:10px" type="button" id="aiToggleBtnAccount" onclick="toggleAiEnabled()">IA : ON</button></div>
           <div class="panel"><div class="small-title">Données locales</div><div class="stats"><div class="stat"><b id="statChatsAccount">0</b><span>Archives</span></div><div class="stat"><b id="statMemAccount">0</b><span>Souvenirs</span></div></div><div class="actions" style="margin-top:10px"><button class="ghost" type="button" onclick="exportData()">Exporter</button><button class="ghost" type="button" onclick="importDataPrompt()">Importer</button><button class="ghost" type="button" onclick="openMemoryModal()">Mémoire</button></div></div>
           <div class="panel"><div class="panel-head"><div class="small-title">Mémoire</div></div><div class="mem-list" id="memoryPreview"></div></div>
           <div class="panel"><div class="small-title">Activité</div><div class="stats"><div class="stat"><b id="statChats">0</b><span>Conversations</span></div><div class="stat"><b id="statAgents">0</b><span>Lectures</span></div><div class="stat"><b id="statMem">0</b><span>Souvenirs</span></div><div class="stat"><b id="statSize">0 KB</b><span>Taille locale</span></div></div></div>
@@ -890,7 +889,7 @@ body:not([data-terminal-view="chat"]) .input-zone{display:none}
         </div>
       </div>
     </section>
-    <div class="input-zone"><div class="voice-debug" id="voiceDebug"></div><div class="preview" id="imagePreviewBox"><img id="imagePreview" /><div class="meta"><b style="color:var(--gold2)">Image prête</b><br><span id="imageMeta">Envoyée avec le prochain message.</span></div><button class="ghost" onclick="clearPendingImage()">Retirer</button></div><div class="quick-asks"><button type="button" onclick="quick('Lis le marché de l’or : contexte, scénario principal, invalidation.')">Lire l’or</button><button type="button" onclick="quick('Lis le bitcoin : contexte, scénario principal, invalidation.')">Lire le bitcoin</button><button type="button" onclick="quick('Calcule-moi une position avec capital, risque %, stop et objectif.')">Calculer une position</button></div><div class="input"><button class="tool-btn" title="Ajouter une image" onclick="document.getElementById('imageInput').click()">📎</button><button class="tool-btn" id="micBtn" title="Dicter vocalement" onclick="toggleVoice()">🎙️</button><textarea id="userInput" placeholder="Écris ta question…"></textarea><button class="primary" onclick="sendMessage()">Envoyer</button><input id="imageInput" class="hidden" type="file" accept="image/*" onchange="handleImagePick(event)" /></div><div class="footer-note">Les informations fournies ne constituent pas un conseil en investissement.</div></div>
+    <div class="input-zone"><div class="voice-debug" id="voiceDebug"></div><div class="preview" id="imagePreviewBox"><img id="imagePreview" /><div class="meta"><b style="color:var(--gold2)">Image prête</b><br><span id="imageMeta">Envoyée avec le prochain message.</span></div><button class="ghost" onclick="clearPendingImage()">Retirer</button></div><div class="quick-asks"><button type="button" onclick="askNow('Lis le marché de l’or : contexte, scénario principal, invalidation.')">Lire l’or</button><button type="button" onclick="askNow('Lis le bitcoin : contexte, scénario principal, invalidation.')">Lire le bitcoin</button><button type="button" onclick="askNow('Calcule-moi une position avec capital, risque %, stop et objectif.')">Calculer une position</button></div><div class="input"><button class="tool-btn" title="Ajouter une image" onclick="document.getElementById('imageInput').click()">📎</button><button class="tool-btn" id="micBtn" title="Dicter vocalement" onclick="toggleVoice()">🎙️</button><textarea id="userInput" placeholder="Écris ta question…"></textarea><button class="primary" onclick="sendMessage()">Envoyer</button><input id="imageInput" class="hidden" type="file" accept="image/*" onchange="handleImagePick(event)" /></div><div class="footer-note">Les informations fournies ne constituent pas un conseil en investissement.</div></div>
   </main>
   <aside class="right" id="rightPanel"><button class="ghost panel-close-mobile" onclick="toggleRight()">Fermer</button><div class="panel"><div class="panel-head"><div class="small-title">Comment lire</div></div><p class="read-hint">Choisis une lecture. La question reste la même, le regard change.</p><div class="agents" id="agentsList"></div><button type="button" class="ghost more-reads" id="moreReadsBtn" onclick="toggleMoreReads()">Toutes les lectures</button></div></aside>
 </div>
@@ -2354,6 +2353,12 @@ function quick(t){
   document.getElementById("userInput").focus();
 }
 
+function askNow(t){
+  setTerminalView("chat");
+  quick(t);
+  sendMessage();
+}
+
 function openModal(id){document.getElementById(id).classList.add("open")}
 function closeModal(id){document.getElementById(id).classList.remove("open")}
 function openAgentsModal(){openModal("agentsModal")}
@@ -2413,6 +2418,9 @@ if(window.TORINVEST_AI_ACCESS&&window.TORINVEST_AI_ACCESS.session){
 .agent b{font-size:12px;text-transform:none;letter-spacing:0}
 .access-grid,.route-panel,.command-status{display:none}
 .worker-card[hidden],.tech-keep{display:none!important}
+body.rgpd-banner-open .app{padding-bottom:230px!important;box-sizing:border-box}
+body.rgpd-banner-open .main{min-height:calc(100vh - 250px)!important;max-height:calc(100vh - 250px)!important}
+body.rgpd-banner-open .home-return-btn{bottom:240px}
 .agents:not(.show-all) .agent-more{display:none}
 .more-reads{width:100%;margin-top:10px}
 body[data-terminal-view="cockpit"] .quick-asks,
@@ -2453,6 +2461,6 @@ body[data-terminal-view="account"] .quick-asks{display:none}
 }
 </style>
   
-  <script src="/assets/torinvest-rgpd.js" defer></script>
+  <script src="/assets/torinvest-rgpd.js?v=2" defer></script>
 </body>
 </html>

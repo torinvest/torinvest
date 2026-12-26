@@ -81,6 +81,7 @@
   function hideBanner() {
     var b = document.getElementById("torinvest-rgpd-banner");
     if (b) b.remove();
+    document.body.classList.remove("rgpd-banner-open");
     showManageButton();
   }
 
@@ -123,6 +124,7 @@
     ].join("");
 
     document.body.appendChild(el);
+    document.body.classList.add("rgpd-banner-open");
 
     el.querySelector(".rgpd-accept").onclick = function () {
       saveConsent({ necessary: true, analytics: true, marketing: true });
