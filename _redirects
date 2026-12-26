@@ -39,9 +39,8 @@
 /confidentialite /confidentialite.html 200
 /cookies         /cookies.html         200
 /mentions-legales /mentions-legales.html 200
-/aitorinvest     /ai-access.html       302!
-/AITORINVEST.html /ai-access.html      302!
-/aitorinvest.html /ai-access.html      302!
+/aitorinvest     /AITORINVEST.html     200
+/aitorinvest.html /AITORINVEST.html    200
 /ai-access       /ai-access.html       200
 /robot-access-bienvenue  /activation.html  301
 /bienvenue-robot   /activation.html  301
