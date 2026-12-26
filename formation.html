@@ -2,335 +2,122 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <title>Formation trading TORINVEST — Modules macro, psychologie &amp; marchés</title>
+  <title>Formation trading TORINVEST — La Forge 349 €/an</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <!-- TORINVEST META SEO -->
-  <meta name="description" content="Parcours formation trading TORINVEST : ~540 h de programmes La Forge (ÉLITE, Crypto, Quant, IE, Patrimoine, Fondamental, Masterclass). Accompagnement 349€/an. D’autres parcours à venir." />
-  <meta name="keywords" content="formation trading, ICT SMC, price action, macro trading, TORINVEST, La Forge" />
-  <meta name="author" content="TORINVEST" />
+  <meta name="description" content="Formation trading TORINVEST : ~540 h La Forge (ÉLITE, Crypto, Quant, IE, Patrimoine, Fondamental, Masterclass). Accompagnement 349 €/an, lives, Discord, journal." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://www.torinvest-trading.com/formation.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="TORINVEST" />
   <meta property="og:title" content="Formation trading TORINVEST — La Forge ICT-SMC" />
-  <meta property="og:description" content="Modules pédagogiques trading + accès La Forge ICT-SMC price action et accompagnement trader." />
+  <meta property="og:description" content="~540 h de parcours, accompagnement 349 €/an. Paiement Stripe, puis espace élève." />
   <meta property="og:url" content="https://www.torinvest-trading.com/formation.html" />
   <meta property="og:image" content="https://www.torinvest-trading.com/la-forge/img/torinvest-logo-full.png?v=clear1" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Formation trading TORINVEST — La Forge ICT-SMC" />
-  <meta name="twitter:description" content="Modules pédagogiques trading + accès La Forge ICT-SMC price action et accompagnement trader." />
-  <meta name="twitter:image" content="https://www.torinvest-trading.com/la-forge/img/torinvest-logo-full.png?v=clear1" />
   <meta name="theme-color" content="#040407" />
-  <link rel="icon" href="/forge-logo.png?v=clear1" type="image/png" />
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebPage","name":"Formation – TORINVEST","description":"Formation TORINVEST — modules pédagogiques trading et macro.","url":"https://www.torinvest-trading.com/formation.html","inLanguage":"fr-FR","isPartOf":{"@type":"WebSite","name":"TORINVEST","url":"https://www.torinvest-trading.com/"}}
-  </script>
+  <link rel="icon" href="/forge-emblem-64.png" type="image/png" />
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    :root { --gold:#ffb400; --gold2:#ffd36a; --red:#ff4b5c; --text:#f6f6f8; --muted:#9a9aad; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #151528 0, #050509 55%);
-      color: #f5f5f7;
+      min-height: 100vh; color: var(--text);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      background: radial-gradient(circle at top, #151528 0, #050509 55%);
+      line-height: 1.55;
     }
-
-    .forge-glow {
-      position: fixed;
-      bottom: -40px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 380px;
-      height: 170px;
-      background: radial-gradient(circle, rgba(255,180,0,0.75), transparent 60%);
-      filter: blur(10px);
-      opacity: 0.9;
-      pointer-events: none;
-      animation: pulse 2.3s ease-in-out infinite;
-      z-index: 0;
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(920px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 64px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .top img { height: 52px; width: auto; }
+    .back { color: var(--gold); font-size: 14px; font-weight: 700; }
+    .kicker { color: var(--gold2); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 8px 0 12px; line-height: 1.15; }
+    h1 span { color: var(--gold); }
+    .lead, li, .note { color: var(--muted); }
+    .lead { margin-bottom: 18px; }
+    .price {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 8px 0 18px;
     }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.55; transform: translateX(-50%) scale(1); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+    .price strong { font-size: 2rem; color: var(--gold2); }
+    .price s { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+    .card {
+      border: 1px solid rgba(255,180,0,.22); border-radius: 20px; padding: 20px;
+      background: rgba(17,17,28,.92);
     }
-
-    .box {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      background: #11111c;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
-      padding: 26px 22px 22px;
-      z-index: 1;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      gap: 10px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo img {
-      height: 44px;
-      width: auto;
-      border-radius: 10px;
-      display: block;
-    }
-
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .logo-title {
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.08em;
-    }
-
-    .logo-sub {
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #9a9aad;
-    }
-
-    .badge {
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 180, 0, 0.7);
-      background: rgba(255, 180, 0, 0.08);
-      color: #ffb400;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    h1 span {
-      background: linear-gradient(120deg, #ffb400, #ff4b5c);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    p {
-      font-size: 14px;
-      color: #a7a7b8;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .list {
-      font-size: 13px;
-      color: #a7a7b8;
-      margin: 6px 0 14px;
-      padding-left: 0;
-      list-style: none;
-    }
-
-    .list li::before {
-      content: "•";
-      color: #ffb400;
-      margin-right: 6px;
-    }
-
-    .divider {
-      height: 1px;
-      width: 100%;
-      background: linear-gradient(
-        90deg,
-        rgba(255,180,0,0),
-        rgba(255,180,0,0.9),
-        rgba(255,75,92,0)
-      );
-      margin: 10px 0 14px;
-      opacity: 0.7;
-    }
-
-    .small-input-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .small-input {
-      flex: 1 1 180px;
-      min-width: 0;
-      padding: 9px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(0, 0, 0, 0.5);
-      color: #f5f5f7;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .small-input::placeholder {
-      color: #6b6b80;
-    }
-
+    .card h2 { font-size: 1.05rem; margin-bottom: 10px; }
+    ul, ol { padding-left: 1.15rem; display: grid; gap: 6px; }
+    .actions { display: grid; gap: 8px; margin-top: 16px; }
     .btn {
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 13px;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 500;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-      background: linear-gradient(135deg, #ffb400, #ff4b5c);
-      color: #1b1305;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.8);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; padding: 12px 16px; font-weight: 800; font-size: 14px;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(0,0,0,0.9);
-    }
-
-    .note {
-      font-size: 11px;
-      color: #6f6f82;
-      margin-top: 10px;
-    }
-
-    .footer-links {
-      margin-top: 16px;
-      font-size: 11px;
-      color: #7f7f93;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .footer-links a {
-      color: #ffb400;
-      text-decoration: none;
-      opacity: 0.85;
-    }
-
-    .footer-links a:hover {
-      opacity: 1;
-    }
-
-    @media (max-width: 520px) {
-      .box {
-        padding: 22px 18px 20px;
-      }
-      .top-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--red)); color: #1b1305; }
+    .btn-ghost { border: 1px solid rgba(255,180,0,.45); color: var(--gold); }
+    .note { font-size: 13px; margin-top: 16px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
-
 <body>
-  <div class="forge-glow"></div>
+  <div class="page">
+    <div class="top">
+      <a href="/"><img src="/forge-emblem.png?v=clear2" alt="TORINVEST Trading" /></a>
+      <a class="back" href="/parcours.html">Par où commencer</a>
+    </div>
 
-  <div class="box">
-    <div class="top-bar">
-      <div class="logo">
-        <img src="forge-emblem.png?v=clear2" alt="TORINVEST Logo" />
-        <div class="logo-text">
-          <div class="logo-title">TORINVEST</div>
-          <div class="logo-sub">TRADING • MACRO • PSYCHO</div>
+    <p class="kicker">Offre principale</p>
+    <h1>Formation <span>La Forge</span></h1>
+    <p class="lead">
+      Parcours pour apprendre le trading sérieusement : macro, psychologie, lecture du marché,
+      exécution, routine et discipline. Environ <strong style="color:var(--text)">540 h</strong>
+      (ÉLITE, Crypto, Quant, Intelligence Éco, Patrimoine, Fondamental, Masterclass).
+      Projet éducatif, sans promesse de gains.
+    </p>
+
+    <div class="price">
+      <strong>349 €/an</strong>
+      <s>499 €</s>
+      <span>offre de lancement · aucun KRM requis</span>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Ce qui est inclus</h2>
+        <ul>
+          <li>ÉLITE : modules 0 à 37, exercices chart, replays, quiz</li>
+          <li>Crypto, Quant, Intelligence Éco, Patrimoine, Fondamental, Masterclass</li>
+          <li>Espace élève : progression, calendrier, journal</li>
+          <li>Discord privé et lives chart</li>
+          <li>Parcours guidé 12 mois — Premiers pas + Semaine Forge</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://buy.stripe.com/aFabJ10CLeurf2S827d7q01" target="_blank" rel="noopener">Payer 349 €/an (Stripe)</a>
+          <a class="btn btn-ghost" href="/la-forge/">Voir le programme</a>
+          <a class="btn btn-ghost" href="/la-forge/pricing.html">Tarifs 349 €/an</a>
         </div>
-      </div>
-      <div class="badge">La Forge — disponible</div>
+      </section>
+
+      <section class="card">
+        <h2>Après le paiement</h2>
+        <ol>
+          <li>Email avec la clé, même adresse que Stripe</li>
+          <li>Compléter le profil accompagnement</li>
+          <li>Connexion à l’espace formation</li>
+          <li>Premiers pas, puis Module 0</li>
+        </ol>
+        <p class="note">
+          Déjà abonné ?
+          <a href="https://app.torinvest-trading.com/login.html?next=/start.html" style="color:#ffb400">Connexion espace formation →</a>
+        </p>
+        <p class="note">
+          Tu hésites encore ?
+          <a href="/parcours.html" style="color:#ffb400">Choisir mon chemin →</a>
+        </p>
+      </section>
     </div>
 
-    <h1>Formation <span>La Forge ICT-SMC ÉLITE</span></h1>
-
-    <p>
-      Parcours complet pour apprendre le trading sérieusement : macro, psychologie, lecture du marché,
-      exécution, routine et discipline —
-      <strong>~540 h de formations</strong> (ÉLITE ~57 h, Crypto ~36 h, Quant ~134 h, IE ~40 h,
-      Patrimoine ~240 h, Fondamental ~13 h, Masterclass ~18 h). D’autres programmes seront ajoutés en dynamique.
-      Projet 100 % éducatif, sans promesse de gains.
-    </p>
-
-    <ul class="list">
-      <li>ÉLITE : modules 0 à 37 · exercices chart · replays · quiz</li>
-      <li>Crypto · Quant · Intelligence Éco · Fondamental · Masterclass</li>
-      <li>Espace membre : progression, calendrier, export JSON</li>
-      <li>Accompagnement 349 €/an · paiement Stripe · accès sous 24–48 h</li>
-    </ul>
-
-    <div class="divider"></div>
-
-    <div class="small-input-row" style="flex-wrap:wrap">
-      <a class="btn" href="/la-forge/">Voir le programme</a>
-      <a class="btn" href="/la-forge/pricing.html" style="background:transparent;border:1px solid rgba(255,180,0,.5);color:#ffb400;box-shadow:none">Tarifs 349 €/an</a>
-    </div>
-    <p class="note" style="margin-top:14px">
-      Déjà abonné ? <a href="https://app.torinvest-trading.com/login.html" style="color:#ffb400">Connexion espace formation →</a>
-    </p>
-
-    <div class="footer-links">
-      <a href="/">← Retour au site TORINVEST</a>
-      <span>Projet éducatif — aucun conseil en investissement.</span>
-    </div>
+    <p class="note">Projet éducatif — aucun conseil en investissement. Trading = risque de perte.</p>
   </div>
-
-  <a href="/" class="back-home-btn">← Retour accueil</a>
-
-<style>
-.back-home-btn {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  padding: 8px 14px;
-  font-size: 12px;
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: #f5f5f7;
-  backdrop-filter: blur(4px);
-  transition: 0.2s ease;
-  z-index: 9999;
-}
-
-.back-home-btn:hover {
-  background: rgba(255, 180, 0, 0.25);
-  border-color: rgba(255, 180, 0, 0.6);
-  transform: translateY(-2px);
-}
-</style>
 
   <script src="/assets/torinvest-rgpd.js" defer></script>
   <script src="/assets/torinvest-php.js"></script>

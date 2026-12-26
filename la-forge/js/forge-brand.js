@@ -308,10 +308,11 @@ function forgeNavHref(path) {
 function renderForgeHeader(active, extraNav) {
   const nav = [
     { id: "accueil", href: forgeNavHref("/"), label: "Accueil" },
+    { id: "parcours", href: forgePublicUrl("/parcours.html"), label: "Par où commencer" },
     { id: "philosophie", href: forgePublicUrl("/philosophie.html"), label: "Notre philosophie" },
     { id: "live", href: forgeNavHref("/#live"), label: "Live" },
     { id: "tarifs", href: forgeNavHref("/la-forge/pricing.html"), label: "Tarifs" },
-    { id: "connexion", href: "https://app.torinvest-trading.com/login.html", label: "Connexion" },
+    { id: "connexion", href: "https://app.torinvest-trading.com/login.html?next=/start.html", label: "Connexion" },
   ];
   let navHtml =
     forgeBackHomeNavHtml() +
