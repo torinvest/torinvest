@@ -125,23 +125,33 @@ document.addEventListener("DOMContentLoaded", async () => {
       const already = await getMe();
       if (already) {
         const dest = await forgeSafeNext(nextParam);
-        if (dest && !dest.includes("login.html")) {
-          window.location.replace(dest);
-          return;
-        }
-        // Session client OK mais page protégée serveur → rester sur login (stable)
         showAlert(
           alertEl,
-          "Session OK — ouvre Premiers pas si le dashboard ne charge pas encore (déploiement serveur en cours).",
-          "error"
+          "Tu es déjà connecté. Clique sur Continuer pour entrer, ou reconnecte-toi ci-dessous.",
+          "success"
         );
-        // Lien de secours stable
         try {
-          const a = document.createElement("a");
-          a.href = "/start.html";
-          a.textContent = " → Premiers pas";
-          a.style.marginLeft = "0.35rem";
-          alertEl.appendChild(a);
+          const actions = document.createElement("div");
+          actions.style.marginTop = "0.65rem";
+          actions.style.display = "flex";
+          actions.style.flexWrap = "wrap";
+          actions.style.gap = "0.45rem";
+          if (dest && !dest.includes("login.html")) {
+            const go = document.createElement("a");
+            go.href = dest;
+            go.className = "btn btn-primary";
+            go.textContent = "Continuer";
+            actions.appendChild(go);
+          }
+          const out = document.createElement("button");
+          out.type = "button";
+          out.className = "btn btn-secondary";
+          out.textContent = "Se déconnecter";
+          out.addEventListener("click", function () {
+            logout();
+          });
+          actions.appendChild(out);
+          alertEl.appendChild(actions);
         } catch (_) {}
       }
     }
