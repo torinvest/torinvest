@@ -10,6 +10,8 @@ Disallow: /AITORINVEST.html
 Disallow: /dev-access.html
 Disallow: /ai-access.html
 Disallow: /admin-licence/
+Disallow: /admin-ebooks
+Disallow: /admin-ebooks.html
 Disallow: /admin-krm-services
 Disallow: /admin-krm-services.html
 Disallow: /accompagnement-access.html

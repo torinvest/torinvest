@@ -30,6 +30,8 @@
 /bootcamp        /bootcamp.html        200
 /formation       /formation.html       200
 /parcours        /parcours.html        200
+/ebooks          /ebooks.html          200
+/admin-ebooks    /admin-ebooks.html    200
 /exercices       /exercices.html       200
 /minage          /minage.html          200
 /indicateur      /indicateur.html      200
@@ -97,6 +99,7 @@
 /api/license-provision.php    https://radar.torinvest-trading.com/api/license-provision.php    200!
 /api/access-config.php        https://radar.torinvest-trading.com/api/access-config.php        200!
 /api/torpass-client.php       https://radar.torinvest-trading.com/api/torpass-client.php       200!
+/api/ebooks.php               https://radar.torinvest-trading.com/api/ebooks.php               200!
 /api/member-auth.php          https://radar.torinvest-trading.com/api/member-auth.php          200!
 /api/discord-torpass.php      https://radar.torinvest-trading.com/api/discord-torpass.php      200!
 /api/dev-auth.php             https://radar.torinvest-trading.com/api/dev-auth.php                  200!

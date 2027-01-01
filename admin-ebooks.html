@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Stock des ebooks gratuits — Admin TORINVEST</title>
+  <link rel="icon" href="/forge-emblem-64.png" type="image/png" />
+  <link rel="stylesheet" href="/assets/torinvest-ebooks.css?v=1" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/"><img src="/forge-emblem.png?v=clear2" alt="" />TORINVEST</a>
+      <nav aria-label="Navigation"><a href="/ebooks.html">Voir la page publique</a><a href="/admin-licence/">CRM</a></nav>
+    </header>
+    <main>
+      <p class="kicker">Administration</p>
+      <h1>Stock des ebooks gratuits</h1>
+      <p class="lead">Ajoute tes fichiers ici. Chaque ebook reçoit un mois et sort tout seul le 1er de ce mois, à minuit (heure de Paris).</p>
+      <p id="status" role="status"></p>
+
+      <form id="login" class="panel" hidden style="max-width:420px">
+        <h2>Connexion admin</h2>
+        <label for="pin">Code du CRM licences</label>
+        <input id="pin" type="password" autocomplete="current-password" required />
+        <p><button class="btn" type="submit">Ouvrir le stock</button></p>
+      </form>
+
+      <div id="app" hidden>
+        <div class="stats">
+          <div><b id="s-pub">0</b><span class="muted">publiés</span></div>
+          <div><b id="s-stock">0</b><span class="muted">en stock</span></div>
+          <div><b id="s-end">—</b><span class="muted">dernière sortie prévue</span></div>
+        </div>
+
+        <section class="panel">
+          <h2>Ajouter au stock</h2>
+          <p class="muted">PDF ou EPUB, 60 Mo maximum par fichier. Tu peux sélectionner tout ton dossier d’un coup. Les fichiers sont rangés par ordre de nom (1, 2, 3…) à la suite du stock.</p>
+          <label for="files">Fichiers</label>
+          <input id="files" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple />
+          <progress id="bar" max="1" value="0" hidden></progress>
+          <p id="up-msg" class="meta" role="status"></p>
+          <ul id="up-err" class="err"></ul>
+        </section>
+
+        <section class="panel" id="sched">
+          <h2>Décaler le stock</h2>
+          <p class="muted">Replanifie un ebook par mois à partir du mois choisi. Les ebooks déjà publiés ne bougent pas.</p>
+          <form id="sched-form" class="actions">
+            <input id="start" type="month" required aria-label="Premier mois" style="max-width:220px" />
+            <button class="btn ghost" type="submit">Replanifier</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Calendrier des sorties</h2>
+          <p class="muted">Ouvre un ebook pour modifier son titre, son extrait public ou son mois. Si le mois est déjà pris, les deux ebooks échangent leur place.</p>
+          <div id="list"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/assets/torinvest-ebooks.js?v=1"></script>
+  <script src="/assets/torinvest-ebooks-admin.js?v=1"></script>
+</body>
+</html>

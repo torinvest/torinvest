@@ -35,6 +35,8 @@ FILES=(
   torpass-client-lib.php
   member-auth.php
   member-auth-lib.php
+  ebooks.php
+  ebooks-lib.php
   discord-torpass.php
   discord-torpass-lib.php
   fondamental-access.php
