@@ -26,4 +26,4 @@ else
   echo "ATTENTION : l’API ebooks ne répond pas encore."
   exit 1
 fi
-echo "Ajouter les fichiers : https://www.torinvest-trading.com/admin-ebooks.html"
+echo "Ajouter les fichiers : https://www.torinvest-trading.com/admin-licence/#ebooks (onglet Ebooks gratuits)"

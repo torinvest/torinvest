@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var API = "/api/ebooks.php";
+  var API = document.currentScript.getAttribute("data-api") || "/api/ebooks.php";
   var NEXT = encodeURIComponent("/ebooks.html");
 
   function parse(r) {

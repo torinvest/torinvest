@@ -116,6 +116,26 @@
       background: rgba(255,255,255,.04);
     }
     .login-back:hover { color: var(--gold2); border-color: rgba(255,180,0,.35); }
+    #panel-ebooks [hidden] { display: none !important; }
+    #panel-ebooks { color-scheme: dark; }
+    #panel-ebooks .hint { font-size: 13px; margin: 6px 0 12px; }
+    #panel-ebooks .eb-box { border: 1px solid rgba(255,180,0,.16); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    #panel-ebooks h2 { font-size: 16px; color: var(--gold2); }
+    #panel-ebooks label { margin-top: 12px; }
+    #panel-ebooks .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    #panel-ebooks .stats div { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    #panel-ebooks .stats b { display: block; font-size: 22px; color: var(--gold2); }
+    #panel-ebooks .row { border-top: 1px solid rgba(255,255,255,.1); padding: 12px 0; }
+    #panel-ebooks summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: 14px; }
+    #panel-ebooks summary::before { content: "▸"; color: var(--muted); }
+    #panel-ebooks details[open] summary::before { content: "▾"; }
+    #panel-ebooks .when { color: var(--gold2); min-width: 130px; }
+    #panel-ebooks .tag, #panel-ebooks .muted { color: var(--muted); font-size: 12px; }
+    #panel-ebooks .err, #panel-ebooks .danger { color: var(--red); }
+    #panel-ebooks ul { padding-left: 18px; font-size: 13px; }
+    #panel-ebooks progress { width: 100%; margin-top: 12px; }
+    #panel-ebooks .actions { align-items: center; }
+    #eb-status:not(:empty) { margin-bottom: 12px; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -163,6 +183,7 @@
           <button class="tab" data-tab="history" type="button">Historique</button>
           <button class="tab" data-tab="passwords" type="button">Mots de passe formation</button>
           <button class="tab" data-tab="members" type="button">Membres site</button>
+          <button class="tab" data-tab="ebooks" type="button">Ebooks gratuits</button>
           <button class="tab" data-tab="watch" type="button">Surveillance Netlify</button>
           <button class="tab" data-tab="stripe" type="button">Stripe / Brevo</button>
         </div>
@@ -290,7 +311,6 @@
         </div>
 
         <div id="panel-members" class="panel">
-          <p><a href="/admin-ebooks.html" style="color:inherit;font-weight:700">Gérer le stock des ebooks gratuits →</a></p>
           <p class="hint">Comptes créés sur <span class="mono">membres.html</span> (espace membre gratuit du site). ≠ licence VIP / accompagnement formation — c’est le login pour chroniques, vidéos gated, etc.</p>
           <div class="toolbar">
             <span id="membersCount" class="muted" style="font-size:12px">—</span>
@@ -308,6 +328,46 @@
             </table>
           </div>
           <div id="membersResult" class="result" style="margin-top:12px">—</div>
+        </div>
+
+        <div id="panel-ebooks" class="panel">
+          <div class="toolbar">
+            <p class="hint" style="margin:0;flex:1">Chaque ebook reçoit un mois et sort tout seul le 1er de ce mois, à minuit (heure de Paris).</p>
+            <a class="btn secondary" href="/ebooks.html" target="_blank" rel="noopener" style="text-decoration:none;font-size:13px">Voir la page publique</a>
+          </div>
+          <p id="eb-status" role="status"></p>
+      <div id="eb-app" hidden>
+        <div class="stats">
+          <div><b id="eb-s-pub">0</b><span class="hint">publiés</span></div>
+          <div><b id="eb-s-stock">0</b><span class="hint">en stock</span></div>
+          <div><b id="eb-s-end">—</b><span class="hint">dernière sortie prévue</span></div>
+        </div>
+
+        <section class="eb-box">
+          <h2>Ajouter au stock</h2>
+          <p class="hint">PDF ou EPUB, 60 Mo maximum par fichier. Tu peux sélectionner tout ton dossier d’un coup. Les fichiers sont rangés par ordre de nom (1, 2, 3…) à la suite du stock.</p>
+          <label for="eb-files">Fichiers</label>
+          <input id="eb-files" type="file" accept=".pdf,.epub,application/pdf,application/epub+zip" multiple />
+          <progress id="eb-bar" max="1" value="0" hidden></progress>
+          <p id="eb-up-msg" class="hint" role="status"></p>
+          <ul id="eb-up-err" class="err"></ul>
+        </section>
+
+        <section class="eb-box" id="eb-sched">
+          <h2>Décaler le stock</h2>
+          <p class="hint">Replanifie un ebook par mois à partir du mois choisi. Les ebooks déjà publiés ne bougent pas.</p>
+          <form id="eb-sched-form" class="actions">
+            <input id="eb-start" type="month" required aria-label="Premier mois" style="max-width:220px" />
+            <button class="btn secondary" type="submit">Replanifier</button>
+          </form>
+        </section>
+
+        <section class="eb-box">
+          <h2>Calendrier des sorties</h2>
+          <p class="hint">Ouvre un ebook pour modifier son titre, son extrait public ou son mois. Si le mois est déjà pris, les deux ebooks échangent leur place.</p>
+          <div id="eb-list"></div>
+        </section>
+      </div>
         </div>
 
         <div id="panel-watch" class="panel">
@@ -360,6 +420,8 @@
     </section>
   </div>
 
+  <script src="/assets/torinvest-ebooks.js?v=2" data-api="https://radar.torinvest-trading.com/api/ebooks.php"></script>
+  <script src="/assets/torinvest-ebooks-admin.js?v=2"></script>
   <script>
     // API radar directe + cookie HttpOnly cross-subdomain (SameSite=None)
     const API = "https://radar.torinvest-trading.com/api/admin-licence.php";
@@ -397,6 +459,9 @@
     function showApp(show) {
       document.getElementById("loginSection").classList.toggle("hidden", show);
       document.getElementById("appSection").classList.toggle("hidden", !show);
+      if (!show) TorinvestEbooks.resetAdmin();
+      else if (location.hash === "#ebooks") document.querySelector('[data-tab="ebooks"]').click();
+      else if (document.querySelector('[data-tab="ebooks"].active')) TorinvestEbooks.loadAdmin();
     }
 
     function setHtml(id, html) { document.getElementById(id).innerHTML = html; }
@@ -591,6 +656,7 @@
         if (btn.dataset.tab === "history") loadHistory().catch(function (e) { alert(e.message); });
         if (btn.dataset.tab === "passwords") loadFormationPasswords().catch(function (e) { alert(e.message); });
         if (btn.dataset.tab === "members") loadMembers().catch(function (e) { alert(e.message); });
+        if (btn.dataset.tab === "ebooks") TorinvestEbooks.loadAdmin();
         if (btn.dataset.tab === "watch") loadWatch().catch(function (e) { alert(e.message); });
         if (btn.dataset.tab === "stripe") loadStripeEvents().catch(function (e) { alert(e.message); });
       });
@@ -670,6 +736,7 @@
     });
 
     document.getElementById("refreshBtn").addEventListener("click", function () {
+      if (document.querySelector('[data-tab="ebooks"].active')) { TorinvestEbooks.loadAdmin(true); return; }
       loadHistory().catch(function (e) { alert(e.message); });
     });
 
