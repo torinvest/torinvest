@@ -7,6 +7,27 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/ebooks-lib.php';
 
+// Le CRM appelle le radar en direct : son cookie de session appartient à ce domaine.
+$allowedOrigins = [
+    'https://www.torinvest-trading.com',
+    'https://torinvest-trading.com',
+    'https://torinvest-trading.netlify.app',
+    'https://radar.torinvest-trading.com',
+];
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (in_array($origin, $allowedOrigins, true)) {
+    header('Access-Control-Allow-Origin: ' . $origin);
+    header('Access-Control-Allow-Credentials: true');
+    header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+    header('Access-Control-Allow-Headers: Content-Type, X-Ebooks');
+    header('Access-Control-Max-Age: 600');
+}
+header('Vary: Origin');
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
 header('Cache-Control: private, no-store');
 header('X-Content-Type-Options: nosniff');
 

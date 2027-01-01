@@ -2,10 +2,10 @@
   "use strict";
   var E = window.TorinvestEbooks;
   var CHUNK = 700 * 1024;
-  var $ = function (id) { return document.getElementById(id); };
+  var $ = function (id) { return document.getElementById("eb-" + id); };
 
   function status(text, cls) { $("status").textContent = text || ""; $("status").className = cls || ""; }
-  function showLogin() { $("app").hidden = true; $("login").hidden = false; }
+  function showLogin() { $("app").hidden = true; status("Session CRM expirée ou service ebooks à mettre à jour sur le VPS. Déconnecte-toi puis reconnecte-toi.", "err"); }
 
   function run(action, body, okText) {
     return E.call(action, body).then(function (d) {
@@ -22,7 +22,7 @@
     return input;
   }
   function button(cls, text, fn) {
-    var b = E.el("button", "btn small " + cls, text); b.type = "button";
+    var b = E.el("button", "btn secondary " + cls, text); b.type = "button";
     b.addEventListener("click", function () { fn(b); });
     return b;
   }
@@ -35,17 +35,17 @@
     s.appendChild(E.el("span", "tag", (b.published ? "Publié · " + b.downloads + " téléchargement" + (b.downloads > 1 ? "s" : "") : "En stock") + (b.excerpt ? "" : " · extrait à écrire")));
     d.appendChild(s);
     var f = E.el("form");
-    var title = field(f, "Titre", E.el("input"), "t" + b.id);
+    var title = field(f, "Titre", E.el("input"), "eb-t" + b.id);
     title.value = b.title; title.required = true; title.maxLength = 160;
-    var ex = field(f, "Extrait visible par tous", E.el("textarea"), "e" + b.id);
+    var ex = field(f, "Extrait visible par tous", E.el("textarea"), "eb-e" + b.id);
     ex.value = b.excerpt; ex.rows = 5; ex.maxLength = 1500;
-    var m = field(f, "Mois de sortie", E.el("input"), "m" + b.id);
+    var m = field(f, "Mois de sortie", E.el("input"), "eb-m" + b.id);
     m.type = "month"; m.value = b.month; m.required = true;
     var a = E.el("div", "actions"); a.style.marginTop = "14px";
-    var save = E.el("button", "btn small", "Enregistrer"); save.type = "submit";
+    var save = E.el("button", "btn", "Enregistrer"); save.type = "submit";
     a.appendChild(save);
-    a.appendChild(button("ghost", "Ouvrir le fichier", function (btn) { E.download("preview", b.id, btn, showLogin); }));
-    a.appendChild(button("ghost danger", "Supprimer", function () {
+    a.appendChild(button("", "Ouvrir le fichier", function (btn) { E.download("preview", b.id, btn, showLogin); }));
+    a.appendChild(button("danger", "Supprimer", function () {
       if (confirm("Supprimer définitivement « " + b.title + " » ?")) run("delete", { id: b.id }, "Ebook supprimé.");
     }));
     f.appendChild(a);
@@ -58,7 +58,7 @@
   }
 
   function render(d) {
-    $("login").hidden = true; $("app").hidden = false;
+    $("app").hidden = false;
     var stock = d.ebooks.filter(function (b) { return !b.published; });
     $("s-pub").textContent = d.ebooks.length - stock.length;
     $("s-stock").textContent = stock.length;
@@ -116,17 +116,12 @@
     run("reschedule", { start: $("start").value }, "Calendrier mis à jour.");
   });
 
-  $("login").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    fetch("/api/admin-licence.php", {
-      method: "POST", credentials: "include", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "login", pin: $("pin").value }),
-    }).then(E.parse).then(function (d) {
-      if (!d.ok) { status(E.message(d.error), "err"); return; }
-      $("pin").value = "";
-      run("list");
-    }).catch(function () { status(E.message(), "err"); });
-  });
-
-  run("list");
+  var loaded = false;
+  E.loadAdmin = function (force) {
+    if ($("files").disabled || (loaded && !force)) return;
+    loaded = true;
+    status("Chargement du stock…");
+    run("list");
+  };
+  E.resetAdmin = function () { loaded = false; $("app").hidden = true; $("list").textContent = ""; };
 })();

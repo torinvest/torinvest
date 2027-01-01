@@ -31,7 +31,8 @@
 /formation       /formation.html       200
 /parcours        /parcours.html        200
 /ebooks          /ebooks.html          200
-/admin-ebooks    /admin-ebooks.html    200
+/admin-ebooks       /admin-licence/#ebooks   302!
+/admin-ebooks.html  /admin-licence/#ebooks   302!
 /exercices       /exercices.html       200
 /minage          /minage.html          200
 /indicateur      /indicateur.html      200

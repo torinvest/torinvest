@@ -12,7 +12,6 @@ EXCLUDE = {
     "activation-accompagnement.html", "merci.html",
     "formation-accompagnement.html", "tuto-mt5-robot-torinvest.html",
     "robot-access-bienvenue.html",
-    "admin-ebooks.html",
 }
 
 PRIORITY = {
