@@ -135,7 +135,7 @@ return [
 
     // Montants en centimes EUR (repli ultime)
     'stripe_vip_amounts' => [7900],
-    'stripe_accompagnement_amounts' => [34900],
+    'stripe_accompagnement_amounts' => [34900, 49900, 69900],
     'stripe_vip_days' => 30,
     'stripe_accompagnement_days' => 365,
 

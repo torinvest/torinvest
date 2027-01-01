@@ -1772,7 +1772,7 @@
             <div class="nav-drop-label">Parcours</div>
             <a href="/parcours.html">Par où commencer <span>3 chemins</span></a>
             <a href="/la-forge/">La Forge <span>programme</span></a>
-            <a href="/formation.html">Formation <span>349 €/an</span></a>
+            <a href="/formation.html">Formation <span>499 €/an</span></a>
             <a href="/la-forge/pricing.html">Tarifs <span>offre</span></a>
             <a href="https://app.torinvest-trading.com/login.html?next=/start.html">Espace élève <span>membres</span></a>
             <div class="nav-drop-label">Communauté</div>
@@ -1785,7 +1785,7 @@
             <a href="/torpass">TorPass <span>économie</span></a>
             <a href="/crypto">Crypto <span>marchés</span></a>
             <a href="/applifonda/">Fondamental <span>25 000 KRM</span></a>
-            <a href="/cadeau-noel.html">Cadeau de Noël <span>5 000 KRM</span></a>
+            <a href="/la-forge/pricing.html">Promo janvier <span>499 €/an</span></a>
             <div class="nav-drop-label">Outils &amp; archives</div>
             <a href="/exercices">Exercices <span>La Forge</span></a>
             <a href="/indicateur">Indicateur <span>outils</span></a>
@@ -1812,22 +1812,22 @@
       </div>
     </header>
 
-    <aside class="noel-band" id="krm-noel" aria-label="Cadeau de Noël KRM">
+    <aside class="noel-band" id="promo-janvier" aria-label="Promo janvier formation">
       <div class="noel-band-inner">
-        <img src="/krm-coin-640.jpg" alt="" width="58" height="58" decoding="async" />
+        <img src="/forge-emblem.png?v=clear2" alt="" width="58" height="58" decoding="async" />
         <div>
-          <p class="noel-kicker">Cadeau de Noël · 25—31 décembre 2026</p>
-          <h2>5&nbsp;000 KRM offerts</h2>
-          <p>Sans obligation d’achat. Le coaching d’une heure est à 20&nbsp;000 KRM : ce cadeau en représente 25&nbsp;%.</p>
+          <p class="noel-kicker">Promo janvier 2027 · jusqu’au 31 janvier</p>
+          <h2>Formation à 499&nbsp;€</h2>
+          <p>Prix de base 2027 : 699&nbsp;€. Janvier est la seule offre promotionnelle formation de l’année.</p>
         </div>
-        <a class="noel-band-cta" href="/cadeau-noel.html">Découvrir le cadeau</a>
+        <a class="noel-band-cta" href="/la-forge/pricing.html">Voir l’offre</a>
       </div>
     </aside>
     <script>
       (function () {
-        var end = Date.parse("2026-12-31T23:59:59+01:00");
+        var end = Date.parse("2027-01-31T23:59:59+01:00");
         if (Date.now() > end) {
-          var box = document.getElementById("krm-noel");
+          var box = document.getElementById("promo-janvier");
           if (box) box.hidden = true;
         }
       })();
@@ -1877,7 +1877,7 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/la-forge/pricing.html">Voir les tarifs · 349 €/an</a>
+            <a class="btn btn-primary" href="/la-forge/pricing.html">Voir les tarifs · 499 €/an</a>
             <a class="btn btn-ghost" href="/parcours.html">Par où commencer</a>
             <a class="btn btn-ghost" href="/la-forge/">Découvrir La Forge</a>
             <a class="btn btn-ghost" href="https://app.torinvest-trading.com/login.html?next=/start.html">Espace élève</a>
@@ -1988,7 +1988,7 @@
           </article>
           <article class="path-card">
             <h3>Je rejoins la formation</h3>
-            <p>349 €/an sur Stripe, puis email, profil, connexion.</p>
+            <p>499 €/an en janvier, puis email, profil, connexion.</p>
             <a class="btn btn-primary" href="/la-forge/pricing.html">Aller aux tarifs</a>
           </article>
           <article class="path-card">
@@ -2049,9 +2049,9 @@
               macro, psychologie, lecture de marché, exécution, routine et discipline.
             </p>
             <div class="plan-price">
-              <span class="price-current" data-offer-price="FORMATION">349€/an</span>
-              <span class="price-old" data-offer-old="FORMATION">499€</span>
-              <span class="price-badge">offre actuelle</span>
+              <span class="price-current" data-offer-price="FORMATION">499€/an</span>
+              <span class="price-old" data-offer-old="FORMATION">699€</span>
+              <span class="price-badge">promo janvier</span>
             </div>
             <ul class="plan-list">
               <li>Parcours guidé 12 mois — Premiers pas + Semaine Forge</li>
@@ -2681,7 +2681,7 @@
 }
 </style>
   
-  <script src="/assets/torinvest-offers-config.js?v=3"></script>
+  <script src="/assets/torinvest-offers-config.js?v=janvier2027"></script>
   <script>
     (function () {
       var CFG = window.TORINVEST_OFFERS_CONFIG;
@@ -2705,9 +2705,7 @@
         }
         if (badge && r.badge) {
           badge.textContent =
-            CFG.PRICING_MODE === "PUBLIC_PROMO"
-              ? "Lancement · aucun KRM requis"
-              : r.badge;
+            r.badge || "Promo janvier 2027";
         }
         if (adv) {
           var future = r.futureAdvantageText

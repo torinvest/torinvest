@@ -1251,7 +1251,7 @@ function licenceCrmStripePlanDefinitions(): array
         'ACCOMPAGNEMENT' => [
             'type' => 'ACCOMPAGNEMENT',
             'days' => (int) ($cfg['stripe_accompagnement_days'] ?? 365),
-            'amounts' => array_values(array_filter(array_map('intval', (array) ($cfg['stripe_accompagnement_amounts'] ?? [34900])))),
+            'amounts' => array_values(array_filter(array_map('intval', (array) ($cfg['stripe_accompagnement_amounts'] ?? [34900, 49900, 69900])))),
             'payment_link_ids' => array_values(array_filter(array_map('trim', (array) ($cfg['stripe_payment_link_accompagnement_ids'] ?? [])))),
             'payment_link_slugs' => array_values(array_filter(array_map('trim', (array) ($cfg['stripe_payment_link_accompagnement_slugs'] ?? ['aFabJ10CLeurf2S827d7q01'])))),
             'price_ids' => array_values(array_filter(array_map('trim', (array) ($cfg['stripe_price_accompagnement_ids'] ?? [])))),

@@ -140,7 +140,7 @@
       lock.innerHTML =
         '<div class="alert alert-warn">Formation Crypto réservée aux abonnés Premium. <a href="' +
         (typeof forgePricingUrl === "function" ? forgePricingUrl() : "/la-forge/pricing.html") +
-        '">Voir l’offre 349 €/an</a></div>';
+        '">Voir l’offre 499 €/an</a></div>';
       list.appendChild(lock);
     }
 

@@ -198,7 +198,7 @@
         '<div class="alert alert-warn">Accès Premium requis pour ouvrir les modules. ' +
         '<a href="' +
         (typeof forgePricingUrl === "function" ? forgePricingUrl() : "/la-forge/pricing.html") +
-        '">Voir l’offre 349 €/an</a></div>';
+        '">Voir l’offre 499 €/an</a></div>';
       list.appendChild(lock);
     }
 

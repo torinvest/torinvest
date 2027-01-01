@@ -121,12 +121,14 @@ test("ROBOT checkout paused : pas de lien Stripe", function () {
   assert.ok(form.stripePaymentLink);
 });
 
-test("PUBLIC_PROMO : 0 KRM voit 79 et 349", function () {
+test("PUBLIC_PROMO : 0 KRM voit 79 et 499 en janvier 2027", function () {
   assert.strictEqual(CFG.PRICING_MODE, "PUBLIC_PROMO");
+  global.TORINVEST_OFFERS_NOW = "2027-01-15T12:00:00+01:00";
   var robot = CFG.resolveOfferPrice("ROBOT", "PUBLIC");
   var form = CFG.resolveOfferPrice("FORMATION", "PUBLIC");
   assert.strictEqual(robot.displayPrice, 79);
-  assert.strictEqual(form.displayPrice, 349);
+  assert.strictEqual(form.displayPrice, 499);
+  assert.strictEqual(form.compareAtPrice, 699);
   assert.strictEqual(robot.krmRequiredNow, false);
   assert.strictEqual(form.krmRequiredNow, false);
   assert.ok(robot.advantageText.indexOf("aucun KRM requis") !== -1);
@@ -139,7 +141,7 @@ test("MEMBER_PRICING : 0 KRM voit le tarif membre, sans seuil KRM", function () 
   var robot = CFG.resolveOfferPrice("ROBOT", "PUBLIC");
   var form = CFG.resolveOfferPrice("FORMATION", "PUBLIC");
   assert.strictEqual(robot.displayPrice, 79);
-  assert.strictEqual(form.displayPrice, 349);
+  assert.strictEqual(form.displayPrice, 499);
   assert.strictEqual(robot.krmRequiredNow, true);
   CFG.PRICING_MODE = saved;
 });
@@ -147,13 +149,21 @@ test("MEMBER_PRICING : 0 KRM voit le tarif membre, sans seuil KRM", function () 
 test("MEMBER_PRICING : Formation et Robot ne dépendent plus du solde KRM", function () {
   var saved = CFG.PRICING_MODE;
   CFG.PRICING_MODE = "MEMBER_PRICING";
-  assert.strictEqual(CFG.resolveOfferPrice("FORMATION", "PUBLIC").displayPrice, 349);
+  assert.strictEqual(CFG.resolveOfferPrice("FORMATION", "PUBLIC").displayPrice, 499);
   assert.strictEqual(CFG.resolveOfferPrice("ROBOT", "PUBLIC").displayPrice, 79);
   assert.strictEqual(CFG.TORINVEST_OFFERS.FORMATION.requiredKrm, 0);
   assert.strictEqual(CFG.TORINVEST_OFFERS.ROBOT.requiredKrm, 0);
   var gate = CFG.canUseMemberPriceAtCheckout("FORMATION", 0);
   assert.strictEqual(gate.eligible, true);
   CFG.PRICING_MODE = saved;
+});
+
+test("après janvier 2027 la formation revient à 699", function () {
+  global.TORINVEST_OFFERS_NOW = "2027-02-01T00:00:00+01:00";
+  var form = CFG.resolveOfferPrice("FORMATION", "PUBLIC");
+  assert.strictEqual(form.displayPrice, 699);
+  assert.strictEqual(form.compareAtPrice, null);
+  global.TORINVEST_OFFERS_NOW = "2027-01-15T12:00:00+01:00";
 });
 
 test("PUBLIC_PROMO checkout : 0 KRM éligible promo", function () {
