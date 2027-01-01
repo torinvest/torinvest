@@ -25,10 +25,10 @@ const FORGE_LEGAL = {
   offers: {
     signalPublic: "Gratuit — accès public, Discord et contenus ouverts",
     robotAccess: "79 €/mois TTC — nouvelles souscriptions en pause",
-    formation: "349 €/an TTC (offre lancement) — La Forge, ~540 h",
+    formation: "499 €/an TTC en janvier 2027 (prix de base 699 €) — La Forge, ~540 h",
     coaching: "25 € TTC — session 1 h, membres",
   },
-  lastUpdate: "23 décembre 2026",
+  lastUpdate: "1 janvier 2027",
 };
 
 const LEGAL_PAGES = [

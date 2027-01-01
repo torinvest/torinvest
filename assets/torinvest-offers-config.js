@@ -14,7 +14,7 @@
   "use strict";
 
   /**
-   * PUBLIC_PROMO  → tout le monde voit promoPrice (79 / 349), aucun KRM requis
+   * PUBLIC_PROMO  → tout le monde voit promoPrice (79 / 499 en janvier 2027), aucun KRM requis
    * MEMBER_PRICING → public = regularPrice ; ACADEMY/PRO = memberPrice selon offre
    * REGULAR       → regularPrice pour tous (sauf si memberPrice explicitement activé)
    */
@@ -106,14 +106,17 @@
       id: "FORMATION",
       name: "Formation Trading",
       billing: "year",
-      regularPrice: 499,
-      promoPrice: 349,
-      memberPrice: 349,
+      regularPrice: 699,
+      promoPrice: 499,
+      memberPrice: 499,
       requiredKrmLevel: "PUBLIC",
       requiredKrm: 0,
       stripePaymentLink: "https://buy.stripe.com/aFabJ10CLeurf2S827d7q01",
       currency: "EUR",
       unitLabel: "/an",
+      promoStartsAt: "2027-01-01T00:00:00+01:00",
+      promoEndsAt: "2027-01-31T23:59:59+01:00",
+      promoLabel: "Promo janvier 2027",
     },
   };
 
@@ -154,6 +157,39 @@
   function checkoutStripeLink(offer) {
     if (!offer || offer.checkoutPaused) return null;
     return offer.stripePaymentLink || null;
+  }
+
+  function pricingNowMs() {
+    var forced = global.TORINVEST_OFFERS_NOW;
+    if (forced) {
+      var parsed = Date.parse(forced);
+      if (!Number.isNaN(parsed)) return parsed;
+    }
+    return Date.now();
+  }
+
+  function formationPromoActive(offer, nowMs) {
+    if (!offer || offer.id !== "FORMATION") return false;
+    var start = Date.parse(offer.promoStartsAt || "");
+    var end = Date.parse(offer.promoEndsAt || "");
+    if (Number.isNaN(start) || Number.isNaN(end)) return false;
+    var t = nowMs == null ? pricingNowMs() : nowMs;
+    return t >= start && t <= end;
+  }
+
+  function formationPublicPrice(offer) {
+    if (formationPromoActive(offer)) {
+      return {
+        displayPrice: offer.promoPrice,
+        compareAtPrice: offer.regularPrice,
+        promoActive: true,
+      };
+    }
+    return {
+      displayPrice: offer.regularPrice,
+      compareAtPrice: null,
+      promoActive: false,
+    };
   }
 
   /**
@@ -204,20 +240,35 @@
     var pausedMessage = offer.pausedMessage || "En pause actuellement";
 
     if (mode === "PUBLIC_PROMO") {
+      var formationPrice =
+        offerId === "FORMATION" ? formationPublicPrice(offer) : null;
       return {
         ok: true,
         offerId: offerId,
         mode: mode,
-        displayPrice: offer.promoPrice,
-        compareAtPrice: offer.regularPrice,
-        badge: "OFFRE DE LANCEMENT — aucun KRM requis",
+        displayPrice: formationPrice ? formationPrice.displayPrice : offer.promoPrice,
+        compareAtPrice: formationPrice
+          ? formationPrice.compareAtPrice
+          : offer.regularPrice,
+        badge:
+          formationPrice && formationPrice.promoActive
+            ? "PROMO JANVIER 2027 — aucun KRM requis"
+            : formationPrice
+              ? "Tarif 2027"
+              : "OFFRE DE LANCEMENT — aucun KRM requis",
         krmRequiredNow: false,
         memberEligible: memberOk,
         unitLabel: offer.unitLabel,
         paused: paused,
         pausedMessage: pausedMessage,
         stripePaymentLink: stripeLink,
-        advantageText: "Offre de lancement : aucun KRM requis.",
+        promoActive: formationPrice ? formationPrice.promoActive : true,
+        advantageText:
+          formationPrice && formationPrice.promoActive
+            ? "Promo janvier 2027 : 499 € au lieu de 699 €. Aucun KRM requis. Seule offre promotionnelle formation de 2027."
+            : formationPrice
+              ? "Tarif 2027 : 699 €/an. Aucun KRM requis."
+              : "Offre de lancement : aucun KRM requis.",
         futureAdvantageText:
           "Les membres TorPass bénéficieront d’avantages spécifiques après la période de lancement.",
         /** Préparé pour MEMBER_PRICING (non activé tant que PUBLIC_PROMO). */
@@ -238,12 +289,18 @@
 
     if (mode === "MEMBER_PRICING") {
       if (memberOk) {
+        var memberFormation =
+          offerId === "FORMATION" ? formationPublicPrice(offer) : null;
         return {
           ok: true,
           offerId: offerId,
           mode: mode,
-          displayPrice: offer.memberPrice,
-          compareAtPrice: offer.regularPrice,
+          displayPrice: memberFormation
+            ? memberFormation.displayPrice
+            : offer.memberPrice,
+          compareAtPrice: memberFormation
+            ? memberFormation.compareAtPrice
+            : offer.regularPrice,
           badge: "Tarif membre " + offer.requiredKrmLevel,
           krmRequiredNow: true,
           memberEligible: true,
@@ -379,6 +436,9 @@
 
   global.TORINVEST_OFFERS_CONFIG = {
     PRICING_MODE: PRICING_MODE,
+    formationPromoActive: function () {
+      return formationPromoActive(TORINVEST_OFFERS.FORMATION);
+    },
     TORPASS_LEVELS: TORPASS_LEVELS,
     LEVEL_ORDER: LEVEL_ORDER,
     LEVEL_META: LEVEL_META,

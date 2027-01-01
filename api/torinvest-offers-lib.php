@@ -48,9 +48,9 @@ function torinvestOffersConfig(): array
             'FORMATION' => [
                 'id' => 'FORMATION',
                 'name' => 'Formation Trading',
-                'regular_price' => (float) ($local['formation_regular_price'] ?? 499),
-                'promo_price' => (float) ($local['formation_promo_price'] ?? 349),
-                'member_price' => (float) ($local['formation_member_price'] ?? 349),
+                'regular_price' => (float) ($local['formation_regular_price'] ?? 699),
+                'promo_price' => (float) ($local['formation_promo_price'] ?? 499),
+                'member_price' => (float) ($local['formation_member_price'] ?? 499),
                 'required_krm_level' => 'PUBLIC',
                 'required_krm' => 0,
                 'licence_type' => 'ACCOMPAGNEMENT',

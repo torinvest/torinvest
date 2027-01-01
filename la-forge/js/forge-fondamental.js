@@ -274,7 +274,7 @@
 
     if (me) {
       setStatus(
-        "Deux accès : abonnement La Forge Premium (349€/an) ou 25 000 KRM détenus via Phantom.",
+        "Deux accès : abonnement La Forge Premium (499€/an en janvier 2027) ou 25 000 KRM détenus via Phantom.",
         "ok"
       );
     } else {
