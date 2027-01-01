@@ -123,7 +123,7 @@ return [
 
     // Slugs Payment Links (buy.stripe.com/XXXX) — repli si metadata absente
     'stripe_payment_link_vip_slugs' => ['eVq14nclt5XV3ka0zFd7q02'],
-    'stripe_payment_link_accompagnement_slugs' => ['aFabJ10CLeurf2S827d7q01'],
+    'stripe_payment_link_accompagnement_slugs' => ['aFa28r4T10DB8Eu2HNd7q04', 'aFabJ10CLeurf2S827d7q01'],
 
     // IDs Payment Link Stripe (plink_…) — prioritaire si renseignés
     'stripe_payment_link_vip_ids' => [],

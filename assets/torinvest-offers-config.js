@@ -111,7 +111,7 @@
       memberPrice: 499,
       requiredKrmLevel: "PUBLIC",
       requiredKrm: 0,
-      stripePaymentLink: "https://buy.stripe.com/aFabJ10CLeurf2S827d7q01",
+      stripePaymentLink: "https://buy.stripe.com/aFa28r4T10DB8Eu2HNd7q04",
       currency: "EUR",
       unitLabel: "/an",
       promoStartsAt: "2027-01-01T00:00:00+01:00",
