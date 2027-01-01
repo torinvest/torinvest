@@ -106,9 +106,9 @@
         $("up-err").appendChild(E.el("li", "", files[i].name + " : " + (e instanceof TypeError ? E.message() : e.message)));
       }
     }
+    await run("list");
     $("up-msg").textContent = ok + " ebook" + (ok > 1 ? "s" : "") + " ajouté" + (ok > 1 ? "s" : "") + " sur " + files.length + ".";
     $("bar").hidden = true; input.disabled = false; input.value = "";
-    run("list");
   });
 
   $("sched-form").addEventListener("submit", function (ev) {

@@ -47,3 +47,4 @@ label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
 .tag { font-size:12px; color:var(--muted); }
 progress { width:100%; }
 @media (max-width:700px) { .feature { grid-template-columns:1fr; padding:20px; } .cover { width:160px; } .stats { grid-template-columns:1fr; } }
+.row summary::before { content:"▸"; color:var(--muted); } .row[open] summary::before { content:"▾"; }
