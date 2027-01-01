@@ -73,11 +73,11 @@ Sur chaque Payment Link Stripe, ajoute une metadata :
 | Produit | Metadata |
 |---------|----------|
 | Robot Access 79€ | `torinvest_plan` = `vip` |
-| Accompagnement 349€ | `torinvest_plan` = `accompagnement` |
+| Accompagnement 499€ (janvier 2027) | `torinvest_plan` = `accompagnement` |
 
 Sans metadata, le radar reconnaît aussi :
-- le slug du lien (`eVq14nclt5XV3ka0zFd7q02` VIP mensuel / `aFabJ10CLeurf2S827d7q01`)
-- le montant (7900 / 34900 centimes EUR)
+- le slug du lien (`eVq14nclt5XV3ka0zFd7q02` VIP mensuel / `aFa28r4T10DB8Eu2HNd7q04` accompagnement)
+- le montant (7900 / 49900 centimes EUR)
 
 ---
 
@@ -142,7 +142,7 @@ Voir `deploy/PAYMENT-LINKS.md`.
 | Payment Link | Plan | Liste Brevo | Jours licence |
 |--------------|------|-------------|---------------|
 | `eVq14nclt5XV3ka0zFd7q02` | VIP (79€/mois) | #10 | 30 |
-| `aFabJ10CLeurf2S827d7q01` | ACCOMPAGNEMENT | #9 | 365 |
+| `aFa28r4T10DB8Eu2HNd7q04` | ACCOMPAGNEMENT | #9 | 365 |
 
 ---
 

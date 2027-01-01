@@ -9,7 +9,7 @@ const html = fs.readFileSync(path.join(__dirname, "..", "la-forge", "pricing.htm
 
 assert.match(html, /Formation de Trading/);
 assert.match(html, /Offre principale/);
-assert.match(html, /buy\.stripe\.com\/aFabJ10CLeurf2S827d7q01/);
+assert.match(html, /buy\.stripe\.com\/aFa28r4T10DB8Eu2HNd7q04/);
 assert.match(html, /Coaching 1 h/);
 assert.match(html, /25€/);
 assert.match(html, /espace-krm\.html/);

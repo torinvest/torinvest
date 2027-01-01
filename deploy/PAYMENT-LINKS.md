@@ -5,7 +5,7 @@
 | Produit | Payment Link |
 |---------|----------------|
 | **Robot Access 79€/mois** | `https://buy.stripe.com/eVq14nclt5XV3ka0zFd7q02` |
-| **Accompagnement 499€/an en janvier 2027 (base 699€)** | `https://buy.stripe.com/aFabJ10CLeurf2S827d7q01` |
+| **Accompagnement 499€/an en janvier 2027 (base 699€)** | `https://buy.stripe.com/aFa28r4T10DB8Eu2HNd7q04` |
 | **Coaching 1 h 25€** | `https://buy.stripe.com/5kQ8wP0CL0DB7Aqcind7q03` |
 
 Configure ces URLs dans **Stripe → Payment Links → Modifier** (redirection après paiement).

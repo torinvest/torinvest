@@ -12,11 +12,11 @@ const parcours = read("parcours.html");
 assert.match(parcours, /Je découvre/);
 assert.match(parcours, /Je rejoins la formation/);
 assert.match(parcours, /Je suis déjà membre/);
-assert.match(parcours, /buy\.stripe\.com\/aFabJ10CLeurf2S827d7q01/);
+assert.match(parcours, /buy\.stripe\.com\/aFa28r4T10DB8Eu2HNd7q04/);
 assert.match(parcours, /login\.html\?next=\/start\.html/);
 
 const formation = read("formation.html");
-assert.match(formation, /buy\.stripe\.com\/aFabJ10CLeurf2S827d7q01/);
+assert.match(formation, /buy\.stripe\.com\/aFa28r4T10DB8Eu2HNd7q04/);
 assert.match(formation, /\/la-forge\//);
 assert.doesNotMatch(formation, /data-member-required="1"/);
 
